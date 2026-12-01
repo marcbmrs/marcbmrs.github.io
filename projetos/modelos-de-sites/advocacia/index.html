@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Modelo ilustrativo de site criado pela Marcos Dev. Empresa, preços e endereço são fictícios.">
+<title>Lima Advocacia</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/advocacia.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..600&amp;family=Public+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<script defer src="../scripts/modelo-logic.js"></script>
+<script defer src="../scripts/modelo.js"></script>
+</head>
+<body data-model="Advocacia" data-name="Lima Advocacia" data-color="#1E3A5F">
+<header class="hd"><div class="w"><a class="br" href="#topo"><span class="mono" data-i>LA</span><b class="ell" data-n>Lima Advocacia</b></a><a class="lk" href="#contato">Contato</a></div></header>
+<main id="topo">
+<section class="hero"><div class="w hero-in"><div><h1>Antes de decidir, entenda.</h1><p>Orientação jurídica em linguagem clara, com tempo para ouvir o seu caso.</p><a class="btn" href="#contato">Explicar meu caso</a></div><figure><picture><source type="image/avif" srcset="../assets/images/advocacia-hero-800w.avif"><img src="../assets/images/advocacia-hero-800w.webp" width="800" height="1200" fetchpriority="high" decoding="async" alt="Advogada conversando com um casal no escritório"></picture></figure></div></section>
+
+<section class="areas" id="areas"><div class="w areas-in"><div data-r><h2>Áreas de atuação</h2><p>Toque para ver situações comuns.</p></div>
+  <div data-r>
+    <details name="a" open><summary>Família</summary><ul><li>Divórcio e partilha</li><li>Guarda e convivência</li><li>Pensão alimentícia</li><li>Inventário</li></ul></details>
+    <details name="a"><summary>Trabalho</summary><ul><li>Verbas de rescisão</li><li>Horas extras</li><li>Acordos e negociações</li><li>Consultoria para empresas</li></ul></details>
+    <details name="a"><summary>Imóveis</summary><ul><li>Contratos de compra e venda</li><li>Locação e despejo</li><li>Usucapião</li><li>Regularização de documentos</li></ul></details>
+    <details name="a"><summary>Consumidor</summary><ul><li>Cobranças indevidas</li><li>Planos de saúde</li><li>Atrasos e cancelamentos</li></ul></details>
+  </div></div></section>
+
+<section class="band"><figure><picture><source type="image/avif" srcset="../assets/images/advocacia-3-480w.avif"><img src="../assets/images/advocacia-3-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Estante de livros jurídicos"></picture></figure><div class="band-tx"><blockquote data-r>Cada caso tem documentos, prazos e uma história. Começamos pela história.</blockquote></div></section>
+
+<section class="how"><div class="w"><h2 data-r>Como é o atendimento</h2>
+  <ol><li data-r><picture><source type="image/avif" srcset="../assets/images/advocacia-1-480w.avif"><img src="../assets/images/advocacia-1-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Mesa com documentos e caneta"></picture><div><h3>Relato</h3><p>Você conta o que aconteceu e separa o que já tem em mãos.</p></div></li><li data-r><picture><source type="image/avif" srcset="../assets/images/advocacia-2-480w.avif"><img src="../assets/images/advocacia-2-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Sala de reunião"></picture><div><h3>Análise</h3><p>Estudamos os documentos e explicamos os caminhos possíveis, com seus riscos.</p></div></li><li data-r><picture><source type="image/avif" srcset="../assets/images/advocacia-4-480w.avif"><img src="../assets/images/advocacia-4-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Aperto de mãos"></picture><div><h3>Decisão sua</h3><p>Você escolhe como seguir, com honorários e etapas por escrito.</p></div></li></ol></div></section>
+
+<section class="tri" id="contato"><div class="w tri-in" data-form>
+  <div data-r><h2>Organize o seu relato</h2><p>Três respostas para a conversa começar do ponto certo. Não envie documentos ou dados sensíveis por aqui.</p></div>
+  <div data-r class="tri-box">
+    <p class="lbl">Sobre qual assunto?</p><div class="opt" data-g="area" data-ask="Escolha o assunto"><button>Família</button><button>Trabalho</button><button>Imóveis</button><button>Consumidor</button><button>Outro</button></div>
+    <p class="lbl">Em que momento está?</p><div class="opt" data-g="fase" data-ask="Escolha o momento"><button>Quero entender meus direitos</button><button>Recebi uma notificação</button><button>Já existe um processo</button></div>
+    <p class="lbl">Há algum prazo correndo?</p><div class="opt" data-g="prazo" data-ask="Responda sobre o prazo"><button data-v="sim">Sim</button><button data-v="não">Não</button><button data-v="não sei">Não sei</button></div>
+    <button class="btn wide" data-msg="Olá, {nome}. Gostaria de uma conversa inicial.&#10;Assunto: {area}&#10;Momento: {fase}&#10;Prazo correndo: {prazo}">Iniciar conversa</button>
+  </div></div></section>
+</main>
+<footer><div class="w"><b data-n>Lima Advocacia</b><p>Rua do Fórum, 210, sala 601. Atendimento presencial e on-line, com hora marcada.</p><p>Conteúdo informativo. Não substitui consulta jurídica.</p></div></footer>
+</body>
+</html>

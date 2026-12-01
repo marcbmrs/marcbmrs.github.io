@@ -2,30 +2,35 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Primeira Impressão Digital: uma revisão inicial gratuita para identificar três pontos que podem facilitar o primeiro contato.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8FAFC">
+  <meta name="description" content="Sites modernos, rápidos e fáceis de entender para negócios locais. Escreva o nome do seu negócio e navegue em um site completo com a sua cor.">
   <title>Marcos Dev | Presença digital que gera conversas</title>
   <link rel="canonical" href="https://marcosdevweb.com.br/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Marcos Dev | Presença digital que gera conversas">
-  <meta property="og:description" content="Uma revisão inicial gratuita para identificar pontos que podem facilitar o primeiro contato com seu negócio.">
+  <meta property="og:description" content="Escreva o nome do seu negócio e navegue em um site completo com a sua cor.">
   <meta property="og:url" content="https://marcosdevweb.com.br/">
   <meta property="og:image" content="https://marcosdevweb.com.br/assets/images/marcos-dev-compartilhamento.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1731">
   <meta property="og:image:height" content="909">
-  <meta property="og:image:alt" content="Marcos Dev — Presença digital que gera conversas.">
+  <meta property="og:image:alt" content="Marcos Dev. Presença digital que gera conversas.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Marcos Dev | Presença digital que gera conversas">
-  <meta name="twitter:description" content="Uma revisão inicial gratuita para identificar pontos que podem facilitar o primeiro contato com seu negócio.">
+  <meta name="twitter:description" content="Escreva o nome do seu negócio e navegue em um site completo com a sua cor.">
   <meta name="twitter:image" content="https://marcosdevweb.com.br/assets/images/marcos-dev-compartilhamento.png">
   <link rel="icon" href="assets/brand/marcos-dev-mark.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css">
-  <style>.brand-logo{display:block;width:auto;height:31px;max-width:180px}</style>
+  <link rel="stylesheet" href="styles/home.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Manrope:wght@600..800&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Manrope:wght@600..800&amp;display=swap"></noscript>
+  <script src="scripts/home-logic.js" defer></script>
+  <script src="projetos/modelos-de-sites/scripts/modelo-logic.js" defer></script>
+  <script src="scripts/home.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,206 +44,243 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#inicio">Pular para o conteúdo principal</a>
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="brand" href="#inicio" aria-label="Voltar ao início">
-        <img class="brand-logo" src="assets/brand/marcos-dev-logo-horizontal.svg" alt="Marcos Dev" width="760" height="180">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.7-.6 2.9.5 1.5 1.7 3 3.4 4.2 2.5 1.5 3.6 1.6 4.7 1.4.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <a class="skip" href="#inicio">Pular para o conteúdo principal</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="#inicio" aria-label="Marcos Dev, início">
+        <svg viewBox="22 36 116 100" aria-hidden="true"><path class="logo-m" pathLength="1" d="M43 112V56c0-5.5 6.7-8.2 10.5-4.3L82 80l28.5-28.3C114.3 47.8 121 50.5 121 56v38c0 2.7-1.1 5.2-3 7.1l-25.5 24.9"/><circle class="logo-d" cx="43" cy="117" r="9"/></svg>
+        <span>Marcos Dev</span>
       </a>
-      <nav class="header-nav" aria-label="Navegação principal">
-        <a href="servicos/criacao-de-sites-para-negocios-locais/">Serviços</a>
-        <a href="#como-funciona">Como funciona</a>
+      <nav class="nav" id="menu" aria-label="Navegação principal">
+        <a href="#antes-e-depois">Antes e depois</a>
+        <a href="#por-dentro">Por dentro</a>
         <a href="#trabalhos">Trabalhos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="servicos/criacao-de-sites-para-negocios-locais/">Serviços</a>
         <a href="briefing/">Briefing</a>
       </nav>
-      <a class="header-link" href="#analise">Primeira Impressão Digital <span aria-hidden="true">→</span></a>
+      <a class="top-cta" href="#analise">Teste rápido</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
     </div>
   </header>
 
-  <main id="inicio">
-    <section class="hero section">
-      <div class="container hero-content">
-        <p class="eyebrow">Para negócios locais</p>
-        <h1>Você pode estar perdendo clientes <span>antes da primeira mensagem.</span></h1>
-        <p class="hero-lead">Descubra como sua presença digital influencia a decisão de quem pensa em contratar você.</p>
-        <ul class="hero-context" aria-label="Públicos atendidos">
-          <li>Psicólogos</li>
-          <li>Advogados</li>
-          <li>Negócios locais</li>
-        </ul>
-        <a class="button button-primary" href="https://wa.me/51980109047?text=Quero%20minha%20Primeira%20Impress%C3%A3o%20Digital.%0A%0AMeu%20site%20ou%20Instagram%3A%20_____%0AMeu%20neg%C3%B3cio%20%C3%A9%3A%20_____%0A" target="_blank" rel="noopener">Quero minha Primeira Impressão Digital <span aria-hidden="true">→</span></a>
-        <p class="button-note">Sem custo. Sem compromisso.</p>
-        <div class="hero-proof" aria-label="O que a revisão inicial mostra">
-          <span class="proof-dot" aria-hidden="true"></span>
-          Uma visão clara dos pontos que podem afastar clientes.
-        </div>
-      </div>
-    </section>
+  <main id="inicio" tabindex="-1">
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <h1><span>Seu negócio</span> <span>com um site</span> <span>que dá vontade</span> <span>de <em>chamar.</em></span></h1>
+          <p class="lead">Escreva o nome dele, escolha a cor e navegue em um site completo.</p>
 
-    <section class="section decisions" aria-labelledby="decisions-title">
-      <div class="container narrow">
-        <p class="eyebrow">Como seus clientes decidem</p>
-        <h2 id="decisions-title">Em poucos segundos, seu cliente responde três perguntas.</h2>
-        <div class="question-grid">
-          <article class="question-card">
-            <span class="icon-bubble" aria-hidden="true">✓</span>
-            <p class="decision-state">Entendi o que essa pessoa faz.</p>
-            <h3>A proposta ficou clara.</h3>
-            <p>Quem chega entende com rapidez como você pode ajudar.</p>
-          </article>
-          <article class="question-card">
-            <span class="icon-bubble" aria-hidden="true">✓</span>
-            <p class="decision-state">Ela parece profissional.</p>
-            <h3>Transmite organização.</h3>
-            <p>A apresentação demonstra cuidado e ajuda a criar autoridade.</p>
-          </article>
-          <article class="question-card">
-            <span class="icon-bubble" aria-hidden="true">✓</span>
-            <p class="decision-state">Posso confiar nessa pessoa?</p>
-            <h3>Tenho segurança para entrar em contato.</h3>
-            <p>Confiança é o que transforma interesse em uma conversa.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+          <form class="try" id="try" autocomplete="off">
+            <label class="sr" for="biz">Nome do seu negócio</label>
+            <input id="biz" type="text" maxlength="26" placeholder="Nome do seu negócio" enterkeyhint="go" autocapitalize="words" spellcheck="false">
+            <button type="submit" aria-label="Ver a prévia">Ver<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </form>
 
-    <section class="section subtle-section" aria-labelledby="problem-title">
-      <div class="container split-layout">
-        <div>
-          <p class="eyebrow">O problema invisível</p>
-          <h2 id="problem-title">A pessoa entra, olha e vai embora.</h2>
-          <p class="section-copy">Quando sua presença digital não esclarece o essencial, a oportunidade termina antes de uma mensagem ser enviada.</p>
+          <div class="chips" id="chips" role="group" aria-label="Ramo do negócio"></div>
+
+          <a class="btn btn-blue hero-cta" id="hero-cta" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos!%20Quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Quero um site assim</span></a>
         </div>
-        <div class="flow-card" aria-label="Fluxo de uma oportunidade perdida">
-          <div class="flow-diagram">
-            <div class="flow-step"><span class="flow-icon" aria-hidden="true">↗</span><strong>Entrada</strong><small>A pessoa chega</small></div>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <div class="flow-step"><span class="flow-icon" aria-hidden="true">?</span><strong>Dúvida</strong><small>Não encontra respostas</small></div>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <div class="flow-step flow-step--exit"><span class="flow-icon" aria-hidden="true">×</span><strong>Saída</strong><small>Vai embora sem falar</small></div>
+
+        <div class="stage" id="stage">
+          <div class="stage-wipe" aria-hidden="true"></div>
+          <div class="phone phone-hero" id="hero-phone">
+            <div class="screen" id="preview">
+              <img class="poster" src="assets/images/poster-site-restaurante-390w.avif" width="390" height="745" alt="Site de demonstração de um restaurante">
+              <button class="tap" id="tap" type="button"><span>Toque para navegar</span></button>
+            </div>
+            <div class="ping" id="ping" aria-hidden="true">
+              <span class="ping-ic"><svg><use href="#i-wa"/></svg></span>
+              <span><b>Nova mensagem</b><span id="ping-text"></span></span>
+            </div>
           </div>
-          <p>Você nunca fica sabendo que perdeu essa oportunidade.</p>
+          <div class="swatches" id="swatches" role="group" aria-label="Cor da marca"></div>
+          <button class="open-site" id="open-site" type="button">Abrir este site inteiro<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="stage-note">Demonstração que funciona de verdade. Empresas, preços e pessoas são fictícios.</p>
         </div>
       </div>
     </section>
 
-    <section class="section services" aria-labelledby="services-title">
-      <div class="container split-layout">
-        <div>
-          <p class="eyebrow">Como eu resolvo</p>
-          <h2 id="services-title">Eu respondo as perguntas que seus clientes fazem antes da primeira mensagem.</h2>
+    <section class="speed" aria-label="Velocidade desta página">
+      <div class="wrap speed-in">
+        <p class="speed-num" id="speed-num" hidden></p>
+        <p class="speed-txt" id="speed-txt">Bonito e animado não precisa ser lento. Esta página foi feita sem construtor pronto e sem vídeo pesado.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="antes-e-depois" aria-labelledby="cmp-t">
+      <div class="wrap cmp-grid">
+        <div class="cmp-head" data-r>
+          <h2 id="cmp-t">O mesmo negócio. Duas primeiras impressões.</h2>
+          <p class="sub">Arraste para comparar. Toque em uma pergunta para ver onde cada site responde.</p>
         </div>
-        <div class="solution-content">
-          <ul class="check-list check-list--outcomes">
-            <li>Clareza sobre o que você faz.</li>
-            <li>Mais confiança.</li>
-            <li>Contato mais fácil.</li>
-            <li>Mais oportunidades.</li>
-          </ul>
-          <div class="service-tools">
-            <p>Isso pode envolver</p>
-            <ul>
-              <li>Site profissional e focado em conversão</li>
-              <li>Landing pages objetivas</li>
-              <li>Google Meu Negócio e presença local</li>
-              <li>Integração estratégica com WhatsApp</li>
-            </ul>
+
+        <div class="cmp" id="cmp" data-tab="0" data-r>
+          <div class="cmp-bar" aria-hidden="true"><i></i><i></i><i></i><span id="cmp-bar">Site antigo</span></div>
+          <div class="cmp-view">
+            <div class="cmp-a"><picture><source media="(min-width: 900px)" type="image/avif" srcset="assets/images/comparar-antes-1280w.avif" width="1280" height="2400"><source type="image/avif" srcset="assets/images/comparar-antes-780w.avif"><img src="assets/images/comparar-antes-780w.webp" width="780" height="3720" loading="lazy" fetchpriority="low" decoding="async" alt="Site antigo de uma marcenaria: texto miúdo, fotos quebradas e formulário longo"></picture></div>
+            <div class="cmp-b"><picture><source media="(min-width: 900px)" type="image/avif" srcset="assets/images/comparar-depois-1280w.avif" width="1280" height="2400"><source type="image/avif" srcset="assets/images/comparar-depois-780w.avif"><img src="assets/images/comparar-depois-780w.webp" width="780" height="3720" loading="lazy" fetchpriority="low" decoding="async" alt="Site novo da mesma marcenaria: título claro, ambientes em fotos grandes e contato em três toques"></picture></div>
+            <span class="cmp-line" aria-hidden="true"><i></i></span>
+            <input id="cmp-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
           </div>
-          <a class="text-link" href="servicos/criacao-de-sites-para-negocios-locais/">Entenda como um site pode ajudar seu negócio local <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="asks" id="asks" role="group" aria-label="Perguntas de quem chega" data-r>
+          <button type="button" aria-pressed="true"><span class="ask-ic" aria-hidden="true"><svg class="a-x"><use href="#i-x"/></svg><svg class="a-ok"><use href="#i-check"/></svg></span><b>O que eles fazem?</b><span class="ask-a" data-no="Móveis em geral…" data-yes="Móveis planejados.">Móveis planejados.</span></button>
+          <button type="button" aria-pressed="false"><span class="ask-ic" aria-hidden="true"><svg class="a-x"><use href="#i-x"/></svg><svg class="a-ok"><use href="#i-check"/></svg></span><b>Posso confiar?</b><span class="ask-a" data-no="Parece abandonado." data-yes="Vejo o trabalho.">Vejo o trabalho.</span></button>
+          <button type="button" aria-pressed="false"><span class="ask-ic" aria-hidden="true"><svg class="a-x"><use href="#i-x"/></svg><svg class="a-ok"><use href="#i-check"/></svg></span><b>Como eu chamo?</b><span class="ask-a" data-no="Fax? Vou em outro." data-yes="Três toques e pronto.">Três toques e pronto.</span></button>
+        </div>
+        <div class="cmp-foot"><button class="link" id="cmp-open" type="button">Navegar no site novo<svg aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="tiny">Exemplo ilustrativo, com empresa fictícia.</p></div>
+      </div>
+    </section>
+
+    <section class="xp" id="por-dentro" aria-labelledby="xp-t" data-step="0">
+      <h2 id="xp-t" class="wrap">Um site por dentro</h2>
+      <div class="xp-stage">
+        <div class="xp-scene" aria-hidden="true">
+          <div class="xp-plane">
+            <div class="ly ly-base" data-l="base"><div class="code"><span>&lt;title&gt;<b>Marcenaria Vale</b></span><span>&lt;h1&gt;<b>Móveis planejados</b></span><span>&lt;img <b>loading="lazy"</b>&gt;</span><span>&lt;a href=<b>"whatsapp"</b>&gt;</span><span>&lt;section id=<b>"ambientes"</b>&gt;</span><span>&lt;h2&gt;<b>Feitos para o dia a dia</b></span><span>&lt;img alt=<b>"Closet em madeira"</b>&gt;</span><span>&lt;address&gt;<b>Rua das Oficinas</b></span></div></div>
+            <div class="ly ly-photo" data-l="photo"><picture><source type="image/avif" srcset="projetos/modelos-de-sites/assets/images/marcenaria-hero-800w.avif"><img src="projetos/modelos-de-sites/assets/images/marcenaria-hero-800w.webp" width="800" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt=""></picture></div>
+            <div class="ly ly-head" data-l="head"><div class="ly-bar"><b>MV</b><span>Marcenaria Vale</span><i>Orçamento</i></div><strong>Móveis planejados para cada canto da sua casa.</strong></div>
+            <div class="ly ly-serv" data-l="serv"><span>Cozinha</span><span>Quarto</span><span>Escritório</span></div>
+            <div class="ly ly-proof" data-l="proof"><img src="projetos/modelos-de-sites/assets/images/marcenaria-sala-640w.webp" width="640" height="640" loading="lazy" fetchpriority="low" decoding="async" alt=""><img src="projetos/modelos-de-sites/assets/images/marcenaria-closet-640w.webp" width="640" height="640" loading="lazy" fetchpriority="low" decoding="async" alt=""><img src="projetos/modelos-de-sites/assets/images/marcenaria-escritorio-640w.webp" width="640" height="640" loading="lazy" fetchpriority="low" decoding="async" alt=""></div>
+            <div class="ly ly-wa" data-l="wa"><svg><use href="#i-wa"/></svg>Conversar agora</div>
+          </div>
+          <div class="xt xt-seen" data-x="1">Visitante: “É disso que eu preciso.”</div>
+          <div class="xt xt-clear" data-x="2">Entendeu sem rolar a página</div>
+          <div class="xt xt-pick" data-x="3"><svg><use href="#i-check"/></svg>Assunto escolhido: <b>Cozinha</b></div>
+          <div class="xt xt-fan" data-x="4">“Quero um closet igual a esse.”</div>
+          <div class="xt xt-chat" data-x="5">Oi! Vi o site e quero um orçamento para uma cozinha planejada.</div>
+          <div class="xt xt-find" data-x="6"><small>seusite.com.br</small><b>Marcenaria Vale | Móveis planejados</b><span>Cozinhas, quartos e escritórios sob medida.</span></div>
+        </div>
+        <div class="xp-track" id="xp-track" tabindex="0" role="region" aria-label="Partes do site, deslize para o lado">
+          <article><h3>Parece uma coisa só.</h3><p>Cada parte responde uma dúvida de quem pensa em contratar. Deslize para o lado e abra o site.</p></article>
+          <article><h3>A foto situa na hora.</h3><p>Antes de ler, a pessoa já sente se está no lugar certo. Por isso o trabalho aparece primeiro.</p></article>
+          <article><h3>O título diz o que você faz.</h3><p>Uma frase clara vale mais que um “bem-vindo”. Nome e botão ficam sempre à vista.</p></article>
+          <article><h3>Os serviços viram escolha.</h3><p>Em vez de perguntar “vocês fazem isso?”, a pessoa toca no que precisa.</p></article>
+          <article><h3>O trabalho cria confiança.</h3><p>Fotos reais mostram cuidado sem você precisar se elogiar.</p></article>
+          <article><h3>O botão abre a conversa.</h3><p>Leva ao WhatsApp com a mensagem começada. Sem formulário longo.</p></article>
+          <article><h3>A base faz você ser encontrado.</h3><p>Código leve abre bem no 4G e ajuda o Google a entender seu negócio.</p></article>
+          <article><h3>Tudo junto, uma conversa.</h3><p>Nada está ali só para enfeitar. É isso que eu monto para o seu negócio.</p></article>
+        </div>
+        <div class="xp-nav">
+          <button type="button" id="xp-prev" aria-label="Parte anterior"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="xp-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button type="button" id="xp-next" aria-label="Próxima parte"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
     </section>
 
-    <section class="section work-section" id="trabalhos" aria-labelledby="work-title">
-      <div class="container">
-        <p class="eyebrow">Alguns trabalhos</p>
-        <h2 id="work-title">Cada projeto começa com uma conversa que ainda não está acontecendo.</h2>
-        <p class="section-copy intro-copy">O objetivo não é apenas apresentar um negócio. É remover as dúvidas que impedem o próximo contato.</p>
-        <div class="work-grid">
-          <article class="case-card">
-            <p class="work-type">Psicologia · estrutura demonstrativa</p>
-            <div class="case-flow">
-              <div class="case-stage"><span>Desafio a resolver</span><p>Mostrar acolhimento e profissionalismo desde a primeira visita.</p></div>
-              <span class="case-arrow" aria-hidden="true">↓</span>
-              <div class="case-stage"><span>Estrutura proposta</span><p>Uma página clara, com contexto profissional e contato responsável.</p></div>
-              <span class="case-arrow" aria-hidden="true">↓</span>
-              <div class="case-stage case-stage--result"><span>Objetivo</span><p>Facilitar uma primeira conversa mais segura.</p></div>
-            </div>
-            <a class="text-link" href="projetos/psicologa-demonstrativo/">Ver estrutura demonstrativa <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="case-card">
-            <p class="work-type">Clínica de estética</p>
-            <div class="case-flow">
-              <div class="case-stage"><span>Problema</span><p>Os serviços pareciam confusos para quem chegava.</p></div>
-              <span class="case-arrow" aria-hidden="true">↓</span>
-              <div class="case-stage"><span>Solução</span><p>Landing clara, com serviços e próximos passos organizados.</p></div>
-              <span class="case-arrow" aria-hidden="true">↓</span>
-              <div class="case-stage case-stage--result"><span>Resultado esperado</span><p>Mais clareza antes do primeiro contato.</p></div>
-            </div>
-          </article>
-          <article class="case-card">
-            <p class="work-type">Escritório de advocacia</p>
-            <div class="case-flow">
-              <div class="case-stage"><span>Problema</span><p>Era difícil comunicar autoridade logo no início.</p></div>
-              <span class="case-arrow" aria-hidden="true">↓</span>
-              <div class="case-stage"><span>Solução</span><p>Presença profissional com áreas de atuação bem explicadas.</p></div>
-              <span class="case-arrow" aria-hidden="true">↓</span>
-              <div class="case-stage case-stage--result"><span>Resultado esperado</span><p>Mais segurança para iniciar uma conversa.</p></div>
-            </div>
-          </article>
-        </div>
+    <section class="sec works" id="trabalhos" aria-labelledby="w-t">
+      <div class="wrap" data-r>
+        <h2 id="w-t">Negócios reais, sites no ar.</h2>
+        <p class="sub">Cada um com a cara do dono. Deslize e abra para navegar de verdade.</p>
       </div>
+      <div class="rail" id="rail" tabindex="0" role="region" aria-label="Trabalhos, role para o lado">
+        <article class="work" style="--w:#15130a;--wi:#F5C431">
+          <div class="phone"><div class="screen pan"><picture><source type="image/avif" srcset="assets/images/trabalho-ct-imperio-480w.avif"><img src="assets/images/trabalho-ct-imperio-480w.webp" width="480" height="2831" loading="lazy" decoding="async" alt="Site da CT Império Fitness no celular"></picture></div></div>
+          <div class="work-tx"><p>Academia</p><h3>CT Império Fitness</h3><a href="projetos/ct-imperio/">Abrir o site<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="work" style="--w:#075e74;--wi:#a5ecfa">
+          <div class="phone"><div class="screen pan"><picture><source type="image/avif" srcset="assets/images/trabalho-despachante-vicente-480w.avif"><img src="assets/images/trabalho-despachante-vicente-480w.webp" width="480" height="2831" loading="lazy" decoding="async" alt="Site do Despachante Vicente no celular"></picture></div></div>
+          <div class="work-tx"><p>Documentação veicular</p><h3>Despachante Vicente</h3><a href="https://despachantevicente.com.br/" target="_blank" rel="noopener">Abrir o site<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="work" style="--w:#06301f;--wi:#e3c58a">
+          <div class="phone"><div class="screen pan"><picture><source type="image/avif" srcset="assets/images/trabalho-dmb-psicologia-480w.avif"><img src="assets/images/trabalho-dmb-psicologia-480w.webp" width="480" height="2831" loading="lazy" decoding="async" alt="Site da DMB Psicologia no celular"></picture></div></div>
+          <div class="work-tx"><p>Psicologia</p><h3>DMB Psicologia</h3><a href="https://dmbpsicologia.com.br/" target="_blank" rel="noopener">Abrir o site<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="work" style="--w:#3a2413;--wi:#ffc98f">
+          <div class="phone"><div class="screen pan"><picture><source type="image/avif" srcset="assets/images/trabalho-renan-reformas-480w.avif"><img src="assets/images/trabalho-renan-reformas-480w.webp" width="480" height="2831" loading="lazy" decoding="async" alt="Site da Renan Reformas no celular"></picture></div></div>
+          <div class="work-tx"><p>Reformas</p><h3>Renan Reformas</h3><a href="projetos/renan-reformas/">Abrir o site<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </article>
+      </div>
+      <div class="wrap"><a class="link" href="projetos/psicologa-demonstrativo/">Ver também uma estrutura demonstrativa para psicologia<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </section>
 
-    <section class="section process-section" id="como-funciona" aria-labelledby="process-title">
-      <div class="container narrow">
-        <p class="eyebrow">Como funciona</p>
-        <h2 id="process-title">Um processo simples e transparente.</h2>
-        <ol class="process-list">
-          <li><span>1</span><div><h3>Primeira conversa</h3><p>Você compartilha o contexto do seu negócio e o que precisa melhorar.</p></div></li>
-          <li><span>2</span><div><h3>Planejamento</h3><p>Definimos a mensagem, a estrutura e o caminho mais adequado para o seu negócio.</p></div></li>
-          <li><span>3</span><div><h3>Desenvolvimento</h3><p>Transformo o planejamento em uma presença clara, rápida e feita para orientar o contato.</p></div></li>
-          <li><span>4</span><div><h3>Entrega e acompanhamento</h3><p>Entrego tudo organizado e acompanho os próximos passos necessários para a evolução.</p></div></li>
+    <section class="sec steps" id="como-funciona" aria-labelledby="s-t">
+      <div class="wrap steps-grid">
+        <div class="steps-head" data-r>
+          <h2 id="s-t">Da primeira conversa ao site no ar.</h2>
+          <p class="sub">Você fala do seu negócio. A parte técnica fica comigo.</p>
+        </div>
+        <ol class="line">
+          <li data-r><span>1</span><div><h3>Primeira conversa</h3><p>Você conta como o negócio funciona hoje e o que precisa melhorar.</p></div></li>
+          <li data-r><span>2</span><div><h3>Planejamento</h3><p>Definimos a mensagem, as páginas e o caminho até o contato.</p></div></li>
+          <li data-r><span>3</span><div><h3>Desenvolvimento</h3><p>O planejamento vira um site rápido, pensado primeiro para o celular.</p></div></li>
+          <li data-r><span>4</span><div><h3>Entrega e acompanhamento</h3><p>Entrego tudo organizado e acompanho os próximos passos da evolução.</p></div></li>
         </ol>
       </div>
-    </section>
-
-    <section class="section evaluation-section" aria-labelledby="evaluation-title">
-      <div class="container">
-        <p class="eyebrow">Primeira Impressão Digital</p>
-        <h2 id="evaluation-title">Como funciona a avaliação?</h2>
-        <div class="evaluation-steps">
-          <article><span>1</span><h3>Você envia</h3><p>Seu site ou Instagram.</p></article>
-          <i aria-hidden="true">→</i>
-          <article><span>2</span><h3>Eu avalio</h3><p>Clareza, confiança e facilidade de contato.</p></article>
-          <i aria-hidden="true">→</i>
-          <article><span>3</span><h3>Você recebe</h3><p>As três melhorias prioritárias.</p></article>
-          <i aria-hidden="true">→</i>
-          <article><span>4</span><h3>Você decide</h3><p>Sem compromisso e sem pressão comercial.</p></article>
+      <div class="wrap">
+        <div class="svc" data-r>
+          <a href="servicos/criacao-de-sites-para-negocios-locais/"><b>Sites para negócios locais</b><span>Serviços, trabalhos e contato no mesmo lugar</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="servicos/sites-para-moveis-planejados/"><b>Sites para móveis planejados</b><span>Uma estrutura pensada para o setor</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="presenca-local-google/"><b>Presença local no Google</b><span>Para quem procura perto de você</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
 
-    <section class="final-cta" id="analise" aria-labelledby="cta-title">
-      <div class="container final-content">
-        <p class="cta-urgency">Você pode estar perdendo clientes hoje.</p>
-        <h2 id="cta-title">Quer descobrir onde você pode estar perdendo oportunidades?</h2>
-        <p>Envie seu site ou Instagram. Eu avalio como um potencial cliente enxerga seu negócio nos primeiros segundos e mostro três melhorias que podem facilitar o primeiro contato.</p>
-        <a class="button button-primary" href="https://wa.me/51980109047?text=Quero%20minha%20Primeira%20Impress%C3%A3o%20Digital.%0A%0AMeu%20site%20ou%20Instagram%3A%20_____%0AMeu%20neg%C3%B3cio%20%C3%A9%3A%20_____%0A" target="_blank" rel="noopener">Quero minha Primeira Impressão Digital <span aria-hidden="true">→</span></a>
-        <ul class="cta-reassurance" aria-label="Condições da Primeira Impressão Digital"><li>Sem compromisso</li><li>Feedback simples e objetivo</li><li>Apenas os três pontos mais importantes</li></ul>
+    <section class="quiz" id="analise" aria-labelledby="q-t">
+      <div class="wrap quiz-in">
+        <div class="quiz-copy" data-r>
+          <h2 id="q-t">O que seu cliente encontra quando procura você?</h2>
+          <p class="sub">Cinco perguntas, menos de um minuto. No fim, você pode me mandar o resultado e pedir a <b>Primeira Impressão Digital</b>: eu olho seu site ou Instagram e aponto as três melhorias prioritárias. Sem custo e sem compromisso.</p>
+        </div>
+        <div class="quiz-card" id="quiz" data-r aria-live="polite">
+          <p>Envie seu site ou Instagram e receba as três melhorias prioritárias.</p>
+          <a class="btn btn-teal" href="https://wa.me/5551980109047?text=Quero%20minha%20Primeira%20Impress%C3%A3o%20Digital.%0A%0AMeu%20site%20ou%20Instagram%3A%20_____%0AMeu%20neg%C3%B3cio%20%C3%A9%3A%20_____" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Quero minha Primeira Impressão Digital</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec faq" aria-labelledby="f-t">
+      <div class="wrap faq-grid">
+        <h2 id="f-t" data-r>Antes de você perguntar</h2>
+        <div data-r>
+          <details name="faq"><summary>Já tenho Instagram. Preciso de site?<i aria-hidden="true"></i></summary><p>Nem sempre. O Instagram mostra o dia a dia, e o site organiza o que a pessoa precisa saber para decidir. Se o seu perfil já resolve, eu digo isso na primeira conversa.</p></details>
+          <details name="faq"><summary>Vai funcionar bem no celular?<i aria-hidden="true"></i></summary><p>Sim. O projeto começa pela tela do celular, como esta página que você está vendo, e depois se adapta ao computador.</p></details>
+          <details name="faq"><summary>Com tanta animação, não fica lento?<i aria-hidden="true"></i></summary><p>Depende de como é feito. Uso animações leves e imagens otimizadas. Quem prefere menos movimento no aparelho também é respeitado.</p></details>
+          <details name="faq"><summary>Meu site vai aparecer em primeiro no Google?<i aria-hidden="true"></i></summary><p>Ninguém pode garantir posição. Eu entrego uma base técnica organizada e textos claros, que ajudam o Google a entender o seu negócio.</p></details>
+          <details name="faq"><summary>Quanto custa?<i aria-hidden="true"></i></summary><p>Depende do que o seu negócio precisa. Primeiro entendo o caso, depois envio uma proposta com o que está incluído, para você decidir com calma.</p></details>
+          <details name="faq"><summary>Preciso ter textos e fotos prontos?<i aria-hidden="true"></i></summary><p>Não para começar. Na conversa vemos o que você já tem e o que precisa ser preparado. Se preferir, adiante as informações pelo <a href="briefing/">briefing</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="end" id="fim" aria-labelledby="e-t">
+      <div class="wrap end-in">
+        <svg class="end-mark" viewBox="22 36 116 100" aria-hidden="true"><path class="logo-m" pathLength="1" d="M43 112V56c0-5.5 6.7-8.2 10.5-4.3L82 80l28.5-28.3C114.3 47.8 121 50.5 121 56v38c0 2.7-1.1 5.2-3 7.1l-25.5 24.9"/><circle class="logo-d" cx="43" cy="117" r="9"/></svg>
+        <h2 id="e-t"><span id="end-name">O seu negócio</span> pode ser o próximo.</h2>
+        <a class="btn btn-teal btn-lg" id="end-cta" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos!%20Quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Conversar com o Marcos</span></a>
+        <p>Você fala direto comigo, do começo ao fim.</p>
       </div>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <div class="footer-profile">
-        <img src="assets/images/marcos-dev.jpg" alt="Marcos, desenvolvedor web" width="150" height="150" loading="lazy">
-        <div><strong>Marcos Dev</strong><span>Desenvolvedor Web</span></div>
-      </div>
-      <p class="footer-manifesto">“Meu trabalho não é criar sites.<br>É ajudar empresas a fazerem a primeira conversa acontecer.”</p>
-      <a href="https://wa.me/51980109047" target="_blank" rel="noopener">WhatsApp: (51) 9 8010-9047</a>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-me"><img src="assets/images/marcos-dev.jpg" alt="Marcos, desenvolvedor web" width="150" height="150" loading="lazy"><div><b>Marcos Dev</b><span>Desenvolvedor Web</span></div></div>
+      <p>“Meu trabalho não é criar sites. É ajudar empresas a fazerem a primeira conversa acontecer.”</p>
+      <a href="https://wa.me/5551980109047" target="_blank" rel="noopener">WhatsApp: (51) 98010-9047</a>
       <small>© 2026 Marcos Dev. Todos os direitos reservados.</small>
     </div>
   </footer>
+
+  <dialog class="full" id="full" aria-label="Site de demonstração em tela cheia">
+    <div class="full-bar"><button type="button" id="full-close">Voltar</button><b id="full-name"></b><a id="full-cta" href="https://wa.me/5551980109047" target="_blank" rel="noopener">Quero este</a></div>
+    <div class="full-site" id="full-site"></div>
+    <div class="full-tools"><span>Cor da marca</span><div class="swatches" role="group" aria-label="Cor da marca"></div></div>
+  </dialog>
+
+  <div class="dock" id="dock">
+    <a class="btn btn-blue" id="dock-cta" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos!%20Quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="dock-text">Quero um site assim</span></a>
+  </div>
 </body>
 </html>

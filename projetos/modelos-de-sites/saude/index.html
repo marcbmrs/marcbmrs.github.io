@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Modelo ilustrativo de site criado pela Marcos Dev. Empresa, preços e endereço são fictícios.">
+<title>Clínica Raiz</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/saude.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&amp;display=swap" media="print" onload="this.media='all'">
+<script defer src="../scripts/modelo-logic.js"></script>
+<script defer src="../scripts/modelo.js"></script>
+</head>
+<body data-model="Saúde" data-name="Clínica Raiz" data-color="#0F766E">
+<header class="hd"><div class="w"><a class="br" href="#topo"><span class="mono" data-i>CR</span><b class="ell" data-n>Clínica Raiz</b></a><a class="btn sm" href="#agendar">Agendar</a></div></header>
+<main id="topo">
+<section class="hero"><div class="w hero-in">
+  <div class="hero-tx"><h1>Cuidado que começa por ouvir você.</h1><p>Consultas, fisioterapia e acompanhamento no mesmo endereço, ou on-line.</p><div class="acts"><a class="btn" href="#agendar">Agendar consulta</a><a class="lk" href="#ajuda">Não sei por onde começar</a></div></div>
+  <div class="arch"><picture><source type="image/avif" srcset="../assets/images/saude-hero-800w.avif"><img src="../assets/images/saude-hero-800w.webp" width="800" height="1200" fetchpriority="high" decoding="async" alt="Profissional de saúde conversando com paciente"></picture><div class="tag"><i></i><span><b>Próximos horários</b><small>Escolha o melhor dia para você</small></span></div></div>
+</div></section>
+
+<section class="help" id="ajuda"><div class="w">
+  <h2 data-r>O que está acontecendo?</h2><p class="sub" data-r>Toque no que mais se parece com o seu momento.</p>
+  <div class="opts" id="opts" data-r data-g="momento" data-opt><button aria-pressed="true" data-t="Clínica geral" data-d="Um bom primeiro passo. A consulta organiza a sua história e indica o caminho seguinte.">Quero um check-up</button><button data-t="Fisioterapia" data-d="A avaliação observa movimento, rotina e histórico antes de definir o acompanhamento.">Sinto dor ao me mexer</button><button data-t="Nutrição" data-d="A conversa parte da sua rotina real, com metas possíveis e retorno combinado.">Quero comer melhor</button><button data-t="Psicologia" data-d="Um espaço reservado para conversar, presencial ou on-line, no seu tempo.">Ando sobrecarregado</button></div>
+  <div class="ans" data-r aria-live="polite"><div><small>Comece por</small><h3 id="ans-t">Clínica geral</h3><p id="ans-d">Um bom primeiro passo. A consulta organiza a sua história e indica o caminho seguinte.</p></div><button class="btn wide" id="ans-b" data-msg="Olá, {nome}! Meu momento: {momento}. Gostaria de orientação para agendar.">Conversar sobre isso</button></div>
+  <p class="warn">Esta orientação não substitui avaliação profissional. Em emergência, ligue 192.</p>
+</div></section>
+
+<section class="esp"><div class="w">
+  <h2 data-r>Conheça a casa</h2>
+  <div class="bento">
+    <figure data-r><picture><source type="image/avif" srcset="../assets/images/saude-1-480w.avif"><img src="../assets/images/saude-1-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Recepção da clínica"></picture><figcaption>Chegada tranquila</figcaption></figure>
+    <figure data-r><picture><source type="image/avif" srcset="../assets/images/saude-2-480w.avif"><img src="../assets/images/saude-2-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Sessão de fisioterapia"></picture><figcaption>Fisioterapia</figcaption></figure>
+    <figure data-r><picture><source type="image/avif" srcset="../assets/images/saude-4-480w.avif"><img src="../assets/images/saude-4-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Sala de exames"></picture><figcaption>Salas acolhedoras</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="mod"><div class="w mod-in">
+  <div class="mod-im" data-r><picture><source type="image/avif" srcset="../assets/images/saude-3-480w.avif"><img src="../assets/images/saude-3-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Consulta por vídeo"></picture></div>
+  <div data-r><h2>Perto, mesmo de longe.</h2><p>Parte dos atendimentos da <span data-n>Clínica Raiz</span> pode ser feita por vídeo. Você recebe o link, entra pelo celular e continua o cuidado de onde estiver.</p><ul><li>Link enviado antes da consulta</li><li>Orientações por escrito ao final</li><li>Retorno combinado com você</li></ul></div>
+</div></section>
+
+<section class="ag" id="agendar"><div class="w ag-in" data-form>
+  <h2 data-r>Vamos marcar?</h2>
+  <div class="card" data-r>
+    <p class="lbl">Como prefere?</p><div class="seg" data-g="formato" data-ask="Escolha o formato"><button aria-pressed="true">Presencial</button><button>On-line</button></div>
+    <p class="lbl">Área</p><div class="row" data-g="area" data-ask="Escolha a área"><button class="chip">Clínica geral</button><button class="chip">Fisioterapia</button><button class="chip">Nutrição</button><button class="chip">Psicologia</button></div>
+    <p class="lbl">Dia</p><div class="row" data-g="dia" data-ask="Escolha o dia" data-days="7" data-closed="0,6"></div>
+    <p class="lbl">Período</p><div class="row" data-g="periodo" data-ask="Escolha o período"><button class="chip">Manhã</button><button class="chip">Tarde</button><button class="chip">Fim do dia</button></div>
+    <button class="btn wide" data-msg="Olá, {nome}! Gostaria de agendar {area} ({formato}), {dia}, no período: {periodo}.">Pedir agendamento</button>
+  </div>
+</div></section>
+
+<section class="faq"><div class="w"><h2 data-r>Dúvidas comuns</h2><div data-r><details name="f"><summary>Preciso de encaminhamento?</summary><p>Para a maior parte das consultas, não. Se for necessário, avisamos antes de marcar.</p></details><details name="f"><summary>O que levar na primeira consulta?</summary><p>Documento, exames recentes e a lista de medicamentos em uso, se houver.</p></details><details name="f"><summary>Como remarcar?</summary><p>Responda à mensagem de confirmação e escolha outro dia.</p></details></div></div></section>
+</main>
+<footer><div class="w"><b data-n>Clínica Raiz</b><p>Rua do Parque, 88. Segunda a sexta, 8h às 19h.</p></div></footer>
+<script defer src="../scripts/saude.js"></script>
+</body>
+</html>
