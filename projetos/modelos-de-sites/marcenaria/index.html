@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Modelo ilustrativo de site criado pela Marcos Dev. Empresa, preços e endereço são fictícios.">
+<title>Marcenaria Vale</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/marcenaria.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Mulish:wght@400..800&amp;display=swap" media="print" onload="this.media='all'">
+<script defer src="../scripts/modelo-logic.js"></script>
+<script defer src="../scripts/modelo.js"></script>
+</head>
+<body data-model="Marcenaria" data-name="Marcenaria Vale" data-color="#2F4A3A">
+<header class="hd"><div class="w"><a class="br" href="#topo"><span class="mono" data-i>MV</span><b class="ell" data-n>Marcenaria Vale</b></a><a class="btn sm" href="#orcamento">Orçamento</a></div></header>
+<main id="topo">
+<section class="hero"><picture><source media="(min-width: 800px)" type="image/avif" srcset="../assets/images/marcenaria-hero-largo-1400w.avif"><source type="image/avif" srcset="../assets/images/marcenaria-hero-800w.avif"><img src="../assets/images/marcenaria-hero-800w.webp" width="800" height="1200" fetchpriority="high" decoding="async" alt="Cozinha planejada em madeira clara, com ilha de pedra"></picture>
+  <div class="w hero-tx"><h1>Móveis planejados para cada canto da sua casa.</h1><p>Do projeto à instalação, com a mesma equipe.</p><div class="acts"><a class="btn" href="#orcamento">Pedir orçamento</a><a class="btn ghost" href="#ambientes">Ver ambientes</a></div></div>
+</section>
+
+<section class="amb" id="ambientes"><div class="w">
+  <h2 data-r>Feitos para o dia a dia</h2>
+  <div class="row" data-filter="lista"><button class="chip" data-v="*" aria-pressed="true">Todos</button><button class="chip" data-v="soc" aria-pressed="false">Sala e cozinha</button><button class="chip" data-v="int" aria-pressed="false">Quarto</button><button class="chip" data-v="trab" aria-pressed="false">Escritório</button></div>
+  <div class="mos" id="lista">
+    <article data-cat="soc"><picture><source type="image/avif" srcset="../assets/images/marcenaria-sala-640w.avif"><img src="../assets/images/marcenaria-sala-640w.webp" width="640" height="640" loading="lazy" decoding="async" alt="Sala com painel ripado e rack em madeira"></picture><h3>Painel ripado</h3><p>Sala de estar</p></article>
+    <article data-cat="int"><picture><source type="image/avif" srcset="../assets/images/marcenaria-closet-640w.avif"><img src="../assets/images/marcenaria-closet-640w.webp" width="640" height="640" loading="lazy" decoding="async" alt="Closet em madeira com luz embutida"></picture><h3>Closet aberto</h3><p>Quarto do casal</p></article>
+    <article data-cat="trab"><picture><source type="image/avif" srcset="../assets/images/marcenaria-escritorio-640w.avif"><img src="../assets/images/marcenaria-escritorio-640w.webp" width="640" height="640" loading="lazy" decoding="async" alt="Escritório com bancada e estantes em madeira"></picture><h3>Bancada e estante</h3><p>Escritório</p></article>
+    <article data-cat="soc"><picture><source type="image/avif" srcset="../assets/images/marcenaria-banheiro-640w.avif"><img src="../assets/images/marcenaria-banheiro-640w.webp" width="640" height="640" loading="lazy" decoding="async" alt="Gabinete de banheiro em madeira"></picture><h3>Gabinete suspenso</h3><p>Banheiro</p></article>
+  </div></div></section>
+
+<section class="fin" data-r><div class="w fin-in">
+  <div><h2>Escolha o acabamento</h2><p>Toque nas amostras e veja a porta mudar.</p>
+    <div class="sw" id="sw" role="group" aria-label="Acabamento"><button data-a="#b98a58" data-b="#a97846" aria-pressed="true"><i style="background:#b98a58"></i>Freijó</button><button data-a="#6f4a2f" data-b="#5d3c25" aria-pressed="false"><i style="background:#6f4a2f"></i>Nogueira</button><button data-a="#efe9dd" data-b="#e3dbcb" aria-pressed="false"><i style="background:#efe9dd"></i>Areia</button><button data-a="#5c6b58" data-b="#4e5c4b" aria-pressed="false"><i style="background:#5c6b58"></i>Sálvia</button></div></div>
+  <svg class="cab" id="cab" viewBox="0 0 400 300" aria-hidden="true"><defs><pattern id="veio" width="200" height="46" patternUnits="userSpaceOnUse"><path d="M0 8c40-6 70 8 110 2s60-8 90-2M0 24c30 5 80-7 120 0s50 6 80 0M0 38c50-5 90 5 130 1s40-5 70-1" fill="none" stroke="#000" stroke-opacity=".13"/></pattern></defs>
+    <rect width="400" height="300" fill="#efeae2"/><rect y="258" width="400" height="42" fill="#d6cbbb"/>
+    <g class="w1"><rect x="30" y="24" width="340" height="70" rx="3"/></g><g class="w2"><rect x="30" y="150" width="340" height="104" rx="3"/></g>
+    <rect x="30" y="24" width="340" height="70" fill="url(#veio)"/><rect x="30" y="150" width="340" height="104" fill="url(#veio)"/>
+    <rect x="22" y="138" width="356" height="13" rx="2" fill="#f8f6f2"/><rect x="30" y="96" width="340" height="42" fill="#e0d7c9"/><rect x="34" y="94" width="332" height="3" fill="#ffe9b0"/>
+    <path d="M143 24v70M257 24v70M143 150v104M257 150v104M257 185h113M257 219h113" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+    <path d="M132 168v26M154 168v26M300 168h28M300 202h28M300 236h28" stroke="#2a2622" stroke-width="3" stroke-linecap="round"/>
+    <path d="M62 138v-20h22v20zM96 138v-30h9v30z" fill="#7d6d5b"/><path d="M330 138c-8-30 2-34 4-12 4-30 14-22 8 12z" fill="#5c7a52"/></svg>
+</div></section>
+
+<section class="how"><div class="w how-in">
+  <picture><source type="image/avif" srcset="../assets/images/marcenaria-oficina-900w.avif"><img src="../assets/images/marcenaria-oficina-900w.webp" width="900" height="600" loading="lazy" decoding="async" alt="Mãos de marceneiro trabalhando uma peça de madeira"></picture>
+  <div><h2 data-r>Da conversa à chave na porta</h2>
+  <ol><li data-r><b>Visita</b><p>Medimos e entendemos a rotina da casa.</p></li><li data-r><b>Projeto</b><p>Você vê o desenho e escolhe os materiais.</p></li><li data-r><b>Oficina</b><p>Cada peça é cortada e conferida aqui.</p></li><li data-r><b>Instalação</b><p>Montamos, regulamos e deixamos limpo.</p></li></ol></div>
+</div></section>
+
+<section class="orc" id="orcamento"><div class="w orc-in" data-form>
+  <div class="orc-h"><h2>Conte o que você imagina</h2><p>Três toques e a conversa já começa pronta.</p><picture><source type="image/avif" srcset="../assets/images/marcenaria-projeto-640w.avif"><img src="../assets/images/marcenaria-projeto-640w.webp" width="640" height="640" loading="lazy" decoding="async" alt="Projeto desenhado com amostras de madeira"></picture></div>
+  <div class="panel">
+    <p class="lbl">Qual ambiente?</p><div class="chips" data-g="amb" data-ask="Escolha o ambiente"><button class="chip">Cozinha</button><button class="chip">Quarto</button><button class="chip">Sala</button><button class="chip">Escritório</button><button class="chip">Banheiro</button></div>
+    <p class="lbl">Já tem as medidas?</p><div class="chips" data-g="med" data-ask="Conte se já tem as medidas"><button class="chip">Tenho</button><button class="chip">Preciso de visita</button></div>
+    <p class="lbl">Para quando?</p><div class="chips" data-g="quando" data-ask="Escolha para quando"><button class="chip">Logo</button><button class="chip">Sem pressa</button><button class="chip">Ideias</button></div>
+    <button class="btn wide" data-msg="Olá, {nome}! Quero um orçamento de móveis planejados.&#10;Ambiente: {amb}&#10;Medidas: {med}&#10;Quando: {quando}">Conversar no WhatsApp</button>
+  </div>
+</div></section>
+</main>
+<footer><div class="w"><b data-n>Marcenaria Vale</b><p>Rua das Oficinas, 310. Segunda a sexta, 8h às 18h.</p></div></footer>
+<script defer src="../scripts/marcenaria.js"></script>
+</body>
+</html>

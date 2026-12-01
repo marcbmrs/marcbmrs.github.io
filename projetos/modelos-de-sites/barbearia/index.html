@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Modelo ilustrativo de site criado pela Marcos Dev. Empresa, preços e endereço são fictícios.">
+<title>Barbearia Norte</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/barbearia.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&amp;family=Barlow:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<script defer src="../scripts/modelo-logic.js"></script>
+<script defer src="../scripts/modelo.js"></script>
+</head>
+<body data-model="Barbearia" data-name="Barbearia Norte" data-color="#A61E2E">
+<header class="hd"><div class="w"><a class="br" href="#topo"><span class="mono" data-i>BN</span><b class="ell" data-n>Barbearia Norte</b></a><a class="btn sm" href="#agenda">Agendar</a></div></header>
+<main id="topo">
+<section class="hero">
+  <picture><source type="image/avif" srcset="../assets/images/barbearia-hero-800w.avif"><img src="../assets/images/barbearia-hero-800w.webp" width="800" height="1200" fetchpriority="high" decoding="async" alt="Barbeiro finalizando um corte degradê"></picture>
+  <div class="hero-tx w"><h1>Na régua.<br>No horário.</h1><p>Você escolhe o barbeiro e a hora. A cadeira já está te esperando.</p><a class="btn" href="#agenda">Escolher meu horário</a></div>
+</section>
+<div class="tick" aria-hidden="true"><div><span>Corte</span><i></i><span>Barba</span><i></i><span>Navalha</span><i></i><span>Sobrancelha</span><i></i><span>Toalha quente</span><i></i><span>Corte</span><i></i><span>Barba</span><i></i><span>Navalha</span><i></i><span>Sobrancelha</span><i></i><span>Toalha quente</span><i></i></div></div>
+
+<section class="agenda" id="agenda"><div class="w" data-form>
+  <h2 data-r>Monte o seu horário</h2>
+  <div class="ag">
+    <div data-r><p class="lbl">O que vai ser hoje?</p>
+      <div class="svc" data-g="servico" data-multi data-ask="Escolha o serviço">
+        <button data-v="corte"><span><b>Corte</b><small>40 min</small></span><em>R$ 50</em></button>
+        <button data-v="barba"><span><b>Barba com toalha quente</b><small>30 min</small></span><em>R$ 40</em></button>
+        <button data-v="sobrancelha"><span><b>Sobrancelha</b><small>10 min</small></span><em>R$ 20</em></button>
+        <button data-v="corte infantil"><span><b>Corte infantil</b><small>40 min</small></span><em>R$ 45</em></button>
+      </div></div>
+    <div data-r>
+      <p class="lbl">Com quem?</p>
+      <div class="team" data-g="barbeiro" data-ask="Escolha o barbeiro"><button data-v="o primeiro livre"><i>1º</i>Quem estiver livre</button><button data-v="Téo"><i>T</i>Téo</button><button data-v="Nando"><i>N</i>Nando</button><button data-v="Rafa"><i>R</i>Rafa</button></div>
+      <p class="lbl">Dia</p><div class="row" data-g="dia" data-ask="Escolha o dia" data-days="6" data-closed="0"></div>
+      <p class="lbl">Hora</p><div class="hours" data-g="hora" data-ask="Escolha a hora"><button class="chip">9h</button><button class="chip">10h</button><button class="chip">11h</button><button class="chip">14h</button><button class="chip">15h30</button><button class="chip">17h</button><button class="chip">18h30</button><button class="chip">19h</button></div>
+    </div>
+  </div>
+  <button class="btn wide big" data-msg="Fala, {nome}! Quero marcar {servico} com {barbeiro}, {dia} às {hora}.">Marcar agora</button>
+</div></section>
+
+<section class="work"><div class="w" data-r><h2>Da cadeira<br>para a rua</h2></div>
+  <div class="shots"><figure><picture><source type="image/avif" srcset="../assets/images/barbearia-1-480w.avif"><img src="../assets/images/barbearia-1-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Degradê visto de trás"></picture></figure><figure><picture><source type="image/avif" srcset="../assets/images/barbearia-2-480w.avif"><img src="../assets/images/barbearia-2-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Barba feita na navalha"></picture></figure><figure><picture><source type="image/avif" srcset="../assets/images/barbearia-3-480w.avif"><img src="../assets/images/barbearia-3-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Ferramentas de barbeiro"></picture></figure><figure><picture><source type="image/avif" srcset="../assets/images/barbearia-4-480w.avif"><img src="../assets/images/barbearia-4-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Interior da barbearia"></picture></figure></div>
+</section>
+
+<section class="club"><div class="w club-in">
+  <div data-r><h2>Clube <span data-n>Barbearia Norte</span></h2><p>Para quem gosta de estar sempre no corte. Sem fila e com horário garantido.</p></div>
+  <div class="plans" data-g="plano" data-opt data-r><button data-v="Corte em dia" aria-pressed="true"><b>Corte em dia</b><span>2 cortes por mês</span><em>R$ 89<small>/mês</small></em></button><button data-v="Completo"><b>Completo</b><span>Corte e barba toda semana</span><em>R$ 169<small>/mês</small></em></button></div>
+  <button class="btn wide inv" data-msg="Quero saber mais sobre o clube da {nome}: plano {plano}.">Quero entrar no clube</button>
+</div></section>
+
+<section class="onde"><div class="w onde-in"><div data-r><h2>Chega aí</h2><p>Av. Central, 455, loja 2</p></div><dl data-r><div><dt>Segunda a sexta</dt><dd>9h às 20h</dd></div><div><dt>Sábado</dt><dd>9h às 18h</dd></div><div><dt>Domingo</dt><dd>Fechado</dd></div></dl></div></section>
+</main>
+<footer><div class="w"><b data-n>Barbearia Norte</b></div></footer>
+</body>
+</html>

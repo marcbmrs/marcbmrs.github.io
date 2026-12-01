@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Modelo ilustrativo de site criado pela Marcos Dev. Empresa, preços e endereço são fictícios.">
+<title>Loja Aurora</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/loja.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<script defer src="../scripts/modelo-logic.js"></script>
+<script defer src="../scripts/modelo.js"></script>
+</head>
+<body data-model="Loja" data-name="Loja Aurora" data-color="#A21C5B">
+<header class="hd"><div class="w"><a class="br" href="#topo"><b class="ell" data-n>Loja Aurora</b></a><button class="bag" data-cart-open aria-label="Abrir sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 8V6a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-cart-n>0</span></button></div></header>
+<main id="topo">
+<section class="hero"><div class="hero-bg" aria-hidden="true"><span data-n>Loja Aurora</span></div><picture><source type="image/avif" srcset="../assets/images/loja-hero-800w.avif"><img src="../assets/images/loja-hero-800w.webp" width="800" height="1200" fetchpriority="high" decoding="async" alt="Modelo com conjunto de linho e bolsa de palha"></picture><div class="hero-tx w"><h1>Leve, do seu jeito.</h1><a class="btn" href="#produtos">Ver a coleção</a></div></section>
+
+<section class="prod" id="produtos"><div class="w">
+  <h2 data-r>Acabou de chegar</h2>
+  <div class="row" data-filter="grid" role="group" aria-label="Categorias"><button class="chip" data-v="*" aria-pressed="true">Tudo</button><button class="chip" data-v="ro" aria-pressed="false">Roupas</button><button class="chip" data-v="ac" aria-pressed="false">Acessórios</button><button class="chip" data-v="ca" aria-pressed="false">Calçados</button></div>
+  <div class="grid" id="grid">
+    <article data-r data-cat="ro" data-item="cam" data-title="Camisa de linho" data-price="18990"><div class="ph"><picture><source type="image/avif" srcset="../assets/images/loja-1-480w.avif"><img src="../assets/images/loja-1-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Camisa de linho"></picture><button class="fav" data-fav aria-pressed="false" aria-label="Favoritar camisa de linho"></button></div><h3>Camisa de linho</h3><p>R$ 189,90</p><div class="tam" data-g="tam"><button aria-pressed="false">P</button><button aria-pressed="true">M</button><button aria-pressed="false">G</button></div><button class="btn wide" data-add>Pôr na sacola</button></article>
+    <article data-r data-cat="ac" data-item="bol" data-title="Bolsa caramelo" data-price="25990"><div class="ph"><picture><source type="image/avif" srcset="../assets/images/loja-2-480w.avif"><img src="../assets/images/loja-2-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Bolsa caramelo"></picture><button class="fav" data-fav aria-pressed="false" aria-label="Favoritar bolsa caramelo"></button></div><h3>Bolsa caramelo</h3><p>R$ 259,90</p><div class="tam one">Tamanho único</div><button class="btn wide" data-add>Pôr na sacola</button></article>
+    <article data-r data-cat="ca" data-item="ten" data-title="Tênis branco" data-price="23990"><div class="ph"><picture><source type="image/avif" srcset="../assets/images/loja-3-480w.avif"><img src="../assets/images/loja-3-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Tênis branco"></picture><button class="fav" data-fav aria-pressed="false" aria-label="Favoritar tênis branco"></button></div><h3>Tênis branco</h3><p>R$ 239,90</p><div class="tam" data-g="tam"><button aria-pressed="false">36</button><button aria-pressed="true">37</button><button aria-pressed="false">38</button></div><button class="btn wide" data-add>Pôr na sacola</button></article>
+    <article data-r data-cat="ro" data-item="ves" data-title="Vestido midi" data-price="22990"><div class="ph"><picture><source type="image/avif" srcset="../assets/images/loja-4-480w.avif"><img src="../assets/images/loja-4-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Vestido midi"></picture><button class="fav" data-fav aria-pressed="false" aria-label="Favoritar vestido midi"></button></div><h3>Vestido midi</h3><p>R$ 229,90</p><div class="tam" data-g="tam"><button aria-pressed="false">P</button><button aria-pressed="true">M</button><button aria-pressed="false">G</button></div><button class="btn wide" data-add>Pôr na sacola</button></article>
+    <article data-r data-cat="ac" data-item="ocu" data-title="Óculos tartaruga" data-price="14990"><div class="ph"><picture><source type="image/avif" srcset="../assets/images/loja-5-480w.avif"><img src="../assets/images/loja-5-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Óculos tartaruga"></picture><button class="fav" data-fav aria-pressed="false" aria-label="Favoritar óculos tartaruga"></button></div><h3>Óculos tartaruga</h3><p>R$ 149,90</p><div class="tam one">Tamanho único</div><button class="btn wide" data-add>Pôr na sacola</button></article>
+    <article data-r data-cat="ac" data-item="col" data-title="Colar gota" data-price="8990"><div class="ph"><picture><source type="image/avif" srcset="../assets/images/loja-6-480w.avif"><img src="../assets/images/loja-6-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Colar gota"></picture><button class="fav" data-fav aria-pressed="false" aria-label="Favoritar colar gota"></button></div><h3>Colar gota</h3><p>R$ 89,90</p><div class="tam one">Tamanho único</div><button class="btn wide" data-add>Pôr na sacola</button></article>
+    <article data-r data-cat="ro" data-item="cal" data-title="Calça alfaiataria" data-price="19990"><div class="ph"><picture><source type="image/avif" srcset="../assets/images/loja-7-480w.avif"><img src="../assets/images/loja-7-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Calça alfaiataria"></picture><button class="fav" data-fav aria-pressed="false" aria-label="Favoritar calça alfaiataria"></button></div><h3>Calça alfaiataria</h3><p>R$ 199,90</p><div class="tam" data-g="tam"><button aria-pressed="false">38</button><button aria-pressed="true">40</button><button aria-pressed="false">42</button></div><button class="btn wide" data-add>Pôr na sacola</button></article>
+    <article data-r data-cat="ac" data-item="cha" data-title="Chapéu de palha" data-price="11990"><div class="ph"><picture><source type="image/avif" srcset="../assets/images/loja-8-480w.avif"><img src="../assets/images/loja-8-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Chapéu de palha"></picture><button class="fav" data-fav aria-pressed="false" aria-label="Favoritar chapéu de palha"></button></div><h3>Chapéu de palha</h3><p>R$ 119,90</p><div class="tam one">Tamanho único</div><button class="btn wide" data-add>Pôr na sacola</button></article>
+  </div>
+</div></section>
+
+<section class="look"><div class="w look-in"><div class="look-im" data-r><picture><source type="image/avif" srcset="../assets/images/loja-hero-800w.avif"><img src="../assets/images/loja-hero-800w.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Conjunto de linho completo"></picture></div><div data-r><h2>Não sabe combinar?</h2><p>Conte a ocasião e a equipe da <span data-n>Loja Aurora</span> monta um look com o que tem na loja.</p>
+  <div data-form><div class="chips" data-g="oc" data-ask="Escolha a ocasião"><button class="chip">Trabalho</button><button class="chip">Festa</button><button class="chip">Praia</button><button class="chip">Dia a dia</button></div><button class="btn wide" data-msg="Oi, {nome}! Me ajuda com um look para: {oc}?">Pedir uma ideia</button></div></div></div></section>
+
+<section class="ret"><div class="w"><h2 data-r>Prove aqui pertinho</h2><ul><li data-r><b>Retire na loja</b><span>Separamos e avisamos quando estiver pronto.</span></li><li data-r><b>Troca simples</b><span>Combine pelo WhatsApp e resolva no balcão.</span></li><li data-r><b>Rua do Comércio, 77</b><span>Segunda a sábado, 9h às 19h.</span></li></ul></div></section>
+</main>
+<footer><div class="w"><b data-n>Loja Aurora</b></div></footer>
+<button class="cartbar" id="cartbar" data-cart-open><span><span data-cart-n>0</span> na lista</span><span data-cart-t>R$ 0,00</span></button>
+<dialog class="sheet" id="cart" aria-label="Sua sacola"><div class="sheet-in"><div class="sheet-top">Sua sacola<button data-close>Fechar</button></div><ul id="cart-list"></ul><div class="cart-tot"><span>Total</span><span data-cart-t></span></div><button class="btn wide" id="cart-send">Finalizar pelo WhatsApp</button></div></dialog>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Modelo ilustrativo de site criado pela Marcos Dev. Empresa, preços e endereço são fictícios.">
+<title>Sabor da Vila</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/restaurante.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Figtree:wght@400..800&amp;display=swap" media="print" onload="this.media='all'">
+<script defer src="../scripts/modelo-logic.js"></script>
+<script defer src="../scripts/modelo.js"></script>
+</head>
+<body data-model="Restaurante" data-name="Sabor da Vila" data-color="#B93815">
+<header class="hd"><div class="w"><a class="br" href="#topo"><span class="mono" data-i>SV</span><b class="ell" data-n>Sabor da Vila</b></a><a class="btn sm" href="#reserva">Reservar</a></div></header>
+<main id="topo">
+<section class="hero">
+  <picture><source type="image/avif" srcset="../assets/images/restaurante-hero-800w.avif"><img src="../assets/images/restaurante-hero-800w.webp" width="800" height="1200" fetchpriority="high" decoding="async" alt="Prato de massa fresca servido na mesa"></picture>
+  <div class="hero-tx w">
+    <span class="stat" data-hours='{"0":[[690,960]],"2":[[690,900],[1110,1350]],"3":[[690,900],[1110,1350]],"4":[[690,900],[1110,1350]],"5":[[690,900],[1110,1410]],"6":[[690,960],[1110,1410]]}'>Aberto agora</span>
+    <h1>A massa sai da nossa mão. A conversa, da sua mesa.</h1>
+    <p>Cozinha de bairro, feita no dia.</p>
+    <div class="acts"><a class="btn" href="#cardapio">Ver cardápio</a><a class="btn ghost" href="#reserva">Reservar mesa</a></div>
+  </div>
+</section>
+
+<section class="menu" id="cardapio"><div class="w">
+  <div class="menu-h" data-r><h2>Cardápio</h2><p>Monte o pedido e envie pronto para a cozinha.</p></div>
+  <div class="row" data-filter="pratos" role="group" aria-label="Categorias"><button class="chip" data-v="*" aria-pressed="true">Tudo</button><button class="chip" data-v="pr" aria-pressed="false">Pratos</button><button class="chip" data-v="en" aria-pressed="false">Entradas</button><button class="chip" data-v="so" aria-pressed="false">Sobremesas</button></div>
+  <div class="dishes" id="pratos">
+    <article class="dish" data-r data-cat="pr" data-item="riso" data-title="Risoto de cogumelos" data-price="5890"><div class="plate"><picture><source type="image/avif" srcset="../assets/images/restaurante-prato-1-480w.avif"><img src="../assets/images/restaurante-prato-1-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Risoto de cogumelos"></picture></div><div class="dish-tx"><h3>Risoto de cogumelos</h3><p>Arroz arbóreo, cogumelos frescos e parmesão.</p><div class="buy"><b>R$ 58,90</b><button class="plus" data-add aria-label="Adicionar risoto de cogumelos">+</button></div></div></article>
+    <article class="dish" data-r data-cat="pr" data-item="file" data-title="Filé com legumes" data-price="6990"><div class="plate"><picture><source type="image/avif" srcset="../assets/images/restaurante-prato-2-480w.avif"><img src="../assets/images/restaurante-prato-2-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Filé com legumes"></picture></div><div class="dish-tx"><h3>Filé com legumes</h3><p>Filé grelhado no ponto e legumes da estação.</p><div class="buy"><b>R$ 69,90</b><button class="plus" data-add aria-label="Adicionar filé com legumes">+</button></div></div></article>
+    <article class="dish" data-r data-cat="en" data-item="sala" data-title="Salada com burrata" data-price="4290"><div class="plate"><picture><source type="image/avif" srcset="../assets/images/restaurante-prato-3-480w.avif"><img src="../assets/images/restaurante-prato-3-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Salada com burrata"></picture></div><div class="dish-tx"><h3>Salada com burrata</h3><p>Folhas, tomate maduro, burrata e azeite.</p><div class="buy"><b>R$ 42,90</b><button class="plus" data-add aria-label="Adicionar salada com burrata">+</button></div></div></article>
+    <article class="dish" data-r data-cat="so" data-item="tira" data-title="Tiramisù da casa" data-price="2690"><div class="plate"><picture><source type="image/avif" srcset="../assets/images/restaurante-prato-4-480w.avif"><img src="../assets/images/restaurante-prato-4-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Tiramisù"></picture></div><div class="dish-tx"><h3>Tiramisù da casa</h3><p>Café forte, mascarpone e cacau.</p><div class="buy"><b>R$ 26,90</b><button class="plus" data-add aria-label="Adicionar tiramisù">+</button></div></div></article>
+  </div>
+</div></section>
+
+<section class="casa"><figure><picture><source type="image/avif" srcset="../assets/images/restaurante-salao-900w.avif"><img src="../assets/images/restaurante-salao-900w.webp" width="900" height="600" loading="lazy" decoding="async" alt="Salão do restaurante à noite"></picture></figure>
+  <div class="w casa-tx" data-r><h2>Uma casa pequena, com tempo para cada mesa.</h2><p>Abrimos a massa pela manhã, acendemos o forno às onze e conhecemos quase todo mundo pelo nome. Se for a sua primeira vez na <span data-n>Sabor da Vila</span>, peça a sugestão do dia.</p></div>
+</section>
+
+<section class="book" id="reserva"><div class="w book-in" data-form>
+  <div data-r><h2>Sua mesa, em três toques.</h2></div>
+  <div class="book-card" data-r>
+    <p class="lbl">Pessoas</p><div class="stepper"><button type="button" data-step="-1" aria-label="Menos pessoas">−</button><output data-f="pessoas" data-max="12">2</output><button type="button" data-step="1" aria-label="Mais pessoas">+</button></div>
+    <p class="lbl">Dia</p><div class="row" data-g="dia" data-ask="Escolha o dia" data-days="6" data-closed="1"></div>
+    <p class="lbl">Horário</p><div class="row" data-g="hora" data-ask="Escolha o horário"><button class="chip">12h</button><button class="chip">13h</button><button class="chip">19h</button><button class="chip">20h</button><button class="chip">21h</button></div>
+    <button class="btn wide" data-msg="Olá, {nome}! Quero reservar uma mesa para {pessoas} pessoa(s), {dia} às {hora}.">Confirmar reserva</button>
+  </div>
+</div></section>
+
+<section class="vis"><div class="w vis-in">
+  <div data-r><h2>Venha nos visitar</h2><dl><div><dt>Onde</dt><dd>Rua das Flores, 120, Centro</dd></div><div><dt>Terça a sexta</dt><dd>11h30 às 15h, 18h30 às 22h30</dd></div><div><dt>Sábado</dt><dd>11h30 às 16h, 18h30 às 23h30</dd></div><div><dt>Domingo</dt><dd>11h30 às 16h</dd></div></dl></div>
+  <div class="map" data-r role="img" aria-label="Mapa ilustrativo"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="12"><path d="M-10 70h380M-10 170h380M80-10v280M220-10v280M300-10 130 280"/></g><rect x="100" y="88" width="90" height="62" rx="8" fill="#cfe0c3"/></svg><span class="pin" data-i>SV</span></div>
+</div></section>
+</main>
+<footer><div class="w"><b data-n>Sabor da Vila</b><p>Retirada, entrega e mesas.</p></div></footer>
+<button class="cartbar" id="cartbar" data-cart-open><span><span data-cart-n>0</span> na lista</span><span data-cart-t>R$ 0,00</span></button>
+<dialog class="sheet" id="cart" aria-label="Seu pedido"><div class="sheet-in"><div class="sheet-top">Seu pedido<button data-close>Fechar</button></div><ul id="cart-list"></ul><div class="cart-tot"><span>Total</span><span data-cart-t></span></div><button class="btn wide" id="cart-send">Enviar pedido</button></div></dialog>
+</body>
+</html>

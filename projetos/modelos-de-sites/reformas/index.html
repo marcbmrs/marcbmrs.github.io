@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Modelo ilustrativo de site criado pela Marcos Dev. Empresa, preços e endereço são fictícios.">
+<title>Base Reformas</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/reformas.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&amp;display=swap" media="print" onload="this.media='all'">
+<script defer src="../scripts/modelo-logic.js"></script>
+<script defer src="../scripts/modelo.js"></script>
+</head>
+<body data-model="Reformas" data-name="Base Reformas" data-color="#C2410C">
+<header class="hd"><div class="w"><a class="br" href="#topo"><span class="mono" data-i>BR</span><b class="ell" data-n>Base Reformas</b></a><a class="btn sm" href="#orcar">Orçar</a></div></header>
+<main id="topo">
+<section class="hero"><div class="w hero-in"><div class="hero-tx"><h1>Obra com começo, meio e <mark>fim.</mark></h1><p>Escopo por escrito, equipe própria e você acompanhando cada etapa.</p><a class="btn" href="#orcar">Montar meu orçamento</a></div></div>
+  <div class="hero-im"><picture><source type="image/avif" srcset="../assets/images/reformas-hero-800w.avif"><img src="../assets/images/reformas-hero-800w.webp" width="800" height="1200" fetchpriority="high" decoding="async" alt="Profissional assentando piso com nível a laser"></picture><div class="prog"><b>Etapa 3 de 5</b><span>Revestimento</span><i><u></u></i></div></div>
+</section>
+
+<section class="ad"><div class="w"><h2 data-r>Mesma cozinha.<br>Arraste.</h2>
+  <div class="ba" data-r><picture><source type="image/avif" srcset="../assets/images/reformas-antes-800w.avif"><img src="../assets/images/reformas-antes-800w.webp" width="800" height="600" loading="lazy" decoding="async" alt="Cozinha antes da reforma"></picture><picture><source type="image/avif" srcset="../assets/images/reformas-depois-800w.avif"><img src="../assets/images/reformas-depois-800w.webp" width="800" height="600" loading="lazy" decoding="async" alt="A mesma cozinha depois da reforma"></picture><span style="right:12px">Antes</span><span style="left:12px">Depois</span><i></i><input type="range" min="0" max="100" value="46" aria-label="Comparar antes e depois da cozinha"></div>
+</div></section>
+
+<section class="serv"><div class="w"><h2 data-r>O que a gente faz</h2>
+  <div class="tiles">
+    <article data-r><picture><source type="image/avif" srcset="../assets/images/reformas-1-480w.avif"><img src="../assets/images/reformas-1-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Banheiro reformado em pedra clara"></picture><h3>Banheiros e cozinhas</h3></article>
+    <article data-r><picture><source type="image/avif" srcset="../assets/images/reformas-2-480w.avif"><img src="../assets/images/reformas-2-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Sala com piso de madeira"></picture><h3>Pisos e acabamento</h3></article>
+    <article data-r><picture><source type="image/avif" srcset="../assets/images/reformas-3-480w.avif"><img src="../assets/images/reformas-3-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Fachada de casa pintada"></picture><h3>Fachadas</h3></article>
+    <article data-r><picture><source type="image/avif" srcset="../assets/images/reformas-4-480w.avif"><img src="../assets/images/reformas-4-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="Pintura de parede com rolo"></picture><h3>Pintura</h3></article>
+  </div></div></section>
+
+<section class="orc" id="orcar"><div class="w orc-in" data-form>
+  <div data-r><h2>Monte o seu pedido</h2><p>Leva um minuto e já chega com o que a equipe precisa saber.</p></div>
+  <div class="panel" data-r>
+    <p class="lbl">1. Qual ambiente?</p><div class="amb" data-g="amb" data-ask="Escolha o ambiente"><button>Cozinha</button><button>Banheiro</button><button>Sala</button><button>Fachada</button><button>Casa toda</button><button>Comercial</button></div>
+    <p class="lbl">2. Tamanho aproximado</p><div class="sz"><output id="m2" data-f="m2">20</output><span>m²</span></div><input class="rg" id="rg" type="range" min="4" max="200" value="20" aria-label="Metros quadrados">
+    <p class="lbl">3. O que precisa?</p><div class="chips" data-g="itens" data-multi data-ask="Marque pelo menos um serviço"><button class="chip">Piso</button><button class="chip">Pintura</button><button class="chip">Elétrica</button><button class="chip">Hidráulica</button><button class="chip">Gesso</button><button class="chip">Demolição</button></div>
+    <p class="lbl">4. Quando?</p><div class="chips" data-g="quando" data-ask="Escolha quando"><button class="chip">Já</button><button class="chip">Em 1 a 3 meses</button><button class="chip">Só pesquisando</button></div>
+    <button class="btn wide" data-msg="Olá, {nome}! Quero um orçamento.&#10;Ambiente: {amb}&#10;Tamanho: cerca de {m2} m²&#10;Serviços: {itens}&#10;Quando: {quando}">Pedir visita</button>
+  </div>
+</div></section>
+
+<section class="et"><div class="w"><h2 data-r>Você sabe em que pé está</h2>
+  <ol class="etapas"><li data-r><h3>Visita e medição</h3><p>Olhamos o local e entendemos a prioridade.</p></li><li data-r><h3>Proposta por escrito</h3><p>O que está incluído, o que não está e em que ordem.</p></li><li data-r><h3>Obra com registro</h3><p>Fotos de cada etapa no seu celular.</p></li><li data-r><h3>Vistoria final</h3><p>Conferimos juntos antes de encerrar.</p></li></ol>
+</div></section>
+
+<section class="cta"><div class="w" data-r><h2>Vamos tirar do papel?</h2><button class="btn inv" data-msg="Olá, {nome}! Quero conversar sobre uma obra.">Falar com a <span class="ell" data-n>Base Reformas</span></button></div></section>
+</main>
+<footer><div class="w"><b data-n>Base Reformas</b><p>Atendimento na região metropolitana.</p></div></footer>
+<script defer src="../scripts/reformas.js"></script>
+</body>
+</html>
