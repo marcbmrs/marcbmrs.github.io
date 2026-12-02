@@ -14,3 +14,4 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 
 - [CT Império](ct-imperio/README.md)
 - [Despachante Vicente](despachante-vicente/README.md)
+- [Floricultura Lumertz](floricultura-lumertz/README.md) — prévia de proposta
