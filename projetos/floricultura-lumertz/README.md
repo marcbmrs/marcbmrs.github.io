@@ -6,7 +6,7 @@ Proposta de novo site para a Floricultura Lumertz (Porto Alegre, Alvorada e Viam
 
 **Estado: prévia publicada no GitHub Pages em 02/12/2026 para apresentação. Aprovação do proprietário pendente.** Página marcada com `noindex` e faixa "Prévia de proposta · Marcos Dev".
 
-URL pública: https://marcbmrs.github.io/projetos/floricultura-lumertz/
+URL pública: https://marcosdevweb.com.br/projetos/floricultura-lumertz/ (o endereço marcbmrs.github.io redireciona para ele). Imagem de compartilhamento: `assets/images/og-floricultura-lumertz.jpg` (1200×630), montada com os recortes reais; fonte em `C:\MarcosDev-Originais\floricultura-lumertz\images\og\`.
 
 ## Direção de comunicação
 
