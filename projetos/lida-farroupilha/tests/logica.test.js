@@ -251,3 +251,20 @@ test('logo do contato não tem altura fixa (a imagem cresce e cobria o título n
     assert.doesNotMatch(m[1], /(^|;|\s)height:\s*\d/, 'altura fixa em .contato-emblema: ' + m[1]);
   }
 });
+
+test('vídeos sob encomenda: arquivo só quando existe, leve e com capa; sem vídeo, o cartão leva ao post', () => {
+  for (const p of D.daForja) {
+    assert.equal(typeof p.video, 'string', p.nome);
+    if (!p.video) continue;
+    assert.match(p.video, /^[a-z0-9-]+$/, 'nome de arquivo fora do padrão: ' + p.video);
+    const arq = path.join(raiz, 'assets', 'media', p.video + '.mp4');
+    assert.ok(fs.existsSync(arq), 'falta ' + arq);
+    assert.ok(fs.statSync(arq).size < 8 * 1024 * 1024, 'vídeo pesado demais: ' + p.video);
+  }
+  const main = ler('scripts/main.js');
+  assert.match(main, /p\.video\s*\?/);
+  assert.match(main, /href="\$\{p\.url\}" target="_blank"/);
+  const html = ler('index.html');
+  assert.match(html, /data-video-folha/);
+  assert.match(html, /<video controls playsinline loop muted preload="none"/);
+});

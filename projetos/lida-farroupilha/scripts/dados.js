@@ -89,15 +89,17 @@
   ];
 
   // Peças feitas sob encomenda, mostradas em vídeo no Instagram.
+  // video: nome do arquivo em assets/media/ (sem extensão), ex.: 'faca-unha-de-onca' -> faca-unha-de-onca.mp4.
+  // Vazio enquanto os donos não mandarem o vídeo original e autorizarem o uso: o cartão abre o post no Instagram.
   const daForja = [
-    { nome: 'Faca Unha de Onça', texto: 'Modelo tradicional no meio campeiro e militar, desenvolvido a pedido de cliente.', img: 'faca-unha-de-onca', url: 'https://www.instagram.com/lidafarroupilha/reel/De-N4t-PwmN/' },
-    { nome: 'Língua de Chimango', texto: 'Com cabo da Cruz Missioneira.', img: 'lingua-chimango-cruz-missioneira', url: 'https://www.instagram.com/lidafarroupilha/reel/DeiIy6vOfue/' },
-    { nome: 'Faca de Tesoura "Corneta"', texto: 'Prática e ágil para a lida do dia a dia ou para aquele churrasco especial.', img: 'faca-tesoura-corneta', url: 'https://www.instagram.com/lidafarroupilha/reel/DfIjDmHvaOm/' },
-    { nome: 'Adaga de 10 polegadas', texto: 'Envio para todo o Brasil.', img: 'adaga-10-polegadas', url: 'https://www.instagram.com/lidafarroupilha/reel/Db9RzBKuK8h/' },
-    { nome: 'Adaga com lâmina de grosa', texto: 'O desenho da grosa fica marcado no aço.', img: 'adaga-lamina-grosa', url: 'https://www.instagram.com/lidafarroupilha/reel/DcZc-WyP7rM/' },
-    { nome: 'Língua de Chimango, cabo de osso', texto: 'Combinação que ficou boa demais.', img: 'lingua-chimango-cabo-osso', url: 'https://www.instagram.com/lidafarroupilha/reel/Db8zajfhvUk/' },
-    { nome: 'Skinner', texto: 'Bah, ficou padrão!', img: 'skinner-reel', url: 'https://www.instagram.com/lidafarroupilha/reel/DccK3teON9J/' },
-    { nome: 'Cadela baia aprovou', texto: 'Essa cadela baia sabe das coisas.', img: 'faca-e-cadela-baia', url: 'https://www.instagram.com/lidafarroupilha/reel/DcW5iZFPjJF/' }
+    { nome: 'Faca Unha de Onça', texto: 'Modelo tradicional no meio campeiro e militar, desenvolvido a pedido de cliente.', img: 'faca-unha-de-onca', video: '', url: 'https://www.instagram.com/lidafarroupilha/reel/De-N4t-PwmN/' },
+    { nome: 'Língua de Chimango', texto: 'Com cabo da Cruz Missioneira.', img: 'lingua-chimango-cruz-missioneira', video: '', url: 'https://www.instagram.com/lidafarroupilha/reel/DeiIy6vOfue/' },
+    { nome: 'Faca de Tesoura "Corneta"', texto: 'Prática e ágil para a lida do dia a dia ou para aquele churrasco especial.', img: 'faca-tesoura-corneta', video: '', url: 'https://www.instagram.com/lidafarroupilha/reel/DfIjDmHvaOm/' },
+    { nome: 'Adaga de 10 polegadas', texto: 'Envio para todo o Brasil.', img: 'adaga-10-polegadas', video: '', url: 'https://www.instagram.com/lidafarroupilha/reel/Db9RzBKuK8h/' },
+    { nome: 'Adaga com lâmina de grosa', texto: 'O desenho da grosa fica marcado no aço.', img: 'adaga-lamina-grosa', video: '', url: 'https://www.instagram.com/lidafarroupilha/reel/DcZc-WyP7rM/' },
+    { nome: 'Língua de Chimango, cabo de osso', texto: 'Combinação que ficou boa demais.', img: 'lingua-chimango-cabo-osso', video: '', url: 'https://www.instagram.com/lidafarroupilha/reel/Db8zajfhvUk/' },
+    { nome: 'Skinner', texto: 'Bah, ficou padrão!', img: 'skinner-reel', video: '', url: 'https://www.instagram.com/lidafarroupilha/reel/DccK3teON9J/' },
+    { nome: 'Cadela baia aprovou', texto: 'Essa cadela baia sabe das coisas.', img: 'faca-e-cadela-baia', video: '', url: 'https://www.instagram.com/lidafarroupilha/reel/DcW5iZFPjJF/' }
   ];
 
   // Opções do montador. Nada aqui gera preço: o orçamento sai na conversa.

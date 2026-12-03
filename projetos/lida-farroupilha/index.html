@@ -261,7 +261,7 @@
         <div class="secao-cabeca">
           <p class="sobretitulo">Sob encomenda</p>
           <h2 id="sob-titulo">Direto da forja, em vídeo</h2>
-          <p>Peças mostradas em vídeo no Instagram. Toca para ver o post.</p>
+          <p>Peças feitas sob encomenda, mostradas em vídeo. Toca para assistir.</p>
         </div>
         <ul class="carrossel" data-carrossel tabindex="0" aria-label="Facas feitas sob encomenda"></ul>
       </section>
@@ -368,6 +368,25 @@
         </div>
         <p class="sr-only" id="presente-folha-titulo">Faca de presente</p>
         <div class="assistente-corpo" data-presente-corpo></div>
+      </div>
+    </dialog>
+
+    <dialog class="folha video-folha" data-video-folha aria-labelledby="video-nome">
+      <div class="folha-pega" aria-hidden="true"><span></span></div>
+      <button class="folha-fechar" type="button" data-fechar aria-label="Fechar vídeo">×</button>
+      <div class="folha-rolagem">
+        <div class="video-palco">
+          <video controls playsinline loop muted preload="none" width="720" height="1280"></video>
+        </div>
+        <div class="video-info">
+          <p class="sobretitulo">Sob encomenda</p>
+          <h2 id="video-nome" data-video-nome></h2>
+          <p data-video-texto></p>
+        </div>
+      </div>
+      <div class="folha-acoes">
+        <a class="botao botao-linha" href="#" target="_blank" rel="noopener noreferrer" data-video-post>Ver no Instagram</a>
+        <a class="botao botao-brasa" href="#contato" data-whats data-video-whats>Quero uma parecida</a>
       </div>
     </dialog>
 

@@ -823,3 +823,22 @@ fieldset, .monte-grade > *, .monte-form > *, .forja-palco > * { min-width: 0; }
   .leque-foto, .presente-comecar svg { transition: none; }
   .presente-cartao.visto .leque-foto { animation: none; }
 }
+
+/* ---------- Vídeos sob encomenda: painel com o vídeo do próprio site ---------- */
+.carrossel .video-abrir { display: block; position: relative; width: 100%; padding: 0; border-radius: var(--raio); overflow: hidden; color: var(--osso); border: 1px solid var(--linha); background: var(--carvao-2); text-align: left; cursor: pointer; font: inherit; }
+.carrossel .video-abrir:hover img { transform: scale(1.06); }
+.carrossel .video-abrir .play { width: 52px; height: 52px; top: 34%; left: 50%; right: auto; transform: translate(-50%, -50%); background: var(--brasa); box-shadow: 0 0 0 6px rgba(236, 106, 44, .25); }
+.carrossel .video-abrir .play::before { border-left-color: #1a0d05; }
+.video-folha { width: min(860px, calc(100vw - 2rem)); }
+.video-folha .folha-rolagem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; align-items: center; padding: 1.4rem; }
+.video-palco { border-radius: 16px; overflow: hidden; background: #000; }
+.video-palco video { display: block; width: 100%; height: auto; max-height: 70svh; aspect-ratio: 9 / 16; object-fit: contain; background: #000; }
+.video-info h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 .6rem; }
+.video-info p:last-child { color: #dccfb8; }
+@media (max-width: 760px) {
+  .video-folha { width: 100vw; }
+  .video-folha .folha-rolagem { grid-template-columns: 1fr; gap: .8rem; padding: 2rem .8rem .8rem; }
+  .video-palco video { max-height: 58svh; margin: 0 auto; }
+  .video-info { padding: 0 .3rem; }
+  .video-info .sobretitulo { margin-bottom: .3rem; }
+}
