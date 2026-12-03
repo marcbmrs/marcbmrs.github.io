@@ -244,3 +244,10 @@ test('prévia de link (Open Graph) aponta para a imagem do projeto, em 1200 x 63
   assert.match(html, /og:image:height" content="630"/);
   assert.match(html, /property="og:url" content="https:\/\/marcosdevweb\.com\.br\/projetos\/lida-farroupilha\/"/);
 });
+
+test('logo do contato não tem altura fixa (a imagem cresce e cobria o título no celular)', () => {
+  const css = ler('styles/main.css');
+  for (const m of css.matchAll(/\.contato-emblema\s*\{([^}]*)\}/g)) {
+    assert.doesNotMatch(m[1], /(^|;|\s)height:\s*\d/, 'altura fixa em .contato-emblema: ' + m[1]);
+  }
+});

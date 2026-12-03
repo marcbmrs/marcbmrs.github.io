@@ -533,7 +533,7 @@ textarea::placeholder { color: #9d917e; }
   .passos-lista { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .passos-lista li { scroll-snap-align: start; padding: 1.1rem; }
   .contato { padding: 3.5rem 1rem; }
-  .contato-emblema { width: 72px; height: 72px; }
+  .contato-emblema { height: auto; }
   .rodape { padding-bottom: 1.5rem; }
 
   /* folhas viram painel de baixo, com pega para arrastar */
