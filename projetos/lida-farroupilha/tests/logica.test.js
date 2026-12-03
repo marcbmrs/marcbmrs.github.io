@@ -162,7 +162,7 @@ test('nenhum JPEG original entra no projeto', () => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) andar(p);
-      else if (/\.jpe?g$/i.test(e.name)) achados.push(p);
+      else if (/\.jpe?g$/i.test(e.name) && e.name !== 'og-lida-farroupilha.jpg') achados.push(p); // a prévia de link precisa de JPEG
     }
   };
   andar(raiz);
@@ -232,4 +232,15 @@ test('presente: cartão tem botão real para abrir o assistente e fotos decorati
   assert.match(cartao, /<button type="button"[^>]*data-presente-comecar/);
   assert.match(cartao, /class="presente-leque" aria-hidden="true"/);
   assert.equal((cartao.match(/class="leque-foto/g) || []).length, 3);
+});
+
+test('prévia de link (Open Graph) aponta para a imagem do projeto, em 1200 x 630', () => {
+  const html = ler('index.html');
+  const img = html.match(/property="og:image" content="([^"]+)"/);
+  assert.ok(img, 'falta og:image');
+  assert.match(img[1], /^https:\/\/marcosdevweb\.com\.br\/projetos\/lida-farroupilha\/assets\/images\/og-lida-farroupilha\.jpg$/);
+  assert.ok(fs.existsSync(path.join(raiz, 'assets', 'images', 'og-lida-farroupilha.jpg')));
+  assert.match(html, /og:image:width" content="1200"/);
+  assert.match(html, /og:image:height" content="630"/);
+  assert.match(html, /property="og:url" content="https:\/\/marcosdevweb\.com\.br\/projetos\/lida-farroupilha\/"/);
 });

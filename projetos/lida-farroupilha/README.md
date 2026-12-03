@@ -34,6 +34,7 @@ URL esperada no GitHub Pages: `https://marcbmrs.github.io/projetos/lida-farroupi
 - `scripts/main.js`: interações.
 - `assets/icons/`: favicon (48 px) e ícone de tela inicial (180 px) em PNG, recortados do centro do logo do perfil (fogo, bigorna e LF).
 - `assets/images/`: derivados AVIF/WebP das fotos do Instagram (480, 680/720, 960, 1600) e do logo do perfil (`logo-lida-farroupilha-128w/320w/640w`).
+- `assets/images/og-lida-farroupilha.jpg`: prévia de link (Open Graph, 1200 × 630), montada com fotos reais e o logo; fonte e PNG em `C:\MarcosDev-Originais\lida-farroupilha\images\og\`.
 - `tests/logica.test.js`: `node --test tests/logica.test.js`.
 
 Originais fora do repositório em `C:\MarcosDev-Originais\lida-farroupilha\`:
@@ -74,3 +75,4 @@ Fontes do Google Fonts: Fraunces, Barlow e Barlow Condensed.
 - Regras em `scripts/logica.js` (`combina`, `sugerirPresente`, `contarPresente`, `mensagemPresente`); textos e bases em `presente`, em `scripts/dados.js`.
 - Validado no navegador em 375, 320 e 1280 px: perguntas, resultado, folha do WhatsApp (sem enviar), "Montar com essa base" e troca de aço por toque.
 - Cartão interativo do presente com leque de fotos; abrir o cartão leva à primeira pergunta do assistente. Movimento desligado com `prefers-reduced-motion`.
+- Prévia de link para WhatsApp e redes (Open Graph) com URL pública `https://marcosdevweb.com.br/projetos/lida-farroupilha/`.
