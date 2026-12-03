@@ -616,13 +616,43 @@
     }
   });
 
-  /* ---------- Sob encomenda ---------- */
-  $('[data-carrossel]').innerHTML = D.daForja.map((p) => `<li><a href="${p.url}" target="_blank" rel="noopener noreferrer">
-      ${foto(p.img, p.nome, '260px', true, 480, 600)}
+  /* ---------- Sob encomenda: vídeo no próprio site quando houver arquivo, senão o post ---------- */
+  const caixaVideos = $('[data-carrossel]');
+  caixaVideos.innerHTML = D.daForja.map((p, i) => {
+    const miolo = `${foto(p.img, p.nome, '260px', true, 480, 600)}
       <span class="play" aria-hidden="true"></span>
-      <span class="legenda"><strong>${esc(p.nome)}</strong><span>${esc(p.texto)}</span></span>
-      <span class="sr-only"> (abre o vídeo no Instagram)</span>
-    </a></li>`).join('');
+      <span class="legenda"><strong>${esc(p.nome)}</strong><span>${esc(p.texto)}</span></span>`;
+    return p.video
+      ? `<li><button type="button" class="video-abrir" data-video="${i}">${miolo}<span class="sr-only"> (assistir ao vídeo)</span></button></li>`
+      : `<li><a href="${p.url}" target="_blank" rel="noopener noreferrer">${miolo}<span class="sr-only"> (abre o vídeo no Instagram)</span></a></li>`;
+  }).join('');
+
+  const folhaVideoEl = $('[data-video-folha]');
+  const folhaVideo = folha(folhaVideoEl);
+  const player = $('video', folhaVideoEl);
+  function abrirVideo(p, origem) {
+    player.poster = `assets/images/${p.img}-720w.webp`;
+    player.src = `assets/media/${p.video}.mp4`;
+    player.muted = true;
+    $('[data-video-nome]', folhaVideoEl).textContent = p.nome;
+    $('[data-video-texto]', folhaVideoEl).textContent = p.texto;
+    $('[data-video-post]', folhaVideoEl).href = p.url;
+    const zap = $('[data-video-whats]', folhaVideoEl);
+    zap.dataset.msg = `Bah, vi o vídeo da ${p.nome} no site. Dá para fazer uma parecida?`;
+    prepararWhats(zap);
+    folhaVideo.abrir(origem);
+    // sem movimento reduzido, toca sozinho e sem som; o controle do vídeo liga o som
+    if (!calmo) player.play().catch(() => {});
+  }
+  caixaVideos.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-video]');
+    if (b) abrirVideo(D.daForja[Number(b.dataset.video)], b);
+  });
+  folhaVideoEl.addEventListener('close', () => {
+    player.pause();
+    player.removeAttribute('src');
+    player.load(); // interrompe o download ao fechar
+  });
 
   /* ---------- Abas do celular: marca a seção onde a pessoa está ---------- */
   const abas = $$('[data-aba]');

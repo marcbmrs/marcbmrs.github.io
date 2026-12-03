@@ -22,6 +22,7 @@ URL esperada no GitHub Pages: `https://marcbmrs.github.io/projetos/lida-farroupi
 - "Do fogo à bainha": faca em SVG forjada em cinco etapas (fogo, martelo com faíscas, têmpera, fio e cabo, bainha). No desktop as etapas seguem a rolagem; no celular a seção tem cerca de 410 px, com botões de etapa e avanço automático enquanto está na tela. Com movimento reduzido, não há avanço automático.
 - "Monte a tua": o visitante escolhe lâmina, tamanho, aço, cabo e bainha, vê o desenho mudar e manda a escolha pelo WhatsApp. Não calcula preço. Ao escolher o aço, aparece uma ficha com resumo, afiar, umidade, visual e "escolhe se", para entender a diferença entre carbono, inox, grosa e tesoura de tosquia; cada cabo também tem uma dica curta.
 - Aço reaproveitado (grosa, tesoura de tosquia, lâmina antiga), vídeos sob encomenda, conserto, passos e contato.
+- Vídeos sob encomenda: quando a peça tem vídeo no site, o cartão abre um painel que toca o vídeo sem som e em loop (o controle liga o som), com "Ver no Instagram" e "Quero uma parecida". Sem vídeo, o cartão abre o post no Instagram. Ao fechar, o vídeo para e o download é interrompido.
 - Tudo respeita `prefers-reduced-motion`.
 
 ## Arquivos principais
@@ -76,3 +77,17 @@ Fontes do Google Fonts: Fraunces, Barlow e Barlow Condensed.
 - Validado no navegador em 375, 320 e 1280 px: perguntas, resultado, folha do WhatsApp (sem enviar), "Montar com essa base" e troca de aço por toque.
 - Cartão interativo do presente com leque de fotos; abrir o cartão leva à primeira pergunta do assistente. Movimento desligado com `prefers-reduced-motion`.
 - Prévia de link para WhatsApp e redes (Open Graph) com URL pública `https://marcosdevweb.com.br/projetos/lida-farroupilha/`.
+
+## Como colocar os vídeos no site
+
+Só com os vídeos originais enviados pelos donos e a autorização de uso. Não baixar do Instagram.
+
+1. Guardar o original em `C:\MarcosDev-Originais\lida-farroupilha\videos\` (fora do repositório).
+2. Gerar a versão do site, vertical 720 px, H.264, com início rápido (alvo de 1 a 3 MB; o teste barra acima de 8 MB):
+
+   ```powershell
+   ffmpeg -i "C:\MarcosDev-Originais\lida-farroupilha\videos\ORIGINAL.mp4" -vf "scale=720:-2" -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k "assets\media\faca-unha-de-onca.mp4"
+   ```
+
+3. Em `scripts/dados.js`, no item de `daForja`, preencher `video: 'faca-unha-de-onca'` (mesmo nome do arquivo, sem extensão).
+4. Rodar `node --test tests/logica.test.js` e abrir o vídeo no celular antes de publicar.
