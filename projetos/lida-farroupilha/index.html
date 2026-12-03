@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#120e0b">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Lida Farroupilha: facas artesanais para churrasco, lida campeira e coleção, feitas uma a uma em Porto Alegre. Encomendas, conserto e entrega em todo o Brasil.">
+    <title>Lida Farroupilha Facas | Prévia do site</title>
+    <link rel="icon" href="assets/icons/favicon-lf-48.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="assets/icons/icone-lf-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,600..900&amp;display=swap">
+    <link rel="preload" as="image" type="image/avif" href="assets/images/faca-cepo-hero-960w.avif" imagesrcset="assets/images/faca-cepo-hero-480w.avif 480w, assets/images/faca-cepo-hero-960w.avif 960w, assets/images/faca-cepo-hero-1600w.avif 1600w" imagesizes="(max-width: 860px) 100vw, 50vw">
+    <link rel="stylesheet" href="styles/main.css">
+    <script>
+      document.documentElement.classList.add('js');
+      try {
+        if (sessionStorage.getItem('lida-intro')) document.documentElement.classList.add('sem-intro');
+        sessionStorage.setItem('lida-intro', '1');
+      } catch (e) { /* navegação privada: a abertura apenas roda de novo */ }
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <div class="intro" id="intro" aria-hidden="true">
+      <svg class="intro-facas" viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="i-aco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d858d"/><stop offset=".5" stop-color="#f4f6f8"/><stop offset="1" stop-color="#8d959d"/></linearGradient>
+        </defs>
+        <g class="intro-faca intro-faca-a"><path d="M200 30 L212 70 L212 250 L188 250 L188 70 Z" fill="url(#i-aco)"/><rect x="180" y="250" width="40" height="10" rx="3" fill="#c39143"/><rect x="189" y="260" width="22" height="90" rx="8" fill="#6b4226"/></g>
+        <g class="intro-faca intro-faca-b"><path d="M200 30 L212 70 L212 250 L188 250 L188 70 Z" fill="url(#i-aco)"/><rect x="180" y="250" width="40" height="10" rx="3" fill="#c39143"/><rect x="189" y="260" width="22" height="90" rx="8" fill="#e9dfc8"/></g>
+        <circle class="intro-faisca" cx="200" cy="150" r="5" fill="#ffd27a"/>
+      </svg>
+      <p class="intro-nome">Lida Farroupilha</p>
+      <div class="intro-corte"></div>
+    </div>
+
+    <header class="topo" id="topo">
+      <a class="marca" href="#inicio" aria-label="Lida Farroupilha Facas, voltar ao início">
+        <picture class="marca-logo">
+          <source type="image/avif" srcset="assets/images/logo-lida-farroupilha-128w.avif">
+          <img src="assets/images/logo-lida-farroupilha-128w.webp" width="44" height="44" alt="">
+        </picture>
+        <span class="marca-texto"><strong>Lida Farroupilha</strong><small>· Facas ·</small></span>
+      </a>
+      <nav class="topo-nav" aria-label="Navegação principal">
+        <a href="#presente">Presente</a>
+        <a href="#facas">Facas</a>
+        <a href="#forja">Do fogo à bainha</a>
+        <a href="#monte">Monte a tua</a>
+        <a href="#conserto">Conserto</a>
+      </nav>
+      <button type="button" class="topo-separadas" data-abrir-lista aria-label="Facas separadas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1Z"/></svg>
+        <span class="selo" data-selo-separadas hidden>0</span>
+      </button>
+      <a class="botao botao-brasa botao-p topo-whats" href="#contato" data-whats data-msg="Bah, vim pelo site e quero encomendar uma faca.">WhatsApp</a>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+        <canvas class="brasas" aria-hidden="true"></canvas>
+        <div class="hero-texto">
+          <p class="sobretitulo">Facas artesanais · Porto Alegre, RS</p>
+          <h1 id="hero-titulo">Faca de respeito, <em>feita no fogo</em> e no martelo.</h1>
+          <p class="hero-lead">Fabricação e conserto de facas, com produção artesanal e personalizada. Entrega em todo o Brasil.</p>
+          <div class="acoes">
+            <a class="botao botao-brasa" href="#facas">Ver facas e preços</a>
+            <a class="botao botao-linha" href="#monte">Montar a minha</a>
+          </div>
+          <ul class="hero-selos" aria-label="O que a Lida Farroupilha faz">
+            <li>Fabricação artesanal</li>
+            <li>Peças personalizadas</li>
+            <li>Conserto de facas</li>
+          </ul>
+        </div>
+        <figure class="hero-foto">
+          <div class="hero-moldura">
+            <picture>
+              <source type="image/avif" srcset="assets/images/faca-cepo-hero-480w.avif 480w, assets/images/faca-cepo-hero-960w.avif 960w, assets/images/faca-cepo-hero-1600w.avif 1600w" sizes="(max-width: 860px) 100vw, 50vw">
+              <source type="image/webp" srcset="assets/images/faca-cepo-hero-480w.webp 480w, assets/images/faca-cepo-hero-960w.webp 960w" sizes="(max-width: 860px) 100vw, 50vw">
+              <img src="assets/images/faca-cepo-hero-960w.webp" width="960" height="1200" fetchpriority="high" alt="Faca artesanal da Lida Farroupilha com cabo trabalhado, sobre um cepo de madeira na grama">
+            </picture>
+            <span class="hero-reflexo" aria-hidden="true"></span>
+          </div>
+          <picture class="hero-logo">
+            <source type="image/avif" srcset="assets/images/logo-lida-farroupilha-128w.avif 128w, assets/images/logo-lida-farroupilha-320w.avif 320w" sizes="(max-width: 760px) 84px, 132px">
+            <source type="image/webp" srcset="assets/images/logo-lida-farroupilha-128w.webp 128w, assets/images/logo-lida-farroupilha-320w.webp 320w" sizes="(max-width: 760px) 84px, 132px">
+            <img src="assets/images/logo-lida-farroupilha-320w.webp" width="132" height="132" alt="Logo da Lida Farroupilha Facas">
+          </picture>
+          <figcaption>Faca da Lida Farroupilha no cepo, direto do Instagram da casa.</figcaption>
+        </figure>
+      </section>
+
+      <div class="tira" aria-hidden="true">
+        <div class="tira-trilho">
+          <span>Facas para churrasco</span><span>Lida campeira</span><span>Facas sob encomenda</span><span>Conserto de facas</span><span>Bainha de couro</span><span>Entrega em todo o Brasil</span>
+          <span>Facas para churrasco</span><span>Lida campeira</span><span>Facas sob encomenda</span><span>Conserto de facas</span><span>Bainha de couro</span><span>Entrega em todo o Brasil</span>
+        </div>
+      </div>
+
+      <section class="secao presente" id="presente" aria-labelledby="presente-titulo">
+        <div class="presente-cartao" data-presente-cartao>
+          <div class="presente-leque" aria-hidden="true">
+            <picture class="leque-foto leque-1">
+              <source type="image/avif" srcset="assets/images/faca-gaucha-grosa-480w.avif">
+              <img src="assets/images/faca-gaucha-grosa-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+            </picture>
+            <picture class="leque-foto leque-2">
+              <source type="image/avif" srcset="assets/images/faca-osso-torcido-abridor-480w.avif">
+              <img src="assets/images/faca-osso-torcido-abridor-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+            </picture>
+            <picture class="leque-foto leque-3">
+              <source type="image/avif" srcset="assets/images/faca-cabo-perolado-480w.avif">
+              <img src="assets/images/faca-cabo-perolado-480w.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+            </picture>
+            <span class="leque-brilho"></span>
+          </div>
+          <div class="presente-texto">
+            <p class="sobretitulo">Para presentear</p>
+            <h2 id="presente-titulo">Não sabe qual faca dar de presente?</h2>
+            <p>Três perguntas: para quem é, para que vai usar e quanto quer investir. A gente separa as facas da casa que combinam.</p>
+            <button type="button" class="botao botao-brasa presente-comecar" data-presente-comecar>
+              Encontrar a faca do presente
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <h3 class="presente-pergunta" id="presente-quem">Ou começa por quem vai ganhar</h3>
+        <div class="pessoas" role="group" aria-labelledby="presente-quem" data-pessoas></div>
+      </section>
+
+      <section class="secao" id="facas" aria-labelledby="facas-titulo">
+        <div class="secao-cabeca">
+          <p class="sobretitulo">Facas da casa</p>
+          <h2 id="facas-titulo">Peças que já saíram da forja</h2>
+          <p>Toca numa faca para ver material, cuidados e o post original. Preços de referência, tirados dos posts: valor e disponibilidade se confirmam no WhatsApp.</p>
+        </div>
+        <div class="vitrine-barra">
+          <div class="filtros" role="group" aria-label="Filtrar facas" data-filtros></div>
+          <div class="vitrine-info">
+            <p class="contagem" aria-live="polite" data-contagem></p>
+            <label class="ordem"><span>Ordenar</span>
+              <select data-ordem>
+                <option value="destaque">Destaques</option>
+                <option value="menor">Menor preço</option>
+                <option value="maior">Maior preço</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <ul class="vitrine" data-vitrine></ul>
+        <p class="nota">Valores publicados no Instagram entre julho e novembro de 2026, sujeitos a confirmação. Peças marcadas como vendidas ficam como referência para conversar sobre uma parecida.</p>
+      </section>
+
+      <section class="forja" id="forja" aria-labelledby="forja-titulo">
+        <div class="forja-palco">
+          <div class="forja-cena">
+            <p class="sobretitulo">Do fogo à bainha</p>
+            <h2 id="forja-titulo">Como nasce uma faca da LF</h2>
+            <div class="forja-faca" data-forja-faca></div>
+            <div class="faiscas" aria-hidden="true" data-faiscas></div>
+            <ol class="forja-barra" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+            <div class="forja-passos" role="group" aria-label="Etapas da forja" data-forja-passos></div>
+          </div>
+          <ol class="forja-etapas" data-forja-etapas>
+            <li><h3>Fogo</h3><p>O aço vai pra forja até ficar alaranjado. É assim que ele aceita a forma.</p></li>
+            <li><h3>Martelo</h3><p>No talo, martelada por martelada, a barra vira lâmina: comprimento, ponta e espinha.</p></li>
+            <li><h3>Têmpera</h3><p>O aço esquenta de novo e esfria de uma vez. É isso que dá dureza para segurar o fio.</p></li>
+            <li><h3>Fio e cabo</h3><p>Afiação, acabamento e o cabo escolhido: osso, madeira torcida, roxinho, imbuia com zamak.</p></li>
+            <li><h3>Bainha</h3><p>Quando combinada, a bainha de couro completa a peça para ir na cintura ou para a parede.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="secao monte" id="monte" aria-labelledby="monte-titulo">
+        <div class="secao-cabeca">
+          <p class="sobretitulo">Monte a tua</p>
+          <h2 id="monte-titulo">Escolhe e vê a tua faca tomar forma</h2>
+          <p>Um esboço para começar a conversa. Medidas, acabamento e valor se acertam direto com a LF.</p>
+        </div>
+        <div class="monte-grade">
+          <div class="monte-previa">
+            <div class="monte-desenho" data-monte-desenho></div>
+            <p class="monte-resumo" aria-live="polite" data-monte-resumo></p>
+          </div>
+          <form class="monte-form" data-monte-form>
+            <fieldset><legend>Lâmina</legend><div class="opcoes" data-opcoes="lamina"></div><p class="dica" data-dica></p></fieldset>
+            <fieldset>
+              <legend>Tamanho da lâmina</legend>
+              <div class="regua">
+                <input type="range" name="polegadas" id="polegadas" min="4" max="12" step="0.5" value="8" aria-describedby="polegadas-valor">
+                <output id="polegadas-valor" for="polegadas" data-polegadas>8"</output>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Aço</legend><div class="opcoes" data-opcoes="aco"></div>
+              <div class="material" aria-live="polite" data-material></div>
+            </fieldset>
+            <fieldset><legend>Cabo</legend><div class="opcoes" data-opcoes="cabo"></div><p class="dica" data-dica-cabo></p></fieldset>
+            <label class="chave"><input type="checkbox" name="bainha" checked> <span>Com bainha de couro</span></label>
+            <label class="campo">Alguma ideia a mais? <span class="opcional">(opcional)</span>
+              <textarea name="obs" rows="2" maxlength="280" placeholder="Ex.: para presente, com iniciais, cabo mais grosso"></textarea>
+            </label>
+            <button class="botao botao-brasa" type="submit">Pedir orçamento no WhatsApp</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="secao historia" id="historia" aria-labelledby="historia-titulo">
+        <div class="secao-cabeca">
+          <p class="sobretitulo">Aço com história</p>
+          <h2 id="historia-titulo">O que muitos chamam de lixo vira faca</h2>
+          <p>Grosa gasta, lâmina de tesoura de tosquia, aço antigo esquecido no galpão. Depois de muito fogo e martelada, vira peça única.</p>
+        </div>
+        <div class="historia-grade">
+          <figure class="cartao-foto">
+            <picture>
+              <source type="image/avif" srcset="assets/images/faca-lamina-grosa-reel-480w.avif 480w, assets/images/faca-lamina-grosa-reel-720w.avif 720w" sizes="(max-width: 700px) 90vw, 33vw">
+              <source type="image/webp" srcset="assets/images/faca-lamina-grosa-reel-480w.webp 480w, assets/images/faca-lamina-grosa-reel-720w.webp 720w" sizes="(max-width: 700px) 90vw, 33vw">
+              <img src="assets/images/faca-lamina-grosa-reel-480w.webp" width="480" height="600" loading="lazy" alt="Faca feita de uma grosa, com os dentes da lima ainda marcados na lâmina">
+            </picture>
+            <figcaption><strong>De grosa</strong> "Uma grosa já inservível que se transformou numa faca das mais lindas."</figcaption>
+          </figure>
+          <figure class="cartao-foto">
+            <picture>
+              <source type="image/avif" srcset="assets/images/faca-tesoura-tosquia-480w.avif 480w, assets/images/faca-tesoura-tosquia-720w.avif 720w" sizes="(max-width: 700px) 90vw, 33vw">
+              <source type="image/webp" srcset="assets/images/faca-tesoura-tosquia-480w.webp 480w, assets/images/faca-tesoura-tosquia-720w.webp 720w" sizes="(max-width: 700px) 90vw, 33vw">
+              <img src="assets/images/faca-tesoura-tosquia-480w.webp" width="480" height="600" loading="lazy" alt="Faca feita a partir da lâmina de uma tesoura de tosquia, segurada na mão">
+            </picture>
+            <figcaption><strong>De tesoura de tosquia</strong> Mais um belo trabalho pronto e mais um cliente satisfeito.</figcaption>
+          </figure>
+          <figure class="cartao-foto">
+            <picture>
+              <source type="image/avif" srcset="assets/images/faca-lamina-antiga-480w.avif 480w, assets/images/faca-lamina-antiga-720w.avif 720w" sizes="(max-width: 700px) 90vw, 33vw">
+              <source type="image/webp" srcset="assets/images/faca-lamina-antiga-480w.webp 480w, assets/images/faca-lamina-antiga-720w.webp 720w" sizes="(max-width: 700px) 90vw, 33vw">
+              <img src="assets/images/faca-lamina-antiga-480w.webp" width="480" height="600" loading="lazy" alt="Faca com cabo de madeira escura feita de uma lâmina antiga, sobre um cepo">
+            </picture>
+            <figcaption><strong>De lâmina antiga</strong> Resultado que surpreende além do esperado.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="secao forjadas" id="sob-encomenda" aria-labelledby="sob-titulo">
+        <div class="secao-cabeca">
+          <p class="sobretitulo">Sob encomenda</p>
+          <h2 id="sob-titulo">Direto da forja, em vídeo</h2>
+          <p>Peças mostradas em vídeo no Instagram. Toca para ver o post.</p>
+        </div>
+        <ul class="carrossel" data-carrossel tabindex="0" aria-label="Facas feitas sob encomenda"></ul>
+      </section>
+
+      <section class="secao conserto" id="conserto" aria-labelledby="conserto-titulo">
+        <div class="conserto-caixa">
+          <div>
+            <p class="sobretitulo">Conserto e restauração</p>
+            <h2 id="conserto-titulo">Aquela faca velha ainda tem lida pela frente</h2>
+            <p>Faca de família, cabo solto, lâmina judiada. Manda uma foto pelo WhatsApp que a LF avalia o conserto.</p>
+            <a class="botao botao-brasa" href="#contato" data-whats data-msg="Bah, tenho uma faca para consertar. Posso mandar uma foto?">Mandar foto da faca</a>
+          </div>
+          <picture class="conserto-foto">
+            <source type="image/avif" srcset="assets/images/detalhe-cabo-zamak-cavalo-480w.avif 480w, assets/images/detalhe-cabo-zamak-cavalo-960w.avif 960w" sizes="(max-width: 800px) 90vw, 40vw">
+            <source type="image/webp" srcset="assets/images/detalhe-cabo-zamak-cavalo-480w.webp 480w, assets/images/detalhe-cabo-zamak-cavalo-960w.webp 960w" sizes="(max-width: 800px) 90vw, 40vw">
+            <img src="assets/images/detalhe-cabo-zamak-cavalo-480w.webp" width="480" height="600" loading="lazy" alt="Detalhe de cabo em zamak com um cavalo em relevo, ao lado de uma bainha de couro cru">
+          </picture>
+        </div>
+      </section>
+
+      <section class="secao passos" id="como-funciona" aria-labelledby="passos-titulo">
+        <div class="secao-cabeca">
+          <p class="sobretitulo">Como funciona</p>
+          <h2 id="passos-titulo">Da conversa até a tua mão</h2>
+        </div>
+        <ol class="passos-lista">
+          <li><span class="passo-n">1</span><h3>Conta o que precisa</h3><p>Churrasco, campo, presente ou coleção. Se quiser, monta o esboço aqui no site.</p></li>
+          <li><span class="passo-n">2</span><h3>Acerta os detalhes</h3><p>Modelo, tamanho, aço, cabo, valor e prazo, tudo pelo WhatsApp.</p></li>
+          <li><span class="passo-n">3</span><h3>Forja e acabamento</h3><p>A faca é feita à mão, do jeito combinado com a LF.</p></li>
+          <li><span class="passo-n">4</span><h3>Entrega</h3><p>Envio para todo o Brasil a partir de Porto Alegre.</p></li>
+        </ol>
+      </section>
+
+      <section class="contato" id="contato" aria-labelledby="contato-titulo">
+        <div class="contato-corte" aria-hidden="true"></div>
+        <picture class="contato-emblema">
+          <source type="image/avif" srcset="assets/images/logo-lida-farroupilha-320w.avif 320w, assets/images/logo-lida-farroupilha-640w.avif 640w" sizes="168px">
+          <source type="image/webp" srcset="assets/images/logo-lida-farroupilha-320w.webp 320w, assets/images/logo-lida-farroupilha-640w.webp 640w" sizes="168px">
+          <img src="assets/images/logo-lida-farroupilha-320w.webp" width="168" height="168" loading="lazy" alt="Logo da Lida Farroupilha Facas">
+        </picture>
+        <h2 id="contato-titulo">Chama no WhatsApp e conversa com a LF</h2>
+        <p>Encomendas, peças prontas e conserto de facas. Lida Farroupilha, de Porto Alegre para todo o Brasil.</p>
+        <div class="acoes acoes-centro">
+          <a class="botao botao-brasa" href="https://wa.me/qr/ZHWVPLAIYWWRI1" data-whats data-msg="Bah, vim pelo site e quero encomendar uma faca.">Falar no WhatsApp</a>
+          <a class="botao botao-linha" href="https://www.instagram.com/lidafarroupilha/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="botao botao-linha" href="https://www.tiktok.com/@lidafarroupilha" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Lida Farroupilha Facas · Fabricação e conserto de facas · Porto Alegre, RS</p>
+      <p class="rodape-nota">Prévia de site feita pela <a href="https://marcbmrs.github.io/">Marcos Dev</a>. Logo, fotos e textos reproduzidos do Instagram @lidafarroupilha para esta apresentação.</p>
+    </footer>
+
+    <dialog class="folha detalhe" data-detalhe aria-labelledby="detalhe-titulo">
+      <div class="folha-pega" aria-hidden="true"><span></span></div>
+      <button class="folha-fechar" type="button" data-fechar aria-label="Fechar detalhes">×</button>
+      <div class="folha-rolagem">
+        <div class="detalhe-foto" data-detalhe-foto></div>
+        <div class="detalhe-texto">
+          <p class="sobretitulo" data-detalhe-status></p>
+          <h2 id="detalhe-titulo" data-detalhe-nome></h2>
+          <p class="detalhe-preco" data-detalhe-preco></p>
+          <p class="detalhe-desc" data-detalhe-desc></p>
+          <h3 class="detalhe-sub">Por que vale a pena</h3>
+          <ul class="beneficios" data-detalhe-beneficios></ul>
+          <p class="detalhe-nota">Características gerais do aço e do cabo, não um teste desta peça.</p>
+          <p class="detalhe-uso"><span>Uso sugerido</span> <strong data-detalhe-uso></strong></p>
+          <ul class="fichas" data-detalhe-fichas></ul>
+          <details class="cuidado"><summary>Como cuidar</summary><p data-detalhe-cuidado></p></details>
+          <a class="detalhe-post" href="#" target="_blank" rel="noopener noreferrer" data-detalhe-post>Ver o post no Instagram</a>
+        </div>
+      </div>
+      <div class="folha-acoes">
+        <button type="button" class="botao botao-linha botao-separar" data-detalhe-separar data-separar="" data-rotulo aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1Z"/></svg><span>Separar</span>
+        </button>
+        <a class="botao botao-brasa" href="#contato" data-detalhe-whats data-whats>Quero essa</a>
+      </div>
+    </dialog>
+
+    <dialog class="folha lista" data-lista aria-labelledby="lista-titulo">
+      <div class="folha-pega" aria-hidden="true"><span></span></div>
+      <button class="folha-fechar" type="button" data-fechar aria-label="Fechar lista">×</button>
+      <div class="folha-rolagem">
+        <p class="sobretitulo">Tua lista</p>
+        <h2 id="lista-titulo">Facas separadas</h2>
+        <ul class="lista-itens" data-lista-itens></ul>
+        <p class="lista-total" data-lista-total></p>
+      </div>
+      <div class="folha-acoes">
+        <a class="botao botao-brasa" href="#contato" data-whats data-lista-whats>Pedir orçamento dessas</a>
+      </div>
+    </dialog>
+
+    <dialog class="folha assistente" data-presente aria-labelledby="presente-folha-titulo">
+      <div class="folha-pega" aria-hidden="true"><span></span></div>
+      <button class="folha-fechar" type="button" data-fechar aria-label="Fechar">×</button>
+      <div class="folha-rolagem">
+        <div class="assistente-topo">
+          <button type="button" class="assistente-voltar" data-presente-voltar aria-label="Voltar uma pergunta">‹</button>
+          <div class="assistente-progresso" aria-hidden="true"><span data-presente-progresso></span></div>
+        </div>
+        <p class="sr-only" id="presente-folha-titulo">Faca de presente</p>
+        <div class="assistente-corpo" data-presente-corpo></div>
+      </div>
+    </dialog>
+
+    <dialog class="folha whats" data-whats-folha aria-labelledby="whats-titulo">
+      <div class="folha-pega" aria-hidden="true"><span></span></div>
+      <button class="folha-fechar" type="button" data-fechar aria-label="Fechar">×</button>
+      <div class="folha-rolagem">
+        <p class="sobretitulo">WhatsApp da Lida Farroupilha</p>
+        <h2 id="whats-titulo">Copia a mensagem e cola na conversa</h2>
+        <p class="whats-explica">O link do WhatsApp da LF abre a conversa, mas não preenche o texto sozinho. O botão abaixo copia a mensagem e abre o WhatsApp: lá, é só colar e enviar.</p>
+        <label class="campo whats-campo">Tua mensagem
+          <textarea readonly rows="5" data-whats-texto></textarea>
+        </label>
+      </div>
+      <div class="folha-acoes">
+        <a class="botao botao-brasa" href="https://wa.me/qr/ZHWVPLAIYWWRI1" target="_blank" rel="noopener noreferrer" data-whats-ir>Copiar e abrir WhatsApp</a>
+      </div>
+    </dialog>
+
+    <nav class="abas" aria-label="Atalhos">
+      <a href="#inicio" data-aba="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4Z"/></svg><span>Início</span></a>
+      <a href="#facas" data-aba="facas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 15.8 4.2c1.3-.9 3.1-.6 3.6.4L8.6 16.8Z"/><path d="m8.6 16.8 2.2 2.4-2.7 2.3-2.6-2.7Z"/></svg><span>Facas</span></a>
+      <a href="#monte" data-aba="monte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg><span>Montar</span></a>
+      <button type="button" data-abrir-lista><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1Z"/></svg><span>Separadas</span><span class="selo" data-selo-separadas hidden>0</span></button>
+      <a href="#contato" class="aba-whats" data-whats data-msg="Bah, vim pelo site e quero encomendar uma faca."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5 6.2 16A7.5 7.5 0 1 1 9 18.6Z"/><path d="M9.3 9.2c.3 2.4 2.1 4.3 4.6 4.8l1-1.3"/></svg><span>WhatsApp</span></a>
+    </nav>
+
+    <div class="aviso" role="status" aria-live="polite" data-aviso hidden></div>
+
+    <script src="scripts/dados.js" defer></script>
+    <script src="scripts/logica.js" defer></script>
+    <script src="scripts/faca-arte.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+  </body>
+</html>
