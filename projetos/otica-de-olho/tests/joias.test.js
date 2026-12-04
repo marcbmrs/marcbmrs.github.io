@@ -104,10 +104,22 @@ test('seleção não duplica, guarda letra e aro e monta a mensagem', () => {
   const msg = J.mensagemSelecao(l, { para: 'mae', embrulho: true, cartao: 'Te amo, mãe' });
   assert.match(msg, /Colar com inicial \(dourado, letra M\)/);
   assert.match(msg, /Anel solitário \(prateado, aro a confirmar\)/);
+  assert.match(msg, /^Olá, Ótica D'Olho! Quero comprar estas joias/);
+  assert.match(msg, /Colar com inicial \(dourado, letra M\) · R\$ 99/);
+  assert.match(msg, /Total: R\$ 317/);
   assert.match(msg, /presente para: mãe/);
   assert.match(msg, /embalagem para presente/);
   assert.match(msg, /"Te amo, mãe"/);
-  assert.doesNotMatch(msg, /R\$/); // valores do site são de exemplo: a loja responde com o preço real
+  assert.match(msg, /disponibilidade/);
+  // Pedido de compra, não pedido de fotos.
+  assert.doesNotMatch(msg, /fotos e valores/);
+  const uma = J.mensagemSelecao([l[1]], {});
+  assert.match(uma, /Quero comprar esta joia/);
+  assert.doesNotMatch(uma, /Total/);
+  const peca = J.mensagemPeca({ id: 'anel-solitario', metal: 'rose', aro: 16 });
+  assert.match(peca, /Quero comprar esta joia/);
+  assert.match(peca, /Anel solitário \(rosé, aro 16\) · R\$ 159/);
+  assert.match(J.mensagemPeca({ id: 'nada' }), /quero comprar/);
   assert.equal(J.remover(l, 0).length, 2);
   assert.match(J.linkWhatsApp('a b'), /^https:\/\/wa\.me\/5551998667380\?text=a%20b$/);
 });
@@ -117,6 +129,14 @@ test('toda peça tem foto nas 3 cores e todo ícone usado pelo script existe', (
   for (const p of J.CATALOGO) {
     for (const m of Object.keys(J.METAIS)) {
       for (const ext of ['avif', 'webp']) assert.ok(fs.existsSync(path.join(img, 'joias', `${p.id}-${m}-480w.${ext}`)), `${p.id}-${m}.${ext}`);
+    }
+  }
+  // Galeria: a foto principal vem primeiro; as extras existem nos 3 metais.
+  assert.deepEqual(J.fotosDaPeca('anel-solitario', 'rose'), ['anel-solitario-rose', 'anel-solitario-rose-detalhe', 'anel-solitario-rose-caixa']);
+  assert.deepEqual(J.fotosDaPeca('brinco-ponto-luz', 'inventado'), ['brinco-ponto-luz-dourado']);
+  for (const p of J.CATALOGO) {
+    for (const m of Object.keys(J.METAIS)) {
+      for (const f of J.fotosDaPeca(p.id, m)) for (const ext of ['avif', 'webp']) assert.ok(fs.existsSync(path.join(img, 'joias', `${f}-480w.${ext}`)), `${f}.${ext}`);
     }
   }
   const icones = [
