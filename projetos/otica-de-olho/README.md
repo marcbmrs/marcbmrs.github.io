@@ -39,7 +39,7 @@ Ordem da página: início (título + nota do Google + relógio + 2 botões) → 
 
 A loja vende joias, mas não tem catálogo: hoje manda foto e preço peça por peça pelo WhatsApp (constatado pelo titular da Marcos Dev em 04/12/2026). O subsite mostra como isso pode virar uma vitrine com ajuda para presente, no formato de app do Lumertz.
 
-**As peças, as fotos e os valores são EXEMPLOS.** São 21 peças fictícias, com fotos de produto geradas por IA (Codex) em dourado, prateado e rosé, para montar a proposta até a loja enviar fotos e preços reais. Nenhuma delas é produto da loja. A página avisa isso na faixa do topo, ao lado dos preços, na seleção e no rodapé. A mensagem enviada ao WhatsApp não leva preço: pede fotos e valores reais.
+**As peças, as fotos e os valores são EXEMPLOS.** São 21 peças fictícias, com fotos de produto geradas por IA (Codex) em dourado, prateado e rosé, para montar a proposta até a loja enviar fotos e preços reais. Nenhuma delas é produto da loja. Desde 04/12/2026, a pedido do titular da Marcos Dev, a página se comporta como a loja final: cada peça é tratada como produto à venda, com preço e pedido de compra pelo WhatsApp. O aviso de exemplo fica só na faixa do topo e no rodapé.
 
 URL esperada: https://marcosdevweb.com.br/projetos/otica-de-olho/joias/
 
@@ -48,11 +48,12 @@ URL esperada: https://marcosdevweb.com.br/projetos/otica-de-olho/joias/
 - **Presente certo** (folha, botão central): para quem → jeito dela/dele (delicado, clássico, marcante ou "não sei") → impressão (carinho, surpreender, inesquecível). Mostra a sugestão principal, uma opção mais em conta, uma para impressionar com a diferença de preço, "complete o conjunto" e uma dica (anel precisa de aro; brinco e colar não).
 - **Catálogo** (`#catalogo`, aba "Catálogo" na barra): categorias com foto e contagem (Todas, Brincos, Colares, Pulseiras, Anéis, Conjuntos, Para ele), "Ver em" que recolore tudo no metal escolhido, faixas de preço (até R$ 100, R$ 100–200, acima de R$ 200), ordenação (destaques, menor e maior preço) e contador de peças. Sem filtro mostra 6 peças e "Ver todas". O cartão mostra tipo, preço e os metais disponíveis; o coração guarda direto na seleção.
 - **Acabamento de joalheria**: filetes finos dourados e prateados na barra do topo, no fim do início, na moldura da vitrine, sob os títulos (fio que passa do ouro à prata), entre as seções (filete de ouro com losango de prata) e nas bordas dos cartões.
-- **Ficha da peça**: troca de metal, letra do pingente (colar com inicial), aro para anéis com atalho para o medidor, "complete o conjunto" e WhatsApp com a peça descrita.
+- **Galeria da peça**: quando a peça tem mais fotos, elas passam com o dedo no cartão do catálogo e na ficha (pontos e contador "2/3"; setas no computador). Hoje 6 peças têm fotos extras: detalhe e na caixinha de presente (o colar coração só tem a da caixinha, porque o detalhe gerado ficou diferente da peça e foi descartado).
+- **Ficha da peça**: foto grande com galeria, troca de metal, letra do pingente (colar com inicial), aro para anéis com atalho para o medidor, "complete o conjunto" e botão "Quero comprar", que manda ao WhatsApp a peça, o metal, o preço e a pergunta de disponibilidade, pagamento e retirada.
 - **Medidor de aro**: pelo diâmetro de um anel dela ou pela volta do barbante; aro aproximado = circunferência interna em mm − 40, com aviso de que a loja confirma. Se veio de um anel, volta para a ficha com o aro escolhido.
 - **Combina com os óculos dela?**: escolhe a cor da armação (dourada, prateada, preta, tartaruga, transparente, colorida) e sugere o metal e peças. É o diferencial de vender joia numa ótica.
 - **Dicas**: cartas que viram (aro, brinco e colar não erram, dourado ou prateado, cuidados, cartão).
-- **Seleção**: fica salva no aparelho; embalagem para presente, mensagem do cartão e total de referência; envia tudo ao WhatsApp numa mensagem só.
+- **Seleção**: fica salva no aparelho; embalagem para presente, mensagem do cartão e total; "Enviar pedido pelo WhatsApp" manda o pedido de compra com cada peça, preço e total numa mensagem só.
 
 ## Arquivos principais
 
@@ -64,7 +65,7 @@ URL esperada: https://marcosdevweb.com.br/projetos/otica-de-olho/joias/
 - `joias/index.html`, `styles/joias.css` (usa `main.css` como base), `scripts/joias-logica.js` (catálogo de exemplo e regras puras) e `scripts/joias.js` (interações).
 - `assets/icons/favicon.svg`.
 - `assets/images/icones/`: 38 ícones ilustrados (160w, AVIF/WebP com transparência) que substituem os emojis nas duas páginas, mais as 6 armações coloridas (240w).
-- `assets/images/joias/`: 63 fotos de exemplo (21 peças × 3 metais, 480w).
+- `assets/images/joias/`: 63 fotos de exemplo (21 peças × 3 metais, 480w) e 33 fotos extras da galeria (`<peça>-<metal>-detalhe` e `-caixa`).
 - `assets/images/armacoes/`: 16 fotos ilustrativas do catálogo de armações (480w), geradas por IA.
 - `assets/images/`: 11 fotos da loja em AVIF/WebP (480w e 960w quando o original permite), geradas com `C:\MarcosOS\tools\image-optimizer`.
 

@@ -8,7 +8,7 @@
   const vibrar = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { /* sem vibração */ } };
   const preco = J.formatarPreco;
 
-  // ---------- Fotos das joias (peças de EXEMPLO geradas por IA) e ícones ----------
+  // ---------- Fotos das joias e ícones (nesta prévia, peças de exemplo geradas por IA) ----------
   const IMG = '../assets/images/';
   function desenho(peca, metal, letra, cedo) {
     const m = J.METAIS[metal] ? metal : 'dourado';
@@ -16,6 +16,37 @@
     const selo = peca.letra && letra ? `<span class="j-foto__letra">Letra ${esc(letra)}</span>` : '';
     return `<span class="j-foto"><picture><source type="image/avif" srcset="${arq}.avif"><img src="${arq}.webp" width="480" height="480" alt=""${cedo ? '' : ' loading="lazy"'} decoding="async"></picture>${selo}</span>`;
   }
+  // Galeria da peça: a foto principal e, quando houver, as extras (detalhe, caixinha) que passam com o dedo.
+  const LEGENDA_EXTRA = { detalhe: 'Detalhe', caixa: 'Na caixinha de presente' };
+  function galeria(peca, metal, letra, cedo, comSetas) {
+    const fotos = J.fotosDaPeca(peca.id, metal);
+    if (fotos.length < 2) return desenho(peca, metal, letra, cedo);
+    const selo = peca.letra && letra ? `<span class="j-foto__letra">Letra ${esc(letra)}</span>` : '';
+    const slides = fotos.map((f, i) => {
+      const extra = f.split('-').pop();
+      const alt = i ? `${peca.nome}: ${(LEGENDA_EXTRA[extra] || 'outra foto').toLowerCase()}` : peca.nome;
+      return `<span class="j-galeria__slide j-foto"><picture><source type="image/avif" srcset="${IMG}joias/${f}-480w.avif"><img src="${IMG}joias/${f}-480w.webp" width="480" height="480" alt="${esc(alt)}"${cedo && !i ? '' : ' loading="lazy"'} decoding="async"></picture>${i ? '' : selo}</span>`;
+    }).join('');
+    const setas = comSetas ? '<button class="j-galeria__seta j-galeria__seta--ant" type="button" data-galeria-passo="-1" aria-label="Foto anterior">‹</button><button class="j-galeria__seta j-galeria__seta--prox" type="button" data-galeria-passo="1" aria-label="Próxima foto">›</button>' : '';
+    return `<span class="j-galeria" data-galeria><span class="j-galeria__trilho" data-galeria-trilho>${slides}</span>${setas}<span class="j-galeria__contador" aria-hidden="true"><span data-galeria-atual>1</span>/${fotos.length}</span><span class="j-galeria__pontos" aria-hidden="true">${fotos.map((_, i) => `<i${i ? '' : ' class="is-atual"'}></i>`).join('')}</span></span>`;
+  }
+  // Atualiza pontos e contador conforme a foto visível.
+  document.addEventListener('scroll', (e) => {
+    const t = e.target;
+    if (!(t instanceof Element) || !t.matches('[data-galeria-trilho]')) return;
+    const n = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+    const g = t.closest('[data-galeria]');
+    g.querySelectorAll('.j-galeria__pontos i').forEach((p, i) => p.classList.toggle('is-atual', i === n));
+    const atual = g.querySelector('[data-galeria-atual]');
+    if (atual) atual.textContent = n + 1;
+  }, true);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-galeria-passo]');
+    if (!b) return;
+    const t = b.closest('[data-galeria]').querySelector('[data-galeria-trilho]');
+    t.scrollBy({ left: Number(b.dataset.galeriaPasso) * t.clientWidth, behavior: 'smooth' });
+  });
+
   function icone(nome) {
     const arq = `${IMG}icones/${nome}-160w`;
     return `<picture><source type="image/avif" srcset="${arq}.avif"><img src="${arq}.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></picture>`;
@@ -29,7 +60,7 @@
   }
   setTimeout(atualizarStatus, 60);
   setInterval(atualizarStatus, 30000);
-  $$('[data-whats="joias"]').forEach((a) => { a.href = J.linkWhatsApp('Olá, Ótica D\'Olho! Vi a área de joias no site. Podem me mandar fotos e valores das peças que vocês têm?'); });
+  $$('[data-whats="joias"]').forEach((a) => { a.href = J.linkWhatsApp("Olá, Ótica D'Olho! Vi as joias no site e quero comprar uma peça. Podem me ajudar?"); });
 
   // ---------- Aviso rápido ----------
   const aviso = document.createElement('p');
@@ -132,7 +163,7 @@
     $('[data-selecao-extras]').hidden = !selecao.length;
     listaSel.innerHTML = selecao.length ? selecao.map((i, n) => {
       const p = J.porId(i.id);
-      return `<li class="j-sel"><span class="j-sel__joia">${desenho(p, i.metal, i.letra)}</span><span class="j-sel__texto"><strong>${esc(p.nome)}</strong><small>${esc(J.descreverItem(i).replace(p.nome, '').replace(/^ \(|\)$/g, ''))}</small><small>${preco(p.preco)} <em>exemplo</em></small></span><button type="button" class="j-sel__tirar" data-tirar="${n}" aria-label="Tirar ${esc(p.nome)} da seleção">×</button></li>`;
+      return `<li class="j-sel"><span class="j-sel__joia">${desenho(p, i.metal, i.letra)}</span><span class="j-sel__texto"><strong>${esc(p.nome)}</strong><small>${esc(J.descreverItem(i).replace(p.nome, '').replace(/^ \(|\)$/g, ''))}</small><small>${preco(p.preco)}</small></span><button type="button" class="j-sel__tirar" data-tirar="${n}" aria-label="Tirar ${esc(p.nome)} da seleção">×</button></li>`;
     }).join('') : '<li class="resultado__vazio">Sua seleção está vazia. Toque no coração de uma peça ou use o “Presente certo”.</li>';
     $('[data-selecao-total]').textContent = preco(J.totalEstimado(selecao));
     atualizarLinkSelecao();
@@ -171,7 +202,7 @@
   $('[data-ordem]').innerHTML = Object.entries(J.ORDENS).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
   const cartao = (p, metal) => `<li class="j-card">
       <button class="j-card__abrir" type="button" data-peca="${p.id}" data-metal="${metal}">
-        <span class="j-card__joia">${desenho(p, metal)}</span>
+        <span class="j-card__joia">${galeria(p, metal)}</span>
         <span class="j-card__tipo">${esc(p.masculino ? 'Para ele' : J.TIPOS[p.tipo].um)}</span>
         <span class="j-card__nome">${esc(p.nome)}</span>
         <span class="j-card__rodape"><span class="j-card__preco">${preco(p.preco)}</span><span class="j-card__metais" aria-label="Em ${p.masculino ? 'dourado e prateado' : 'dourado, prateado e rosé'}">${Object.entries(J.METAIS).filter(([k]) => !(p.masculino && k === 'rose')).map(([k, m]) => `<i style="--m:${m.cor}"${k === metal ? ' class="is-atual"' : ''}></i>`).join('')}</span></span>
@@ -219,8 +250,8 @@
     const par = J.combinarCom(p);
     const aros = Array.from({ length: 23 }, (_, i) => i + 8);
     boxPeca.innerHTML = `
-      <div class="j-peca__joia" data-peca-joia>${desenho(p, peca.metal, peca.letra)}</div>
-      <p class="j-peca__preco">${preco(p.preco)} <span class="j-exemplo">valor de exemplo</span></p>
+      <div class="j-peca__joia" data-peca-joia>${galeria(p, peca.metal, peca.letra, true, true)}</div>
+      <p class="j-peca__preco">${preco(p.preco)}</p>
       <p class="j-peca__texto">${esc(p.texto)}</p>
       <fieldset class="j-campo"><legend>Cor do metal</legend>
         <div class="j-metais j-metais--claro">${Object.entries(J.METAIS).map(([k, m]) => `<label class="j-metal"><input type="radio" name="metal-peca" value="${k}"${k === peca.metal ? ' checked' : ''}><span style="--m:${m.cor}">${m.nome}</span></label>`).join('')}</div>
@@ -228,7 +259,7 @@
       ${p.letra ? `<label class="j-campo j-campo--linha"><span>Letra do pingente</span><input class="j-letra" type="text" maxlength="1" autocomplete="off" value="${esc(peca.letra)}" placeholder="A" data-peca-letra></label>` : ''}
       ${p.tamanho ? `<div class="j-campo j-campo--linha"><label for="peca-aro">Aro</label><select id="peca-aro" data-peca-aro><option value="">Não sei ainda</option>${aros.map((a) => `<option${String(a) === String(peca.aro) ? ' selected' : ''}>${a}</option>`).join('')}</select><button class="j-link" type="button" data-abrir="aro">Descobrir o aro</button></div>` : ''}
       ${par ? `<button class="j-par" type="button" data-peca="${par.id}" data-metal="${peca.metal}"><span class="j-par__joia">${desenho(par, peca.metal)}</span><span><small>Complete o conjunto</small><strong>${esc(par.nome)}</strong><small>+ ${preco(par.preco)}</small></span><span aria-hidden="true">→</span></button>` : ''}`;
-    $('[data-peca-whats]').href = J.linkWhatsApp(`Olá, Ótica D'Olho! Vi no site: ${J.descreverItem(J.adicionar([], peca)[0])}. Podem me mandar foto e valor?`);
+    $('[data-peca-whats]').href = J.linkWhatsApp(J.mensagemPeca(peca));
   }
   function abrirPeca(id, metal, el) {
     const p = J.porId(id);
@@ -245,8 +276,10 @@
     if (!e.target.matches('[data-peca-letra]')) return;
     peca.letra = e.target.value.toUpperCase().replace(/[^A-ZÀ-Ú]/g, '').slice(0, 1);
     e.target.value = peca.letra;
-    $('[data-peca-joia]').innerHTML = desenho(J.porId(peca.id), peca.metal, peca.letra);
-    $('[data-peca-whats]').href = J.linkWhatsApp(`Olá, Ótica D'Olho! Vi no site: ${J.descreverItem(J.adicionar([], peca)[0])}. Podem me mandar foto e valor?`);
+    const selo = $('[data-peca-joia] .j-foto__letra');
+    if (selo) { if (peca.letra) selo.textContent = `Letra ${peca.letra}`; else selo.remove(); }
+    else if (peca.letra) $('[data-peca-joia] .j-foto').insertAdjacentHTML('beforeend', `<span class="j-foto__letra">Letra ${esc(peca.letra)}</span>`);
+    $('[data-peca-whats]').href = J.linkWhatsApp(J.mensagemPeca(peca));
   });
   $('[data-peca-adicionar]').addEventListener('click', () => guardar({ ...peca }));
 
@@ -331,7 +364,7 @@
         <button class="j-sug__principal" type="button" data-peca="${r.id}" data-metal="${metalPara()}">
           <span class="j-sug__joia">${desenho(r, metalPara())}</span>
           <strong>${esc(r.nome)}</strong>
-          <span class="j-sug__preco">${preco(r.preco)} <span class="j-exemplo">exemplo</span></span>
+          <span class="j-sug__preco">${preco(r.preco)}</span>
           <span class="j-sug__texto">${esc(r.texto)}</span>
         </button>
         <div class="j-sug__outras">

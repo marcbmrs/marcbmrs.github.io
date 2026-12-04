@@ -49,21 +49,21 @@
     { id: 'brinco-ponto-luz', nome: 'Brinco ponto de luz', tipo: 'brinco', estilo: 'delicado', preco: 59, perfis: [...F, 'filha'], desenho: 'ponto', pedra: '#ffffff', texto: 'Uma pedrinha que brilha na medida. Combina com tudo e não erra nunca.' },
     { id: 'brinco-estrela-infantil', nome: 'Brinco estrelinha', tipo: 'brinco', estilo: 'delicado', preco: 49, perfis: ['filha'], desenho: 'estrela', pedra: null, texto: 'Pequeno e leve, com tarraxa segura para os pequenos.' },
     { id: 'brinco-argola-fina', nome: 'Argola fina lisa', tipo: 'brinco', estilo: 'classico', preco: 79, perfis: [...F, 'filha'], desenho: 'argola', pedra: null, texto: 'A argola que vai do trabalho ao jantar.' },
-    { id: 'brinco-gota-azul', nome: 'Brinco gota azul', tipo: 'brinco', estilo: 'classico', preco: 109, perfis: ['amor', 'mae', 'avo'], desenho: 'gota', pedra: '#3f7fd8', texto: 'Gota com pedra azul, elegante para ocasiões especiais.' },
+    { id: 'brinco-gota-azul', extras: ['detalhe', 'caixa'], nome: 'Brinco gota azul', tipo: 'brinco', estilo: 'classico', preco: 109, perfis: ['amor', 'mae', 'avo'], desenho: 'gota', pedra: '#3f7fd8', texto: 'Gota com pedra azul, elegante para ocasiões especiais.' },
     { id: 'brinco-argola-larga', nome: 'Argola larga', tipo: 'brinco', estilo: 'marcante', preco: 129, perfis: ['amor', 'amiga'], desenho: 'argolaLarga', pedra: null, texto: 'Volume e brilho para quem gosta de ser notada.' },
-    { id: 'colar-coracao', nome: 'Colar coração vazado', tipo: 'colar', estilo: 'delicado', preco: 89, perfis: ['amor', 'filha', 'amiga'], desenho: 'coracao', pedra: null, texto: 'Corrente fina com coração vazado. Presente com recado.' },
+    { id: 'colar-coracao', extras: ['caixa'], nome: 'Colar coração vazado', tipo: 'colar', estilo: 'delicado', preco: 89, perfis: ['amor', 'filha', 'amiga'], desenho: 'coracao', pedra: null, texto: 'Corrente fina com coração vazado. Presente com recado.' },
     { id: 'colar-inicial', nome: 'Colar com inicial', tipo: 'colar', estilo: 'delicado', preco: 99, perfis: [...F, 'filha'], desenho: 'inicial', pedra: null, letra: true, texto: 'Escolha a letra: a inicial dela, de um filho ou de alguém especial.' },
-    { id: 'colar-ponto-luz', nome: 'Gargantilha ponto de luz', tipo: 'colar', estilo: 'classico', preco: 119, perfis: F, desenho: 'pingente', pedra: '#ffffff', texto: 'O clássico que toda caixinha de joias precisa ter.' },
+    { id: 'colar-ponto-luz', extras: ['detalhe', 'caixa'], nome: 'Gargantilha ponto de luz', tipo: 'colar', estilo: 'classico', preco: 119, perfis: F, desenho: 'pingente', pedra: '#ffffff', texto: 'O clássico que toda caixinha de joias precisa ter.' },
     { id: 'colar-medalha', nome: 'Colar medalha', tipo: 'colar', estilo: 'marcante', preco: 169, perfis: ['amor', 'amiga', 'mae'], desenho: 'medalha', pedra: null, texto: 'Medalha com relevo que vira o centro do visual.' },
     { id: 'pulseira-berloques', nome: 'Pulseira com berloques', tipo: 'pulseira', estilo: 'delicado', preco: 139, perfis: ['filha', 'amiga', 'amor'], desenho: 'berloques', pedra: '#e86a92', texto: 'Dá para ir completando com novos berloques a cada data.' },
     { id: 'pulseira-elos', nome: 'Pulseira de elos', tipo: 'pulseira', estilo: 'classico', preco: 149, perfis: ['mae', 'avo', 'amor'], desenho: 'elos', pedra: null, texto: 'Elos polidos, fecho firme, para usar todo dia.' },
-    { id: 'pulseira-riviera', nome: 'Pulseira riviera', tipo: 'pulseira', estilo: 'marcante', preco: 249, perfis: ['amor', 'mae'], desenho: 'riviera', pedra: '#ffffff', texto: 'Uma fileira de pedras que brilha em cada movimento.' },
+    { id: 'pulseira-riviera', extras: ['detalhe', 'caixa'], nome: 'Pulseira riviera', tipo: 'pulseira', estilo: 'marcante', preco: 249, perfis: ['amor', 'mae'], desenho: 'riviera', pedra: '#ffffff', texto: 'Uma fileira de pedras que brilha em cada movimento.' },
     { id: 'anel-trio-fino', nome: 'Trio de anéis finos', tipo: 'anel', estilo: 'delicado', preco: 69, perfis: ['amiga', 'filha', 'amor'], desenho: 'trio', pedra: null, tamanho: true, texto: 'Três aros finos para usar juntos ou separados.' },
-    { id: 'anel-solitario', nome: 'Anel solitário', tipo: 'anel', estilo: 'classico', preco: 159, perfis: ['amor', 'mae'], desenho: 'solitario', pedra: '#ffffff', tamanho: true, texto: 'Um ponto de luz no dedo. Clássico de pedido e de presente.' },
+    { id: 'anel-solitario', extras: ['detalhe', 'caixa'], nome: 'Anel solitário', tipo: 'anel', estilo: 'classico', preco: 159, perfis: ['amor', 'mae'], desenho: 'solitario', pedra: '#ffffff', tamanho: true, texto: 'Um ponto de luz no dedo. Clássico de pedido e de presente.' },
     { id: 'anel-aparador', nome: 'Anel aparador cravejado', tipo: 'anel', estilo: 'marcante', preco: 199, perfis: ['amor', 'mae', 'avo'], desenho: 'aparador', pedra: '#ffffff', tamanho: true, texto: 'Cravejado em toda a volta, para quem ama brilho.' },
     { id: 'conjunto-coracao', nome: 'Conjunto coração', tipo: 'conjunto', estilo: 'delicado', preco: 139, perfis: ['amor', 'filha', 'amiga'], desenho: 'conjuntoCoracao', pedra: null, texto: 'Colar e brinco de coração, já combinados na caixinha.' },
     { id: 'conjunto-ponto-luz', nome: 'Conjunto ponto de luz', tipo: 'conjunto', estilo: 'classico', preco: 169, perfis: F, desenho: 'conjuntoPonto', pedra: '#ffffff', texto: 'Gargantilha e brinco ponto de luz. O presente que não tem erro.' },
-    { id: 'conjunto-gota-festa', nome: 'Conjunto gota festa', tipo: 'conjunto', estilo: 'marcante', preco: 299, perfis: ['amor', 'mae'], desenho: 'conjuntoGota', pedra: '#3f7fd8', texto: 'Colar e brinco gota para casamento, formatura e jantar especial.' },
+    { id: 'conjunto-gota-festa', extras: ['detalhe', 'caixa'], nome: 'Conjunto gota festa', tipo: 'conjunto', estilo: 'marcante', preco: 299, perfis: ['amor', 'mae'], desenho: 'conjuntoGota', pedra: '#3f7fd8', texto: 'Colar e brinco gota para casamento, formatura e jantar especial.' },
     { id: 'ele-anel-liso', nome: 'Anel masculino liso', tipo: 'anel', estilo: 'classico', preco: 159, perfis: ['ele'], desenho: 'anelLiso', pedra: null, tamanho: true, masculino: true, texto: 'Aro reto e confortável, acabamento escovado.' },
     { id: 'ele-pulseira', nome: 'Pulseira masculina', tipo: 'pulseira', estilo: 'classico', preco: 179, perfis: ['ele'], desenho: 'elosGrossos', pedra: null, masculino: true, texto: 'Elos firmes e discretos, para o dia a dia.' },
     { id: 'ele-corrente', nome: 'Corrente grumet', tipo: 'colar', estilo: 'marcante', preco: 229, perfis: ['ele'], desenho: 'corrente', pedra: null, masculino: true, texto: 'Corrente de elos achatados, presença sem exagero.' },
@@ -202,14 +202,36 @@
     return `${p.nome} (${det.join(', ')})`;
   }
 
+  // Fotos da peça no metal escolhido: a principal e as extras (galeria que passa com o dedo).
+  function fotosDaPeca(id, metal) {
+    const p = porId(id);
+    if (!p) return [];
+    const m = METAIS[metal] ? metal : 'dourado';
+    return [`${p.id}-${m}`, ...(p.extras || []).map((x) => `${p.id}-${m}-${x}`)];
+  }
+
+  // Pedido de compra de uma peça (a loja confirma disponibilidade, pagamento e retirada).
+  function mensagemPeca(item) {
+    const i = adicionar([], item)[0];
+    if (!i) return "Olá, Ótica D'Olho! Vi as joias no site e quero comprar uma peça.";
+    const p = porId(i.id);
+    return [
+      "Olá, Ótica D'Olho! Quero comprar esta joia que vi no site:",
+      `• ${descreverItem(i)} · ${formatarPreco(p.preco)}`,
+      'Ainda tem disponível? Como faço o pagamento e a retirada?',
+    ].join('\n');
+  }
+
   function mensagemSelecao(lista, extras) {
     const x = extras || {};
-    const linhas = ['Olá, Ótica D\'Olho! Vi as joias no site e queria ver fotos e valores de:'];
-    lista.forEach((i) => linhas.push(`• ${descreverItem(i)}`));
+    const linhas = [lista.length > 1 ? "Olá, Ótica D'Olho! Quero comprar estas joias que separei no site:" : "Olá, Ótica D'Olho! Quero comprar esta joia que separei no site:"];
+    lista.forEach((i) => linhas.push(`• ${descreverItem(i)} · ${formatarPreco((porId(i.id) || { preco: 0 }).preco)}`));
+    if (lista.length > 1) linhas.push(`Total: ${formatarPreco(totalEstimado(lista))}`);
     if (x.para && PERFIS[x.para]) linhas.push(`É presente para: ${PERFIS[x.para].nome.toLowerCase()}.`);
     if (x.embrulho) linhas.push('Quero embalagem para presente.');
     const msg = String(x.cartao || '').trim().slice(0, 200);
     if (msg) linhas.push(`Mensagem para o cartão: "${msg}"`);
+    linhas.push('Podem confirmar a disponibilidade e como faço o pagamento?');
     return linhas.join('\n');
   }
 
@@ -220,6 +242,6 @@
   return {
     WHATSAPP, METAIS, TIPOS, ESTILOS, PERFIS, IMPRESSOES, CATALOGO, ARMACOES_COR,
     FAIXAS_PRECO, ORDENS, porId, formatarPreco, filtrar, ordenar, contarCategorias, sugerir, combinarCom, aroPorCircunferencia, aroPorDiametro,
-    combinarArmacao, adicionar, remover, totalEstimado, descreverItem, mensagemSelecao, linkWhatsApp,
+    combinarArmacao, adicionar, remover, totalEstimado, descreverItem, fotosDaPeca, mensagemPeca, mensagemSelecao, linkWhatsApp,
   };
 });

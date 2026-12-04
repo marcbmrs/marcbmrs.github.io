@@ -206,7 +206,7 @@
 
 /* Peça */
 .j-peca { display: grid; gap: 12px; }
-.j-peca__joia { width: min(70vw, 240px); aspect-ratio: 1; margin: 0 auto; border-radius: 24px; background: radial-gradient(circle at 50% 40%, #fff, #eef3f2 70%); }
+.j-peca__joia { width: 100%; max-width: 420px; aspect-ratio: 1; margin: 0 auto; border-radius: 24px; background: radial-gradient(circle at 50% 40%, #fff, #eef3f2 70%); }
 .j-peca__joia { overflow: hidden; }
 .j-peca__preco { font: 800 22px var(--titulo); }
 .j-peca__texto { color: var(--tinta-suave); }
@@ -290,3 +290,19 @@
   .j-confianca__cta { display: flex; }
   .j-combina__cartao { padding: 28px; }
 }
+
+/* Galeria da peça: fotos extras que passam com o dedo */
+.j-galeria { position: relative; display: block; width: 100%; height: 100%; }
+.j-galeria__trilho { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.j-galeria__trilho::-webkit-scrollbar { display: none; }
+.j-galeria__slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.j-galeria__pontos { position: absolute; left: 50%; bottom: 8px; display: flex; gap: 5px; padding: 4px 7px; border-radius: 999px; background: rgba(15, 42, 49, .35); transform: translateX(-50%); pointer-events: none; }
+.j-galeria__pontos i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .55); transition: width .2s, background-color .2s; }
+.j-galeria__pontos i.is-atual { width: 16px; border-radius: 3px; background: #fff; }
+.j-galeria__contador { position: absolute; left: 10px; top: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(15, 42, 49, .55); color: #fff; font: 700 11px var(--texto); pointer-events: none; }
+.j-card .j-galeria__contador { display: none; }
+.j-galeria__seta { position: absolute; top: 50%; z-index: 2; width: 38px; height: 38px; margin-top: -19px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); box-shadow: 0 2px 10px rgba(15, 42, 49, .2); color: var(--tinta); font: 700 22px/1 var(--texto); cursor: pointer; }
+.j-galeria__seta--ant { left: 10px; }
+.j-galeria__seta--prox { right: 10px; }
+@media (hover: none) { .j-galeria__seta { display: none; } }
+.j-galeria .j-foto__letra { z-index: 1; }
