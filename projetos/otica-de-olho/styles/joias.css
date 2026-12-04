@@ -1,0 +1,292 @@
+/* Subsite de joias da Ótica D'Olho: usa main.css como base e acrescenta o tom dourado. */
+.pagina-joias {
+  --ouro: #e6b955; --ouro-escuro: #9c7420; --ouro-claro: #fbf3df;
+  /* Filetes de luxo: ouro e prata polidos, sempre finos. */
+  --filete-ouro: linear-gradient(90deg, transparent, #b8892e 18%, #f6df9e 50%, #b8892e 82%, transparent);
+  --filete-prata: linear-gradient(90deg, transparent, #8d969f 18%, #f1f4f6 50%, #8d969f 82%, transparent);
+  --filete-misto: linear-gradient(90deg, #b8892e, #f2d68c 40%, #dfe4e9 60%, #8d969f);
+  --borda-luxo: linear-gradient(140deg, #e3c77f, #eef1f4 45%, #c9ced4 60%, #dcb66a);
+}
+
+/* ---------- Filetes dourados e prateados ---------- */
+.pagina-joias .topo { border-bottom: 0; }
+.pagina-joias .topo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--filete-ouro) top / 100% 1px no-repeat, var(--filete-prata) bottom / 100% 1px no-repeat; }
+.j-inicio::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--filete-ouro) top / 100% 1px no-repeat, var(--filete-prata) bottom / 100% 1px no-repeat; }
+.j-inicio h1 em { background: var(--filete-misto) left 100% / 100% 2px no-repeat; padding-bottom: 2px; }
+.j-vitrine::before { content: ""; position: absolute; inset: 6px; border-radius: 22px; pointer-events: none; padding: 1px; background: linear-gradient(140deg, rgba(246, 223, 158, .8), rgba(241, 244, 246, .25) 45%, rgba(141, 150, 159, .5) 60%, rgba(230, 185, 85, .7)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+/* Separador entre seções: filete de ouro com um losango de prata no meio. */
+.pagina-joias main > .secao { position: relative; }
+.pagina-joias main > .secao + .secao::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--filete-ouro); opacity: .75; }
+.pagina-joias main > .secao + .secao::after { content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; rotate: 45deg; background: linear-gradient(135deg, #f1f4f6, #8d969f); box-shadow: 0 0 0 3px var(--papel); }
+/* Títulos com fio ouro → prata. */
+.pagina-joias .secao__titulo--menor::after { content: ""; display: block; width: 56px; height: 2px; margin-top: 8px; border-radius: 2px; background: var(--filete-misto); }
+.j-titulo-luxo { display: grid; justify-items: center; text-align: center; }
+.j-titulo-luxo .sobretitulo { display: flex; align-items: center; gap: 10px; color: var(--ouro-escuro); }
+.j-titulo-luxo .sobretitulo::before, .j-titulo-luxo .sobretitulo::after { content: ""; width: 38px; height: 1px; }
+.j-titulo-luxo .sobretitulo::before { background: linear-gradient(90deg, transparent, #b8892e); }
+.j-titulo-luxo .sobretitulo::after { background: linear-gradient(90deg, #8d969f, transparent); }
+.j-titulo-luxo .secao__titulo { font-size: clamp(1.9rem, 7vw, 2.8rem); }
+.pagina-joias .rodape { position: relative; }
+.pagina-joias .rodape::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--filete-prata); }
+
+.topo__rotulo { padding: 3px 10px; border-radius: 999px; background: var(--ouro-claro); color: var(--ouro-escuro); font: 700 12px var(--titulo); letter-spacing: .06em; text-transform: uppercase; }
+
+.botao--ouro { background: var(--ouro); color: var(--tinta); }
+.botao--ouro:hover { background: #f0c869; }
+.botao--claro { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .35); color: #fff; }
+.j-exemplo { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #fff4d6; color: #7a5a12; font: 700 11px var(--texto); letter-spacing: .02em; vertical-align: middle; }
+
+/* Início */
+.j-inicio {
+  position: relative; overflow: hidden; display: grid; gap: 18px; padding: 24px 16px 26px; color: #fff;
+  background: radial-gradient(120% 80% at 85% 0%, rgba(230, 185, 85, .28), transparent 60%), radial-gradient(90% 70% at 0% 100%, rgba(23, 169, 162, .3), transparent 60%), var(--tinta);
+}
+.j-selo { width: fit-content; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: var(--ouro); font-size: 12.5px; font-weight: 600; }
+.j-inicio h1 { margin-top: 12px; font-size: clamp(2rem, 9vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; }
+.j-inicio h1 em { font-style: normal; color: var(--ouro); text-shadow: 0 0 24px rgba(230, 185, 85, .55); }
+.j-inicio__sub { margin-top: 10px; color: #cfe1de; font-size: 15.5px; max-width: 34em; }
+.j-inicio__acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+
+.j-vitrine {
+  --lx: 50%; --ly: 40%; --gx: 0deg; --gy: 0deg;
+  position: relative; display: grid; justify-items: center; gap: 10px; padding: 12px 12px 14px; border-radius: 28px; touch-action: pan-y;
+  background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03) 60%); border: 1px solid rgba(255, 255, 255, .1);
+}
+.j-vitrine__joia { width: min(70vw, 300px); aspect-ratio: 1; border-radius: 22px; overflow: hidden; transform: perspective(700px) rotateY(var(--gx)) rotateX(var(--gy)); transition: transform .25s var(--ritmo); box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .7); }
+.j-vitrine__brilho {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: screen; opacity: .0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--lx) var(--ly), rgba(255, 246, 214, .55), transparent 28%);
+}
+.j-vitrine.is-tocando .j-vitrine__brilho { opacity: 1; }
+.j-vitrine::after { /* faísca que passa sozinha */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .22) 50%, transparent 60%) no-repeat; background-size: 250% 100%; animation: faisca 4.5s ease-in-out infinite;
+}
+.j-vitrine__dica { font-size: 12px; color: #9fbcb8; }
+.j-metais { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.j-metal { position: relative; cursor: pointer; }
+.j-metal input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.j-metal span { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .25); font-size: 13px; font-weight: 600; color: #fff; transition: border-color .15s, background-color .15s; }
+.j-metal span::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--m) 55%, rgba(0, 0, 0, .35)); }
+.j-metal input:checked + span { border-color: var(--ouro); background: rgba(230, 185, 85, .16); }
+.j-metal input:focus-visible + span { outline: 3px solid var(--sol); outline-offset: 2px; }
+.j-metais--claro { justify-content: flex-start; }
+.j-metais--claro .j-metal span { color: var(--tinta); border-color: var(--linha); background: #fff; }
+.j-metais--claro .j-metal input:checked + span { border-color: var(--ouro-escuro); background: var(--ouro-claro); }
+
+/* Para quem */
+.j-para { padding-bottom: 8px; }
+.j-bolhas { display: flex; gap: 8px; overflow-x: auto; margin: 12px -16px 0; padding: 2px 16px 6px; scrollbar-width: none; }
+.j-bolhas::-webkit-scrollbar { display: none; }
+.j-bolha { flex: none; display: grid; justify-items: center; gap: 4px; width: 82px; padding: 10px 4px; border: 1.5px solid var(--linha); border-radius: 18px; background: #fff; font: 600 12.5px/1.2 var(--texto); color: var(--tinta); cursor: pointer; transition: transform .15s, border-color .15s; }
+.j-bolha b { display: grid; place-items: center; width: 52px; height: 52px; }
+.j-bolha b img { width: 52px; height: 52px; }
+.j-bolha:hover { border-color: var(--ouro-escuro); }
+.j-bolha:active { transform: scale(.95); }
+
+/* Peças */
+/* Catálogo */
+.j-titulo-luxo .j-exemplo { margin-top: 6px; }
+.j-catalogo__meta { margin-top: 6px; font-size: 13.5px; color: var(--tinta-suave); }
+.j-categorias { display: flex; gap: 8px; overflow-x: auto; margin: 18px -16px 0; padding: 4px 16px 8px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.j-categorias::-webkit-scrollbar { display: none; }
+.j-cat { position: relative; flex: 0 0 104px; cursor: pointer; scroll-snap-align: start; }
+.j-cat input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.j-cat > span { display: grid; gap: 1px; padding: 5px 5px 9px; border-radius: 18px; border: 1.5px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(140deg, #e7ecef, #e7ecef) border-box; text-align: center; transition: transform .15s, background .2s; }
+.j-cat .j-foto { aspect-ratio: 1; height: auto; border-radius: 13px; overflow: hidden; }
+.j-cat strong { margin-top: 5px; font: 700 13.5px/1.2 var(--titulo); }
+.j-cat small { font-size: 11.5px; color: var(--tinta-suave); }
+.j-cat input:checked + span { background: linear-gradient(var(--ouro-claro), #fff) padding-box, var(--borda-luxo) border-box; box-shadow: 0 6px 16px -10px rgba(156, 116, 32, .6); }
+.j-cat input:checked + span strong { color: var(--ouro-escuro); }
+.j-cat input:focus-visible + span { outline: 3px solid var(--sol); outline-offset: 2px; }
+.j-cat:active > span { transform: scale(.96); }
+.j-ferramentas { display: grid; gap: 10px; margin-top: 8px; padding: 12px 0; border-block: 1px solid transparent; border-image: var(--filete-ouro) 1; }
+.j-faixas { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+.j-faixas::-webkit-scrollbar { display: none; }
+.j-faixas .chip { flex: none; }
+.j-faixas .chip span { min-height: 36px; padding: 6px 12px; font-size: 13px; border-width: 1.5px; }
+.j-faixas .chip input:checked + span { background: var(--tinta); border-color: var(--tinta); color: var(--ouro); }
+.j-ordem select { min-height: 36px; padding: 6px 28px 6px 10px; border: 1.5px solid var(--linha); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239c7420' stroke-width='1.8'/%3E%3C/svg%3E") right 10px center / 10px no-repeat; font: 600 13px var(--texto); color: var(--tinta); appearance: none; cursor: pointer; }
+.j-catalogo__barra { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.j-catalogo__contagem { font-size: 12.5px; font-weight: 600; color: var(--tinta-suave); }
+.j-ordem { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--tinta-suave); }
+.j-vazio { grid-column: 1 / -1; padding: 20px; border-radius: 18px; background: #fff; text-align: center; color: var(--tinta-suave); font-size: 14px; }
+.j-ver-em { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--tinta-suave); white-space: nowrap; }
+.j-ver-em .j-metais { flex-wrap: nowrap; gap: 4px; }
+.j-ver-em .j-metal span { gap: 5px; padding: 4px 10px 4px 4px; font-size: 12.5px; }
+.j-ver-em .j-metal span::before { width: 18px; height: 18px; }
+.j-grade { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.j-ver-todas { width: 100%; margin-top: 12px; }
+.j-ver-todas[hidden] { display: none; }
+.j-card { position: relative; animation: surgir .3s ease both; }
+.j-card__abrir { display: grid; gap: 2px; width: 100%; height: 100%; padding: 8px 10px 12px; border: 1px solid transparent; border-radius: 20px; background: linear-gradient(#fff, #fff) padding-box, var(--borda-luxo) border-box; text-align: left; cursor: pointer; font: inherit; color: var(--tinta); transition: transform .2s var(--ritmo), box-shadow .2s; }
+.j-card__abrir:hover { box-shadow: var(--sombra); transform: translateY(-2px); }
+.j-card__abrir:active { transform: scale(.98); }
+.j-card__joia { display: block; aspect-ratio: 1; border-radius: 14px; background: radial-gradient(circle at 50% 40%, #fff, #f1f5f4 70%); }
+.j-card__joia { overflow: hidden; }
+.j-card__tipo { margin-top: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ouro-escuro); }
+.j-card__nome { font: 700 14.5px/1.25 var(--titulo); }
+.j-card__rodape { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
+.j-card__metais { display: flex; gap: 3px; }
+.j-card__metais i { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--m) 60%, rgba(0, 0, 0, .3)); }
+.j-card__metais i.is-atual { box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px var(--m); }
+.j-card__preco { font-size: 13.5px; color: var(--tinta-suave); }
+.j-card__guardar { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); box-shadow: 0 2px 8px rgba(15, 42, 49, .15); font-size: 19px; color: #c2416c; cursor: pointer; transition: transform .15s; }
+.j-card__guardar:active { transform: scale(.85); }
+.j-card__guardar.is-guardado { background: #c2416c; color: #fff; }
+
+/* Combina com os óculos */
+.j-combina__cartao { padding: 20px 16px; border-radius: 24px; border: 1px solid transparent; background: linear-gradient(160deg, var(--ouro-claro), #fff 60%) padding-box, var(--borda-luxo) border-box; }
+.j-combina .sobretitulo { color: var(--ouro-escuro); }
+.j-combina__sub { margin-top: 6px; color: var(--tinta-suave); font-size: 14.5px; }
+.j-armacoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; }
+.j-armacao { position: relative; cursor: pointer; }
+.j-armacao input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.j-armacao span { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; min-height: 64px; border-radius: 14px; border: 2px solid transparent; background: #fff; font-size: 12px; font-weight: 600; text-align: center; transition: border-color .15s; }
+.j-armacao img { width: 84px; height: auto; aspect-ratio: 240 / 102; }
+.j-armacao input:checked + span { border-color: var(--ouro-escuro); }
+.j-armacao input:focus-visible + span { outline: 3px solid var(--sol); outline-offset: 2px; }
+.j-combina__resultado:not(:empty) { margin-top: 14px; animation: surgir .3s ease both; }
+.j-comb__metal { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.j-comb__amostra { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--m) 55%, rgba(0, 0, 0, .35)); }
+.j-comb__texto { margin-top: 4px; font-size: 14.5px; color: var(--tinta-suave); }
+.j-comb__pecas { margin: 10px -16px 0; padding: 0 16px 4px; }
+.j-comb__pecas > li { flex: 0 0 120px; }
+.j-comb__peca { display: grid; gap: 2px; width: 100%; padding: 6px; border: 1px solid var(--linha); border-radius: 16px; background: #fff; font: 600 12px/1.2 var(--texto); color: var(--tinta); cursor: pointer; text-align: center; }
+.j-comb__peca .j-foto { aspect-ratio: 1; border-radius: 12px; overflow: hidden; }
+
+/* Dicas: cartas que viram */
+.j-dicas__sub { margin-top: 4px; font-size: 13px; color: var(--tinta-suave); }
+.j-cartas { margin-top: 12px; }
+.j-cartas > li { flex: 0 0 min(62vw, 220px); }
+.j-carta { position: relative; perspective: 900px; }
+.j-carta__virar { position: relative; display: block; width: 100%; height: 200px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; transform-style: preserve-3d; transition: transform .5s var(--ritmo); }
+.j-carta.is-virada .j-carta__virar { transform: rotateY(180deg); }
+.j-carta__frente, .j-carta__verso { position: absolute; inset: 0; display: grid; align-content: space-between; padding: 16px; border-radius: 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.j-carta__frente { background: var(--tinta); color: #fff; }
+.j-carta__frente b img { width: 64px; height: 64px; }
+.j-carta__frente strong { font: 800 19px/1.15 var(--titulo); }
+.j-carta__frente small { color: var(--ouro); font-weight: 600; }
+.j-carta__verso { transform: rotateY(180deg); align-content: start; background: var(--ouro-claro); color: var(--tinta); font-size: 14.5px; border: 1px solid #f0e2bd; padding-bottom: 52px; }
+.j-carta__acao { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 2; display: block; padding: 8px 12px; border: 0; border-radius: 999px; background: var(--tinta); color: #fff; font: 700 13px var(--texto); text-align: center; text-decoration: none; cursor: pointer; animation: surgir .3s .25s ease both; }
+.j-carta__acao[hidden] { display: none; }
+
+/* Confiança */
+.j-confianca__lista { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.j-confianca__lista li { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--linha); }
+.j-confianca__lista b { flex: none; }
+.j-confianca__lista b img { width: 52px; height: 52px; }
+.j-confianca__lista strong { display: block; font-family: var(--titulo); }
+.j-confianca__lista span { font-size: 14px; color: var(--tinta-suave); }
+.j-confianca__lista span strong { color: var(--tinta); font-size: 15.5px; }
+.j-confianca__cta { display: grid; gap: 8px; margin-top: 14px; }
+
+/* Assistente */
+.opcoes--duas { grid-template-columns: 1fr 1fr; }
+.opcao .opcao__texto { display: grid; gap: 1px; min-height: 0; padding: 0; border: 0; background: none; border-radius: 0; }
+.opcao .opcao__texto small { font-weight: 400; font-size: 13px; color: var(--tinta-suave); }
+.opcao input:checked + span { border-color: var(--ouro-escuro); background: var(--ouro-claro); }
+.pagina-joias .progresso span { background: var(--ouro-escuro); }
+.j-sug { display: grid; gap: 10px; animation: deslizar .35s var(--ritmo) both; }
+.j-sug__principal { display: grid; justify-items: center; gap: 4px; padding: 14px; border: 2px solid var(--ouro); border-radius: 22px; background: linear-gradient(180deg, var(--ouro-claro), #fff); cursor: pointer; font: inherit; color: var(--tinta); text-align: center; }
+.j-sug__joia { width: 160px; aspect-ratio: 1; }
+.j-sug__joia { border-radius: 18px; overflow: hidden; }
+.j-sug__principal strong { font: 800 22px/1.1 var(--titulo); }
+.j-sug__preco { font-weight: 700; }
+.j-sug__texto { font-size: 14px; color: var(--tinta-suave); }
+.j-sug__outras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.j-opcao-sug, .j-par { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px 8px 6px; border: 1px solid var(--linha); border-radius: 16px; background: #fff; cursor: pointer; font: inherit; color: var(--tinta); text-align: left; }
+.j-opcao-sug span, .j-par span { display: grid; }
+.j-opcao-sug small, .j-par small { font-size: 12px; color: var(--tinta-suave); }
+.j-opcao-sug strong, .j-par strong { font: 700 14px/1.2 var(--titulo); }
+.j-opcao-sug__joia, .j-par__joia { flex: none; width: 54px; height: 54px; }
+.j-opcao-sug__joia, .j-par__joia { border-radius: 12px; overflow: hidden; }
+.j-par > span:last-child { margin-left: auto; color: var(--ouro-escuro); font-weight: 800; }
+.j-sug__dica { display: flex; gap: 8px; padding: 10px 12px; border-radius: 14px; background: #fff4d6; font-size: 14px; }
+
+/* Peça */
+.j-peca { display: grid; gap: 12px; }
+.j-peca__joia { width: min(70vw, 240px); aspect-ratio: 1; margin: 0 auto; border-radius: 24px; background: radial-gradient(circle at 50% 40%, #fff, #eef3f2 70%); }
+.j-peca__joia { overflow: hidden; }
+.j-peca__preco { font: 800 22px var(--titulo); }
+.j-peca__texto { color: var(--tinta-suave); }
+.j-campo { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.j-campo legend, .j-campo > span, .j-campo > label { padding: 0; font-size: 13px; font-weight: 700; }
+.j-campo--linha { grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.j-letra, .j-campo select { min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--linha); border-radius: 12px; background: #fff; font: 700 18px var(--titulo); color: var(--tinta); }
+.j-letra { width: 64px; text-align: center; text-transform: uppercase; }
+.j-campo select { font: 600 15px var(--texto); }
+.j-link { border: 0; background: none; padding: 6px 0; color: var(--turquesa-escuro); font-weight: 700; font-size: 13.5px; cursor: pointer; text-decoration: underline; }
+
+/* Medidor de aro */
+.j-modos { margin: 4px 0 12px; }
+.j-aro { display: grid; gap: 14px; }
+.j-aro__como { font-size: 14.5px; color: var(--tinta-suave); }
+.j-aro__medida { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; }
+.j-aro__anel { --d: .4; position: relative; display: grid; place-items: center; width: 120px; height: 120px; }
+.j-aro__anel::before { content: ""; width: calc(60px + var(--d) * 56px); aspect-ratio: 1; border-radius: 50%; border: 9px solid var(--ouro); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .25), 0 6px 14px rgba(156, 116, 32, .35); transition: width .15s; }
+.j-aro__anel span { position: absolute; width: calc(42px + var(--d) * 56px); height: 2px; background: var(--tinta); transition: width .15s; }
+.j-aro__anel span::before, .j-aro__anel span::after { content: ""; position: absolute; top: -4px; width: 2px; height: 10px; background: var(--tinta); }
+.j-aro__anel span::before { left: 0; }
+.j-aro__anel span::after { right: 0; }
+.j-aro__rotulo { display: block; font-size: 13px; font-weight: 700; }
+.j-aro__campo { width: 100%; height: 44px; accent-color: var(--ouro-escuro); }
+.j-aro__valor { font: 800 20px var(--titulo); }
+.j-aro__resultado { display: grid; justify-items: center; padding: 16px; border-radius: 20px; background: var(--tinta); color: #fff; text-align: center; }
+.j-aro__resultado span { font-size: 13px; color: #b9d3d0; }
+.j-aro__resultado strong { font: 800 56px/1 var(--titulo); color: var(--ouro); }
+.j-aro__resultado small { margin-top: 4px; font-size: 12.5px; color: #b9d3d0; }
+
+/* Seleção */
+.j-selecao { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.j-sel { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 6px; border-radius: 16px; background: #fff; border: 1px solid var(--linha); animation: surgir .25s ease both; }
+.j-sel__joia { flex: none; width: 58px; height: 58px; }
+.j-sel__joia { border-radius: 12px; overflow: hidden; }
+.j-sel__texto { flex: 1; display: grid; }
+.j-sel__texto strong { font: 700 15px/1.2 var(--titulo); }
+.j-sel__texto small { font-size: 12.5px; color: var(--tinta-suave); }
+.j-sel__texto em { font-style: normal; color: #7a5a12; }
+.j-sel__tirar { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--turquesa-claro); font-size: 20px; cursor: pointer; color: var(--tinta); }
+.j-selecao__extras { display: grid; gap: 12px; margin-top: 14px; }
+.j-selecao__extras[hidden] { display: none; }
+.j-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.j-check input { width: 22px; height: 22px; accent-color: var(--ouro-escuro); }
+.j-cartao { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.j-cartao small { font-weight: 400; color: var(--tinta-suave); }
+.j-cartao textarea { padding: 10px 12px; border: 1.5px solid var(--linha); border-radius: 14px; font: 15px/1.4 var(--texto); resize: vertical; }
+.j-selecao__total { display: grid; padding: 12px 14px; border-radius: 14px; background: var(--ouro-claro); font-size: 14px; }
+.j-selecao__total strong { font: 800 22px var(--titulo); }
+.j-selecao__total small { font-size: 12px; color: #7a5a12; }
+
+/* Fotos (peças de exemplo) */
+.j-foto { position: relative; display: block; width: 100%; height: 100%; }
+.j-foto picture, .j-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.j-foto__letra { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); padding: 4px 12px; border-radius: 999px; background: rgba(15, 42, 49, .85); color: #fff; font: 700 13px var(--texto); white-space: nowrap; }
+
+/* Barra inferior */
+.pagina-joias .abas__central span { background: var(--ouro); color: var(--tinta); }
+.abas__selecao { position: relative; }
+.abas__contador { position: absolute; top: -2px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #c2416c; color: #fff; font: 700 11px/18px var(--texto); }
+.abas__contador[hidden] { display: none; }
+.abas__contador.is-pulo { animation: pulo .45s var(--ritmo); }
+
+/* Aviso */
+.j-aviso { position: fixed; left: 50%; bottom: calc(var(--abas-altura) + 16px + env(safe-area-inset-bottom, 0px)); z-index: 60; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px; background: var(--tinta); color: #fff; font-size: 14px; font-weight: 600; box-shadow: var(--sombra); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .25s var(--ritmo); }
+.j-aviso.is-visivel { opacity: 1; transform: translate(-50%, 0); }
+
+@keyframes balancar { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+@keyframes faisca { 0%, 60% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+@keyframes pulo { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
+
+@media (min-width: 760px) {
+  .j-inicio { grid-template-columns: 1.1fr .9fr; align-items: center; padding: 48px max(24px, calc((100vw - 1152px) / 2)); }
+  .j-inicio__acoes { display: flex; }
+  .j-grade { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .j-categorias { justify-content: center; }
+  .j-cat { flex-basis: 128px; }
+  .j-ferramentas { grid-template-columns: auto 1fr; align-items: center; }
+  .j-armacoes { grid-template-columns: repeat(6, 1fr); }
+  .j-confianca__lista { grid-template-columns: repeat(3, 1fr); }
+  .j-confianca__cta { display: flex; }
+  .j-combina__cartao { padding: 28px; }
+}
