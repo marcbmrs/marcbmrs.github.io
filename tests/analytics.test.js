@@ -45,3 +45,19 @@ test("ID de medição configurado é válido", () => {
   const id = (src.match(/var GA_ID = "([^"]*)"/) || [])[1];
   assert.equal(A.isValidId(id), true, `GA_ID inválido: ${id}`);
 });
+
+test("política de privacidade existe, está no sitemap e é linkada nas páginas públicas", () => {
+  const pol = fs.readFileSync(path.join(root, "privacidade/index.html"), "utf8");
+  assert.match(pol, /data-analytics-reset/);
+  assert.match(pol, /scripts\/analytics\.js/);
+  assert.match(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8"), /marcosdevweb\.com\.br\/privacidade\//);
+  for (const p of [
+    "index.html",
+    "servicos/criacao-de-sites-para-negocios-locais/index.html",
+    "servicos/sites-para-moveis-planejados/index.html",
+    "conteudos/perfil-profissional-para-psicologos/index.html",
+    "diagnostico/index.html",
+  ]) {
+    assert.match(fs.readFileSync(path.join(root, p), "utf8"), /href="[./]*privacidade\/">Política de privacidade<\/a>/, p);
+  }
+});
