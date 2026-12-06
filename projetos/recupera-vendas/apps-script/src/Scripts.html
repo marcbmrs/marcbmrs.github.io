@@ -1,0 +1,36 @@
+<script>
+/* Recupera Vendas — armazém do app real: conversa com a planilha via google.script.run.
+   Mesmo contrato de scripts/armazem-local.js (protótipo). */
+(function () {
+  'use strict';
+  function chamar(nome) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function (resolver, rejeitar) {
+      const r = google.script.run
+        .withSuccessHandler(resolver)
+        .withFailureHandler(function (e) { rejeitar(converterErro(e)); });
+      r[nome].apply(r, args);
+    });
+  }
+  // Erros de validação vêm como "VALIDACAO:{...}" e voltam a ser mensagens por campo.
+  function converterErro(e) {
+    const msg = String((e && e.message) || e || '');
+    const i = msg.indexOf('VALIDACAO:');
+    if (i >= 0) {
+      const erro = new Error('Confira os campos.');
+      try { erro.erros = JSON.parse(msg.slice(i + 10)); } catch (x) { erro.erros = {}; }
+      return erro;
+    }
+    return new Error(msg.replace(/^Exception:\s*/, '') || 'Erro ao falar com a planilha.');
+  }
+  window.RVArmazem = {
+    carregar: function () { return chamar('rvCarregar'); },
+    salvarOrcamento: function (dados) { return chamar('rvSalvarOrcamento', dados); },
+    excluirOrcamento: function (id) { return chamar('rvExcluirOrcamento', id); },
+    acao: function (id, acao, extra) { return chamar('rvAcao', id, acao, extra || {}); },
+    salvarAjustes: function (config, modelos) { return chamar('rvSalvarAjustes', config, modelos); },
+    previaEmail: function () { return chamar('rvPreviaEmail'); },
+    enviarResumoAgora: function () { return chamar('rvEnviarResumoAgora'); }
+  };
+})();
+</script>

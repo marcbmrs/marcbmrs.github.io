@@ -12,6 +12,7 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 
 ## Projetos atuais
 
+- [Recupera Vendas](recupera-vendas/README.md) — ferramenta gratuita de follow-up de orçamentos (protótipo com dados fictícios e MVP em Apps Script testado), não publicada
 - [CT Império](ct-imperio/README.md)
 - [Despachante Vicente](despachante-vicente/README.md)
 - [Floricultura Lumertz](floricultura-lumertz/README.md) — prévia de proposta
