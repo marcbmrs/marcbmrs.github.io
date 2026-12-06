@@ -385,4 +385,5 @@ h2 { margin-bottom:26px; font-size:clamp(2.28rem, 7.2vw, 3.85rem); line-height:1
 .legal .legal-updated { font-size:14px; }
 .legal .legal-note { font-size:14px; font-weight:600; color:var(--ink); }
 .legal .button { border:0; cursor:pointer; font:inherit; font-weight:700; }
-.legal-header .brand-logo { height:40px; width:auto; }
+/* Logo do cabeçalho e rodapé: mesmo tamanho das demais páginas da Marcos Dev */
+.brand img { display:block; width:auto; height:31px; max-width:185px; }
