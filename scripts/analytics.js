@@ -51,6 +51,7 @@
 
   function save(value) {
     try { root.localStorage.setItem(KEY, value); } catch (e) { /* sem armazenamento: pergunta de novo na próxima visita */ }
+    paintStatus();
   }
 
   function ask() {
@@ -62,7 +63,12 @@
       "font:500 15px/1.5 Inter,system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:12px;align-items:center";
     var p = doc.createElement("p");
     p.style.cssText = "margin:0;flex:1 1 260px";
-    p.textContent = "Posso contar as visitas deste site com o Google Analytics? Ele usa cookies e não identifica você pelo nome.";
+    p.textContent = "Posso contar as visitas deste site com o Google Analytics? Ele usa cookies e não identifica você pelo nome. ";
+    var more = doc.createElement("a");
+    more.href = "/privacidade/";
+    more.textContent = "Saiba mais";
+    more.style.cssText = "color:#5EEAD4;font-weight:700";
+    p.appendChild(more);
     var yes = doc.createElement("button");
     yes.type = "button";
     yes.textContent = "Aceitar";
@@ -72,14 +78,46 @@
     no.textContent = "Recusar";
     no.style.cssText = "cursor:pointer;border:2px solid rgba(248,250,252,.5);border-radius:999px;padding:8px 16px;background:transparent;color:#F8FAFC;font:700 15px Inter,system-ui,sans-serif";
     yes.addEventListener("click", function () { save("granted"); box.remove(); load(); });
-    no.addEventListener("click", function () { save("denied"); box.remove(); });
+    no.addEventListener("click", function () { save("denied"); clearGaCookies(); box.remove(); });
     box.appendChild(p);
     box.appendChild(yes);
     box.appendChild(no);
     doc.body.appendChild(box);
   }
 
+  function clearGaCookies() {
+    doc.cookie.split(";").forEach(function (c) {
+      var name = c.split("=")[0].trim();
+      if (name.indexOf("_ga") !== 0) return;
+      var host = root.location.hostname;
+      [host, "." + host, "." + host.split(".").slice(-3).join(".")].forEach(function (d) {
+        doc.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=" + d;
+      });
+      doc.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    });
+  }
+
+  function paintStatus() {
+    var status = doc.querySelector("[data-analytics-status]");
+    if (!status) return;
+    var c = readConsent(root.localStorage);
+    status.textContent = c === "granted" ? "Sua escolha atual: medição aceita." : c === "denied" ? "Sua escolha atual: medição recusada." : "Você ainda não respondeu ao aviso.";
+  }
+
+  // Página de privacidade: mostra a escolha atual e permite mudar.
+  function wireReset() {
+    var btn = doc.querySelector("[data-analytics-reset]");
+    if (!btn) return;
+    paintStatus();
+    btn.addEventListener("click", function () {
+      try { root.localStorage.removeItem(KEY); } catch (e) { /* ignora */ }
+      clearGaCookies();
+      root.location.reload();
+    });
+  }
+
   function start() {
+    wireReset();
     var d = decide(GA_ID, readConsent(root.localStorage));
     if (d === "load") load();
     else if (d === "ask") ask();
