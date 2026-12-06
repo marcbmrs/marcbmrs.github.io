@@ -61,3 +61,8 @@ test("política de privacidade existe, está no sitemap e é linkada nas página
     assert.match(fs.readFileSync(path.join(root, p), "utf8"), /href="[./]*privacidade\/">Política de privacidade<\/a>/, p);
   }
 });
+
+test("logo do cabeçalho tem altura definida no CSS compartilhado", () => {
+  const css = fs.readFileSync(path.join(root, "styles/main.css"), "utf8");
+  assert.match(css, /\.brand img\s*\{[^}]*height:\s*31px/);
+});
