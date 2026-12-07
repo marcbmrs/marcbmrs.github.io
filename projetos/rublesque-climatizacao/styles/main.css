@@ -503,3 +503,26 @@ a { color: var(--azul); }
   background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); color: #fff; font-weight: 600; text-decoration: none;
 }
 .rodape__contatos a:hover { background: rgba(255, 255, 255, .16); }
+
+.rodape__privacidade {
+  border: 0; background: none; color: #fff; text-decoration: underline;
+  font: inherit; cursor: pointer; padding: 8px; min-height: 44px;
+}
+.consentimento[hidden] { display: none; }
+.consentimento {
+  position: fixed; z-index: 80;
+  left: 12px; right: 12px; bottom: calc(var(--abas-altura) + env(safe-area-inset-bottom) + 8px);
+  max-width: 580px; max-height: 55vh; overflow: auto; margin: 0 auto;
+  padding: 16px; border: 1px solid var(--linha); border-radius: 16px;
+  background: #fff; box-shadow: var(--sombra); color: var(--texto);
+  font-size: .9rem;
+}
+.consentimento p + p { margin-top: 6px; }
+.consentimento__acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.consentimento__acoes button {
+  flex: 1 1 160px; min-height: 44px; padding: 9px 12px;
+  border: 1px solid var(--azul); border-radius: 10px; background: #fff;
+  color: var(--azul-escuro); font: 700 .9rem var(--corpo); cursor: pointer;
+}
+.consentimento__acoes [data-consent-accept] { background: var(--azul); color: #fff; }
+@media (min-width: 900px) { .consentimento { bottom: 16px; } }
