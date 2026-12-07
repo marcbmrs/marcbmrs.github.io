@@ -31,7 +31,8 @@ Ordem: início (título, preços, 2 botões, foto do Ricardo) → "Olha o que sa
 - **Fotos ampliáveis**: as 11 fotos de serviço (sujeira, durante/depois, passos e instalação) abrem num visor em tela cheia, na versão de 960 px, com contador, legenda, setas, teclado (← →), deslizar com o dedo para trocar e puxar para baixo para fechar. No celular, o trilho "Olha o que sai do teu ar" ficou com cartões maiores (80% da tela), pontinhos de posição e o aviso "Toque numa foto para ver grande".
 - **Assinatura**: o ícone do logo (split com três linhas de vento) fica sobre a foto principal, com o vento "soprando" em loop. Para com `prefers-reduced-motion`.
 - **Assistente de orçamento** (folha): serviço → quantidade (1 a 6) → sinais que a pessoa nota (só na higienização: cheiro, gela menos, pinga, rinite, mais de 1 ano) → bairro opcional. Mostra a estimativa (`2 × R$ 179 = R$ 358`) e quanto seria a partir de 21/12 (`R$ 498`) e monta a mensagem para o WhatsApp. Os botões "Quero higienizar" e "Quero instalar" abrem a folha com o serviço já marcado. Nada é enviado sem o toque no botão.
-- Dados estruturados `HVACBusiness` só com nome, área (Porto Alegre) e fundador. Sem telefone, horário nem preço até a confirmação.
+- **Medição do Google Ads**: `scripts/ads.js` registra a conversão `Clique no WhatsApp (site)` ao clicar em qualquer link de saída para o WhatsApp único do Ricardo, inclusive o link gerado pelo orçamento. O visitante escolhe a medição no aviso de privacidade; sem permissão, a tag não carrega e nenhum evento é enviado. A preferência pode ser alterada no rodapé. O evento mede o clique, não o envio da mensagem nem uma venda. A conta de anúncios continua sem campanha ativa e sem pagamento efetuado.
+- **Para o Google achar e mostrar bem a página**: `robots` liberado, `canonical` no subdomínio, `robots.txt` e `sitemap.xml` no repositório de produção. Dados estruturados em dois blocos: `WebSite` (nome do site nos resultados) e `HVACBusiness` (nome, telefone único, área Porto Alegre, fundador, logo PNG 512 px e serviços em `knowsAbout`). Sem horário, preço, nota ou avaliações até haver dado confirmado. Open Graph e Twitter Card com a mesma imagem 1200 × 630. Ícones: `favicon.svg`, `icone-192.png` e `apple-touch-icon.png` (180 px, fundo cheio para o iPhone).
 - `og:image` 1200 × 630 com o logo, a frase e a foto do Ricardo.
 - O vídeo `serpentina-higienizacao-video-02` foi testado e descartado: borrado demais, desvalorizava a página.
 
@@ -41,9 +42,10 @@ Ordem: início (título, preços, 2 botões, foto do Ricardo) → "Olha o que sa
 - `styles/main.css` — estilos, celular primeiro (quebras em 600 e 900 px).
 - `scripts/logica.js` — regras puras: número do WhatsApp, preços, cálculo da estimativa e mensagem.
 - `scripts/main.js` — folha, assistente e links do WhatsApp.
-- `tests/logica.test.js` e `tests/dados-estruturados.test.js` — rodar na pasta do projeto: `node --test tests/*.test.js`.
+- `scripts/ads.js` — consentimento e evento de clique no WhatsApp para o Google Ads.
+- `tests/logica.test.js`, `tests/dados-estruturados.test.js` e `tests/ads.test.js` — rodar na pasta do projeto: `node --test tests/*.test.js`.
 - `assets/images/` — fotos em AVIF e WebP (480 px na página, 960 px no visor; o manifold só tem 900 px no original) e `og-rublesque-climatizacao.jpg` com a oferta (refazer depois de 20/12).
-- `assets/icons/` — `favicon.svg` (ícone do logo) e o logo horizontal claro e escuro, com texto em curvas.
+- `assets/icons/` — `favicon.svg` (ícone do logo), PNGs gerados dele (`icone-192.png`, `apple-touch-icon.png`, `logo-rublesque-512.png` para os dados estruturados) e o logo horizontal claro e escuro, com texto em curvas.
 
 ## Fontes
 

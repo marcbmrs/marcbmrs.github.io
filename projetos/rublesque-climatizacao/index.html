@@ -18,21 +18,43 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Ricardo, da Rublesque Climatização, ao lado de um ar-condicionado split limpo">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rublesque Climatização: teu ar limpo por dentro">
+    <meta name="twitter:description" content="Higienização e instalação de ar-condicionado split em Porto Alegre, feitas pelo próprio Ricardo. Orçamento pelo WhatsApp.">
+    <meta name="twitter:image" content="https://rublesque.marcosdevweb.com.br/assets/images/og-rublesque-climatizacao.jpg">
+    <meta name="twitter:image:alt" content="Ricardo, da Rublesque Climatização, ao lado de um ar-condicionado split limpo">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://rublesque.marcosdevweb.com.br/#site",
+      "name": "Rublesque Climatização",
+      "url": "https://rublesque.marcosdevweb.com.br/",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://rublesque.marcosdevweb.com.br/#empresa" }
+    }
+    </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "HVACBusiness",
+      "@id": "https://rublesque.marcosdevweb.com.br/#empresa",
       "name": "Rublesque Climatização",
       "description": "Higienização e instalação de ar-condicionado split em Porto Alegre.",
       "url": "https://rublesque.marcosdevweb.com.br/",
       "telephone": "+55-51-99601-6834",
       "image": "https://rublesque.marcosdevweb.com.br/assets/images/og-rublesque-climatizacao.jpg",
+      "logo": "https://rublesque.marcosdevweb.com.br/assets/icons/logo-rublesque-512.png",
+      "knowsAbout": ["Higienização de ar-condicionado split", "Instalação de ar-condicionado split"],
       "areaServed": { "@type": "City", "name": "Porto Alegre" },
       "address": { "@type": "PostalAddress", "addressLocality": "Porto Alegre", "addressRegion": "RS", "addressCountry": "BR" },
       "founder": { "@type": "Person", "name": "Ricardo Rublesque" }
     }
     </script>
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/icons/icone-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
@@ -252,8 +274,18 @@
       <ul class="rodape__contatos" aria-label="WhatsApp do Ricardo">
         <li><a data-whats href="https://wa.me/5551996016834" target="_blank" rel="noopener">WhatsApp (51) 99601-6834</a></li>
       </ul>
+      <button class="rodape__privacidade" type="button" data-consent-open aria-controls="consentimento-medicao" aria-expanded="false">Privacidade e medição</button>
       <p class="rodape__previa">Site feito pela <a href="https://marcosdevweb.com.br/" target="_blank" rel="noopener">Marcos Dev</a>.</p>
     </footer>
+
+    <section class="consentimento" id="consentimento-medicao" data-consent-panel hidden aria-label="Preferência de medição">
+      <p><strong>Privacidade e medição</strong></p>
+      <p>Com tua permissão, usamos a tag do Google Ads para contar cliques nos botões do WhatsApp e avaliar os anúncios. O clique não confirma que a mensagem foi enviada. Podes mudar tua escolha a qualquer momento no rodapé.</p>
+      <div class="consentimento__acoes">
+        <button type="button" data-consent-reject>Não permitir</button>
+        <button type="button" data-consent-accept>Permitir medição</button>
+      </div>
+    </section>
 
     <!-- FOLHA: assistente de orçamento -->
     <dialog class="folha" id="folha-orcamento" data-folha="orcamento" aria-labelledby="titulo-orcamento">
@@ -336,5 +368,6 @@
 
     <script src="scripts/logica.js"></script>
     <script src="scripts/main.js"></script>
+    <script src="scripts/ads.js"></script>
   </body>
 </html>
