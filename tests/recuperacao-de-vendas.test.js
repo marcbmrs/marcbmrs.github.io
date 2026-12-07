@@ -47,3 +47,8 @@ test("simulador avisa que os dados são fictícios", () => {
   const sim = html.slice(html.indexOf("<div class=\"rv-sim\""), html.indexOf("data-sim-status"));
   assert.match(sim, /dados fictícios/);
 });
+
+test("link da cópia configurado na página é válido", () => {
+  const link = html.match(/data-link-copia="([^"]*)"/)[1];
+  assert.equal(R.linkCopiaValido(link), true);
+});

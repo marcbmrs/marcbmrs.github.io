@@ -28,7 +28,7 @@
   - data-video-youtube: ID do vídeo do passo a passo no YouTube (só carrega quando a pessoa toca para assistir).
   Vazios, a página mostra que o link e o vídeo estão em preparação.
 -->
-<body data-link-copia="" data-video-youtube="">
+<body data-link-copia="https://docs.google.com/spreadsheets/d/1Rk2M_WN7mzvHpKIHSHCzZslBi2e54E_F3QCdto43CLk/copy" data-video-youtube="gk3DUnTB3y8">
   <a class="skip-link" href="#pegar">Pular para pegar a ferramenta</a>
   <header class="site-header">
     <div class="container header-content">
@@ -53,7 +53,8 @@
           <ul class="rv-fatos rv-entra" style="--d:4">
             <li>Grátis, sem mensalidade</li>
             <li>Fica numa planilha sua no Google</li>
-            <li>Funciona no celular depois de instalada</li>
+            <li>Instala no computador, uma vez só</li>
+            <li>Lembrete no seu e-mail, também no celular</li>
           </ul>
         </div>
         <figure class="rv-aparelho rv-entra" style="--d:2">
@@ -110,10 +111,10 @@
         <p class="eyebrow" data-revelar>Como funciona</p>
         <h2 id="como-titulo" data-revelar>Quatro passos, sem planilha bagunçada</h2>
         <ol class="rv-passos" data-linha>
-          <li data-revelar style="--d:0"><span>1</span><h3>Cadastre o orçamento que mandou</h3><p>Cliente, WhatsApp, o que foi orçado e o valor.</p></li>
-          <li data-revelar style="--d:1"><span>2</span><h3>Receba o lembrete</h3><p>O primeiro aviso vem 2 dias depois do envio. Nos dias com retorno, chega por volta das 8h no seu e-mail a lista de quem chamar. Os prazos mudam em Ajustes.</p></li>
-          <li data-revelar style="--d:2"><span>3</span><h3>Um toque abre o WhatsApp</h3><p>A mensagem já vem escrita com o nome do cliente e o que foi orçado. Você revisa e envia. Nada é enviado sozinho.</p></li>
-          <li data-revelar style="--d:3"><span>4</span><h3>Marque o que aconteceu</h3><p>Fechou, recusou ou quer tentar de novo mais tarde. A ferramenta mostra quanto você vendeu e nunca marca nada como perdido por conta própria.</p></li>
+          <li data-revelar style="--d:0"><span>1</span><p class="rv-onde pc">💻 No computador</p><h3>Cadastre o orçamento que mandou</h3><p>Cliente, WhatsApp, o que foi orçado e o valor.</p></li>
+          <li data-revelar style="--d:1"><span>2</span><p class="rv-onde cel">📱 No seu e-mail</p><h3>Receba o lembrete</h3><p>O primeiro aviso vem 2 dias depois do envio. Nos dias com retorno, chega por volta das 8h no seu e-mail a lista de quem chamar. Os prazos mudam em Ajustes.</p></li>
+          <li data-revelar style="--d:2"><span>3</span><p class="rv-onde cel">📱 No celular ou no computador</p><h3>Um toque abre o WhatsApp</h3><p>Pelo botão do e-mail, no celular, ou pelo painel, no computador. A mensagem já vem escrita com o nome do cliente e o que foi orçado. Você revisa e envia. Nada é enviado sozinho.</p></li>
+          <li data-revelar style="--d:3"><span>4</span><p class="rv-onde pc">💻 No computador</p><h3>Marque o que aconteceu</h3><p>Fechou, recusou ou quer tentar de novo mais tarde. A ferramenta mostra quanto você vendeu e nunca marca nada como perdido por conta própria.</p></li>
         </ol>
       </div>
     </section>
@@ -127,9 +128,13 @@
         </div>
         <ul class="rv-lista">
           <li data-revelar><strong>Uma conta Google</strong> (Gmail). A planilha e os lembretes ficam nela.</li>
-          <li data-revelar><strong>Um computador, só para instalar.</strong> É feito uma vez. Depois você usa no celular pelo endereço do app, que dá para salvar na tela inicial.</li>
+          <li data-revelar><strong>Um computador, só para instalar.</strong> É feito uma vez. Depois, o resumo chega no seu e-mail, e você chama o cliente direto do celular.</li>
           <li data-revelar><strong>Atenção ao aviso do Google.</strong> Na instalação aparece "O Google não verificou este app". Isso acontece porque o código está na sua cópia, e o "desenvolvedor" mostrado é o seu próprio e-mail. Toque em <em>Avançado</em> e depois em <em>Acessar Recupera Vendas (não seguro)</em>. O vídeo mostra onde.</li>
         </ul>
+      </div>
+      <div class="container rv-onde-grade" data-revelar>
+        <div class="rv-onde-card pc"><p class="rv-onde-tit">💻 No computador</p><ul><li>Instalar, uma vez só</li><li>Cadastrar os orçamentos</li><li>Marcar que enviou, fechou ou recusou</li></ul></div>
+        <div class="rv-onde-card cel"><p class="rv-onde-tit">📱 No celular</p><ul><li>Receber o resumo no e-mail</li><li>Chamar o cliente no WhatsApp com a mensagem pronta</li></ul></div>
       </div>
     </section>
 
@@ -137,9 +142,10 @@
       <div class="container rv-estreito">
         <p class="eyebrow" data-revelar>Pegar a ferramenta</p>
         <h2 id="pegar-titulo" data-revelar>Faça a sua cópia grátis</h2>
+        <p class="rv-onde pc rv-onde-grande" data-revelar>💻 Faça no computador</p>
         <ol class="rv-etapas" data-revelar>
-          <li>Toque em <strong>Fazer minha cópia</strong> e confirme em "Fazer uma cópia" no Google.</li>
-          <li>No computador, siga o vídeo para instalar. É feito uma vez só.</li>
+          <li>No computador, clique em <strong>Fazer minha cópia</strong> e confirme em "Fazer uma cópia" no Google.</li>
+          <li>Ainda no computador, siga o vídeo para instalar. É feito uma vez só.</li>
           <li>Coloque o nome da sua empresa em Ajustes e cadastre o primeiro orçamento.</li>
         </ol>
         <a class="button button-primary rv-copia" href="#pegar" data-copia aria-disabled="true">Fazer minha cópia <span aria-hidden="true">→</span></a>
@@ -155,7 +161,7 @@
           <details data-revelar><summary>É grátis mesmo?</summary><p>Sim. Não tem mensalidade nem versão paga. É uma amostra do tipo de automação que a Marcos Dev faz para pequenos negócios.</p></details>
           <details data-revelar><summary>A Marcos Dev vê os meus clientes?</summary><p>Não. A planilha e o código ficam na sua conta Google. A Marcos Dev não tem acesso à sua cópia.</p></details>
           <details data-revelar><summary>Ela manda mensagem sozinha para o cliente?</summary><p>Não. Ela abre o WhatsApp com a mensagem pronta, e você decide se envia. O contato só conta quando você toca em "Enviei a mensagem".</p></details>
-          <details data-revelar><summary>Funciona no celular?</summary><p>Sim, depois de instalada no computador. No celular, use o endereço do app, que aparece no final da instalação. O menu da planilha não aparece no app Planilhas do celular.</p></details>
+          <details data-revelar><summary>Funciona no celular?</summary><p>O resumo diário chega no seu e-mail, com um botão de WhatsApp para cada cliente, e funciona no celular. Para cadastrar orçamentos e registrar contatos, use o painel no computador: o menu da planilha não aparece no app Planilhas do celular. Quer o painel completo no celular? Tem um passo extra. <a href="https://wa.me/5551980109047" target="_blank" rel="noopener">Chama no WhatsApp</a> que eu mostro.</p></details>
           <details data-revelar><summary>Posso mudar os prazos e a mensagem?</summary><p>Sim. Em Ajustes você muda os dias entre um contato e outro, o nome da empresa e o texto das mensagens.</p></details>
           <details data-revelar><summary>E se eu travar na instalação?</summary><p>Assista ao trecho do vídeo da etapa em que travou. Se não resolver, chame no <a href="https://wa.me/5551980109047" target="_blank" rel="noopener">WhatsApp da Marcos Dev</a>.</p></details>
         </div>

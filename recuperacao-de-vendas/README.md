@@ -10,10 +10,7 @@ O visual segue a prévia mostrada no fim dos 10 Reels de teste: título "Recuper
 
 ## Antes de publicar
 
-1. **Link da cópia:**
-   - Compartilhe a planilha-modelo como "Qualquer pessoa com o link: Leitor".
-   - Coloque o link terminado em `/copy` em `data-link-copia`, no `<body>` do `index.html`.
-   - Só um link `https://docs.google.com/spreadsheets/d/<id>/copy` é aceito. Enquanto o campo estiver vazio, o botão fica desativado, com um aviso.
+1. **Link da cópia:** ✅ configurado em 07/12/2026 (planilha-modelo `1Rk2M_…43CLk`, pública como Leitor; conferida sem dados nem e-mail). Se a planilha-modelo mudar, troque `data-link-copia` no `<body>`.
 2. **Vídeo:**
    - Grave o vídeo seguindo `projetos/recupera-vendas/docs/roteiro-video-instalacao.md`.
    - Suba no YouTube como "Não listado" ou "Público".
@@ -60,7 +57,7 @@ Pensado primeiro para o celular e sem bibliotecas: só CSS e cerca de 7 KB de JS
   - o 1º lembrete vem 2 dias depois;
   - o e-mail chega por volta das 8h, só nos dias com retorno;
   - os prazos e as mensagens mudam em Ajustes;
-  - o menu não aparece no app Planilhas do celular.
+  - o menu não aparece no app Planilhas do celular; no celular vale o resumo por e-mail, e o painel completo exige o passo extra do app da Web.
 - **Nome:** o link e a página usam "Recuperação de Vendas" (o assunto). A ferramenta continua se chamando "Recupera Vendas" (o produto).
 
 URL pública esperada: https://marcosdevweb.com.br/recuperacao-de-vendas/

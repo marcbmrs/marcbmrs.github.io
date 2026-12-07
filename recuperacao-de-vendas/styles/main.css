@@ -172,3 +172,16 @@
 .rv-sim-topo span { white-space:nowrap; }
 @media (max-width:420px) { .rv-sim-btn { font-size:14px; padding:6px 8px; } .rv-sim-topo { font-size:16px; } }
 .rv-sim { max-width:520px; }
+
+/* Computador x celular: sempre explícito */
+.rv-onde { display:inline-flex; align-items:center; gap:6px; margin:0 0 10px; padding:4px 12px; border-radius:99px; font-size:12.5px; font-weight:800; letter-spacing:.01em; }
+.rv-onde.pc { background:#dbeafe; color:#1e40af; }
+.rv-onde.cel { background:#ccfbf1; color:#115e59; }
+.rv-onde-grande { font-size:15px; padding:6px 16px; margin-bottom:16px; }
+.rv-onde-grade { display:grid; gap:14px; margin-top:32px; }
+.rv-onde-card { padding:22px 24px; border-radius:20px; border:2px solid; }
+.rv-onde-card.pc { border-color:#bfdbfe; background:#eff6ff; }
+.rv-onde-card.cel { border-color:#99f6e4; background:#f0fdfa; }
+.rv-onde-tit { margin:0 0 10px; font-family:Manrope,Inter,sans-serif; font-weight:800; font-size:19px; color:var(--marinho); }
+.rv-onde-card ul { margin:0; padding-left:20px; display:grid; gap:6px; color:var(--ink); font-weight:600; }
+@media (min-width:700px) { .rv-onde-grade { grid-template-columns:1fr 1fr; } }
