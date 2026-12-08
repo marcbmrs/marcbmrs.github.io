@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Unbounded:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:wght@400;600&family=Anton&family=Archivo:wght@400;600;700&family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/icons/meu-showroom-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/meu-showroom-favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/meu-showroom-monograma-512.png">
   <link rel="stylesheet" href="styles/main.css">
   <script type="module" src="scripts/main.js"></script>
 </head>
@@ -88,14 +91,22 @@
           <input id="busca" type="search" placeholder="Modelo, cor ou código" autocomplete="off">
         </label>
       </div>
+      <div class="catalogo-ferramentas">
+        <button type="button" class="botao-filtros" id="abrir-filtros" aria-haspopup="dialog">
+          <svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          <span>Filtrar e ordenar</span>
+          <span class="filtros-contagem" id="filtros-contagem" hidden></span>
+        </button>
+        <div class="filtros-ativos" id="filtros-ativos" aria-label="Filtros escolhidos"></div>
+      </div>
       <p class="resultado" id="contador" role="status" aria-live="polite"></p>
       <div class="grade-produtos" id="grade-produtos"></div>
       <div class="sem-resultados" id="sem-resultados" hidden>
         <h3>Nenhum modelo encontrado</h3>
-        <p>Tente outra busca ou veja todas as armações.</p>
+        <p>Tente outra busca, tire algum filtro ou veja todas as armações.</p>
         <button type="button" class="botao botao-secundario" id="limpar-busca">Ver todos os modelos</button>
       </div>
-      <p class="nota">Armações ilustrativas. Na vitrine real, fotos, preços e disponibilidade são da ótica e confirmados por ela.</p>
+      <p class="nota">Armações e preços ilustrativos. Na vitrine real, fotos, preços, promoções e disponibilidade são os que a ótica passar, e ela confirma pelo WhatsApp.</p>
     </section>
 
     <section class="passos secao" aria-labelledby="titulo-passos">
@@ -112,7 +123,7 @@
 
     <section class="vendas" aria-labelledby="titulo-vendas">
       <div class="vendas-conteudo">
-        <p class="vendas-marca">meu <em>showroom</em></p>
+        <p class="vendas-marca"><img src="assets/icons/meu-showroom-logo-horizontal-escuro.svg" alt="Meu Showroom" width="442" height="150" loading="lazy" decoding="async"></p>
         <h2 id="titulo-vendas">A mesma vitrine. Seis lojas. <em>Seis caras.</em></h2>
         <p>Não é um modelo pronto em que só se troca a cor e o logo. Cada vitrine é montada com a identidade da sua ótica: fontes, cores, formas e o jeito de apresentar as armações. Você não mexe em nada: a gente monta, personaliza e atualiza.</p>
         <div class="vendas-amostras" role="group" aria-label="Trocar a identidade desta página">
@@ -215,6 +226,8 @@
       <div class="ficha-texto">
         <p class="sobretitulo" id="ficha-categoria"></p>
         <h2 id="produto-titulo"></h2>
+        <p class="ficha-preco" id="ficha-preco"></p>
+        <p class="ficha-preco-nota">Preço da armação. As lentes entram no orçamento, conforme a receita.</p>
         <div class="ficha-bloco">
           <h3 class="ficha-subtitulo">Medidas <span class="ficha-tamanho" id="ficha-tamanho"></span></h3>
           <ul class="ficha-medidas" id="ficha-medidas"></ul>
@@ -223,7 +236,7 @@
           <h3 class="ficha-subtitulo">Ficha técnica</h3>
           <dl class="ficha-dados" id="ficha-dados"></dl>
         </div>
-        <p class="nota">Ficha de exemplo. Na sua vitrine, a Marcos Dev cadastra as fotos, as medidas e os detalhes de cada armação com os dados da sua loja, e preço só se você quiser mostrar.</p>
+        <p class="nota">Ficha e preço de exemplo. Na sua vitrine, a Marcos Dev cadastra as fotos, as medidas, o preço e a promoção de cada armação com os dados que a sua loja mandar.</p>
         <div class="ficha-acoes">
           <button type="button" class="botao botao-principal" id="ficha-orcamento">Pedir orçamento com este modelo</button>
           <button type="button" class="botao botao-secundario botao-fav" id="ficha-favoritar" aria-pressed="false"></button>
@@ -310,6 +323,24 @@
         <button type="button" class="botao botao-secundario" id="orcamento-pular">Pular</button>
         <button type="button" class="botao botao-principal" id="orcamento-avancar">Continuar</button>
       </div>
+    </div>
+  </dialog>
+
+  <dialog class="folha" id="folha-filtros" aria-labelledby="filtros-titulo">
+    <div class="folha-pega" aria-hidden="true"></div>
+    <button type="button" class="folha-fechar" data-fechar aria-label="Fechar">×</button>
+    <div class="folha-corpo">
+      <p class="sobretitulo">Catálogo</p>
+      <h2 id="filtros-titulo">Filtrar e ordenar</h2>
+      <fieldset class="filtro-grupo">
+        <legend>Ordenar por</legend>
+        <div class="filtro-opcoes" id="filtros-ordem"></div>
+      </fieldset>
+      <div id="filtros-grupos"></div>
+    </div>
+    <div class="filtros-rodape">
+      <button type="button" class="botao botao-secundario" id="filtros-limpar">Limpar</button>
+      <button type="button" class="botao botao-principal" id="filtros-ver" data-fechar>Ver modelos</button>
     </div>
   </dialog>
 

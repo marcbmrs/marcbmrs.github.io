@@ -56,7 +56,7 @@ test('favoritos descartam ids inválidos e repetidos e alternam', () => {
 test('consulta identifica o modelo escolhido e prepara link internacional', () => {
   const produto = produtos[0];
   const mensagem = mensagemDeConsulta(produto);
-  assert.match(mensagem, /Gatinho vinho \(EX-001\)/);
+  assert.match(mensagem, /Gatinho vinho \(EX-001\) · R\$ 389 na vitrine/);
   const url = new URL(linkWhatsApp('5551980109047', produto));
   assert.equal(url.host, 'wa.me');
   assert.equal(url.pathname, '/5551980109047');
@@ -66,7 +66,7 @@ test('consulta identifica o modelo escolhido e prepara link internacional', () =
 
 test('mensagem de lista reúne vários modelos numa única conversa', () => {
   const mensagem = mensagemDeLista(produtos.slice(0, 2));
-  assert.match(mensagem, /• Gatinho vinho \(EX-001\)\n• Redonda cristal \(EX-002\)/);
+  assert.match(mensagem, /• Gatinho vinho \(EX-001\) · R\$ 389\n• Redonda cristal \(EX-002\) · R\$ 279\n/);
   assert.equal(mensagemDeLista([produtos[0]]), mensagemDeConsulta(produtos[0]));
   assert.throws(() => mensagemDeLista([]), /Lista vazia/);
   const url = new URL(linkWhatsApp('5551980109047', mensagem));

@@ -23,7 +23,7 @@ test('orçamento completo leva armação, lente e receita', () => {
   const lente = recomendarLente({ perfil: '40mais', usos: ['telas'], adicao: receita.adicao });
   const texto = mensagemOrcamento({ armacoes: [produtos[0]], lente, receita });
   assert.match(texto, /^Olá! Quero um orçamento de óculos\./);
-  assert.match(texto, /Armação: Gatinho vinho \(EX-001\)/);
+  assert.match(texto, /Armação: Gatinho vinho \(EX-001\) · R\$ 389\n/);
   assert.match(texto, /Lente sugerida na vitrine: lente multifocal com antirreflexo e filtro de luz azul\./);
   assert.match(texto, /Para: mais de 40 anos\./);
   assert.match(texto, /Rotina: muito celular ou computador\./);
@@ -37,7 +37,7 @@ test('orçamento direto funciona sem nada preenchido e com favoritos', () => {
   const direto = mensagemOrcamento();
   assert.match(direto, /Quero um orçamento de óculos\.\n\nPosso mandar a foto da receita por aqui\.\n\nPodem me passar o orçamento\?$/);
   const comLista = mensagemOrcamento({ armacoes: produtos.slice(0, 2) });
-  assert.match(comLista, /Armações que separei:\n• Gatinho vinho \(EX-001\)\n• Redonda cristal \(EX-002\)/);
+  assert.match(comLista, /Armações que separei:\n• Gatinho vinho \(EX-001\) · R\$ 389\n• Redonda cristal \(EX-002\) · R\$ 279\n/);
   const receitaVazia = lerReceita();
   assert.match(mensagemOrcamento({ receita: receitaVazia }), /foto da receita/);
 });
