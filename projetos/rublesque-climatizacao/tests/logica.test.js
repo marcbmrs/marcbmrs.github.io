@@ -141,3 +141,12 @@ test('versão publicada: indexável, canonical no subdomínio e sem faixa de pr�
     assert.ok(m[1].startsWith('https://rublesque.marcosdevweb.com.br/'), m[1]);
   }
 });
+
+test('higienização diz o que é limpo e a dúvida "Pra que serve" existe', () => {
+  const limpeza = html.match(/<p[^>]*data-limpeza[^>]*>([\s\S]*?)<\/p>/);
+  assert.ok(limpeza, 'falta a linha "O que é limpo"');
+  for (const parte of ['filtros', 'serpentina', 'turbina', 'bandeja de drenagem', 'evaporadora']) {
+    assert.match(limpeza[1], new RegExp(parte));
+  }
+  assert.match(html, /<summary>Pra que serve higienizar\?<\/summary>/);
+});
