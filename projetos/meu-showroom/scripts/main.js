@@ -1,8 +1,13 @@
 import {
   produtos, categorias, filtrarProdutos, contarPorCategoria, sugerirArmacoes, combinaCom,
   limparFavoritos, alternarFavorito, mensagemDeLista, mensagemGeral,
-  especificacoes, tamanhoDaArmacao, fotosDoProduto,
+  especificacoes, tamanhoDaArmacao, fotosDoProduto, precoFinal, formatarPreco, descontoPercentual,
 } from './catalogo.mjs';
+import { CORES } from './cadastro.mjs';
+import {
+  ORDENS, aplicarFiltros, contarOpcoes, alternarOpcao, totalEscolhido, ordenarProdutos,
+  facetasVisiveis, opcoesDisponiveis,
+} from './filtros.mjs';
 import { temas, resolverTema } from './temas.mjs';
 import { lerNumero, lerReceita, formatarGrau } from './receita.mjs';
 import { PERFIS, USOS, recomendarLente, resumoDaLente, mensagemOrcamento } from './orcamento.mjs';
@@ -16,6 +21,8 @@ const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)');
 
 const estado = {
   categoria: 'Todos',
+  filtros: {},
+  ordem: 'destaques',
   favoritos: (() => {
     try { return limparFavoritos(JSON.parse(localStorage.getItem(CHAVE_FAV) ?? '[]'), produtos); }
     catch { return []; }
@@ -221,6 +228,24 @@ function atualizarBotaoFav(botao) {
   botao.setAttribute('aria-label', ativo ? `Tirar ${produto.nome} dos favoritos` : `Guardar ${produto.nome} nos favoritos`);
 }
 
+// Preço com o valor antigo riscado quando está em promoção.
+function precoEl(produto, classe) {
+  const el = document.createElement('p');
+  el.className = classe;
+  const atual = document.createElement('strong');
+  atual.textContent = formatarPreco(precoFinal(produto));
+  el.append(atual);
+  if (descontoPercentual(produto)) {
+    const antes = document.createElement('s');
+    antes.textContent = formatarPreco(produto.preco);
+    const leitura = document.createElement('span');
+    leitura.className = 'sr-only';
+    leitura.textContent = ' em promoção, antes ';
+    el.append(leitura, antes);
+  }
+  return el;
+}
+
 function criarCard(produto, indice) {
   const card = document.createElement('article');
   card.className = 'produto-card';
@@ -244,19 +269,131 @@ function criarCard(produto, indice) {
   const detalhe = document.createElement('p');
   detalhe.className = 'produto-detalhe';
   detalhe.textContent = `${produto.cor} · ${produto.estilo}`;
-  info.append(topo, titulo, detalhe);
+  info.append(topo, titulo, detalhe, precoEl(produto, 'produto-preco'));
+  const desconto = descontoPercentual(produto);
+  if (desconto) {
+    const selo = document.createElement('span');
+    selo.className = 'selo-oferta';
+    selo.textContent = `-${desconto}%`;
+    selo.setAttribute('aria-hidden', 'true');
+    visual.append(selo);
+  }
   card.append(visual, info);
   card.addEventListener('click', (evento) => { if (evento.target === card || visual.contains(evento.target) && !evento.target.closest('.fav-botao')) abrirProduto(produto); });
   return card;
 }
 
 function renderizarCatalogo() {
-  const encontrados = filtrarProdutos(produtos, { categoria: estado.categoria, busca: $('#busca').value });
+  const base = filtrarProdutos(produtos, { categoria: estado.categoria, busca: $('#busca').value });
+  const encontrados = ordenarProdutos(aplicarFiltros(base, estado.filtros), estado.ordem);
   const cards = encontrados.map(criarCard);
   $('#grade-produtos').replaceChildren(...cards);
   revelar(cards);
   $('#contador').textContent = `${encontrados.length} ${encontrados.length === 1 ? 'modelo' : 'modelos'}`;
   $('#sem-resultados').hidden = encontrados.length > 0;
+  renderizarFiltrosAtivos();
+  if ($('#folha-filtros').open) montarPainelFiltros();
+}
+
+/* ---------- Filtrar e ordenar ---------- */
+
+// Os grupos e as contagens respeitam a categoria e a busca já escolhidas.
+const baseDosFiltros = () => filtrarProdutos(produtos, { categoria: estado.categoria, busca: $('#busca').value });
+
+function botaoOpcao({ texto, contagem = null, ativo, aoClicar, amostra = null }) {
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = 'filtro-opcao';
+  botao.setAttribute('aria-pressed', String(ativo));
+  if (amostra) {
+    const bolinha = document.createElement('span');
+    bolinha.className = 'filtro-amostra';
+    bolinha.style.background = amostra;
+    bolinha.setAttribute('aria-hidden', 'true');
+    botao.append(bolinha);
+  }
+  botao.append(texto);
+  if (contagem !== null) {
+    const numero = document.createElement('span');
+    numero.className = 'filtro-num';
+    numero.textContent = contagem;
+    botao.append(numero);
+    botao.disabled = contagem === 0 && !ativo;
+  }
+  botao.addEventListener('click', () => { vibrar(); aoClicar(); });
+  return botao;
+}
+
+function montarPainelFiltros() {
+  $('#filtros-ordem').replaceChildren(...Object.entries(ORDENS).map(([id, rotulo]) => botaoOpcao({
+    texto: rotulo,
+    ativo: estado.ordem === id,
+    aoClicar: () => { estado.ordem = id; renderizarCatalogo(); },
+  })));
+  const base = baseDosFiltros();
+  const grupos = facetasVisiveis(produtos).map((faceta) => {
+    const contagem = contarOpcoes(base, estado.filtros, faceta.id);
+    const fieldset = document.createElement('fieldset');
+    fieldset.className = 'filtro-grupo';
+    const legenda = document.createElement('legend');
+    legenda.textContent = faceta.rotulo;
+    const opcoes = document.createElement('div');
+    opcoes.className = `filtro-opcoes${faceta.id === 'cor' ? ' filtro-cores' : ''}`;
+    opcoes.append(...opcoesDisponiveis(produtos, faceta.id).map((valor) => botaoOpcao({
+      texto: valor,
+      contagem: contagem[valor] ?? 0,
+      ativo: (estado.filtros[faceta.id] ?? []).includes(valor),
+      amostra: faceta.id === 'cor' ? CORES[valor] : null,
+      aoClicar: () => { estado.filtros = alternarOpcao(estado.filtros, faceta.id, valor); renderizarCatalogo(); },
+    })));
+    fieldset.append(legenda, opcoes);
+    return fieldset;
+  });
+  $('#filtros-grupos').replaceChildren(...grupos);
+  const total = aplicarFiltros(base, estado.filtros).length;
+  $('#filtros-ver').textContent = total ? `Ver ${total} ${total === 1 ? 'modelo' : 'modelos'}` : 'Nenhum modelo com esses filtros';
+  $('#filtros-limpar').disabled = !totalEscolhido(estado.filtros) && estado.ordem === 'destaques';
+}
+
+function renderizarFiltrosAtivos() {
+  const total = totalEscolhido(estado.filtros);
+  const contagem = $('#filtros-contagem');
+  const mudou = contagem.textContent !== String(total);
+  contagem.textContent = total;
+  contagem.hidden = total === 0;
+  if (mudou && total) animarClasse(contagem, 'salta');
+  const pilulas = [];
+  if (estado.ordem !== 'destaques') {
+    pilulas.push(pilulaAtiva(ORDENS[estado.ordem], 'Voltar à ordem de destaques', () => { estado.ordem = 'destaques'; }));
+  }
+  for (const [id, valores] of Object.entries(estado.filtros)) {
+    for (const valor of valores) {
+      pilulas.push(pilulaAtiva(valor, `Tirar o filtro ${valor}`, () => { estado.filtros = alternarOpcao(estado.filtros, id, valor); }, id === 'cor' ? CORES[valor] : null));
+    }
+  }
+  $('#filtros-ativos').replaceChildren(...pilulas);
+}
+
+function pilulaAtiva(texto, rotulo, remover, amostra = null) {
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = 'filtro-ativo';
+  botao.setAttribute('aria-label', rotulo);
+  if (amostra) {
+    const bolinha = document.createElement('span');
+    bolinha.className = 'filtro-amostra';
+    bolinha.style.background = amostra;
+    botao.append(bolinha);
+  }
+  botao.append(texto, Object.assign(document.createElement('span'), { className: 'filtro-ativo-x', textContent: '×', ariaHidden: 'true' }));
+  botao.addEventListener('click', () => { vibrar(); remover(); renderizarCatalogo(); });
+  return botao;
+}
+
+function limparFiltros() {
+  estado.filtros = {};
+  estado.ordem = 'destaques';
+  renderizarCatalogo();
 }
 
 function escolherCategoria(categoria) {
@@ -353,7 +490,7 @@ function itemMini(produto, acao) {
   texto.innerHTML = '<strong></strong><small><span></span> · <span class="nowrap"></span></small>';
   texto.children[0].textContent = produto.nome;
   texto.children[1].children[0].textContent = `${produto.categoria} · ${produto.cor}`;
-  texto.children[1].children[1].textContent = produto.id;
+  texto.children[1].children[1].textContent = formatarPreco(precoFinal(produto));
   abrir.append(imagem(produto, { decorativa: true }), texto);
   abrir.addEventListener('click', () => abrirProduto(produto));
   item.append(abrir);
@@ -534,6 +671,11 @@ function abrirProduto(produto) {
   $('#ficha-imagem').replaceChildren(...montarGaleria(produto));
   $('#ficha-categoria').textContent = `Armação de ${produto.categoria.toLocaleLowerCase('pt-BR')} · ${produto.id}`;
   $('#produto-titulo').textContent = produto.nome;
+  const preco = precoEl(produto, 'ficha-preco');
+  const desconto = descontoPercentual(produto);
+  if (desconto) preco.append(Object.assign(document.createElement('span'), { className: 'selo-oferta selo-ficha', textContent: `-${desconto}%`, ariaHidden: 'true' }));
+  preco.id = 'ficha-preco';
+  $('#ficha-preco').replaceWith(preco);
   montarMedidas(produto);
   const dados = $('#ficha-dados');
   dados.replaceChildren();
@@ -889,13 +1031,20 @@ aplicarTema(estado.tema, { animar: true });
 for (const botao of $$('[data-tema-opcao]')) {
   botao.addEventListener('click', () => {
     vibrar();
-    if (document.startViewTransition && comMovimento()) document.startViewTransition(() => aplicarTema(botao.dataset.temaOpcao, { animar: false }));
+    if (document.startViewTransition && comMovimento()) {
+      // Trocar de tema rápido interrompe a transição anterior; isso é esperado e não é erro.
+      const transicao = document.startViewTransition(() => aplicarTema(botao.dataset.temaOpcao, { animar: false }));
+      transicao.ready.catch(() => {});
+      transicao.finished.catch(() => {});
+    }
     else aplicarTema(botao.dataset.temaOpcao);
     if (botao.classList.contains('amostra')) $('.hero').scrollIntoView({ behavior: movimentoReduzido.matches ? 'auto' : 'smooth' });
   });
 }
 $('#busca').addEventListener('input', renderizarCatalogo);
-$('#limpar-busca').addEventListener('click', () => { $('#busca').value = ''; escolherCategoria('Todos'); $('#busca').focus(); });
+$('#limpar-busca').addEventListener('click', () => { $('#busca').value = ''; estado.filtros = {}; estado.ordem = 'destaques'; escolherCategoria('Todos'); $('#busca').focus(); });
+$('#abrir-filtros').addEventListener('click', (evento) => { vibrar(); ultimaOrigem = evento.currentTarget; montarPainelFiltros(); abrirFolha('folha-filtros'); });
+$('#filtros-limpar').addEventListener('click', () => { vibrar(); limparFiltros(); });
 $('[data-hero-abrir]').addEventListener('click', () => abrirProduto(porId(temas[estado.tema].heroProduto)));
 $('#ficha-orcamento').addEventListener('click', () => abrirOrcamento({ armacoes: [produtoAberto], etapa: 'lente' }));
 $('#ficha-favoritar').addEventListener('click', (evento) => favoritar(produtoAberto.id, evento.currentTarget));

@@ -2,6 +2,7 @@
 // A sugestão de lente foi adaptada do teste criado para a prévia da Ótica D'Olho,
 // sem prazos, marcas de lente ou promessas que dependem de cada loja.
 import { formatarGrau } from './receita.mjs';
+import { rotuloComPreco } from './catalogo.mjs';
 
 export const PERFIS = {
   crianca: 'Criança ou adolescente',
@@ -56,8 +57,8 @@ export function resumoDaLente(lente) {
 // Tudo é opcional: sem nada preenchido, vira um pedido de orçamento direto.
 export function mensagemOrcamento({ armacoes = [], lente = null, receita = null } = {}) {
   const linhas = ['Olá! Quero um orçamento de óculos.'];
-  if (armacoes.length === 1) linhas.push('', `Armação: ${armacoes[0].nome} (${armacoes[0].id})`);
-  if (armacoes.length > 1) linhas.push('', 'Armações que separei:', ...armacoes.map((p) => `• ${p.nome} (${p.id})`));
+  if (armacoes.length === 1) linhas.push('', `Armação: ${rotuloComPreco(armacoes[0])}`);
+  if (armacoes.length > 1) linhas.push('', 'Armações que separei:', ...armacoes.map((p) => `• ${rotuloComPreco(p)}`));
   if (lente) {
     linhas.push('', `Lente sugerida na vitrine: ${resumoDaLente(lente).toLocaleLowerCase('pt-BR')}.`, `Para: ${PERFIS[lente.perfil].toLocaleLowerCase('pt-BR')}.`);
     if (lente.usos.length) linhas.push(`Rotina: ${lente.usos.map((uso) => USOS[uso].toLocaleLowerCase('pt-BR')).join('; ')}.`);
