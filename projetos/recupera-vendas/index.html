@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0B1F3A">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Recupera Vendas, uma ferramenta Marcos Dev: lembra o pequeno empresário de retomar o contato com orçamentos enviados, com mensagem pronta no WhatsApp. Protótipo com negócio e dados fictícios.">
+    <title>Recupera Vendas | Protótipo · Uma ferramenta Marcos Dev</title>
+    <link rel="icon" href="assets/icons/recupera-vendas-icone.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="styles/main.css">
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o aplicativo</a>
+
+    <div class="palco">
+      <aside class="sobre" aria-labelledby="sobreTitulo">
+        <p class="sobretitulo">Protótipo · Uma ferramenta Marcos Dev</p>
+        <h1 id="sobreTitulo">Mandou o orçamento e o cliente <em>sumiu?</em></h1>
+        <p>O Recupera Vendas lembra você de retomar o contato na hora certa e já deixa a mensagem escrita para o WhatsApp.</p>
+        <ul class="pontos">
+          <li><strong>Cadência simples:</strong> 1º retorno em 2 dias, 2º em mais 3, último em mais 5. Você ajusta os prazos.</li>
+          <li><strong>Prazos contam do contato que você fez,</strong> não de uma data fixa.</li>
+          <li><strong>Fechou ou recusou?</strong> Os lembretes param.</li>
+          <li><strong>Sem resposta não é venda perdida.</strong> Depois do último retorno, a ferramenta pede para você decidir.</li>
+        </ul>
+        <p class="aviso-demo"><strong>Demonstração com dados fictícios.</strong> A Marcenaria Nó de Pinho e os clientes são inventados. Tudo fica só neste navegador; nenhum WhatsApp ou e-mail é enviado.</p>
+      </aside>
+
+      <div class="app" id="app">
+        <!-- demo --><div class="faixa-demo" role="note"><strong>Demonstração</strong> · negócio e dados fictícios</div><!-- /demo -->
+
+        <header class="topo">
+          <img src="assets/icons/recupera-vendas-icone.svg" alt="" width="34" height="34">
+          <p class="topo-nome"><strong>Recupera Vendas</strong> <span>Uma ferramenta Marcos Dev</span></p>
+        </header>
+
+        <main id="conteudo" tabindex="-1">
+          <!--app <p class="carregando" id="carregando" role="status">Abrindo sua planilha…</p> app-->
+          <!-- Início -->
+          <section class="tela" id="tela-inicio" data-tela="inicio" aria-labelledby="tInicio">
+            <div class="saudacao">
+              <h2 id="tInicio" class="titulo-tela">Bom dia!</h2>
+              <p id="hojeTexto" class="suave"></p>
+            </div>
+            <div class="indicadores" id="indicadores"></div>
+            <button class="botao botao-principal botao-largo" type="button" data-ir="cadastrar">
+              <span aria-hidden="true">＋</span> Novo orçamento
+            </button>
+            <div class="bloco-cab">
+              <h3>Prioridades de hoje</h3>
+              <span class="contador" id="contPrioridades"></span>
+            </div>
+            <ul class="lista" id="listaPrioridades"></ul>
+            <div id="blocoRevisar" hidden>
+              <div class="bloco-cab">
+                <h3>Para revisar</h3>
+                <span class="contador" id="contRevisar"></span>
+              </div>
+              <p class="suave pequeno">Já foram feitos todos os acompanhamentos. Decida o que fazer: nada é marcado como perdido sozinho.</p>
+              <ul class="lista" id="listaRevisar"></ul>
+            </div>
+          </section>
+
+          <!-- Cadastrar / editar -->
+          <section class="tela" id="tela-cadastrar" data-tela="cadastrar" aria-labelledby="tCadastrar" hidden>
+            <h2 id="tCadastrar" class="titulo-tela">Novo orçamento</h2>
+            <form id="formOrcamento" novalidate>
+              <input type="hidden" name="id">
+              <div class="campo">
+                <label for="fCliente">Cliente</label>
+                <input id="fCliente" name="cliente" autocomplete="off" required aria-describedby="eCliente">
+                <p class="erro" id="eCliente"></p>
+              </div>
+              <div class="campo">
+                <label for="fTelefone">WhatsApp do cliente</label>
+                <input id="fTelefone" name="telefone" type="tel" inputmode="tel" placeholder="(51) 99999-9999" required aria-describedby="eTelefone">
+                <p class="erro" id="eTelefone"></p>
+              </div>
+              <div class="campo">
+                <label for="fDescricao">O que foi orçado</label>
+                <input id="fDescricao" name="descricao" placeholder="Ex.: armário de cozinha" required aria-describedby="eDescricao">
+                <p class="erro" id="eDescricao"></p>
+              </div>
+              <div class="linha-campos">
+                <div class="campo">
+                  <label for="fValor">Valor (R$)</label>
+                  <input id="fValor" name="valor" inputmode="decimal" placeholder="0,00" required aria-describedby="eValor">
+                  <p class="erro" id="eValor"></p>
+                </div>
+                <div class="campo">
+                  <label for="fData">Enviado em</label>
+                  <input id="fData" name="data_cadastro" type="date" required aria-describedby="eData">
+                  <p class="erro" id="eData"></p>
+                </div>
+              </div>
+              <p class="dica" id="dicaCadencia"></p>
+              <div class="acoes-form">
+                <button class="botao botao-principal" type="submit" id="btnSalvar">Salvar orçamento</button>
+                <button class="botao botao-texto" type="button" id="btnCancelarEdicao" hidden>Cancelar</button>
+              </div>
+              <button class="botao botao-perigo" type="button" id="btnExcluir" hidden>Excluir orçamento</button>
+            </form>
+          </section>
+
+          <!-- Orçamentos -->
+          <section class="tela" id="tela-orcamentos" data-tela="orcamentos" aria-labelledby="tOrcamentos" hidden>
+            <h2 id="tOrcamentos" class="titulo-tela">Orçamentos</h2>
+            <label class="busca">
+              <span class="sr">Buscar por cliente ou serviço</span>
+              <input id="busca" type="search" placeholder="Buscar cliente ou serviço">
+            </label>
+            <div class="filtros" id="filtros" role="group" aria-label="Filtrar por situação"></div>
+            <ul class="lista" id="listaOrcamentos"></ul>
+          </section>
+
+          <!-- Ajustes -->
+          <section class="tela" id="tela-ajustes" data-tela="ajustes" aria-labelledby="tAjustes" hidden>
+            <h2 id="tAjustes" class="titulo-tela">Ajustes</h2>
+            <form id="formAjustes" novalidate>
+              <fieldset>
+                <legend>Sua empresa</legend>
+                <div class="campo">
+                  <label for="aEmpresa">Nome da empresa</label>
+                  <input id="aEmpresa" name="nome_empresa" required>
+                </div>
+                <div class="campo">
+                  <label for="aEmail">E-mail para o resumo diário</label>
+                  <input id="aEmail" name="email_notificacao" type="email" placeholder="voce@exemplo.com" aria-describedby="aEmailDica">
+                  <p class="dica" id="aEmailDica">Chega um resumo por dia com quem retomar, só nos dias com retorno.<!-- demo --> Nesta demonstração nada é enviado.<!-- /demo --></p>
+                </div>
+                <label class="interruptor">
+                  <input type="checkbox" name="notificacoes_ativas">
+                  <span>Resumo diário por e-mail ativo</span>
+                </label>
+              </fieldset>
+              <fieldset>
+                <legend>Prazos dos acompanhamentos</legend>
+                <div class="prazos">
+                  <label>1º acompanhamento <span class="suave">dias depois do envio</span><input name="prazo0" type="number" min="1" max="30" inputmode="numeric" required></label>
+                  <label>2º acompanhamento <span class="suave">dias depois do 1º</span><input name="prazo1" type="number" min="1" max="30" inputmode="numeric" required></label>
+                  <label>Último acompanhamento <span class="suave">dias depois do 2º</span><input name="prazo2" type="number" min="1" max="60" inputmode="numeric" required></label>
+                </div>
+                <p class="dica" id="dicaPrazos"></p>
+              </fieldset>
+              <fieldset>
+                <legend>Mensagens</legend>
+                <p class="dica">Use {nome}, {empresa}, {servico} e {valor}; a ferramenta troca pelos dados de cada orçamento.</p>
+                <div class="campo"><label for="m0">1º acompanhamento</label><textarea id="m0" name="modelo0" rows="3"></textarea></div>
+                <div class="campo"><label for="m1">2º acompanhamento</label><textarea id="m1" name="modelo1" rows="3"></textarea></div>
+                <div class="campo"><label for="m2">Último acompanhamento</label><textarea id="m2" name="modelo2" rows="3"></textarea></div>
+              </fieldset>
+              <p class="erro" id="eAjustes" role="alert"></p>
+              <button class="botao botao-principal botao-largo" type="submit">Salvar ajustes</button>
+            </form>
+            <!-- demo -->
+            <div class="caixa-demo">
+              <h3>Demonstração</h3>
+              <p class="suave pequeno">Hoje na demonstração: <strong id="diaSimulado"></strong></p>
+              <div class="acoes-demo">
+                <button class="botao botao-secundario" type="button" id="btnEmail">Ver o e-mail de hoje</button>
+                <button class="botao botao-secundario" type="button" id="btnAvancar">Avançar 1 dia</button>
+                <button class="botao botao-texto" type="button" id="btnRecomecar">Recomeçar com os dados de exemplo</button>
+              </div>
+            </div>
+            <!-- /demo -->
+            <!--app
+            <div class="caixa-demo">
+              <h3>Resumo diário</h3>
+              <p class="suave pequeno">Seus dados ficam só nesta planilha, na sua conta Google.</p>
+              <div class="acoes-demo">
+                <button class="botao botao-secundario" type="button" id="btnEmail">Ver o resumo de hoje</button>
+                <button class="botao botao-secundario" type="button" id="btnEnviarResumo">Enviar o resumo agora</button>
+              </div>
+            </div>
+            app-->
+          </section>
+
+          <footer class="rodape">
+            <p>Desenvolvido por <strong>Marcos Dev</strong></p>
+            <p>Quer automatizar outros processos da sua empresa? Solicite uma solução personalizada.</p>
+            <a class="botao botao-whats" href="https://wa.me/5551980109047?text=Ol%C3%A1%2C%20Marcos!%20Vi%20o%20Recupera%20Vendas%20e%20quero%20conversar%20sobre%20automatizar%20minha%20empresa." target="_blank" rel="noopener">Falar com a Marcos Dev no WhatsApp</a>
+          </footer>
+        </main>
+
+        <nav class="abas" aria-label="Telas do aplicativo">
+          <button type="button" data-ir="inicio" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+          <button type="button" data-ir="cadastrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cadastrar</button>
+          <button type="button" data-ir="orcamentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Orçamentos</button>
+          <button type="button" data-ir="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ajustes</button>
+        </nav>
+
+        <dialog class="folha" id="folha" aria-labelledby="folhaTitulo">
+          <div class="folha-cab">
+            <h2 id="folhaTitulo"></h2>
+            <button class="fechar" type="button" data-fechar aria-label="Fechar">✕</button>
+          </div>
+          <div id="folhaCorpo"></div>
+        </dialog>
+
+        <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <script src="scripts/cadencia.js"></script>
+    <script src="scripts/armazem-local.js"></script>
+    <script src="scripts/main.js"></script>
+  </body>
+</html>
