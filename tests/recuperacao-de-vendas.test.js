@@ -52,3 +52,15 @@ test("link da cópia configurado na página é válido", () => {
   const link = html.match(/data-link-copia="([^"]*)"/)[1];
   assert.equal(R.linkCopiaValido(link), true);
 });
+
+test("dúvidas não mandam a pessoa pedir suporte no WhatsApp", () => {
+  const faq = html.slice(html.indexOf('class="rv-faq"'), html.indexOf('id="sob-medida"'));
+  assert.ok(faq.length > 0);
+  assert.doesNotMatch(faq, /wa\.me/);
+  assert.match(faq, /Implantar &gt; Nova implantação/);
+});
+
+test("WhatsApp da Marcos Dev só aparece como convite para automação sob medida", () => {
+  const antesDoFim = html.slice(0, html.indexOf('id="sob-medida"'));
+  assert.doesNotMatch(antesDoFim, /wa\.me/);
+});
