@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="luxuosa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#121110">
+  <meta name="description" content="Demonstração do Meu Showroom, da Marcos Dev: a mesma vitrine de armações com a identidade de seis lojas fictícias.">
+  <title>Demonstração Meu Showroom — vitrine de armações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Unbounded:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:wght@400;600&family=Anton&family=Archivo:wght@400;600;700&family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/main.js"></script>
+</head>
+<body>
+  <a class="pular" href="#catalogo">Pular para as armações</a>
+
+  <section class="demo" aria-label="Demonstração Meu Showroom">
+    <p class="demo-texto"><strong><span class="demo-longo">Demonstração Meu Showroom</span><span class="demo-curto" aria-hidden="true">Demo</span></strong> <span class="demo-extra">Loja fictícia e armações ilustrativas</span></p>
+    <div class="demo-temas" role="group" aria-label="Ver a mesma vitrine com a identidade de outra loja">
+      <span class="demo-rotulo" aria-hidden="true">Ver como</span>
+      <button type="button" data-tema-opcao="luxuosa" aria-pressed="true">Luxuosa</button>
+      <button type="button" data-tema-opcao="acolhedora" aria-pressed="false">Acolhedora</button>
+      <button type="button" data-tema-opcao="moderna" aria-pressed="false">Moderna</button>
+      <button type="button" data-tema-opcao="classica" aria-pressed="false">Clássica</button>
+      <button type="button" data-tema-opcao="vibrante" aria-pressed="false">Vibrante</button>
+      <button type="button" data-tema-opcao="fresca" aria-pressed="false">Fresca</button>
+    </div>
+  </section>
+
+  <header class="topo">
+    <a class="loja-marca" href="#inicio" aria-label="Início">
+      <span class="loja-simbolo" data-t="simbolo" aria-hidden="true">Mi</span>
+      <span class="loja-nome" data-t="loja">Maison Íris</span>
+    </a>
+    <nav class="topo-nav" aria-label="Navegação principal">
+      <a href="#catalogo">Armações</a>
+      <a href="#escolher">Me ajude a escolher</a>
+      <a href="#favoritos">Favoritos <span class="fav-contagem" data-fav-contagem hidden></span></a>
+    </nav>
+    <a class="botao botao-principal topo-whats" href="#whatsapp">
+      <svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.2h6M9 13.4h4"/></svg>
+      Falar com a loja
+    </a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="hero-conteudo">
+        <p class="sobretitulo" data-t="sobretitulo">Armações selecionadas</p>
+        <h1 id="titulo-principal"><span data-t="titulo-a">Encontre o par que combina com </span><em data-t="titulo-b">você.</em></h1>
+        <p class="hero-texto" data-t="texto">Explore os modelos com calma, guarde os favoritos e chame a loja já sabendo qual armação chamou sua atenção.</p>
+        <div class="hero-acoes">
+          <a class="botao botao-principal" href="#catalogo">Ver armações</a>
+          <a class="botao botao-secundario" href="#escolher">
+            <svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 13.4c1-.8 2-.8 3 0M3.5 13 5 7.5M20.5 13 19 7.5"/></svg>
+            Me ajude a escolher
+          </a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <button type="button" class="hero-moldura" data-hero-abrir aria-label="Ver o modelo em destaque">
+          <span class="hero-camada hero-borrada" data-hero-foto aria-hidden="true"></span>
+          <span class="hero-camada hero-nitida" data-hero-foto></span>
+          <span class="hero-lente" aria-hidden="true"></span>
+        </button>
+        <figcaption class="hero-legenda"><span data-hero-nome>Gatinho vinho</span><span data-hero-codigo>EX-001</span></figcaption>
+        <span class="hero-selo" data-t="selo" aria-hidden="true">escolha<br>com calma</span>
+      </figure>
+    </section>
+
+    <section class="atalhos" aria-labelledby="titulo-atalhos">
+      <h2 id="titulo-atalhos" class="sr-only">Categorias</h2>
+      <div class="trilho" data-atalhos></div>
+    </section>
+
+    <section class="catalogo secao" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="secao-cabecalho">
+        <p class="sobretitulo">A coleção</p>
+        <h2 id="titulo-catalogo">Uma armação para cada jeito de ver.</h2>
+      </div>
+      <div class="catalogo-barra">
+        <div class="filtros" role="group" aria-label="Filtrar por categoria" data-filtros></div>
+        <label class="campo-busca">
+          <span class="sr-only">Buscar armações</span>
+          <svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+          <input id="busca" type="search" placeholder="Modelo, cor ou código" autocomplete="off">
+        </label>
+      </div>
+      <p class="resultado" id="contador" role="status" aria-live="polite"></p>
+      <div class="grade-produtos" id="grade-produtos"></div>
+      <div class="sem-resultados" id="sem-resultados" hidden>
+        <h3>Nenhum modelo encontrado</h3>
+        <p>Tente outra busca ou veja todas as armações.</p>
+        <button type="button" class="botao botao-secundario" id="limpar-busca">Ver todos os modelos</button>
+      </div>
+      <p class="nota">Armações ilustrativas. Na vitrine real, fotos, preços e disponibilidade são da ótica e confirmados por ela.</p>
+    </section>
+
+    <section class="passos secao" aria-labelledby="titulo-passos">
+      <div class="secao-cabecalho">
+        <p class="sobretitulo">Do olhar à conversa</p>
+        <h2 id="titulo-passos">Escolher antes de chamar faz diferença.</h2>
+      </div>
+      <ol class="passos-lista">
+        <li><span class="passo-num">1</span><h3>Veja os modelos</h3><p>Fotos, categorias e detalhes num só lugar, no celular.</p></li>
+        <li><span class="passo-num">2</span><h3>Guarde os favoritos</h3><p>Toque no coração e compare com calma, sem mandar foto por foto.</p></li>
+        <li><span class="passo-num">3</span><h3>Fale com a loja</h3><p>A mensagem sai pronta com os modelos escolhidos. Você decide se envia.</p></li>
+      </ol>
+    </section>
+
+    <section class="vendas" aria-labelledby="titulo-vendas">
+      <div class="vendas-conteudo">
+        <p class="vendas-marca">meu <em>showroom</em></p>
+        <h2 id="titulo-vendas">A mesma vitrine. Seis lojas. <em>Seis caras.</em></h2>
+        <p>Não é um modelo pronto em que só se troca a cor e o logo. Cada vitrine é montada com a identidade da sua ótica: fontes, cores, formas e o jeito de apresentar as armações. Você não mexe em nada: a gente monta, personaliza e atualiza.</p>
+        <div class="vendas-amostras" role="group" aria-label="Trocar a identidade desta página">
+          <button type="button" class="amostra" data-tema="luxuosa" data-tema-opcao="luxuosa" aria-pressed="true"><span class="amostra-nome">Maison Íris</span><span class="amostra-tema">Luxuosa</span><span class="amostra-linhas" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="amostra" data-tema="acolhedora" data-tema-opcao="acolhedora" aria-pressed="false"><span class="amostra-nome">Ótica Bem-Te-Vi</span><span class="amostra-tema">Acolhedora</span><span class="amostra-linhas" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="amostra" data-tema="moderna" data-tema-opcao="moderna" aria-pressed="false"><span class="amostra-nome">Visto</span><span class="amostra-tema">Moderna</span><span class="amostra-linhas" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="amostra" data-tema="classica" data-tema-opcao="classica" aria-pressed="false"><span class="amostra-nome">Óptica Monteverde</span><span class="amostra-tema">Clássica</span><span class="amostra-linhas" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="amostra" data-tema="vibrante" data-tema-opcao="vibrante" aria-pressed="false"><span class="amostra-nome">Ótica Carmim</span><span class="amostra-tema">Vibrante</span><span class="amostra-linhas" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="amostra" data-tema="fresca" data-tema-opcao="fresca" aria-pressed="false"><span class="amostra-nome">Ótica Maré</span><span class="amostra-tema">Fresca</span><span class="amostra-linhas" aria-hidden="true"><i></i><i></i></span></button>
+        </div>
+        <div class="beneficios" data-beneficios>
+          <p class="beneficios-sobre">O que vem na sua vitrine</p>
+          <h3>Seu cliente escolhe antes de chamar. <em>Você só responde.</em></h3>
+          <ul class="beneficios-lista">
+            <li class="beneficio">
+              <div class="beneficio-visual visual-fotos" aria-hidden="true">
+                <img src="assets/images/gatinho-vinho-480w.webp" alt="" width="480" height="480" loading="lazy">
+                <img src="assets/images/gatinho-vinho-tres-quartos-480w.webp" alt="" width="480" height="480" loading="lazy">
+                <img src="assets/images/gatinho-vinho-lateral-480w.webp" alt="" width="480" height="480" loading="lazy">
+                <img src="assets/images/gatinho-vinho-detalhe-480w.webp" alt="" width="480" height="480" loading="lazy">
+              </div>
+              <div class="beneficio-texto"><h4>A armação vista de todos os lados</h4><p>Frente, três-quartos, lateral e detalhe em cada modelo. O cliente conhece a peça antes de pedir.</p></div>
+            </li>
+            <li class="beneficio">
+              <div class="beneficio-visual visual-conversa" aria-hidden="true">
+                <span class="digitando"><i></i><i></i><i></i></span>
+                <span class="balao-msg">Quero ver a <b>Gatinho vinho</b><small>EX-001</small></span>
+              </div>
+              <div class="beneficio-texto"><h4>A conversa já chega com o modelo</h4><p>A mensagem vem pronta, com nome e código. Nada de "qual era mesmo aquela armação?".</p></div>
+            </li>
+            <li class="beneficio">
+              <div class="beneficio-visual visual-receita" aria-hidden="true">
+                <span class="linha-receita"><b>OD</b><i></i></span>
+                <span class="linha-receita"><b>OE</b><i></i></span>
+                <span class="selo-ok">✓</span>
+              </div>
+              <div class="beneficio-texto"><h4>O orçamento chega completo</h4><p>A vitrine sugere a lente pela rotina do cliente, lê a receita em palavras simples e manda tudo junto com a armação.</p></div>
+            </li>
+            <li class="beneficio">
+              <div class="beneficio-visual visual-medidas" aria-hidden="true">
+                <span><b data-contar="52">52</b><small>lente</small></span>
+                <span><b data-contar="17">17</b><small>ponte</small></span>
+                <span><b data-contar="140">140</b><small>haste</small></span>
+              </div>
+              <div class="beneficio-texto"><h4>Medidas que respondem antes da pergunta</h4><p>Lente, ponte, haste, tamanho e material em cada ficha, como uma loja grande.</p></div>
+            </li>
+            <li class="beneficio">
+              <div class="beneficio-visual visual-escolher" aria-hidden="true">
+                <span class="passo-ponto"></span><span class="passo-ponto"></span><span class="passo-ponto"></span>
+                <span class="escolha-cartoes"><i></i><i></i><i></i></span>
+              </div>
+              <div class="beneficio-texto"><h4>Ajuda quem não sabe por onde começar</h4><p>Três perguntas e o cliente recebe sugestões do seu próprio catálogo.</p></div>
+            </li>
+            <li class="beneficio">
+              <div class="beneficio-visual visual-favoritos" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-10A4 4 0 0 1 12 7.3a4 4 0 0 1 7.5 2.2c0 5.6-7.5 10-7.5 10Z"/></svg>
+                <span class="contagem" data-contagem-fav>3</span>
+              </div>
+              <div class="beneficio-texto"><h4>Vários modelos numa conversa só</h4><p>O cliente guarda os favoritos e manda a lista inteira para a loja.</p></div>
+            </li>
+            <li class="beneficio">
+              <div class="beneficio-visual visual-identidade" aria-hidden="true">
+                <span class="amostra-cor"></span>
+                <span class="letras"><i class="f1">Aa</i><i class="f2">Aa</i><i class="f3">Aa</i></span>
+              </div>
+              <div class="beneficio-texto"><h4>Com a cara da sua ótica, não de um modelo pronto</h4><p>Suas cores, fontes, formas e textos. Quem entra reconhece a sua loja.</p></div>
+            </li>
+            <li class="beneficio">
+              <div class="beneficio-visual visual-atualiza" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-12.9 5.2M4.5 12a7.5 7.5 0 0 1 12.9-5.2"/><path d="M17.8 3.6v3.6h-3.6M6.2 20.4v-3.6h3.6"/></svg>
+              </div>
+              <div class="beneficio-texto"><h4>Você não mexe em nada</h4><p>A Marcos Dev cadastra armações, coloca promoções e faz os ajustes. Você continua atendendo.</p></div>
+            </li>
+          </ul>
+        </div>
+        <a class="botao botao-claro" href="https://wa.me/5551980109047?text=Ol%C3%A1%2C%20Marcos!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Meu%20Showroom%20e%20quero%20conversar%20sobre%20uma%20vitrine%20com%20a%20cara%20da%20minha%20%C3%B3tica." target="_blank" rel="noopener">Quero uma vitrine com a cara da minha ótica</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-loja"><span data-t="loja">Maison Íris</span><small>Loja fictícia de demonstração</small></p>
+    <p class="rodape-nota">Armações ilustrativas. Nenhuma loja, preço ou estoque real representado.</p>
+    <p class="rodape-assinatura">por <a href="https://marcbmrs.github.io/" target="_blank" rel="noopener">Marcos Dev</a></p>
+  </footer>
+
+  <nav class="abas" aria-label="Atalhos">
+    <a href="#catalogo" class="aba" data-aba="catalogo"><svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span class="aba-rotulo">Armações</span></a>
+    <a href="#escolher" class="aba" data-aba="folha-assistente"><svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="8.9" cy="12.6" r="2.4"/><circle cx="15.1" cy="12.6" r="2.4"/><path d="M11.3 12.2c.5-.4 1-.4 1.4 0"/></svg><span class="aba-rotulo">Escolher</span></a>
+    <a href="#orcamento" class="aba aba-central" data-aba="folha-orcamento"><span class="aba-pilula"><svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg></span><span class="aba-rotulo">Orçamento</span></a>
+    <a href="#favoritos" class="aba" data-aba="folha-favoritos"><svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-10A4 4 0 0 1 12 7.3a4 4 0 0 1 7.5 2.2c0 5.6-7.5 10-7.5 10Z"/></svg><span class="aba-rotulo">Favoritos</span><span class="fav-contagem aba-contagem" data-fav-contagem hidden></span></a>
+    <a href="#whatsapp" class="aba" data-aba="folha-whatsapp"><svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.2h6M9 13.4h4"/></svg><span class="aba-rotulo">Conversar</span></a>
+  </nav>
+
+  <dialog class="folha" id="folha-produto" aria-labelledby="produto-titulo">
+    <div class="folha-pega" aria-hidden="true"></div>
+    <button type="button" class="folha-fechar" data-fechar aria-label="Fechar">×</button>
+    <div class="produto-ficha">
+      <div class="ficha-imagem" id="ficha-imagem"></div>
+      <div class="ficha-texto">
+        <p class="sobretitulo" id="ficha-categoria"></p>
+        <h2 id="produto-titulo"></h2>
+        <div class="ficha-bloco">
+          <h3 class="ficha-subtitulo">Medidas <span class="ficha-tamanho" id="ficha-tamanho"></span></h3>
+          <ul class="ficha-medidas" id="ficha-medidas"></ul>
+        </div>
+        <div class="ficha-bloco">
+          <h3 class="ficha-subtitulo">Ficha técnica</h3>
+          <dl class="ficha-dados" id="ficha-dados"></dl>
+        </div>
+        <p class="nota">Ficha de exemplo. Na sua vitrine, a Marcos Dev cadastra as fotos, as medidas e os detalhes de cada armação com os dados da sua loja, e preço só se você quiser mostrar.</p>
+        <div class="ficha-acoes">
+          <button type="button" class="botao botao-principal" id="ficha-orcamento">Pedir orçamento com este modelo</button>
+          <button type="button" class="botao botao-secundario botao-fav" id="ficha-favoritar" aria-pressed="false"></button>
+        </div>
+        <div class="combina" id="ficha-combina" hidden>
+          <h3>Combina com</h3>
+          <div class="combina-lista" id="combina-lista"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="folha" id="folha-assistente" aria-labelledby="assistente-titulo">
+    <div class="folha-pega" aria-hidden="true"></div>
+    <button type="button" class="folha-fechar" data-fechar aria-label="Fechar">×</button>
+    <div class="folha-corpo">
+      <div class="progresso" aria-hidden="true"><span id="assistente-progresso"></span></div>
+      <p class="sobretitulo" id="assistente-etapa"></p>
+      <h2 id="assistente-titulo"></h2>
+      <div class="opcoes" id="assistente-opcoes"></div>
+      <div class="assistente-resultado" id="assistente-resultado" hidden></div>
+      <div class="folha-rodape">
+        <button type="button" class="botao botao-texto" id="assistente-voltar">← Voltar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="folha" id="folha-orcamento" aria-labelledby="orcamento-titulo">
+    <div class="folha-pega" aria-hidden="true"></div>
+    <button type="button" class="folha-fechar" data-fechar aria-label="Fechar">×</button>
+    <div class="folha-corpo">
+      <p class="sobretitulo">Pedir orçamento</p>
+      <h2 id="orcamento-titulo">Qual lente combina com você?</h2>
+      <ol class="etapas" aria-label="Etapas do orçamento">
+        <li><button type="button" data-ir="lente"><span>1</span>Lente</button></li>
+        <li><button type="button" data-ir="receita"><span>2</span>Receita</button></li>
+        <li><button type="button" data-ir="resumo"><span>3</span>Resumo</button></li>
+      </ol>
+      <p class="orcamento-direto">Prefere falar direto? <button type="button" class="link-direto" id="orcamento-direto">Pedir orçamento no WhatsApp</button></p>
+
+      <section class="etapa" data-etapa="lente">
+        <p class="etapa-intro">Duas perguntas rápidas e a vitrine sugere a lente. Se preferir, pule.</p>
+        <fieldset class="pergunta">
+          <legend>Para quem é o óculos?</legend>
+          <div class="escolhas" id="lente-perfis"></div>
+        </fieldset>
+        <fieldset class="pergunta">
+          <legend>Como é o seu dia? <small>Marque o que tiver a ver.</small></legend>
+          <div class="escolhas escolhas-chips" id="lente-usos"></div>
+        </fieldset>
+        <div class="lente-sugestao" id="lente-sugestao" aria-live="polite"></div>
+      </section>
+
+      <section class="etapa" data-etapa="receita" hidden>
+        <p class="etapa-intro">Copie os números do papel. Nada é guardado nem enviado até você pedir o orçamento. Sem a receita agora? Pule e mande a foto no WhatsApp.</p>
+        <form class="receita" id="receita-form" novalidate>
+        <div class="receita-tabela" role="group" aria-label="Valores da receita">
+          <span></span><span class="receita-coluna">Esférico</span><span class="receita-coluna">Cilíndrico</span>
+          <span class="receita-olho">OD <small>direito</small></span>
+          <input name="od-esf" inputmode="decimal" placeholder="-1,25" aria-label="Esférico do olho direito" autocomplete="off">
+          <input name="od-cil" inputmode="decimal" placeholder="-0,50" aria-label="Cilíndrico do olho direito" autocomplete="off">
+          <span class="receita-olho">OE <small>esquerdo</small></span>
+          <input name="oe-esf" inputmode="decimal" placeholder="-1,00" aria-label="Esférico do olho esquerdo" autocomplete="off">
+          <input name="oe-cil" inputmode="decimal" placeholder="0" aria-label="Cilíndrico do olho esquerdo" autocomplete="off">
+        </div>
+        <div class="receita-linha">
+          <label class="receita-adicao">Adição <small>(se tiver)</small>
+            <input name="adicao" inputmode="decimal" placeholder="+1,50" autocomplete="off">
+          </label>
+          <button type="button" class="botao botao-secundario" id="receita-exemplo">Usar exemplo</button>
+        </div>
+      </form>
+        <div class="receita-leitura" id="receita-leitura" aria-live="polite"></div>
+      </section>
+
+      <section class="etapa" data-etapa="resumo" hidden>
+        <p class="etapa-intro">Confira o que vai na mensagem para a loja.</p>
+        <dl class="resumo" id="orcamento-resumo"></dl>
+      </section>
+
+      <p class="nota">Só ajuda a escolher e a ler o papel. Diagnóstico e prescrição são do oftalmologista.</p>
+      <div class="orcamento-acoes">
+        <button type="button" class="botao botao-texto" id="orcamento-voltar">← Voltar</button>
+        <button type="button" class="botao botao-secundario" id="orcamento-pular">Pular</button>
+        <button type="button" class="botao botao-principal" id="orcamento-avancar">Continuar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="folha" id="folha-favoritos" aria-labelledby="favoritos-titulo">
+    <div class="folha-pega" aria-hidden="true"></div>
+    <button type="button" class="folha-fechar" data-fechar aria-label="Fechar">×</button>
+    <div class="folha-corpo">
+      <p class="sobretitulo">Guardados neste aparelho</p>
+      <h2 id="favoritos-titulo">Seus favoritos</h2>
+      <div class="lista-mini" id="favoritos-lista"></div>
+      <div class="vazio" id="favoritos-vazio">
+        <p>Toque no coração das armações para guardar aqui e consultar todas de uma vez.</p>
+        <a class="botao botao-secundario" href="#catalogo" data-fechar>Ver armações</a>
+      </div>
+      <button type="button" class="botao botao-principal largo" id="favoritos-consultar" hidden>Consultar todos de uma vez</button>
+    </div>
+  </dialog>
+
+  <dialog class="folha" id="folha-whatsapp" aria-labelledby="whatsapp-titulo">
+    <div class="folha-pega" aria-hidden="true"></div>
+    <button type="button" class="folha-fechar" data-fechar aria-label="Fechar">×</button>
+    <div class="folha-corpo">
+      <p class="sobretitulo">Mensagem pronta</p>
+      <h2 id="whatsapp-titulo">Assim a conversa começa</h2>
+      <div class="conversa">
+        <p class="conversa-loja"><span class="loja-simbolo" data-t="simbolo" aria-hidden="true">Mi</span><span data-t="loja">Maison Íris</span></p>
+        <p class="balao" id="whatsapp-mensagem"></p>
+      </div>
+      <p class="nota">Na vitrine real, este botão abre o WhatsApp da ótica com a mensagem já escrita, e você decide se envia. Nesta demonstração não há loja vinculada, então nada é enviado.</p>
+      <button type="button" class="botao botao-principal largo" id="whatsapp-copiar">Copiar mensagem</button>
+    </div>
+  </dialog>
+</body>
+</html>
