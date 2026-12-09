@@ -13,6 +13,7 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 ## Projetos atuais
 
 - [Meu Showroom](meu-showroom/README.md) — demonstração da vitrine de armações para óticas (seis temas, orçamento com lente e receita)
+- [Meu Showroom — joias](meu-showroom-joias/README.md) — demonstração para joias e semijoias com duas lojas fictícias (Orvalho e Cora), em https://marcosdevweb.com.br/projetos/meu-showroom-joias/
 - [Recupera Vendas](recupera-vendas/README.md) — ferramenta gratuita de follow-up de orçamentos (protótipo com dados fictícios e MVP em Apps Script testado), não publicada
 - [Clínica Blanche](clinica-blanche/README.md) — prévia de proposta (noindex) em https://marcosdevweb.com.br/projetos/clinica-blanche/
 - [CT Império](ct-imperio/README.md)
