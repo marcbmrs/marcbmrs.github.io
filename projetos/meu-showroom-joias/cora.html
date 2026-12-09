@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4ef">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Demonstração do Meu Showroom com a marca fictícia Cora Acessórios.">
+  <title>Cora Acessórios (demonstração)</title>
+  <link rel="icon" href="marca/meu-showroom-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos/showroom.css">
+  <link rel="stylesheet" href="estilos/app-movel.css">
+  <link rel="stylesheet" href="estilos/presentes.css">
+  <link rel="stylesheet" href="estilos/lojas/cora.css">
+</head>
+<body data-loja="cora">
+  <a class="pular" href="#conteudo" onclick="event.preventDefault();document.getElementById('conteudo').focus()">Pular para o conteúdo</a>
+
+  <div class="faixa-demo" role="note" aria-label="Aviso de demonstração">
+    <div class="envoltorio">
+      <span class="faixa-demo__marca"><img src="marca/meu-showroom-monograma.svg" alt="" width="22" height="22"><span>Demonstração Meu Showroom<span class="so-desktop"> · marca e catálogo fictícios</span><span class="so-movel"> · fictícia</span></span></span>
+      <span class="faixa-demo__links"><a href="index.html#/" data-outra-loja><span class="so-desktop">Ver outra loja</span><span class="so-movel">Outra loja</span></a><a href="#/sobre"><span class="so-desktop">Sobre esta demonstração</span><span class="so-movel">Sobre</span></a></span>
+    </div>
+  </div>
+
+  <header class="cabecalho">
+    <div class="envoltorio">
+      <a class="logo-loja logo-cora" href="#/" aria-label="Cora Acessórios, marca fictícia, página inicial">
+        <span class="logo-cora__nome">cora<span class="logo-cora__ponto" aria-hidden="true"></span></span>
+        <span class="logo-cora__sub">acessórios</span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="#/" data-menu="inicio">Início</a>
+        <a href="#/pecas" data-menu="pecas">Peças</a>
+        <a href="#/presentes" data-menu="presentes">Presentes</a>
+        <a href="#/selecao" data-menu="selecao">Seleção<span class="contador" id="contador-selecao" hidden>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <div class="envoltorio generica"><p>Carregando o showroom…</p></div>
+  </main>
+
+  <footer class="rodape">
+    <div class="envoltorio">
+      <div>
+        <p><strong>Cora Acessórios é uma marca fictícia.</strong> Peças, preços, características e imagens são exemplos criados para demonstrar o Meu Showroom. Esta demonstração não é uma plataforma pronta para produção.</p>
+        <p>Disponibilidade e condições são sempre confirmadas pela loja no WhatsApp.</p>
+        <p class="assinatura">por Marcos Dev</p>
+      </div>
+      <div class="rodape__links">
+        <a href="#/sobre">Sobre esta demonstração</a>
+        <a href="#/simulacao-cadastro">Para quem apresenta: simulação de cadastro</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="abas" aria-label="Navegação do aplicativo">
+    <a class="aba" href="#/" data-aba="inicio">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a.8.8 0 0 1-.8.8H15v-6H9v6H4.3a.8.8 0 0 1-.8-.8z"/></svg>
+      <span class="aba-rotulo">Início</span>
+    </a>
+    <a class="aba" href="#/pecas" data-aba="pecas">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l3.5 5L12 20.5 3.5 9z"/><path d="M3.5 9h17M9.5 4 12 9l2.5-5M12 9v11.5"/></svg>
+      <span class="aba-rotulo">Peças</span>
+    </a>
+    <a class="aba aba-central" href="#/presentes" data-aba="presentes">
+      <span class="aba-pilula"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5.5 12.5V20h13v-7.5M12 8v12"/><path d="M12 8C10.5 4.5 6.5 4.6 6.8 6.8 7 8 9.5 8 12 8c2.5 0 5 0 5.2-1.2.3-2.2-3.7-2.3-5.2 1.2"/></svg></span>
+      <span class="aba-rotulo">Presentes</span>
+    </a>
+    <a class="aba" href="#/selecao" data-aba="selecao">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span class="aba-rotulo">Seleção</span>
+      <span class="aba-contagem" id="contador-aba" hidden>0</span>
+    </a>
+    <button type="button" class="aba" data-acao="conversar">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8 5.4 16A8 8 0 1 1 8 18.6z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg>
+      <span class="aba-rotulo">Zap</span>
+    </button>
+  </nav>
+
+  <div class="avisos" id="avisos" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript><p style="padding:1rem">Esta demonstração precisa de JavaScript para funcionar.</p></noscript>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
