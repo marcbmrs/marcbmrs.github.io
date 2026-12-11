@@ -20,3 +20,4 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 - [Despachante Vicente](despachante-vicente/README.md)
 - [Floricultura Lumertz](floricultura-lumertz/README.md) — prévia de proposta
 - [Ótica D'Olho](otica-de-olho/README.md) — prévia de proposta
+- [Rublesque Climatização](rublesque-climatizacao/README.md) — landing publicada em https://rublesque.marcosdevweb.com.br/ (repositório marcbmrs/rublesque-climatizacao)
