@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B1F3A">
+  <meta name="description" content="Conte como você imagina a prospecção na Sigma para prepararmos uma proposta sob medida.">
+  <title>Vamos organizar a prospecção da Sigma | Marcos Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <script defer src="scripts/config.js"></script>
+  <script defer src="scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#formulario">Ir para as perguntas</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="https://marcosdevweb.com.br/" aria-label="Marcos Dev, página inicial"><img src="../../assets/brand/marcos-dev-logo-horizontal.svg" alt="Marcos Dev" width="152" height="36"></a>
+    <span class="header-note">Conversa inicial · Sigma</span>
+  </div></header>
+
+  <main>
+    <section class="intro wrap" aria-labelledby="page-title">
+      <p class="eyebrow">Diagnóstico de projeto</p>
+      <h1 id="page-title">Vamos desenhar uma prospecção que caiba na sua rotina.</h1>
+      <p class="lead">Você escolhe um público. A ferramenta ajuda a encontrar oportunidades, organizar a abordagem e lembrar o próximo contato. Suas respostas vão orientar a primeira versão e o orçamento.</p>
+      <a class="start-link" href="#formulario">Começar a responder <span aria-hidden="true">↓</span></a>
+      <div class="intro-meta"><span>Responda no seu ritmo</span><span>Leva cerca de 8 minutos</span><span>Sem compromisso de contratação</span></div>
+    </section>
+
+    <div class="form-layout wrap">
+      <aside class="aside-card" aria-label="Sobre este formulário"><span class="aside-index">01 / 04</span><h2>Primeiro, entender a operação.</h2><p>Não precisa saber nomes de ferramentas ou explicar como programar. Conte como você gostaria de trabalhar.</p><p>Os campos com <strong>*</strong> são necessários para continuarmos a conversa.</p></aside>
+
+      <form id="formulario" method="post" accept-charset="UTF-8" novalidate>
+        <input type="hidden" name="origem" value="sigma-prospeccao-v1">
+        <div class="trap" aria-hidden="true"><label for="website">Não preencha este campo</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+        <fieldset class="form-section"><legend><span class="section-number">01</span> Sobre você e a Sigma</legend>
+          <p class="section-help">Para sabermos com quem conversar sobre a proposta.</p>
+          <div class="field-grid">
+            <div class="field"><label for="nome">Seu nome <span aria-hidden="true">*</span></label><input id="nome" name="nome" autocomplete="name" required maxlength="120"><small class="error" id="nome-error"></small></div>
+            <div class="field"><label for="cargo">Seu papel na empresa</label><input id="cargo" name="cargo" maxlength="100" placeholder="Ex.: direção, vendas"></div>
+            <div class="field"><label for="email">E-mail para retorno <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" inputmode="email"><small class="error" id="email-error"></small></div>
+            <div class="field"><label for="telefone">WhatsApp ou telefone</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" maxlength="40" inputmode="tel"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section"><legend><span class="section-number">02</span> Encontrar oportunidades</legend>
+          <p class="section-help">O público pode mudar a cada busca. Queremos entender como você escolheria e avaliaria os resultados.</p>
+          <div class="field"><label for="publicos">Quais públicos você gostaria de prospectar primeiro? <span aria-hidden="true">*</span></label><textarea id="publicos" name="publicos" rows="3" required maxlength="1500" placeholder="Ex.: lojas que vão abrir, redes de franquias, empresas de eventos…"></textarea><small class="error" id="publicos-error"></small></div>
+          <div class="field"><label for="regioes">Em quais cidades ou regiões?</label><textarea id="regioes" name="regioes" rows="2" maxlength="600" placeholder="Ex.: Porto Alegre e região metropolitana"></textarea></div>
+          <div class="field"><label for="dados_contato">Que dados você espera receber de cada oportunidade?</label><textarea id="dados_contato" name="dados_contato" rows="2" maxlength="1000" placeholder="Ex.: empresa, site, e-mail, telefone, pessoa responsável"></textarea></div>
+          <div class="field"><label for="volume">Quantos contatos úteis por semana já fariam diferença?</label><input id="volume" name="volume" maxlength="120" placeholder="Pode ser uma estimativa"></div>
+          <div class="field"><label for="fontes">Vocês já têm listas ou alguma fonte de contatos? Como conferem se um contato vale a abordagem?</label><textarea id="fontes" name="fontes" rows="3" maxlength="1200"></textarea></div>
+        </fieldset>
+
+        <fieldset class="form-section"><legend><span class="section-number">03</span> Abordar e acompanhar</legend>
+          <p class="section-help">Pense no que deveria acontecer depois que a ferramenta encontra uma oportunidade.</p>
+          <div class="field"><label for="canais">Por quais canais vocês querem fazer contato?</label><textarea id="canais" name="canais" rows="2" maxlength="600" placeholder="Ex.: e-mail, WhatsApp, telefone"></textarea></div>
+          <div class="field"><label for="aprovacao">Como você prefere que o primeiro contato aconteça?</label><select id="aprovacao" name="aprovacao"><option value="">Escolha uma opção</option><option>Eu reviso e aprovo cada contato</option><option>A equipe revisa antes de enviar</option><option>Quero estudar envios automáticos</option><option>Ainda não sei</option></select></div>
+          <div class="field"><label for="materiais">Vocês já têm mensagens, fotos ou vídeos para usar? O material muda conforme o público?</label><textarea id="materiais" name="materiais" rows="3" maxlength="1200"></textarea></div>
+          <div class="field"><label for="respostas">Quando alguém responder, o que você espera que a ferramenta faça?</label><textarea id="respostas" name="respostas" rows="3" maxlength="1200" placeholder="Ex.: avisar um vendedor, registrar interesse, sugerir próximo passo"></textarea></div>
+          <div class="field"><label for="lembretes">Como você gostaria de receber os lembretes de retorno?</label><textarea id="lembretes" name="lembretes" rows="2" maxlength="600" placeholder="Ex.: lista do dia na ferramenta, e-mail"></textarea></div>
+        </fieldset>
+
+        <fieldset class="form-section"><legend><span class="section-number">04</span> Primeira versão e orçamento</legend>
+          <p class="section-help">Essas respostas ajudam a propor um começo viável, sem excesso de funções.</p>
+          <div class="field"><label for="crm">Qual CRM vocês usam hoje? O que funciona e o que atrapalha?</label><textarea id="crm" name="crm" rows="3" maxlength="1200"></textarea></div>
+          <div class="field-grid">
+            <div class="field"><label for="usuarios">Quantas pessoas vão usar a ferramenta?</label><input id="usuarios" name="usuarios" maxlength="120" placeholder="Ex.: 3 vendedores e o dono"></div>
+            <div class="field"><label for="clientes_antigos">Há uma lista de clientes antigos para incluir? Onde está?</label><input id="clientes_antigos" name="clientes_antigos" maxlength="300" placeholder="Ex.: no CRM, planilha, sistema"></div>
+          </div>
+          <div class="field"><label for="prioridade">Se a primeira versão resolvesse só uma parte, qual seria a mais importante? <span aria-hidden="true">*</span></label><textarea id="prioridade" name="prioridade" rows="3" required maxlength="1200" placeholder="O que hoje mais toma tempo ou deixa de acontecer?"></textarea><small class="error" id="prioridade-error"></small></div>
+          <div class="field-grid"><div class="field"><label for="prazo">Quando você gostaria de começar a usar?</label><input id="prazo" name="prazo" maxlength="160" placeholder="Pode ser um prazo aproximado"></div><div class="field"><label for="investimento">Tem uma faixa de investimento em mente?</label><input id="investimento" name="investimento" maxlength="200" placeholder="Implantação e mensalidade, se fizer sentido"></div></div>
+          <div class="field"><label for="observacoes">Algo importante que não perguntamos?</label><textarea id="observacoes" name="observacoes" rows="3" maxlength="1500"></textarea></div>
+        </fieldset>
+
+        <div class="form-end"><p>Usaremos estas respostas apenas para conversar com você e preparar a proposta. Veja a <a href="../../privacidade/">política de privacidade</a>. Não envie senhas, listas de contatos ou dados de clientes neste formulário.</p><button class="submit-button" type="submit">Enviar respostas <span aria-hidden="true">→</span></button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Marcos Dev</span><span>Projeto de prospecção · Sigma</span></div></footer>
+</body>
+</html>
