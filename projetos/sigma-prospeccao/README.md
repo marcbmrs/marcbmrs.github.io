@@ -4,9 +4,9 @@ Formulário de descoberta para preparar escopo e orçamento de uma ferramenta de
 
 ## Estado
 
-Em desenvolvimento. O Web App e a planilha foram criados, mas a autorização do proprietário e o teste real de envio ainda estão pendentes. Não compartilhar a URL antes dessas verificações e da publicação da página.
+Publicado em 11/12/2026. A autorização do proprietário foi concluída. Um envio pela página pública e outro envio anônimo apareceram na aba `Respostas` da planilha privada. Após a validação, as duas linhas de teste foram removidas; a aba ficou apenas com o cabeçalho. A primeira linha foi congelada e a aba vazia criada por padrão foi ocultada.
 
-URL esperada: `https://marcosdevweb.com.br/projetos/sigma-prospeccao/`.
+URL pública: `https://marcosdevweb.com.br/projetos/sigma-prospeccao/`.
 
 ## Arquivos
 
@@ -14,4 +14,4 @@ URL esperada: `https://marcosdevweb.com.br/projetos/sigma-prospeccao/`.
 - `apps-script/Code.gs` e `apps-script/appsscript.json`: recebimento e armazenamento das respostas.
 - `tests/formulario.test.js`: verificação de campos e contrato de envio.
 
-O endpoint público do Apps Script está em `scripts/config.js`, que contém apenas a URL pública de implantação. Não colocar credenciais ou dados recebidos no Git. A planilha privada é `Sigma - Diagnostico de prospeccao` na conta do proprietário.
+O endpoint público do Apps Script está em `scripts/config.js`, que contém apenas a URL pública de implantação. Não colocar credenciais ou dados recebidos no Git. A planilha privada é `Sigma - Diagnostico de prospeccao` na conta do proprietário, com fuso `America/Sao_Paulo`.
