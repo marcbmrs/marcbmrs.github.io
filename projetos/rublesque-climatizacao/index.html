@@ -24,6 +24,22 @@
     <meta name="twitter:description" content="Higienização e instalação de ar-condicionado split em Porto Alegre, feitas pelo próprio Ricardo. Orçamento pelo WhatsApp.">
     <meta name="twitter:image" content="https://rublesque.marcosdevweb.com.br/assets/images/og-rublesque-climatizacao.jpg">
     <meta name="twitter:image:alt" content="Ricardo, da Rublesque Climatização, ao lado de um ar-condicionado split limpo">
+    <script id="google-ads-tag-config">
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      let permissaoAds = null;
+      try { permissaoAds = localStorage.getItem('rublesque_ads_consent_v1'); } catch (_) { /* Navegação privada. */ }
+      const adsPermitidos = permissaoAds === 'granted';
+      gtag('consent', 'default', {
+        ad_storage: adsPermitidos ? 'granted' : 'denied',
+        ad_user_data: adsPermitidos ? 'granted' : 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+      });
+      gtag('js', new Date());
+      gtag('config', 'AW-18621181098');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18621181098"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -88,6 +104,10 @@
           <p class="selo">Higienização e instalação de split</p>
           <h1 id="titulo-inicio">Teu ar-condicionado limpo <em>por dentro.</em></h1>
           <p class="inicio__sub">O Ricardo abre o aparelho, lava com proteção na parede e te mostra a água suja que saiu dele. Em toda Porto Alegre, com hora marcada.</p>
+          <!-- Nota conferida no perfil do Google em 12/12/2026. Atualizar à mão aqui e na seção de avaliações. -->
+          <a class="nota-google" href="https://g.page/r/CacIXEg2wIoOEBM" target="_blank" rel="noopener" aria-label="Nota 5,0 no Google, com 16 avaliações. Abrir o perfil no Google">
+            <strong>5,0</strong><span class="nota-google__estrelas" aria-hidden="true">★★★★★</span><span class="nota-google__texto">16 avaliações no Google</span>
+          </a>
           <div class="oferta" data-promo>
             <div class="oferta__preco">
               <span class="oferta__servico">Higienização de split</span>
@@ -189,6 +209,15 @@
         </div>
       </section>
 
+      <!-- AVALIAÇÕES: escondida até haver autorização de cada cliente. Modelo do cartão no README. -->
+      <section class="secao avaliacoes" id="avaliacoes" aria-labelledby="titulo-avaliacoes" hidden>
+        <p class="sobretitulo">Avaliações no Google</p>
+        <h2 id="titulo-avaliacoes" class="secao__titulo">Quem já chamou o Ricardo</h2>
+        <ul class="avaliacoes__lista" data-avaliacoes></ul>
+        <p class="avaliacoes__fonte">Nota 5,0 em 16 avaliações, conferida em 12/12/2026.</p>
+        <a class="botao botao--linha" href="https://g.page/r/CacIXEg2wIoOEBM" target="_blank" rel="noopener">Ver todas no Google</a>
+      </section>
+
       <!-- SERVIÇOS -->
       <section class="secao servicos" id="servicos" aria-labelledby="titulo-servicos">
         <p class="sobretitulo">Preço à vista, sem surpresa</p>
@@ -243,7 +272,7 @@
         </details>
         <details>
           <summary>De quanto em quanto tempo tem que limpar?</summary>
-          <p>Em casa, o comum é uma vez por ano. Se o ar fica ligado o dia todo, se tem bicho ou alguém com rinite, pode precisar antes. Cheiro ruim, pingo ou ar gelando menos são sinais de que passou da hora.</p>
+          <p>Depende do uso e da orientação do fabricante. Se o ar fica ligado o dia todo, se tem bicho ou alguém com rinite, pode precisar mais vezes. Cheiro ruim, pingo ou ar gelando menos merecem uma avaliação: pode ser sujeira ou outro problema.</p>
         </details>
         <details>
           <summary>Atende em qual região?</summary>
@@ -284,11 +313,14 @@
     </footer>
 
     <section class="consentimento" id="consentimento-medicao" data-consent-panel hidden aria-label="Preferência de medição">
-      <p><strong>Privacidade e medição</strong></p>
-      <p>Com tua permissão, usamos a tag do Google Ads para contar cliques nos botões do WhatsApp e avaliar os anúncios. O clique não confirma que a mensagem foi enviada. Podes mudar tua escolha a qualquer momento no rodapé.</p>
+      <p class="consentimento__pergunta">Pode usar cookies para medir os anúncios?</p>
+      <details class="consentimento__mais">
+        <summary>Saber mais</summary>
+        <p>A tag do Google Ads registra sinais sem cookies para estimar resultados dos anúncios, mesmo se não escolheres ou recusares cookies. Se permitires, ela também usa cookies para atribuir cliques nos botões do WhatsApp. O clique não confirma que a mensagem foi enviada. Podes mudar tua escolha no rodapé.</p>
+      </details>
       <div class="consentimento__acoes">
-        <button type="button" data-consent-reject>Não permitir</button>
-        <button type="button" data-consent-accept>Permitir medição</button>
+        <button type="button" data-consent-reject>Não</button>
+        <button type="button" data-consent-accept>Sim</button>
       </div>
     </section>
 

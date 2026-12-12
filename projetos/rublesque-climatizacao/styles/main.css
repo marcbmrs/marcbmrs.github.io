@@ -509,20 +509,56 @@ a { color: var(--azul); }
   font: inherit; cursor: pointer; padding: 8px; min-height: 44px;
 }
 .consentimento[hidden] { display: none; }
+/* Faixa baixa: não pode cobrir o preço nem o contador na primeira visita. */
 .consentimento {
   position: fixed; z-index: 80;
-  left: 12px; right: 12px; bottom: calc(var(--abas-altura) + env(safe-area-inset-bottom) + 8px);
-  max-width: 580px; max-height: 55vh; overflow: auto; margin: 0 auto;
-  padding: 16px; border: 1px solid var(--linha); border-radius: 16px;
-  background: #fff; box-shadow: var(--sombra); color: var(--texto);
-  font-size: .9rem;
+  left: 12px; right: 12px; bottom: calc(var(--abas-altura) + env(safe-area-inset-bottom) + 18px);
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px;
+  max-width: 580px; max-height: 55vh; overflow: auto; margin: 0 auto; padding: 8px 12px;
+  border: 1px solid var(--linha); border-radius: 16px;
+  background: #fff; box-shadow: var(--sombra); color: var(--texto); font-size: .8rem; line-height: 1.35;
 }
-.consentimento p + p { margin-top: 6px; }
-.consentimento__acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.consentimento__pergunta { font-weight: 600; }
+.consentimento__mais { grid-row: 2; }
+.consentimento__mais[open] { grid-column: 1 / -1; grid-row: 3; }
+.consentimento__mais summary { width: max-content; padding: 5px 0; color: var(--azul-escuro); text-decoration: underline; cursor: pointer; }
+.consentimento__mais p { padding-bottom: 6px; font-size: .85rem; }
+.consentimento__acoes { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; }
 .consentimento__acoes button {
-  flex: 1 1 160px; min-height: 44px; padding: 9px 12px;
-  border: 1px solid var(--azul); border-radius: 10px; background: #fff;
-  color: var(--azul-escuro); font: 700 .9rem var(--corpo); cursor: pointer;
+  min-width: 60px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--azul); border-radius: 10px;
+  background: #fff; color: var(--azul-escuro); font: 700 .8rem var(--corpo); cursor: pointer; white-space: nowrap;
 }
-.consentimento__acoes [data-consent-accept] { background: var(--azul); color: #fff; }
-@media (min-width: 900px) { .consentimento { bottom: 16px; } }
+@media (min-width: 900px) { .consentimento { left: auto; right: 16px; bottom: 16px; width: 430px; } }
+
+/* Nota do Google no início */
+.nota-google {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  color: var(--texto); font-size: .9rem; text-decoration: none;
+}
+.nota-google strong { font: 800 1.15rem/1 var(--titulo); }
+.nota-google__estrelas { color: #B7791F; letter-spacing: .04em; }
+.nota-google__texto { text-decoration: underline; text-underline-offset: 3px; }
+.nota-google + .oferta { margin-top: 4px; }
+
+/* No celular, sobe o botão principal para a primeira tela; o prazo já está no selo, no cartão e no contador */
+@media (max-width: 599px) {
+  .inicio { padding-top: 14px; }
+  .oferta__fim { display: none; }
+}
+
+/* Com um preço só na lista, o nome e o valor cabem na mesma linha */
+.precos li[hidden] + li { display: flex; align-items: center; justify-content: space-between; }
+
+/* Avaliações */
+.avaliacoes[hidden] { display: none; }
+.avaliacoes__lista { display: grid; gap: 12px; list-style: none; margin: 16px 0 0; padding: 0; }
+.avaliacao {
+  display: grid; align-content: start; gap: 8px; padding: 16px; border-radius: var(--raio);
+  background: #fff; border: 1px solid var(--linha);
+}
+.avaliacao__estrelas { color: #B7791F; letter-spacing: .06em; line-height: 1; }
+.avaliacao blockquote { margin: 0; }
+.avaliacao__autor { font-weight: 700; }
+.avaliacao__autor small { display: block; font-size: .85rem; font-weight: 500; color: var(--texto-suave); }
+.avaliacoes__fonte { margin: 12px 0; font-size: .85rem; color: var(--texto-suave); }
+@media (min-width: 900px) { .avaliacoes__lista { grid-template-columns: repeat(3, 1fr); } }
