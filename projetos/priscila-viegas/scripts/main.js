@@ -2,7 +2,6 @@
   const { PERGUNTAS, caminho, montarMensagem, linkWhatsApp, faseDaEstria } = window.Logica;
   const $ = (s, b = document) => b.querySelector(s);
   const $$ = (s, b = document) => [...b.querySelectorAll(s)];
-  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
 
   /* Idade da estria */
   const tempo = $("#tempo");
@@ -16,31 +15,6 @@
   tempo.addEventListener("input", pintarPele);
   pintarPele();
 
-  /* Fios dourados: desenham ao aparecer; o do caminho acompanha a rolagem */
-  const visto = new IntersectionObserver((itens) => {
-    itens.forEach((i) => {
-      if (!i.isIntersecting) return;
-      i.target.classList.add("desenhado");
-      visto.unobserve(i.target);
-    });
-  });
-  $$(".fio").forEach((f) => visto.observe(f));
-
-  const corpo = $(".caminho-corpo");
-  const passosCaminho = $$(".caminho li");
-  let pedido = false;
-  function seguirCaminho() {
-    pedido = false;
-    const caixa = corpo.getBoundingClientRect();
-    const feito = semMovimento.matches ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.72 - caixa.top) / caixa.height));
-    corpo.style.setProperty("--feito", feito);
-    passosCaminho.forEach((li, i) => li.classList.toggle("alcancado", feito >= (i + 0.45) / passosCaminho.length));
-  }
-  const agendar = () => { if (!pedido) { pedido = true; requestAnimationFrame(seguirCaminho); } };
-  addEventListener("scroll", agendar, { passive: true });
-  addEventListener("resize", agendar);
-  seguirCaminho();
-
   /* Barra do celular: só entre a abertura e o convite final */
   const barra = $("[data-barra]");
   const emCena = new Set();
@@ -50,7 +24,7 @@
     barra.classList.toggle("visivel", mostrar);
     barra.inert = !mostrar;
   });
-  [$(".abertura"), $(".fecho"), $(".rodape")].forEach((el) => vigia.observe(el));
+  [$(".abertura"), $(".ficha-convite"), $(".fecho"), $(".rodape")].forEach((el) => vigia.observe(el));
 
   /* Conversa em passos */
   const folha = $("#folha");
@@ -123,7 +97,8 @@
     const atualizar = () => { abrir.href = linkWhatsApp(caixa.value.trim() || montarMensagem(respostas)); };
     caixa.addEventListener("input", atualizar);
     atualizar();
-    conteudo.append(rotulo, caixa, abrir);
+    const ficha = criar("a", { className: "elo", href: "ficha/", textContent: "Depois, adiante a sua ficha de saúde" });
+    conteudo.append(rotulo, caixa, abrir, ficha);
   }
 
   $$("[data-conversa]").forEach((link) => {

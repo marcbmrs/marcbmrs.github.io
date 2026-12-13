@@ -172,6 +172,17 @@
   const locaisCompletos = (r) => gruposLocais(r.locais).length > 0 || r.locaisDepois === true;
   const textoLocais = (r) => gruposLocais(r.locais).map((g) => g.texto).join("; ") || (r.locaisDepois ? "Prefere mostrar pessoalmente" : "Falta preencher");
 
+  /* Cor das estrias, depois dos locais. Pode ser mais de uma. */
+  const CORES = [
+    { id: "roxa", nome: "Roxa", plural: "roxas" },
+    { id: "marrom", nome: "Marrom", plural: "marrons" },
+    { id: "vermelha", nome: "Vermelha", plural: "vermelhas" },
+    { id: "branca", nome: "Branca", plural: "brancas" },
+  ];
+  const coresMarcadas = (r) => CORES.filter((c) => (r.cores || []).includes(c.id));
+  const coresCompletas = (r) => coresMarcadas(r).length > 0 || r.coresDepois === true;
+  const textoCores = (r) => coresMarcadas(r).map((c) => c.nome).join(", ") || (r.coresDepois ? "Não sabe dizer" : "Falta preencher");
+
   /* Perguntas de saúde. "detalhe" e "controlada" só aparecem quando a resposta é sim. */
   const PERGUNTAS = [
     { id: "alergia", texto: "Você tem alergia a alguma coisa?", ajuda: "Por exemplo: tinta de cabelo, henna, remédio ou algum produto.", detalhe: "Do que você tem alergia?", sugestoes: ["Tinta de cabelo", "Henna", "Remédio", "Cosmético"] },
@@ -305,6 +316,7 @@
     const blocos = [
       { tipo: "secao", texto: "Onde tem estrias" },
       { tipo: "texto", texto: textoLocais(r) },
+      { tipo: "par", rotulo: "Cor das estrias", valor: textoCores(r) },
       ...(figura && gruposLocais(r.locais).length ? [{ tipo: "figura", ...figura, legendas: ["Frente", "Costas"] }] : []),
       { tipo: "secao", texto: "Para conversar antes da sessão" },
       ...(destaque.length
@@ -348,5 +360,5 @@
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
   }
 
-  return { WHATSAPP, LOCAIS, idsDoLocal, locaisDoLado, gruposLocais, alternarLocal, locaisCompletos, textoLocais, PERGUNTAS, RESPOSTAS, CAMPOS_DADOS, CAMPOS_ENDERECO, CAMPOS_AUTORIZACAO, TERMOS, IMAGEM, DECLARACOES_FICHA, cpfValido, formatarCpf, formatarCep, formatarTelefone, telefoneValido, aplicarMascara, urlCep, enderecoDoCep, enderecoCompleto, idade, menorDeIdade, validarCampos, decisaoArrasto, temTrecho, alternarTrecho, primeiroNome, tracoSuave, termosLidos, perguntaCompleta, textoResposta, paraConversar, documentoFicha, documentoAutorizacao, nomeArquivo, linkAviso };
+  return { WHATSAPP, LOCAIS, idsDoLocal, locaisDoLado, gruposLocais, alternarLocal, locaisCompletos, textoLocais, CORES, coresMarcadas, coresCompletas, textoCores, PERGUNTAS, RESPOSTAS, CAMPOS_DADOS, CAMPOS_ENDERECO, CAMPOS_AUTORIZACAO, TERMOS, IMAGEM, DECLARACOES_FICHA, cpfValido, formatarCpf, formatarCep, formatarTelefone, telefoneValido, aplicarMascara, urlCep, enderecoDoCep, enderecoCompleto, idade, menorDeIdade, validarCampos, decisaoArrasto, temTrecho, alternarTrecho, primeiroNome, tracoSuave, termosLidos, perguntaCompleta, textoResposta, paraConversar, documentoFicha, documentoAutorizacao, nomeArquivo, linkAviso };
 });

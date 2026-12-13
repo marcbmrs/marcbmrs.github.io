@@ -2,7 +2,7 @@
 // As respostas ficam só no sessionStorage desta aba. A única consulta externa é a do CEP, e leva só o CEP.
 (function () {
   const L = window.FormularioLogica;
-  const { icone, visto, svg } = window.Icones;
+  const { icone, visto, svg, amostra } = window.Icones;
   const TIPO = document.body.dataset.formulario; // "ficha" ou "autorizacao"
   const CHAVE = "priscila-" + TIPO;
   const $ = (s, b = document) => b.querySelector(s);
@@ -40,7 +40,7 @@
     try { return JSON.parse(sessionStorage.getItem(CHAVE)) || {}; } catch { return {}; }
   }
   const salvo = ler();
-  const r = { saude: {}, lidos: [], locais: [], ...salvo.respostas };
+  const r = { saude: {}, lidos: [], locais: [], cores: [], ...salvo.respostas };
   function guardar() {
     try { sessionStorage.setItem(CHAVE, JSON.stringify({ respostas: r, passo: atual })); } catch { /* aba privada: segue sem guardar */ }
   }
@@ -51,6 +51,7 @@
         { id: "dados", nome: "Dados", montar: () => montarCampos("Primeiro, seus dados", L.CAMPOS_DADOS) },
         { id: "endereco", nome: "Endereço", montar: montarEndereco },
         { id: "locais", nome: "Locais", montar: montarLocais },
+        { id: "cores", nome: "Cor", montar: montarCores },
         ...L.PERGUNTAS.map((p, i) => ({ id: p.id, nome: `${i + 1} de ${L.PERGUNTAS.length}`, carta: i, montar: () => montarPergunta(p, i) })),
         { id: "observacao", nome: "Recado", montar: montarObservacao },
         { id: "conferir", nome: "Confira", montar: montarConferencia },
@@ -275,7 +276,7 @@
       acoes(botao(comecou ? "Continuar de onde parei" : "Começar", () => {
         vibrar(8);
         if (comecou) conferirTudo(true); else seguir();
-      }))
+      }), criar("a", { className: "folha-acao elo", href: "../", textContent: "Conhecer a Priscila" }))
     );
   }
 
@@ -583,6 +584,35 @@
     }).catch(semManequim);
   }
 
+  /* Cor das estrias: quatro amostras de pele. Aceita mais de uma. */
+  function montarCores() {
+    titulo.textContent = "De que cor elas estão?";
+    tela.classList.add("tela-cores");
+    const grade = criar("div", { className: "cores" }, ...L.CORES.map((c) => {
+      const b = amostra(c, () => {
+        r.cores = L.alternarLocal(r.cores, c.id);
+        r.coresDepois = false;
+        vibrar(r.cores.includes(c.id) ? 12 : 6);
+        aviso.textContent = "";
+        guardar();
+        acender();
+      });
+      b.append(visto());
+      b.dataset.entra = "";
+      return b;
+    }));
+    grade.setAttribute("role", "group");
+    grade.setAttribute("aria-labelledby", "titulo");
+    const acender = () => [...grade.children].forEach((b) => b.setAttribute("aria-pressed", String(r.cores.includes(b.dataset.cor))));
+    acender();
+    const ir = botao("Continuar", () => {
+      if (L.coresCompletas(r)) { vibrar(8); return seguir(); }
+      avisar("Toque em uma cor, ou em Não sei dizer.", grade);
+    });
+    const naoSei = botao("Não sei dizer", () => { r.cores = []; r.coresDepois = true; vibrar(8); guardar(); seguir(); }, "folha-acao");
+    tela.append(titulo, textoAjuda("Se tiver de mais de uma cor, marque todas."), grade, acoes(ir, naoSei));
+  }
+
   // Imagem do manequim marcado, para o PDF. Se não der, o documento sai só com os nomes.
   async function figuraLocais() {
     if (TIPO !== "ficha" || !r.locais.length) return null;
@@ -741,6 +771,7 @@
       linha("Seus dados", r.nome ? `${r.nome}, ${r.telefone || ""}` : "Falta preencher", "dados"),
       linha("Endereço", L.enderecoCompleto(r) || "Falta preencher", "endereco"),
       linha("Onde tem estrias", L.textoLocais(r), "locais"),
+      linha("Cor das estrias", L.textoCores(r), "cores"),
     ]));
     if (conversar.length || semResposta.length) tela.append(grupo("Para conversar com a Priscila", [...semResposta, ...conversar].map(daPergunta)));
     if (negativas.length) {
@@ -761,7 +792,7 @@
   function conferirTudo(retomando) {
     const incompleto = (campos) => L.validarCampos(campos, r, new Date()).length > 0;
     const falta = TIPO === "ficha"
-      ? (incompleto(L.CAMPOS_DADOS) ? "dados" : incompleto(L.CAMPOS_ENDERECO) ? "endereco" : !L.locaisCompletos(r) ? "locais" : (L.PERGUNTAS.find((p) => !L.perguntaCompleta(p, r.saude[p.id])) || {}).id)
+      ? (incompleto(L.CAMPOS_DADOS) ? "dados" : incompleto(L.CAMPOS_ENDERECO) ? "endereco" : !L.locaisCompletos(r) ? "locais" : !L.coresCompletas(r) ? "cores" : (L.PERGUNTAS.find((p) => !L.perguntaCompleta(p, r.saude[p.id])) || {}).id)
       : (!L.termosLidos(r) ? "termos" : !L.IMAGEM[r.imagem] ? "imagem" : incompleto(L.CAMPOS_AUTORIZACAO) ? "dados" : undefined);
     const fim = indice(TIPO === "ficha" ? "conferir" : "assinar");
     if (retomando) { mostrar(falta ? indice(falta) : fim); return false; }
@@ -980,7 +1011,7 @@
       acoes(...principais),
       criar("div", { className: "apagar" },
         criar("p", { textContent: "Depois de enviar, apague as respostas deste aparelho. O PDF baixado continua com você." }),
-        botao("Apagar minhas respostas", () => { sessionStorage.removeItem(CHAVE); location.reload(); }, "folha-acao"))
+        botao("Apagar e voltar ao site", () => { sessionStorage.removeItem(CHAVE); location.href = "../"; }, "folha-acao"))
     );
   }
 

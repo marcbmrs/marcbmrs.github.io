@@ -47,39 +47,51 @@
       <a href="#priscila">Sobre mim</a>
       <a href="#estrias">Entenda a estria</a>
       <a href="#como-funciona">Como funciona</a>
+      <a href="#ficha">Ficha</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <a class="topo-conversa" data-conversa href="https://wa.me/5551996501806">Agendar</a>
+    <div class="topo-fio" aria-hidden="true">
+      <svg viewBox="0 0 600 24" preserveAspectRatio="none"><path class="base" d="M0 14 C 120 26, 220 4, 330 10 S 520 20, 600 8"/><path class="feito" d="M0 14 C 120 26, 220 4, 330 10 S 520 20, 600 8"/></svg>
+      <span class="gota"></span>
+    </div>
   </header>
 
   <main id="conteudo">
-    <section class="abertura" id="inicio">
-      <p class="rotulo">Priscila Viegas</p>
-      <h1><span class="abertura-linha">A pele guarda</span> <em>histórias</em></h1>
-      <svg class="fio fio-abertura" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-10 92 C 260 112, 520 72, 760 44 S 1180 52, 1450 8"/>
+    <section class="abertura" id="inicio" data-fio-vivo>
+      <svg class="borda" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-10 92 C 260 132, 520 72, 760 60 S 1180 88, 1450 18 V 610 H -10 Z"/>
       </svg>
-      <p class="abertura-texto">Cuido de estrias e cicatrizes pelo Método Microderme, em Viamão/RS. Tudo começa com uma avaliação.</p>
-      <a class="botao" data-conversa href="https://wa.me/5551996501806">Agendar avaliação</a>
+      <svg class="borda fio" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-10 92 C 260 132, 520 72, 760 60 S 1180 88, 1450 18"/>
+      </svg>
+      <div class="abertura-texto">
+        <h1><span class="abertura-linha">A pele guarda</span> <em>histórias</em></h1>
+        <p>Sou a Priscila Viegas. Cuido de estrias e cicatrizes pelo Método Microderme, em Viamão/RS.</p>
+        <div class="acoes-par">
+          <a class="botao" data-conversa href="https://wa.me/5551996501806">Agendar avaliação</a>
+          <a class="elo" data-ficha href="ficha/">Preencher minha ficha</a>
+        </div>
+      </div>
+      <picture class="abertura-foto">
+        <source type="image/avif" srcset="assets/images/priscila-viegas-retrato-480w.avif 480w, assets/images/priscila-viegas-retrato-682w.avif 682w" sizes="(min-width: 900px) 46vw, 100vw">
+        <img src="assets/images/priscila-viegas-retrato-682w.webp" srcset="assets/images/priscila-viegas-retrato-480w.webp 480w, assets/images/priscila-viegas-retrato-682w.webp 682w" sizes="(min-width: 900px) 46vw, 100vw" width="682" height="597" fetchpriority="high" alt="Priscila Viegas sorrindo, de tranças longas e blusa marrom, com o jaleco branco apoiado no ombro.">
+      </picture>
     </section>
 
     <section class="priscila" id="priscila" aria-labelledby="titulo-priscila">
-      <div class="priscila-texto">
-        <h2 id="titulo-priscila">Eu também tenho <em>estrias</em></h2>
+      <h2 id="titulo-priscila" data-surge>Eu também tenho <em>estrias</em></h2>
+      <div class="priscila-texto" data-acende>
         <p>E cicatrizes. Sei o quanto isso incomoda, e foi por isso que escolhi cuidar delas.</p>
         <p>Sou técnica de enfermagem desde 2014 e trabalho há 8 anos em bloco cirúrgico. Lá aprendi que segurança e acolhimento andam juntos. Depois, fiz a formação no Método Microderme.</p>
         <p>Aqui eu escuto você antes de qualquer coisa, sem julgamento e sem promessa milagrosa.</p>
       </div>
-      <picture class="priscila-foto">
-        <source type="image/avif" srcset="assets/images/priscila-viegas-retrato-480w.avif 480w, assets/images/priscila-viegas-retrato-682w.avif 682w" sizes="(min-width: 900px) 46vw, 100vw">
-        <img src="assets/images/priscila-viegas-retrato-682w.webp" srcset="assets/images/priscila-viegas-retrato-480w.webp 480w, assets/images/priscila-viegas-retrato-682w.webp 682w" sizes="(min-width: 900px) 46vw, 100vw" width="682" height="597" loading="lazy" decoding="async" alt="Priscila Viegas sorrindo, de tranças longas e blusa marrom, com o jaleco branco apoiado no ombro.">
-      </picture>
     </section>
 
     <section class="estrias" id="estrias" aria-labelledby="titulo-estrias">
-      <div class="centro">
+      <div class="centro" data-surge>
         <h2 id="titulo-estrias">A estria muda com o <em>tempo</em></h2>
-        <p>Arraste o ponto dourado e veja o que acontece dentro da pele.</p>
+        <p>Arraste a pele para o lado e veja o que acontece dentro dela.</p>
       </div>
 
       <div class="pele" data-pele>
@@ -127,39 +139,71 @@
     </section>
 
     <section class="caminho" id="como-funciona" aria-labelledby="titulo-caminho">
-      <h2 id="titulo-caminho">Como <em>funciona</em></h2>
-      <div class="caminho-corpo">
-        <svg class="caminho-fio" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M60 0 C 60 60, 60 90, 60 125 C 60 210, 18 290, 60 375 C 102 460, 102 540, 60 625 C 18 710, 18 790, 60 875 C 72 910, 60 960, 60 1000"/>
-        </svg>
-        <ol>
-          <li><h3>Conversa</h3><p>Você me conta a sua história e o que espera.</p></li>
-          <li><h3>Avaliação</h3><p>Olho a sua pele com calma e digo, com sinceridade, o que dá para esperar.</p></li>
-          <li><h3>Sessão</h3><p>Uso um aparelho com agulha, que leva os ativos até a pele.</p></li>
-          <li><h3>Acompanhamento</h3><p>Seguimos em contato depois da sessão, porque cada pele responde de um jeito.</p></li>
-        </ol>
+      <h2 id="titulo-caminho" data-surge>Como <em>funciona</em></h2>
+      <div class="passos-fio" aria-hidden="true">
+        <svg viewBox="0 0 600 24" preserveAspectRatio="none"><path class="base" d="M0 14 C 120 26, 220 4, 330 10 S 520 20, 600 8"/><path class="feito" d="M0 14 C 120 26, 220 4, 330 10 S 520 20, 600 8"/></svg>
+        <span class="gota"></span>
+      </div>
+      <ol class="passos" data-passos tabindex="0" aria-label="Passos do atendimento">
+        <li><svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path pathLength="1" d="M12 34 C12 20 23 12 37 12 C51 12 61 21 61 34 C61 47 51 55 37 55 C33 55 29 54 26 53 L14 59 L17 47 C14 44 12 39 12 34 Z"/><path pathLength="1" d="M26 34 C30 29 34 39 38 34 S46 29 48 34"/></svg><h3>Conversa</h3><p>Você me conta, pelo WhatsApp, a sua história e o que espera. A gente combina o dia.</p></li>
+        <li><svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path pathLength="1" d="M18 16 H54 V62 H18 Z"/><path pathLength="1" d="M28 16 C28 8 44 8 44 16"/><path pathLength="1" d="M26 32 L30 36 L37 28"/><path pathLength="1" d="M42 33 H47"/><path pathLength="1" d="M26 47 L30 51 L37 43"/><path pathLength="1" d="M42 48 H47"/></svg><h3>Ficha de saúde</h3><p>Em casa, com calma, você responde umas perguntas e me envia. Leva uns 5 minutos.</p><a class="elo" data-ficha href="ficha/">Preencher minha ficha</a></li>
+        <li><svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path pathLength="1" d="M32 12 C43 12 52 21 52 32 C52 43 43 52 32 52 C21 52 12 43 12 32 C12 21 21 12 32 12 Z"/><path pathLength="1" d="M47 47 L61 61"/><path pathLength="1" d="M20 34 C25 27 30 40 35 32 S42 28 44 32"/></svg><h3>Avaliação</h3><p>Olho a sua pele com calma e digo, com sinceridade, o que dá para esperar.</p></li>
+        <li><svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path pathLength="1" d="M36 10 C45 21 50 27 50 34 C50 42 44 47 36 47 C28 47 22 42 22 34 C22 27 27 21 36 10 Z"/><path pathLength="1" d="M8 57 C18 51 26 63 36 57 S54 51 64 57"/></svg><h3>Sessão</h3><p>Uso um aparelho com agulha, que leva os ativos até a pele.</p></li>
+        <li><svg class="traco" viewBox="0 0 72 72" aria-hidden="true"><path pathLength="1" d="M36 58 C18 46 11 37 11 27 C11 18 18 13 25 13 C30 13 34 16 36 20 C38 16 42 13 47 13 C54 13 61 18 61 27 C61 37 54 46 36 58 Z"/><path pathLength="1" d="M22 32 C27 26 31 38 36 32 S45 26 50 32"/></svg><h3>Acompanhamento</h3><p>Seguimos em contato depois da sessão, porque cada pele responde de um jeito.</p></li>
+      </ol>
+    </section>
+
+    <section class="ficha-convite" id="ficha" aria-labelledby="titulo-ficha">
+      <div class="ficha-painel" data-surge>
+        <div class="ficha-texto">
+          <h2 id="titulo-ficha">Me mostra <em>onde</em></h2>
+          <p>Gire o corpo e toque nos lugares em que você tem estrias. Eles já vão marcados na sua ficha de saúde.</p>
+        </div>
+        <div class="ficha-cena carregando" data-cena>
+          <canvas class="manequim" role="img" aria-label="Manequim em 3D para marcar onde você tem estrias. Na ficha de saúde, dá para escolher os mesmos lugares em listas."></canvas>
+          <span class="etiqueta" data-etiqueta aria-hidden="true"></span>
+          <div class="lados" role="group" aria-label="Lado do manequim">
+            <button type="button" class="lado" data-giro="frente">Frente</button>
+            <button type="button" class="lado" data-giro="costas">Costas</button>
+          </div>
+        </div>
+        <div class="ficha-acao">
+          <div class="ficha-cores" data-cores inert>
+            <div>
+              <p id="titulo-cores">De que cor elas estão?</p>
+              <div class="cores" role="group" aria-labelledby="titulo-cores"></div>
+            </div>
+          </div>
+          <p class="ficha-marcados" data-marcados role="status"></p>
+          <a class="botao" data-ficha href="ficha/">Preencher minha ficha</a>
+          <p class="ficha-nota">O site não guarda as suas respostas. No final, você mesma me envia a ficha em PDF, pelo WhatsApp.</p>
+        </div>
       </div>
     </section>
 
     <section class="duvidas" id="duvidas" aria-labelledby="titulo-duvidas">
-      <h2 id="titulo-duvidas">Antes de <em>começar</em></h2>
-      <div class="duvidas-lista">
+      <h2 id="titulo-duvidas" data-surge>Pode <em>perguntar</em></h2>
+      <div class="duvidas-lista" data-duvidas>
         <details name="duvidas"><summary>A estria some?</summary><p>Eu não prometo isso. O objetivo é melhorar a aparência dela, e o quanto melhora varia de pele para pele.</p></details>
         <details name="duvidas"><summary>Dói?</summary><p>A sensibilidade muda de pessoa para pessoa. A gente fala sobre isso na avaliação.</p></details>
         <details name="duvidas"><summary>Será que serve para mim?</summary><p>Só a avaliação responde. E se não for indicado para você, eu vou te dizer.</p></details>
         <details name="duvidas"><summary>Também cuida de cicatrizes?</summary><p>Sim. O Método Microderme também é usado em cicatrizes. Na avaliação eu vejo se a sua é um caso para ele.</p></details>
-        <details name="duvidas"><summary>O que eu preciso te contar antes?</summary><p>Se você tem alergias, se usa algum remédio, se está grávida ou amamentando e se já teve queloide ou problema de pele. Isso ajuda a saber se o tratamento é indicado e se agora é o momento.</p></details>
+        <details name="duvidas"><summary>O que eu preciso te contar antes?</summary><p>Se você tem alergias, se usa algum remédio, se está grávida ou amamentando e se já teve queloide ou problema de pele. Isso ajuda a saber se o tratamento é indicado e se agora é o momento. Tudo isso está na <a href="ficha/">ficha de saúde</a>, que você preenche em casa.</p></details>
+        <details name="duvidas"><summary>Quem vê a minha ficha?</summary><p>Só quem recebe de você. As respostas ficam no seu aparelho até você fechar a página, e o PDF só chega a mim quando você envia.</p></details>
         <details name="duvidas"><summary>Onde fica?</summary><p>Em Viamão/RS. O endereço eu passo pelo WhatsApp, depois de combinarmos o dia.</p></details>
       </div>
     </section>
 
-    <section class="fecho" id="conversar" aria-labelledby="titulo-fecho">
-      <h2 id="titulo-fecho">Cada marca, uma <em>história</em></h2>
+    <section class="fecho" id="conversar" data-fio-vivo aria-labelledby="titulo-fecho">
+      <h2 id="titulo-fecho" data-surge>Cada marca, uma <em>história</em></h2>
       <svg class="fio" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-10 40 C 240 10, 480 96, 740 84 S 1200 20, 1450 64"/>
       </svg>
       <p>Me conta a sua e a gente combina a sua avaliação.</p>
-      <a class="botao" data-conversa href="https://wa.me/5551996501806">Agendar avaliação</a>
+      <div class="acoes-par">
+        <a class="botao" data-conversa href="https://wa.me/5551996501806">Agendar avaliação</a>
+        <a class="elo" data-ficha href="ficha/">Preencher minha ficha</a>
+      </div>
     </section>
   </main>
 
@@ -193,5 +237,7 @@
 
   <script src="scripts/logica.js"></script>
   <script src="scripts/main.js"></script>
+  <script src="scripts/previa-ficha.js"></script>
+  <script src="scripts/movimento.js"></script>
 </body>
 </html>

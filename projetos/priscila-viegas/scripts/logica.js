@@ -86,9 +86,16 @@
     return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensagem);
   }
 
+  // Leva para a ficha o que foi marcado no site, sem mexer no que já foi respondido lá.
+  function rascunhoCom(salvo, mudanca) {
+    const s = salvo || {};
+    return { passo: s.passo || 0, respostas: { ...s.respostas, ...mudanca } };
+  }
+  const fichaComecada = (salvo) => Boolean(salvo && salvo.passo > 0);
+
   function faseDaEstria(valor) {
     return Number(valor) < 50 ? "recente" : "antiga";
   }
 
-  return { WHATSAPP, PERGUNTAS, caminho, montarMensagem, linkWhatsApp, faseDaEstria };
+  return { WHATSAPP, PERGUNTAS, caminho, montarMensagem, linkWhatsApp, rascunhoCom, fichaComecada, faseDaEstria };
 });

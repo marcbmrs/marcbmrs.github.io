@@ -40,8 +40,24 @@ window.Icones = (function () {
     return s;
   }
 
+  // Botão com um pedaço de pele e as estrias na cor escolhida. Usado na ficha e na página inicial.
+  const ESTRIAS = ["M9 14Q1.9 29 6 44Q7.1 29 9 14z", "M19 5Q10.6 23 17 41Q17.4 23 19 5z", "M21 45Q17 52.5 19 60Q21 52.5 21 45z", "M30 13Q21.9 33 29 53Q29.1 33 30 13z", "M41 4Q35.2 19 41 34Q40.8 19 41 4z", "M43 36Q37.9 47.5 42 59Q43.1 47.5 43 36z", "M53 15Q47.3 32 54 49Q53.7 32 53 15z"];
+  function amostra(cor, aoTocar) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `cor cor-${cor.id}`;
+    b.dataset.cor = cor.id;
+    const pele = document.createElement("span");
+    pele.className = "cor-pele";
+    pele.append(svg("0 0 64 64", ESTRIAS, "cor-tracos"));
+    b.append(pele, cor.nome);
+    b.addEventListener("click", aoTocar);
+    return b;
+  }
+
   return {
     svg,
+    amostra,
     icone: (id) => svg("0 0 64 64", DESENHOS[id] || [], "icone"),
     visto: () => svg("0 0 24 24", ["M5 12.5l4.5 4.5L19 7.5"], "visto"),
     nomes: Object.keys(DESENHOS),
