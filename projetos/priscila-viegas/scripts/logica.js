@@ -4,7 +4,7 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   else raiz.Logica = api;
 })(typeof self !== "undefined" ? self : this, function () {
-  const WHATSAPP = "5551980501806";
+  const WHATSAPP = "5551996501806";
 
   const PERGUNTAS = {
     marca: {

@@ -4,7 +4,7 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   else raiz.FormularioLogica = api;
 })(typeof self !== "undefined" ? self : this, function () {
-  const WHATSAPP = "5551980501806";
+  const WHATSAPP = "5551996501806";
   const digitos = (v) => String(v || "").replace(/\D/g, "");
 
   /* Validação */
