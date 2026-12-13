@@ -427,13 +427,28 @@
   function montarLocais() {
     titulo.textContent = "Onde estão as suas estrias?";
     tela.classList.add("tela-locais");
-    const palavra = textoAjuda("Gire com o dedo e toque em cada lugar.");
+    const palavra = textoAjuda("Toque no corpo ou deslize as listas. Direito é o seu lado direito.");
     const quadro = criar("canvas", { className: "manequim" });
     quadro.setAttribute("role", "img");
-    quadro.setAttribute("aria-label", "Manequim em 3D. Para marcar sem tocar na imagem, use o botão Escolher em lista.");
+    quadro.setAttribute("aria-label", "Manequim em 3D. Para marcar sem tocar na imagem, use as listas do lado direito e do lado esquerdo.");
     const etiqueta = criar("span", { className: "etiqueta" });
     etiqueta.setAttribute("aria-hidden", "true");
     const cenario = criar("div", { className: "cenario carregando" }, quadro, etiqueta);
+    const colunas = { d: "Direito", e: "Esquerdo" };
+    for (const [lado, nome] of Object.entries(colunas)) {
+      const itens = L.locaisDoLado(lado).map((l) => {
+        const b = botao(l.curto, () => { const ligou = mudar(l.id, null, true); if (ligou) mostrar(l.id); }, "local");
+        b.setAttribute("aria-label", l.nome);
+        b.dataset.local = l.id;
+        return b;
+      });
+      const rolo = criar("div", { className: "rolo" }, ...itens);
+      const coluna = criar("div", { className: `coluna coluna-${lado}` }, criar("p", { textContent: nome }), rolo);
+      coluna.setAttribute("role", "group");
+      coluna.setAttribute("aria-label", `Lado ${nome.toLowerCase()} do corpo`);
+      colunas[lado] = { coluna, rolo, itens };
+      cenario.append(coluna);
+    }
     const chips = criar("div", { className: "marcados" });
     const ler = criar("p", { className: "so-leitor" });
     ler.setAttribute("role", "status");
@@ -442,11 +457,37 @@
     const lados = criar("div", { className: "lados" });
     lados.setAttribute("role", "group");
     lados.setAttribute("aria-label", "Lado do manequim");
-    [["Frente", 0], ["Costas", Math.PI]].forEach(([nome, giro]) => lados.append(botao(nome, () => { vibrar(6); if (boneco) boneco.girarPara(giro); }, "lado")));
-    const emLista = botao("Escolher em lista", abrirLista, "folha-acao");
+    [["Frente", 0], ["Costas", Math.PI]].forEach(([nome, giro]) => lados.append(botao(nome, () => { vibrar(6); largar(); if (boneco) boneco.girarPara(giro); }, "lado")));
+    const emLista = botao("Escolher em lista", abrirLista, "folha-acao"); // só aparece sem o 3D
+    emLista.hidden = true;
 
     const nomeDe = (id) => L.gruposLocais([id])[0].texto;
-    function mudar(id, ponto) {
+
+    // De costas, o lado direito da pessoa passa para a direita da tela: as listas acompanham.
+    let costas = false, volta = null, relogio = 0;
+    function acompanhar(cosseno) {
+      if (volta !== null || (costas ? cosseno < 0.2 : cosseno > -0.2)) return;
+      costas = !costas;
+      const trocar = () => cenario.classList.toggle("de-costas", costas);
+      if (reduzido.matches) return trocar();
+      cenario.classList.add("trocando");
+      setTimeout(() => { trocar(); cenario.classList.remove("trocando"); }, 150);
+    }
+    // Marcou na lista algo que está atrás: o manequim vira, mostra e volta para onde estava.
+    function largar() { clearTimeout(relogio); volta = null; }
+    function mostrar(id) {
+      if (!boneco) return;
+      const { ponto, giro } = window.Manequim.ondeFica(boneco.malha, id);
+      const agora = volta === null ? (boneco.deFrente() ? 0 : Math.PI) : null;
+      if (giro === null || giro === agora) return boneco.marcar(r.locais, ponto);
+      if (volta === null) volta = boneco.giro();
+      clearTimeout(relogio);
+      boneco.girarPara(giro, 600);
+      setTimeout(() => { if (quadro.isConnected) boneco.marcar(r.locais, ponto); }, reduzido.matches ? 0 : 330);
+      relogio = setTimeout(() => { boneco.girarPara(volta, 700); relogio = setTimeout(largar, 750); }, 2100);
+    }
+
+    function mudar(id, ponto, daLista) {
       r.locais = L.alternarLocal(r.locais, id);
       r.locaisDepois = false;
       const ligou = r.locais.includes(id);
@@ -454,12 +495,18 @@
       guardar();
       aviso.textContent = "";
       ler.textContent = `${nomeDe(id)}: ${ligou ? "marcado" : "desmarcado"}`;
-      if (boneco) boneco.marcar(r.locais, ponto);
+      if (boneco && !(daLista && ligou)) boneco.marcar(r.locais, ponto);
       listar();
+      if (ligou) for (const { rolo, itens } of Object.values(colunas)) {
+        const b = itens.find((x) => x.dataset.local === id);
+        const cortado = b && (b.offsetTop < rolo.scrollTop + 6 || b.offsetTop + b.offsetHeight > rolo.scrollTop + rolo.clientHeight - 20);
+        if (cortado) rolo.scrollTo({ top: b.offsetTop - (rolo.clientHeight - b.offsetHeight) / 2, behavior: reduzido.matches ? "auto" : "smooth" });
+      }
       return ligou;
     }
     function listar() {
       const grupos = L.gruposLocais(r.locais);
+      for (const { itens } of Object.values(colunas)) itens.forEach((b) => b.setAttribute("aria-pressed", String(r.locais.includes(b.dataset.local))));
       const tinha = new Set([...chips.children].map((c) => c.dataset.texto));
       chips.replaceChildren(...grupos.map((g) => {
         const b = botao(g.texto, () => { g.ids.forEach((id) => mudar(id)); }, "ficha marcado");
@@ -510,13 +557,14 @@
 
     function semManequim() {
       cenario.hidden = true;
+      emLista.hidden = false;
       palavra.textContent = "Neste aparelho o manequim não abre. Escolha os lugares em lista.";
     }
     let some = 0;
     carregarMalha().then((m) => {
       if (!quadro.isConnected || quadro.closest(".saindo")) return;
       boneco = window.Manequim.criar({
-        canvas: quadro, malha: m, calmo: reduzido.matches, marcados: r.locais, aoFalhar: () => { if (quadro.isConnected && !quadro.closest(".saindo")) semManequim(); },
+        canvas: quadro, malha: m, calmo: reduzido.matches, marcados: r.locais, aoGirar: acompanhar, aoPegar: largar, aoFalhar: () => { if (quadro.isConnected && !quadro.closest(".saindo")) semManequim(); },
         aoTocar(id, ponto, x, y) {
           const ligou = mudar(id, ponto);
           etiqueta.textContent = ligou ? nomeDe(id) : "Desmarcado";

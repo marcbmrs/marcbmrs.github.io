@@ -134,26 +134,30 @@
 
   /* Locais das estrias, marcados no manequim. Direito e esquerdo são sempre da pessoa. */
   const LOCAIS = [
-    { id: "seio", nome: "Seios", d: "Seio direito", e: "Seio esquerdo" },
-    { id: "axila", nome: "Axilas", d: "Axila direita", e: "Axila esquerda" },
-    { id: "barriga", nome: "Barriga" },
-    { id: "cintura", nome: "Cintura, dos dois lados", d: "Cintura, lado direito", e: "Cintura, lado esquerdo" },
-    { id: "flanco", nome: "Flancos", d: "Flanco direito", e: "Flanco esquerdo" },
-    { id: "coxa-frente", nome: "Frente das coxas", d: "Frente da coxa direita", e: "Frente da coxa esquerda" },
-    { id: "coxa-fora", nome: "Lateral das coxas", d: "Lateral da coxa direita", e: "Lateral da coxa esquerda" },
-    { id: "coxa-dentro", nome: "Parte de dentro das coxas", d: "Parte de dentro da coxa direita", e: "Parte de dentro da coxa esquerda" },
-    { id: "coxa-atras", nome: "Parte de trás das coxas", d: "Parte de trás da coxa direita", e: "Parte de trás da coxa esquerda" },
-    { id: "bumbum", nome: "Bumbum, dos dois lados", d: "Bumbum, lado direito", e: "Bumbum, lado esquerdo" },
-    { id: "joelho", nome: "Joelhos", d: "Joelho direito", e: "Joelho esquerdo" },
-    { id: "canela", nome: "Canelas", d: "Canela direita", e: "Canela esquerda" },
-    { id: "panturrilha", nome: "Panturrilhas", d: "Panturrilha direita", e: "Panturrilha esquerda" },
-    { id: "costas", nome: "Costas" },
-    { id: "lombar", nome: "Lombar" },
-    { id: "ombro", nome: "Ombros", d: "Ombro direito", e: "Ombro esquerdo" },
-    { id: "braco", nome: "Braços", d: "Braço direito", e: "Braço esquerdo" },
-    { id: "antebraco", nome: "Antebraços", d: "Antebraço direito", e: "Antebraço esquerdo" },
+    { id: "seio", curto: "Seio", nome: "Seios", d: "Seio direito", e: "Seio esquerdo" },
+    { id: "axila", curto: "Axila", nome: "Axilas", d: "Axila direita", e: "Axila esquerda" },
+    { id: "barriga", curto: "Barriga", nome: "Barriga" },
+    { id: "cintura", curto: "Cintura", nome: "Cintura, dos dois lados", d: "Cintura, lado direito", e: "Cintura, lado esquerdo" },
+    { id: "flanco", curto: "Flanco", nome: "Flancos", d: "Flanco direito", e: "Flanco esquerdo" },
+    { id: "coxa-frente", curto: "Coxa, frente", nome: "Frente das coxas", d: "Frente da coxa direita", e: "Frente da coxa esquerda" },
+    { id: "coxa-fora", curto: "Coxa, lateral", nome: "Lateral das coxas", d: "Lateral da coxa direita", e: "Lateral da coxa esquerda" },
+    { id: "coxa-dentro", curto: "Coxa, por dentro", nome: "Parte de dentro das coxas", d: "Parte de dentro da coxa direita", e: "Parte de dentro da coxa esquerda" },
+    { id: "coxa-atras", curto: "Coxa, por trás", nome: "Parte de trás das coxas", d: "Parte de trás da coxa direita", e: "Parte de trás da coxa esquerda" },
+    { id: "bumbum", curto: "Bumbum", nome: "Bumbum, dos dois lados", d: "Bumbum, lado direito", e: "Bumbum, lado esquerdo" },
+    { id: "joelho", curto: "Joelho", nome: "Joelhos", d: "Joelho direito", e: "Joelho esquerdo" },
+    { id: "canela", curto: "Canela", nome: "Canelas", d: "Canela direita", e: "Canela esquerda" },
+    { id: "panturrilha", curto: "Panturrilha", nome: "Panturrilhas", d: "Panturrilha direita", e: "Panturrilha esquerda" },
+    { id: "costas", curto: "Costas", nome: "Costas" },
+    { id: "lombar", curto: "Lombar", nome: "Lombar" },
+    { id: "ombro", curto: "Ombro", nome: "Ombros", d: "Ombro direito", e: "Ombro esquerdo" },
+    { id: "braco", curto: "Braço", nome: "Braços", d: "Braço direito", e: "Braço esquerdo" },
+    { id: "antebraco", curto: "Antebraço", nome: "Antebraços", d: "Antebraço direito", e: "Antebraço esquerdo" },
   ];
   const idsDoLocal = (l) => (l.d ? [l.id + "-d", l.id + "-e"] : [l.id]);
+
+  // Lista de um lado do corpo ("d" ou "e"), em ordem alfabética. Barriga, costas e lombar entram nas duas.
+  const locaisDoLado = (lado) => LOCAIS.map((l) => ({ id: l.d ? `${l.id}-${lado}` : l.id, curto: l.curto, nome: l[lado] || l.nome }))
+    .sort((a, b) => a.curto.localeCompare(b.curto, "pt-BR"));
 
   // Junta os dois lados num nome só, na ordem do corpo.
   function gruposLocais(ids) {
@@ -344,5 +348,5 @@
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
   }
 
-  return { WHATSAPP, LOCAIS, idsDoLocal, gruposLocais, alternarLocal, locaisCompletos, textoLocais, PERGUNTAS, RESPOSTAS, CAMPOS_DADOS, CAMPOS_ENDERECO, CAMPOS_AUTORIZACAO, TERMOS, IMAGEM, DECLARACOES_FICHA, cpfValido, formatarCpf, formatarCep, formatarTelefone, telefoneValido, aplicarMascara, urlCep, enderecoDoCep, enderecoCompleto, idade, menorDeIdade, validarCampos, decisaoArrasto, temTrecho, alternarTrecho, primeiroNome, tracoSuave, termosLidos, perguntaCompleta, textoResposta, paraConversar, documentoFicha, documentoAutorizacao, nomeArquivo, linkAviso };
+  return { WHATSAPP, LOCAIS, idsDoLocal, locaisDoLado, gruposLocais, alternarLocal, locaisCompletos, textoLocais, PERGUNTAS, RESPOSTAS, CAMPOS_DADOS, CAMPOS_ENDERECO, CAMPOS_AUTORIZACAO, TERMOS, IMAGEM, DECLARACOES_FICHA, cpfValido, formatarCpf, formatarCep, formatarTelefone, telefoneValido, aplicarMascara, urlCep, enderecoDoCep, enderecoCompleto, idade, menorDeIdade, validarCampos, decisaoArrasto, temTrecho, alternarTrecho, primeiroNome, tracoSuave, termosLidos, perguntaCompleta, textoResposta, paraConversar, documentoFicha, documentoAutorizacao, nomeArquivo, linkAviso };
 });

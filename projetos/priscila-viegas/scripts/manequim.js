@@ -90,6 +90,19 @@
     return a;
   }
 
+  // Meio da região e de que lado ela aparece: 0 de frente, PI de costas, null quando dá para ver dos dois.
+  function ondeFica(m, id) {
+    const alvo = m.regioes.indexOf(id) + 1, p = [0, 0, 0];
+    let n = 0, nx = 0, nz = 0;
+    for (let i = 0; i < m.total; i++) if (alvo && m.reg[i] === alvo) {
+      n++; nx += m.nrm[i * 3]; nz += m.nrm[i * 3 + 2];
+      for (let k = 0; k < 3; k++) p[k] += m.pos[i * 3 + k];
+    }
+    if (!n) return null;
+    const frontal = nz / Math.hypot(nx, nz);
+    return { ponto: p.map((v) => v / n), giro: frontal > 0.6 ? 0 : frontal < -0.6 ? Math.PI : null };
+  }
+
   /* Desenho */
   const VERTICE = `#version 300 es
     in vec3 pos; in vec3 nrm; in float luz; in float marca;
@@ -166,7 +179,7 @@
   }
 
   /* Manequim vivo: gira com o dedo, com embalo, e avisa onde foi tocado */
-  function criar({ canvas, malha: m, calmo, marcados = [], aoTocar, aoFalhar }) {
+  function criar({ canvas, malha: m, calmo, marcados = [], aoTocar, aoFalhar, aoGirar = () => {}, aoPegar = () => {} }) {
     const cena = criarCena(canvas, m);
     if (!cena) return null;
     let giro = calmo ? 0 : -1.1, vel = 0, meta = null, onda = null, quadro = 0, antes = 0, solto = false;
@@ -207,6 +220,7 @@
         if (canvas.width !== l || canvas.height !== a) { canvas.width = l; canvas.height = a; }
         cena.limpar(0, 0, 0, 0);
         cena.desenhar(giro, 0, 0, l, a);
+        aoGirar(Math.cos(giro));
       }
       if (meta || (vel && dedo === null) || onda) pedir();
     }
@@ -233,6 +247,7 @@
       if (dedo !== null || e.button !== 0) return;
       dedo = e.pointerId; x0 = ux = e.clientX; y0 = e.clientY; ut = e.timeStamp; girando = false;
       vel = 0; meta = null;
+      aoPegar();
     });
     canvas.addEventListener("pointermove", (e) => {
       if (e.pointerId !== dedo) return;
@@ -275,7 +290,7 @@
       cena.soltar();
     }
     if (!calmo) girarPara(0, 1300); else pedir();
-    return { marcar, girarPara, soltar, deFrente: () => Math.cos(giro) >= 0, giro: () => giro };
+    return { malha: m, marcar, girarPara, soltar, deFrente: () => Math.cos(giro) >= 0, giro: () => giro };
   }
 
   /* Figura do PDF: frente e costas lado a lado, em JPEG */
@@ -295,5 +310,5 @@
     return { jpeg: dados, largura, altura };
   }
 
-  return { abrirMalha, raioDaTela, acertar, tocar, mascara, criar, figura };
+  return { abrirMalha, raioDaTela, acertar, tocar, mascara, ondeFica, criar, figura };
 });
