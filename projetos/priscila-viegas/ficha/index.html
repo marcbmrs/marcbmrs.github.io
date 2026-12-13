@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <!-- A única conexão liberada é a consulta de CEP. O navegador bloqueia qualquer outra e o envio de formulário. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src https://viacep.com.br; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Ficha de saúde | Priscila Viegas</title>
+  <!-- Página para quem recebe o link: continua fora do Google mesmo depois da publicação do site. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F6EFE9">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../assets/icons/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/formulario.css">
+</head>
+<body class="formulario" data-formulario="ficha">
+  <header class="cabeca">
+    <div class="andamento">
+      <button type="button" class="folha-acao" data-voltar>Voltar</button>
+      <img src="../assets/icons/monograma-vp.svg" width="54" height="40" alt="Priscila Viegas">
+      <p class="andamento-passo" data-passo></p>
+    </div>
+    <div class="linha-fio" aria-hidden="true">
+      <svg viewBox="0 0 600 24" preserveAspectRatio="none">
+        <path class="base" d="M0 14 C 120 26, 220 4, 330 10 S 520 20, 600 8"/>
+        <path class="feito" data-fio d="M0 14 C 120 26, 220 4, 330 10 S 520 20, 600 8"/>
+      </svg>
+      <span class="conta" data-conta></span>
+    </div>
+  </header>
+  <main class="palco" data-palco></main>
+  <noscript><h1>Ficha de saúde</h1><p>Para preencher, ative o JavaScript do navegador ou peça a versão em papel para a Priscila.</p></noscript>
+  <dialog class="gaveta" data-gaveta></dialog>
+  <script src="../scripts/formulario-logica.js"></script>
+  <script src="../scripts/icones.js"></script>
+  <script src="../scripts/manequim.js"></script>
+  <script src="../scripts/pdf.js"></script>
+  <script src="../scripts/formulario.js"></script>
+</body>
+</html>
