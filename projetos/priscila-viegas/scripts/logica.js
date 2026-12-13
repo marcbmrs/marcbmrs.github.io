@@ -41,7 +41,7 @@
       opcoes: [
         { id: "barriga", rotulo: "Barriga", frase: "na barriga" },
         { id: "seios", rotulo: "Seios", frase: "nos seios" },
-        { id: "quadril", rotulo: "Quadril e glúteos", frase: "no quadril e glúteos" },
+        { id: "flanco", rotulo: "Flanco e glúteos", frase: "no flanco e glúteos" },
         { id: "coxas", rotulo: "Coxas", frase: "nas coxas" },
         { id: "costas", rotulo: "Costas", frase: "nas costas" },
         { id: "bracos", rotulo: "Braços", frase: "nos braços" },
