@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hamburgueria artesanal em Viamão | Astro Burger</title>
+  <meta name="description" content="Uma das hamburguerias mais bem avaliadas de Viamão: nota 5,0 no Google. São 12 hambúrgueres, um para cada signo. Entrega, retirada e consumo no local.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1a0509">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@700&family=Yeseva+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Restaurant",
+ "name": "Astro Burger",
+ "description": "Hamburgueria artesanal em Viamão com 12 hambúrgueres inspirados nos signos.",
+ "servesCuisine": "Hambúrguer artesanal",
+ "telephone": "+55 51 99328-4838",
+ "hasMenu": "https://menu.brendi.com.br/o-astro-burger",
+ "sameAs": [
+  "https://www.instagram.com/oastroburger/"
+ ],
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Rua Tapuias, 62",
+  "addressLocality": "Viamão",
+  "addressRegion": "RS",
+  "postalCode": "94495-570",
+  "addressCountry": "BR"
+ },
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": -30.0509965,
+  "longitude": -51.0974955
+ },
+ "openingHoursSpecification": {
+  "@type": "OpeningHoursSpecification",
+  "dayOfWeek": [
+   "Monday",
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Friday",
+   "Saturday"
+  ],
+  "opens": "19:00",
+  "closes": "23:30"
+ }
+}
+  </script>
+</head>
+<body data-modo="abertura">
+  <p class="aviso">Conceito criado pela Marcos Dev. Não é o site oficial.</p>
+  <canvas id="ceu" aria-hidden="true"></canvas>
+
+  <main>
+  <section class="palco" id="palco" aria-label="Roda dos signos">
+    <header class="topo">
+      <a class="marca" id="marca" href="#palco"><img src="assets/images/logo-astro-burger.webp" width="720" height="709" alt="Astro Burger"></a>
+      <nav class="menu" aria-label="Seções">
+        <a href="#signos">Os 12 signos</a>
+        <a href="#acompanhar">Acompanhamentos</a>
+        <a href="#pedir-hoje">Entrega e retirada</a>
+        <a href="#endereco">Onde fica</a>
+      </nav>
+      <p class="situacao" data-situacao></p>
+    </header>
+
+    <div class="titulo">
+      <h1><span class="o-que">Hamburgueria artesanal em Viamão</span> Qual é o teu signo?</h1>
+      <p class="frase">Uma das hamburguerias mais bem avaliadas de Viamão, com um hambúrguer para cada signo.</p>
+      <button class="selo" type="button" data-avaliacoes aria-haspopup="dialog"><b>5,0</b><span class="estrelas" aria-hidden="true"></span><span>397 avaliações</span></button>
+    </div>
+
+    <svg class="constelacao" id="constelacao" viewBox="0 0 100 100" aria-hidden="true"></svg>
+
+    <div class="orbita" id="orbita" aria-hidden="true">
+      <svg class="anel atras" viewBox="0 0 400 200"><path d="M14 100A186 52 0 0 1 386 100"/></svg>
+      <div class="burger" id="burger"></div>
+      <svg class="anel frente" viewBox="0 0 400 200"><path d="M14 100A186 52 0 0 0 386 100"/></svg>
+    </div>
+
+    <div class="escolhido" aria-live="polite">
+      <p class="periodo" id="periodo"></p>
+      <p class="nome" id="nome"></p>
+      <p class="preco" id="preco"></p>
+    </div>
+
+    <div class="roda" id="roda">
+      <div class="disco" id="disco"></div>
+      <span class="ponteiro" aria-hidden="true"></span>
+    </div>
+
+    <div class="acoes">
+      <button class="principal" id="abrir" type="button">Ver o meu hambúrguer</button>
+      <a class="descer" href="#signos">Ver os 12 lanches</a>
+    </div>
+
+    <section class="ficha" id="ficha" aria-label="Ingredientes" hidden>
+      <p class="ingredientes" id="ingredientes"></p>
+      <button class="principal" id="pedir" type="button"></button>
+      <button class="voltar" id="fechar" type="button">Escolher outro signo</button>
+    </section>
+  </section>
+
+  <section class="faixa elementos" id="signos">
+    <div class="cabeca">
+      <h2>Fogo, terra, ar e água</h2>
+      <p>São 12 lanches, um para cada signo. Toca no lanche para abrir na roda ou no + para pôr na sacola.</p>
+    </div>
+    <div class="quadro" id="quadro"></div>
+  </section>
+
+  <section class="faixa acompanhar" id="acompanhar">
+    <div class="cabeca">
+      <h2>Na órbita do lanche</h2>
+      <p>Batatas, anéis de cebola e mais. Os hambúrgueres não vêm com batata, então escolhe a tua.</p>
+    </div>
+    <div class="orbitas" id="lados"></div>
+  </section>
+
+  <section class="faixa pedido" id="pedir-hoje">
+    <div class="chamada">
+      <p class="situacao" data-situacao></p>
+      <h2>Em casa, para levar ou na mesa</h2>
+      <p>Monta a sacola aqui e o pedido chega escrito no WhatsApp da casa.</p>
+      <a class="principal whats" data-zap href="https://wa.me/5551993284838" target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.3 15l-.4-.2-2.6.7.7-2.5-.2-.4A8.1 8.1 0 0 1 12 3.9ZM8.4 7.3c-.2 0-.5.1-.7.4-.3.3-1 .9-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.9-1.3.2-.6.2-1.2.1-1.3l-.6-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.5l.5-.5.3-.5v-.5l-.9-2c-.2-.6-.4-.6-.6-.6h-.7Z"/></svg>Pedir pelo WhatsApp</a>
+     <a class="ver" href="https://menu.brendi.com.br/o-astro-burger" target="_blank" rel="noopener">Abrir o cardápio completo</a>
+    </div>
+    <dl class="jeitos">
+      <div><dt>Entrega</dt><dd>De 20 a 60 minutos, conforme a distância. Taxa a partir de R$ 5,00, até 11 km.</dd></div>
+      <div><dt>Retirada</dt><dd>Pronto em 20 a 40 minutos.</dd></div>
+      <div><dt>Na casa</dt><dd>Pede no balcão e come por lá.</dd></div>
+    </dl>
+  </section>
+
+  <section class="faixa endereco" id="endereco">
+    <div class="nota">
+      <p class="numero">5,0</p>
+      <h2>Uma das hamburguerias mais bem avaliadas de Viamão</h2>
+      <p>388 das 397 avaliações no Google são de 5 estrelas.</p>
+      <button class="ver" type="button" data-avaliacoes aria-haspopup="dialog">Ver as avaliações</button>
+    </div>
+    <div class="local">
+      <h2>Parque Índio Jari, Viamão</h2>
+      <p>Rua Tapuias, 62</p>
+      <p>Segunda a sábado, das 19h às 23h30</p>
+      <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Astro+Burger+Rua+Tapuias+62+Viam%C3%A3o+RS" target="_blank" rel="noopener">Ver no mapa</a> <a href="https://www.instagram.com/oastroburger/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Conceito criado pela Marcos Dev com informações públicas lidas em 13/12/2026. Não é o site oficial da Astro Burger. Preços e horários podem mudar.</p>
+  </footer>
+
+  <dialog class="janela" id="avaliacoes" aria-labelledby="av-titulo">
+    <button class="x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+    <h2 id="av-titulo">O que dizem no Google</h2>
+    <div class="placar"><p class="numero">5,0</p><div><span class="estrelas" role="img" aria-label="5 estrelas"></span><p>397 avaliações</p></div></div>
+    <ul class="barras" aria-label="Avaliações por número de estrelas"><li><span>5</span><i style="--v:0.977"></i><span>388</span></li><li><span>4</span><i style="--v:0.010"></i><span>4</span></li><li><span>3</span><i style="--v:0.008"></i><span>3</span></li><li><span>2</span><i style="--v:0.000"></i><span>0</span></li><li><span>1</span><i style="--v:0.005"></i><span>2</span></li></ul>
+    <blockquote>“Muito boa, lugar aconchegante, lanche no capricho.”<footer>Avaliação publicada no Google</footer></blockquote>
+    <p class="elogios">Nos comentários aparecem elogios ao sabor, ao atendimento e à entrega que chega rápida e quente.</p>
+    <a class="principal" href="https://www.google.com/maps/place/Astro+Burger/@-30.0509965,-51.0974955,17z/data=!4m8!3m7!1s0x95199dafc86cbf3f:0xd1ebf77d4186aa0c!8m2!3d-30.0509965!4d-51.0974955!9m1!1b1!16s%2Fg%2F11svnxflbt?hl=pt-BR" target="_blank" rel="noopener">Ler todas no Google</a>
+    <p class="quando">Números do Google em 13/12/2026.</p>
+  </dialog>
+
+  <button class="botao-sacola" id="ver-sacola" type="button" aria-haspopup="dialog"><svg class="sacola-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1.2 12.5H3.8ZM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><span id="sacola-valor">Sacola</span><b id="sacola-n">0</b></button>
+  <a class="zap-fixo" id="zap-fixo" data-zap href="https://wa.me/5551993284838" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.3 15l-.4-.2-2.6.7.7-2.5-.2-.4A8.1 8.1 0 0 1 12 3.9ZM8.4 7.3c-.2 0-.5.1-.7.4-.3.3-1 .9-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.9-1.3.2-.6.2-1.2.1-1.3l-.6-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.5l.5-.5.3-.5v-.5l-.9-2c-.2-.6-.4-.6-.6-.6h-.7Z"/></svg></a>
+  <p class="so-leitor" id="sacola-aviso" role="status"></p>
+
+  <dialog class="gaveta" id="sacola" aria-labelledby="sacola-titulo">
+    <button class="x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+    <h2 id="sacola-titulo">Tua sacola</h2>
+    <p class="situacao" data-situacao></p>
+    <div class="nada"><p>Ainda não tem nada aqui. Gira a roda e escolhe o teu signo.</p><button class="principal" type="button" data-fechar>Escolher um lanche</button></div>
+    <div class="rola"><ul id="sacola-itens"></ul>
+    <div class="item sugestao" id="sugestao" hidden><img src="assets/images/acompanhamentos/batata-palito.webp" alt="" width="64" height="64"><p><b>Vai uma batata junto?</b><br>Batata palito, R$ 9,90</p><button class="mais" type="button" data-mais="batata-palito" aria-label="Colocar batata palito na sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+    <div class="fecho">
+      <fieldset class="modo"><legend class="so-leitor">Como receber</legend><label><input type="radio" name="modo" value="entrega" checked><span>Entrega</span></label><label><input type="radio" name="modo" value="retirada"><span>Retirada</span></label></fieldset>
+      <p class="soma"><span>Total dos itens</span><b id="sacola-total"></b></p>
+      <p class="obs" id="sacola-obs">A taxa de entrega começa em R$ 5,00 e é confirmada na conversa.</p>
+      <a class="principal whats" data-zap href="https://wa.me/5551993284838" target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.3 15l-.4-.2-2.6.7.7-2.5-.2-.4A8.1 8.1 0 0 1 12 3.9ZM8.4 7.3c-.2 0-.5.1-.7.4-.3.3-1 .9-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.9-1.3.2-.6.2-1.2.1-1.3l-.6-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.5l.5-.5.3-.5v-.5l-.9-2c-.2-.6-.4-.6-.6-.6h-.7Z"/></svg>Enviar pelo WhatsApp</a>
+    </div>
+  </dialog>
+
+  <button class="pular" id="pular" type="button">Pular abertura</button>
+
+  <script src="scripts/dados.js"></script>
+  <script src="scripts/camadas.js"></script>
+  <script src="scripts/logica.js"></script>
+  <script src="scripts/glifos.js"></script>
+  <script src="scripts/main.js"></script>
+  <script src="scripts/sacola.js"></script>
+  <script src="scripts/animacoes.js"></script>
+</body>
+</html>
