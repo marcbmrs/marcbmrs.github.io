@@ -10,14 +10,14 @@ const HOME = "assets/images/";
 
 const MARCA = new Path2D("M43 112V56c0-5.5 6.7-8.2 10.5-4.3L82 80l28.5-28.3C114.3 47.8 121 50.5 121 56v38c0 2.7-1.1 5.2-3 7.1l-25.5 24.9");
 
-export const FONTES = ['400 40px "Anton"', 'italic 900 40px "Exo 2"', '400 40px "Italiana"', '400 40px "Alfa Slab One"', '400 40px "Bowlby One"', 'italic 400 40px "DM Serif Display"', '400 40px "Ultra"', '600 40px "Marcellus"', '800 40px "Manrope"', '600 40px "Inter"', '400 40px "Tilt Neon"'];
+export const FONTES = ['400 40px "Anton"', 'italic 900 40px "Exo 2"', '400 40px "Italiana"', '400 40px "Alfa Slab One"', '700 40px "Oleo Script"', 'italic 400 40px "DM Serif Display"', '400 40px "Ultra"', '600 40px "Marcellus"', '800 40px "Manrope"', '600 40px "Inter"', '400 40px "Tilt Neon"'];
 
 const IMAGENS = {
   "ct-imperio": { foto: P + "ct-imperio/assets/images/hero_img-1280w.webp", verso: HOME + "trabalho-ct-imperio-480w.webp" },
   "despachante-vicente": { foto: "assets/images/capa-carro-vicente-768w.webp", verso: HOME + "trabalho-despachante-vicente-480w.webp" },
   "dmb-psicologia": { foto: P + "dmb-psicologia/assets/images/daniela-hero-1156w.webp", selo: P + "dmb-psicologia/assets/images/logo-dmb-transparente-640w.webp", verso: HOME + "trabalho-dmb-psicologia-480w.webp" },
   "renan-reformas": { foto: P + "renan-reformas/assets/images/estrutura-laje-640w.webp", verso: HOME + "trabalho-renan-reformas-480w.webp" },
-  "rublesque": { foto: HOME + "capa-rublesque-960w.webp", verso: HOME + "verso-rublesque-480w.webp" },
+  "astro-burger": { foto: P + "astro-burger/assets/images/sagitariano/montado.webp", selo: P + "astro-burger/assets/images/logo-astro-burger.webp", verso: HOME + "verso-astro-burger-480w.webp" },
   "sabor-da-vila": { foto: M + "restaurante-hero-800w.webp", verso: "assets/images/verso-restaurante-480w.webp" },
   "barbearia-norte": { foto: M + "barbearia-hero-800w.webp", verso: "assets/images/verso-barbearia-480w.webp" },
   "marcenaria-vale": { foto: M + "marcenaria-hero-800w.webp", verso: "assets/images/verso-marcenaria-480w.webp" },
@@ -28,7 +28,7 @@ const COR = {
   "despachante-vicente": { fundo: "#eef4f8", tinta: "#1f4f9c", fonte: 'italic 900 {}px "Exo 2"' },
   "dmb-psicologia": { fundo: "#06301f", tinta: "#e3c58a", fonte: '400 {}px "Italiana"' },
   "renan-reformas": { fundo: "#241309", tinta: "#FFB648", fonte: '400 {}px "Alfa Slab One"' },
-  "rublesque": { fundo: "#0d2c4f", tinta: "#8fe3f5", fonte: '400 {}px "Bowlby One"' },
+  "astro-burger": { fundo: "#1a0509", tinta: "#ffc72c", fonte: '700 {}px "Oleo Script"' },
   "sabor-da-vila": { fundo: "#3a1206", tinta: "#ffe3c2", fonte: 'italic 400 {}px "DM Serif Display"' },
   "barbearia-norte": { fundo: "#121011", tinta: "#f3ece2", fonte: '400 {}px "Ultra"' },
   "marcenaria-vale": { fundo: "#26301f", tinta: "#f6ead6", fonte: '400 {}px "Marcellus"' },
@@ -180,15 +180,21 @@ const arte = {
     ajustar(g, d.fonte, "REFORMAS", 568, 200); g.fillText("REFORMAS", 36, 958);
     g.font = '800 36px "Manrope"'; g.fillStyle = "#FFB648"; g.fillText("Da fundação ao acabamento.", 38, 1024);
   },
-  "rublesque"(g, im, d) {
+  "astro-burger"(g, im) {
     const { w, h } = FRENTE;
-    cobrir(g, im.foto, 0, 0, w, h, .45, .25);
-    degrade(g, 800, 990, "#0d2c4f", 0, 1);
-    g.fillStyle = "#0d2c4f"; g.fillRect(0, 989, w, 107);
-    g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#8fe3f5";
-    ajustar(g, d.fonte, "RUBLESQUE", 580, 180); g.fillText("RUBLESQUE", w / 2, 982);
-    g.fillStyle = "#fff"; g.font = '800 30px "Manrope"';
-    g.fillText("Teu ar-condicionado limpo por dentro.", w / 2, 1030);
+    const ceu = g.createRadialGradient(w / 2, 640, 40, w / 2, 640, 620);
+    ceu.addColorStop(0, "#7a1420"); ceu.addColorStop(.6, "#3a0a12"); ceu.addColorStop(1, "#1a0509");
+    g.fillStyle = ceu; g.fillRect(0, 0, w, h);
+    g.fillStyle = "#ffe9c4";
+    for (let i = 0, n = 7; i < 70; i++) { n = (n * 73 + 41) % 9973; const x = n % w; n = (n * 73 + 41) % 9973; g.beginPath(); g.arc(x, n % (h - 60), 1.2 + (n % 3) * .8, 0, 7); g.fill(); }
+    /* A órbita passa por trás do lanche e volta pela frente. */
+    const orbita = (de, ate) => { g.save(); g.translate(w / 2, 690); g.rotate(-.24); g.strokeStyle = "#ffc72c"; g.lineWidth = 15; g.shadowColor = "#ff9a1c"; g.shadowBlur = 26; g.beginPath(); g.ellipse(0, 0, 296, 92, 0, de, ate); g.stroke(); g.restore(); };
+    orbita(Math.PI, 2 * Math.PI);
+    if (im.foto) { const lw = 500, lh = lw * im.foto.naturalHeight / im.foto.naturalWidth; g.drawImage(im.foto, (w - lw) / 2, 668 - lh / 2, lw, lh); }
+    orbita(.06, Math.PI - .06);
+    if (im.selo) g.drawImage(im.selo, w / 2 - 180, 26, 360, 360 * im.selo.naturalHeight / im.selo.naturalWidth);
+    g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#ffe9c4";
+    g.font = '800 42px "Manrope"'; g.fillText("Qual é o teu signo?", w / 2, 1010);
   },
   "sabor-da-vila"(g, im, d) {
     const { w, h } = FRENTE;
@@ -274,6 +280,7 @@ export function desenharFrente(id, im, dados, c = tela(FRENTE)) {
   g.fillStyle = d.fundo; g.fillRect(0, 0, w, h);
   arte[id](g, im, d, dados);
   if (dados.real) adesivo(g, w - 84, id === "ct-imperio" ? 430 : id === "despachante-vicente" ? 400 : 96, 66, ["NO", "AR"], "#14B8A6", "#06182c", -.16);
+  if (dados.conceito) adesivo(g, w - 80, 90, 66, ["CONCEITO"], "#ffc72c", "#2a0a0e", .14);
   g.textAlign = "left"; g.textBaseline = "middle"; g.font = '600 21px "Inter"';
   g.fillStyle = "rgba(0,0,0,.42)"; g.fillRect(0, h - 44, w, 44);
   g.fillStyle = "#fff"; g.fillText(dados.genero, 22, h - 21);

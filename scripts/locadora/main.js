@@ -12,10 +12,10 @@ const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const limpar = (v) => String(v || "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 26).trim();
 
 function lerFita(a) {
-  const q = (s) => $(s, a).textContent.trim(), real = "real" in a.dataset, sua = a.dataset.id === "sua";
+  const q = (s) => $(s, a).textContent.trim(), real = "real" in a.dataset, conceito = "conceito" in a.dataset, sua = a.dataset.id === "sua";
   return {
-    id: a.dataset.id, nome: sua ? "" : q("h2"), genero: q(".genero"), sinopse: q(".sinopse"), codigo: a.dataset.codigo, real,
-    ficha: [["Gênero", q(".genero")], ["Situação", real ? "No ar" : sua ? "Em breve" : "Demonstração"], ["Endereço", a.dataset.endereco || (sua ? "Você escolhe" : "Empresa fictícia")]],
+    id: a.dataset.id, nome: sua ? "" : q("h2"), genero: q(".genero"), sinopse: q(".sinopse"), codigo: a.dataset.codigo, real, conceito,
+    ficha: [["Gênero", q(".genero")], ["Situação", real ? "No ar" : conceito ? "Conceito, não é o site oficial" : sua ? "Em breve" : "Demonstração"], ["Endereço", a.dataset.endereco || (sua ? "Você escolhe" : "Empresa fictícia")]],
   };
 }
 

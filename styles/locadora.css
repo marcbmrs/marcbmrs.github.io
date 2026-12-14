@@ -60,6 +60,7 @@ html:not(.tresd) .sua, html:not(.tresd) .so-3d { display: none; }
 
 /* Empresas fictícias sempre identificadas. */
 .fita:not([data-real]):not([data-id="sua"]) .genero::after { content: " (demonstração)"; }
+.fita[data-conceito]:not([data-real]):not([data-id="sua"]) .genero::after { content: " (conceito não oficial)"; }
 
 /* ---------- Com 3D ---------- */
 .tresd .loja { --empilhado: 1; position: relative; overflow: hidden; background: #e9eef4; isolation: isolate; }

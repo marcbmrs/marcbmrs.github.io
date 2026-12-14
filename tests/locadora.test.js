@@ -45,7 +45,7 @@ test("links e imagens locais existem", () => {
 });
 
 test("demonstrações não se passam por site no ar", () => {
-  for (const f of fitas) if (/modelos-de-sites/.test(f.corpo)) assert.ok(!/data-real/.test(f.attrs), f.id);
+  for (const f of fitas) if (/modelos-de-sites|data-conceito|astro-burger/.test(f.corpo + f.attrs)) assert.ok(!/data-real/.test(f.attrs), f.id);
 });
 
 test("WhatsApp em formato internacional e página aberta para a busca", () => {
@@ -89,4 +89,10 @@ test("biblioteca 3D hospedada no próprio site e sem sobras de teste", () => {
 test("links de outras páginas para seções da inicial continuam valendo", () => {
   for (const p of ["servicos/criacao-de-sites-para-negocios-locais/index.html", "servicos/sites-para-moveis-planejados/index.html"])
     for (const [, id] of ler(p).matchAll(/href="\.\.\/\.\.\/#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `${p} aponta para #${id}`);
+});
+
+test("conceito sem acordo com o negócio fica identificado", () => {
+  const astro = fitas.find((f) => f.id === "astro-burger");
+  assert.match(astro.attrs, /data-conceito/);
+  assert.match(css, /\[data-conceito\][^{]*::after \{ content: " \(conceito não oficial\)"/);
 });
