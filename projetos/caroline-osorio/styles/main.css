@@ -136,3 +136,8 @@ html{overscroll-behavior-y:none}button,a,label,.item{touch-action:manipulation}b
 #painel.festas .miudo{margin-top:10px}
 #painel{overflow-x:hidden}.trilho.hist::after{content:"";flex:none;width:8%}
 #p-urso{transition:opacity .35s}
+
+/* ---------- computador: arrastar as faixas com o mouse e história maior ---------- */
+.rolo{position:relative;margin:0!important}.vai{display:none}.arrastando{scroll-snap-type:none!important;cursor:grabbing!important}.arrastando *{pointer-events:none}
+@media(hover:hover) and (pointer:fine){.trilho,.abas{cursor:grab}.vai{display:grid;place-items:center;position:absolute;z-index:2;top:calc(50% - 34px);width:46px;height:46px;border-radius:50%;background:var(--papel);box-shadow:0 6px 16px rgba(120,50,75,.26);transition:transform .2s}.vai:hover{transform:scale(1.08)}.vai:first-child{left:8px}.vai:nth-child(2){right:8px}}
+@media(min-width:900px){#painel.historia{width:min(700px,50vw)}#painel.historia .cap{width:300px}}
