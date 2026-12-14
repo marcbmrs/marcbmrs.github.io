@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Doceria em Viamão | Caroline Osório Doceria Artesanal</title>
+  <meta name="description" content="Doceria artesanal em Viamão, aberta todos os dias das 10h às 20h. Entre na loja em miniatura, veja a vitrine e monte a tua caixinha de doces.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f9d5e1">
+  <link rel="icon" href="assets/images/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="fechada">
+  <p class="aviso">Conceito criado pela Marcos Dev. Não é o site oficial.</p>
+  <header class="topo">
+    <button class="pilula" id="voltar" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Ver a loja</span></button>
+    <p class="status" id="status"></p>
+    <div class="acoes">
+      <button class="redondo" id="som" aria-pressed="true" aria-label="Som ligado"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="onda" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="mudo" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+      <button class="redondo" id="ver-caixa" aria-label="Minha caixinha, vazia"><svg viewBox="0 0 24 24"><path d="M3.5 9h17v4h-17zM5 13v7h14v-7M12 9v11M12 9C9 9 6.5 7.5 7.5 5.5S11.5 5 12 9c.5-4 3.5-5.5 4.5-3.5S15 9 12 9z"/></svg><b id="conta" hidden>0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="palco" aria-label="Loja em miniatura">
+      <div id="confete" aria-hidden="true"></div>
+      <div class="titulo" id="titulo">
+        <h1>Caroline Osório</h1>
+        <p>Doce em todos os sentidos</p>
+      </div>
+      <div id="mundo"></div>
+      <p class="dica" id="dica"><span>Puxa o laço</span></p>
+      <p id="fala" role="status" aria-live="polite"></p>
+      <nav class="cantos" id="cantos" aria-label="Cantos da loja"></nav>
+      <aside id="painel" aria-live="polite" hidden></aside>
+    </section>
+
+    <section id="cardapio" aria-label="Cardápio completo" hidden>
+      <h2>Cardápio</h2>
+      <div class="abas" id="car-abas" role="tablist" aria-label="Categorias"></div>
+      <div class="grade" id="car-grade"></div>
+    </section>
+
+    <section id="ficha" aria-live="polite" hidden>
+      <div class="cena-doce" id="cena-doce"></div>
+      <div class="texto-doce">
+        <h2 id="f-nome"></h2>
+        <p id="f-texto"></p>
+        <p class="preco"><b id="f-preco"></b> <span id="f-nota"></span></p>
+        <div class="botoes"><button class="principal" id="por">Pôr na caixinha</button><button class="secundario" id="de-novo" hidden>Abrir as camadas</button></div>
+      </div>
+      <button class="seta ant" id="ant" aria-label="Doce anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="seta prox" id="prox" aria-label="Próximo doce"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="redondo fechar" id="fechar-ficha" aria-label="Voltar para a vitrine"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </section>
+  </main>
+
+  <dialog id="pedido" aria-labelledby="p-titulo">
+    <div class="folha">
+      <h2 id="p-titulo">Minha caixinha</h2>
+      <div class="caixa-grande" aria-hidden="true"><img class="c-base" src="assets/images/caixinha.webp" alt="" width="600" height="600"><div id="c-doces"></div><img class="c-laco" src="assets/images/laco.webp" alt="" width="400" height="400"></div>
+      <ul id="lista"></ul>
+      <p class="total"><span>Total dos itens</span><b id="total"></b></p>
+      <a class="principal" id="zap" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <p class="miudo">A loja confirma a disponibilidade, a entrega e o valor final.</p>
+      <button class="redondo fechar" id="fechar-pedido" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </dialog>
+
+  <dialog id="catalogo" aria-labelledby="cat-titulo">
+    <div class="folha larga">
+      <h2 id="cat-titulo">Catálogo de encomendas</h2>
+      <p class="miudo">Marca o que te interessa e pede o orçamento. Valores do catálogo 2026 do ateliê.</p>
+      <div class="abas" id="cat-abas" role="tablist"></div>
+      <div id="cat-lista"></div>
+      <p class="miudo" id="cat-entrega"></p>
+      <a class="principal" id="cat-zap" target="_blank" rel="noopener">Pedir orçamento</a>
+      <button class="redondo fechar" id="fechar-catalogo" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </dialog>
+
+  <footer>
+    <p><b>Av. Sen. Salgado Filho, 8145</b>, Jardim Krahe, Viamão</p>
+    <p>Todos os dias, das 10h às 20h</p>
+    <p>Melhor Bolo e Melhor Doce de Viamão 2026, pela Revista Sabores do Sul</p>
+  </footer>
+  <script src="assets/images/medidas.js"></script><script src="scripts/cardapio.js"></script><script src="scripts/dados.js"></script><script src="scripts/logica.js"></script><script src="scripts/som.js"></script><script src="scripts/jeitos.js"></script><script src="scripts/main.js"></script>
+</body>
+</html>
