@@ -84,15 +84,17 @@
   </dialog>
 
   <dialog id="sugestao" aria-labelledby="sug-titulo">
-    <div class="folha larga">
-      <h2 id="sug-titulo">O que encomendar?</h2>
-      <p class="miudo">Responde três perguntas e eu monto uma sugestão.</p>
-      <fieldset><legend>Quantas pessoas?</legend><div class="passo"><button type="button" id="sug-menos" aria-label="Menos pessoas">−</button><output id="sug-n" aria-live="polite">30</output><button type="button" id="sug-mais" aria-label="Mais pessoas">+</button></div><div class="abas" id="sug-rapido"></div></fieldset>
-      <fieldset><legend>Qual é a festa?</legend><div class="abas quebra" id="sug-tipos"></div></fieldset>
-      <fieldset><legend>Quer docinhos junto?</legend><div class="abas" id="sug-doc"><button type="button" data-doc="1" aria-pressed="true">Sim</button><button type="button" data-doc="0" aria-pressed="false">Só o bolo</button></div></fieldset>
-      <div id="sug-resultado" aria-live="polite"></div>
+    <div class="folha larga sug">
+      <header class="sug-topo"><img src="assets/images/urso-feliz.webp" alt="" width="561" height="760"><div><h2 id="sug-titulo">Quanto encomendar?</h2><p>Me conta da festa que eu faço a conta.</p></div></header>
+      <section class="sug-bloco"><h3><i>1</i>Quantas pessoas?</h3>
+        <div class="passo"><button type="button" id="sug-menos" aria-label="Menos pessoas">−</button><output id="sug-n" aria-live="polite">30</output><button type="button" id="sug-mais" aria-label="Mais pessoas">+</button></div>
+        <input type="range" id="sug-faixa" min="5" max="150" step="5" value="30" aria-label="Quantas pessoas"><div class="regua" aria-hidden="true"><span>5</span><span>50</span><span>100</span><span>150</span></div>
+      </section>
+      <section class="sug-bloco"><h3><i>2</i>Qual é a festa?</h3><div class="tipos" id="sug-tipos"></div></section>
+      <section class="sug-bloco"><h3><i>3</i>Vai ter docinhos?</h3><button type="button" class="chave" id="sug-doc" role="switch" aria-checked="true"><span>Sim, com docinhos</span><i></i></button></section>
+      <section id="sug-resultado" aria-live="polite"></section>
+      <p class="miudo">Estimativa com os valores do catálogo 2026. As quantidades por pessoa são uma regra prática; o ateliê confirma sabores, quantidades e o valor final.</p>
       <a class="principal" id="sug-zap" target="_blank" rel="noopener">Pedir orçamento desta sugestão</a>
-      <p class="miudo">É uma estimativa com os valores do catálogo 2026. As quantidades por pessoa são uma regra prática; o ateliê confirma sabores, quantidades e o valor final.</p>
       <button class="redondo fechar" id="fechar-sugestao" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </dialog>

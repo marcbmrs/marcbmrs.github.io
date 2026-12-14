@@ -31,6 +31,13 @@ const HISTORIA = [
   ['2024', 'A loja muda para um espaço com 50 lugares.', 'historia-loja', 'A Carol de braços abertos no balcão da loja nova'],
   ['2026', 'Melhor Bolo e Melhor Doce de Viamão, pela Revista Sabores do Sul.', 'historia-premio', 'A Carol com o troféu do Prêmio Revista Sabores do Sul'],
 ];
+// vitrine do ateliê no painel de Festas: [título, a partir de, foto do cardápio, aba do catálogo]
+const ATELIE = [
+  ['Tortas e bolos', 'de 15 a 85 fatias', 'R$ 160', 'torta-marta-rocha-15-fatias', 0],
+  ['Docinhos', 'o cento, sabores tradicionais', 'R$ 180', 'caixinha-25-docinhos-especiais-variados', 1],
+  ['Doces finos', 'a unidade', 'R$ 3,80', 'macaron-5-unidades', 2],
+  ['Kit festinha', 'torta e docinhos para a escola', 'R$ 140', 'cupcake-individual-sabores', 3],
+];
 const FESTAS = ['Bolos, tortas e docinhos para casamentos, formaturas e aniversários.', 'Eventos fechados no salão, a partir de 30 pessoas.', 'Brunch aos sábados e domingos.'];
 // Catálogo de encomendas 2026.2 (PDF público do ateliê, lido em 13/12/2026). Preços em reais.
 const CATALOGO = [
@@ -79,4 +86,4 @@ const CAMADAS = [
   ['camada-1-pao-de-lo', 'Pão de ló'], ['camada-2-nata-pessego', 'Nata e pêssego'], ['camada-3-ovos-moles', 'Ovos moles'],
   ['camada-4-massa-chocolate', 'Massa de chocolate'], ['camada-5-nozes', 'Nozes'], ['camada-6-suspiro', 'Suspiro'], ['camada-7-fios-de-ovos', 'Fios de ovos'],
 ];
-if (typeof module !== 'undefined') module.exports = { SUGESTAO, LOJA, PRODUTOS, CAMADAS, HISTORIA, FESTAS, CATALOGO, ENTREGA, DESTAQUES, CANTOS, GRUPOS };
+if (typeof module !== 'undefined') module.exports = { ATELIE, SUGESTAO, LOJA, PRODUTOS, CAMADAS, HISTORIA, FESTAS, CATALOGO, ENTREGA, DESTAQUES, CANTOS, GRUPOS };
