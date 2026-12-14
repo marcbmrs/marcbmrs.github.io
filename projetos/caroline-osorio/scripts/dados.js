@@ -66,10 +66,17 @@ const CATALOGO = [
     ['Caixa degustação', '35 doces variados', '159'],
   ] },
 ];
+// Sugestão de encomenda. Tamanhos e preços: tortas tradicionais do catálogo 2026.2 (cobertura de nata ou glacê).
+// As quantidades por pessoa são regra prática de festa, não são do catálogo: a loja confirma.
+const SUGESTAO = {
+  tortas: [[15, 160, 'Torta redonda P'], [24, 200, 'Torta redonda M'], [35, 280, 'Torta redonda G'], [55, 390, 'Bolo retangular'], [65, 480, 'Bolo retangular'], [75, 520, 'Bolo retangular'], [85, 680, 'Bolo retangular']],
+  tipos: [['aniversario', 'Aniversário'], ['casamento', 'Casamento ou formatura'], ['escola', 'Festinha na escola'], ['empresa', 'Café ou evento da empresa']],
+  docinhosPorPessoa: 4, finosPorPessoa: 2, cento: 180, fino: 4.5,
+};
 const ENTREGA = 'Entrega de carro em toda a região metropolitana de Porto Alegre, com taxa pela distância. Também dá para retirar na loja.';
 // de baixo para cima, como na descrição e na foto da casa
 const CAMADAS = [
   ['camada-1-pao-de-lo', 'Pão de ló'], ['camada-2-nata-pessego', 'Nata e pêssego'], ['camada-3-ovos-moles', 'Ovos moles'],
   ['camada-4-massa-chocolate', 'Massa de chocolate'], ['camada-5-nozes', 'Nozes'], ['camada-6-suspiro', 'Suspiro'], ['camada-7-fios-de-ovos', 'Fios de ovos'],
 ];
-if (typeof module !== 'undefined') module.exports = { LOJA, PRODUTOS, CAMADAS, HISTORIA, FESTAS, CATALOGO, ENTREGA, DESTAQUES, CANTOS, GRUPOS };
+if (typeof module !== 'undefined') module.exports = { SUGESTAO, LOJA, PRODUTOS, CAMADAS, HISTORIA, FESTAS, CATALOGO, ENTREGA, DESTAQUES, CANTOS, GRUPOS };

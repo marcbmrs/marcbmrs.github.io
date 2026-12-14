@@ -82,6 +82,20 @@
     </div>
   </dialog>
 
+  <dialog id="sugestao" aria-labelledby="sug-titulo">
+    <div class="folha larga">
+      <h2 id="sug-titulo">O que encomendar?</h2>
+      <p class="miudo">Responde três perguntas e eu monto uma sugestão.</p>
+      <fieldset><legend>Quantas pessoas?</legend><div class="passo"><button type="button" id="sug-menos" aria-label="Menos pessoas">−</button><output id="sug-n" aria-live="polite">30</output><button type="button" id="sug-mais" aria-label="Mais pessoas">+</button></div><div class="abas" id="sug-rapido"></div></fieldset>
+      <fieldset><legend>Qual é a festa?</legend><div class="abas quebra" id="sug-tipos"></div></fieldset>
+      <fieldset><legend>Quer docinhos junto?</legend><div class="abas" id="sug-doc"><button type="button" data-doc="1" aria-pressed="true">Sim</button><button type="button" data-doc="0" aria-pressed="false">Só o bolo</button></div></fieldset>
+      <div id="sug-resultado" aria-live="polite"></div>
+      <a class="principal" id="sug-zap" target="_blank" rel="noopener">Pedir orçamento desta sugestão</a>
+      <p class="miudo">É uma estimativa com os valores do catálogo 2026. As quantidades por pessoa são uma regra prática; o ateliê confirma sabores, quantidades e o valor final.</p>
+      <button class="redondo fechar" id="fechar-sugestao" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </dialog>
+
   <footer>
     <p><b>Av. Sen. Salgado Filho, 8145</b>, Jardim Krahe, Viamão</p>
     <p>Todos os dias, das 10h às 20h</p>
