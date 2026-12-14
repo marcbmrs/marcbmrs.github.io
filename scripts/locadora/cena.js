@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { FRENTE, TELA } from "./capas.js";
 
 const FITA = { w: .175, h: .30, d: .045 };
 const FOV = 38, TAN = Math.tan((FOV / 2) * Math.PI / 180);
@@ -269,6 +270,28 @@ export function criarCena(canvas, fitasDados, { calmo, cores: K }) {
     loja.add(malha);
     return { malha, casa, p: 0, alvo: 0, giro: 0, giroAlvo: 0, inclina: 0, texturas: [ms[1].map, ms[4].map, ms[5].map] };
   });
+  /* Vídeo do site no celular do verso: uma tela fina sobre a fita, para não reenviar o verso inteiro a cada quadro. */
+  const geoTela = (() => {
+    const { w: cw, h: ch } = FRENTE, lw = TELA.w / cw * FITA.w, lh = TELA.h / ch * FITA.h, r = TELA.r / cw * FITA.w, a = lw / 2, b = lh / 2;
+    const s = new THREE.Shape();
+    s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.absarc(a - r, -b + r, r, -Math.PI / 2, 0); s.lineTo(a, b - r); s.absarc(a - r, b - r, r, 0, Math.PI / 2);
+    s.lineTo(-a + r, b); s.absarc(-a + r, b - r, r, Math.PI / 2, Math.PI); s.lineTo(-a, -b + r); s.absarc(-a + r, -b + r, r, Math.PI, Math.PI * 1.5);
+    const g = new THREE.ShapeGeometry(s, 8), p = g.attributes.position, uv = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / lw + .5, p.getY(i) / lh + .5);
+    return g;
+  })();
+  function passarVideo(i, video) {
+    const f = fitas[i];
+    if (f.video === video) return;
+    const t = new THREE.VideoTexture(video); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    f.tela = new THREE.Mesh(geoTela, new THREE.MeshBasicMaterial({ map: t, toneMapped: false, transparent: true, opacity: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+    f.tela.position.set((.5 - (TELA.x + TELA.w / 2) / FRENTE.w) * FITA.w, (.5 - (TELA.y + TELA.h / 2) / FRENTE.h) * FITA.h, -FITA.d / 2 - .0004);
+    f.tela.rotation.y = Math.PI; f.tela.visible = false; f.video = video; f.malha.add(f.tela);
+  }
+  /* A tela acende sobre a imagem parada só depois que o vídeo tem quadro para mostrar. */
+  function projetar(f, dt) {
+    if (f.tela.material.opacity < 1 && f.video.readyState >= 2 && f.video.currentTime > 0) { f.tela.visible = true; f.tela.material.opacity = Math.min(1, f.tela.material.opacity + dt / .4); }
+  }
   const sombraM = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0, map: textura(256, 256, (g, w, h) => {
     const d = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); d.addColorStop(0, `rgba(${K.sombra},.95)`); d.addColorStop(.45, `rgba(${K.sombra},.62)`); d.addColorStop(1, `rgba(${K.sombra},0)`);
     g.fillStyle = d; g.fillRect(0, 0, w, h);
@@ -391,6 +414,7 @@ export function criarCena(canvas, fitasDados, { calmo, cores: K }) {
     sombraM.opacity = .62 * suave(fitas.reduce((m, f) => Math.max(m, f.p), 0)) * (t > 5 ? 1 : 0);
 
     fitas.forEach((f, i) => {
+      if (f.video) projetar(f, dt);
       if (i === atual && t >= DUR * .74) f.alvo = 1;
       const passo = dt / (f.alvo ? 1.05 : .75);
       f.p = f.alvo ? Math.min(1, f.p + passo) : Math.max(0, f.p - passo);
@@ -437,7 +461,7 @@ export function criarCena(canvas, fitasDados, { calmo, cores: K }) {
   const ligar = (v) => { if (v === rodando) return; rodando = v; cancelAnimationFrame(quadroId); if (v) { ultimo = performance.now(); aberturaDesde = ultimo; quadroId = requestAnimationFrame(laco); } };
 
   return {
-    medir, escolher, virar, segurar, arrastar, soltar, fitaEm, ligar,
+    medir, escolher, virar, segurar, arrastar, soltar, fitaEm, ligar, passarVideo,
     apontar(x, y) { ponteiro.x = x; ponteiro.y = y; },
     preparar() { renderer.compile(cena, camera); fitas.forEach((f) => f.texturas.forEach((x) => renderer.initTexture(x))); preparada = true; const t0 = t; for (const k of [99, 4.6, 3.4, 0]) { t = k; sombrasPend = 1; quadro(0, 0); } t = t0; sombrasPend = 3; },
     aquecer(fn) { aquecer = fn; lisos = 0; desde = 0; },

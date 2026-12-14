@@ -48,7 +48,25 @@ async function iniciar() {
     cena.medir({ W: c.width, H: c.height, palco: { x: p.left - c.left, y: p.top - c.top, w: p.width, h: p.height }, empilhado: getComputedStyle(loja).getPropertyValue("--empilhado").trim() === "1" });
   }
 
-  const rotular = (verso) => { $("span", virarBt).textContent = verso ? "Ver a capa" : "Ver o verso"; $("#fichas").classList.toggle("verso", verso); };
+  /* O vídeo de cada site só é baixado quando a fita é virada pela primeira vez. */
+  const semVideo = calmo || navigator.connection?.saveData, videos = [];
+  let noVerso = false, naTela = true, tocando = null;
+  function video(recomecar) {
+    const quer = noVerso && naTela && !document.hidden && !semVideo && atual !== SUA;
+    if (tocando && (!quer || tocando !== videos[atual])) { tocando.pause(); tocando = null; }
+    if (!quer) return;
+    let v = videos[atual];
+    if (!v) {
+      v = videos[atual] = document.createElement("video");
+      v.muted = v.loop = v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.src = `assets/media/verso-${dados[atual].id}.mp4`;
+      cena.passarVideo(atual, v);
+    } else if (recomecar && tocando !== v) v.currentTime = 0;
+    tocando = v;
+    v.play().catch(() => {}); /* Sem permissão ou sem rede, fica a imagem parada. */
+  }
+
+  const rotular = (verso) => { noVerso = verso; video(true); $("span", virarBt).textContent = verso ? "Ver a capa" : "Ver o verso"; $("#fichas").classList.toggle("verso", verso); };
   function mostrar(i) {
     atual = (i + artigos.length) % artigos.length;
     artigos.forEach((a, k) => a.classList.toggle("ativa", k === atual));
@@ -113,8 +131,7 @@ async function iniciar() {
   addEventListener("orientationchange", refazer);
 
   /* Só desenha quando a loja está na tela */
-  let naTela = true;
-  const decidir = () => cena.ligar(naTela && !document.hidden);
+  const decidir = () => { cena.ligar(naTela && !document.hidden); video(false); };
   new IntersectionObserver(([e]) => { naTela = e.isIntersecting; decidir(); }).observe(loja);
   document.addEventListener("visibilitychange", decidir);
 

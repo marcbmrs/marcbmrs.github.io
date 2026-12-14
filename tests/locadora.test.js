@@ -91,6 +91,17 @@ test("links de outras páginas para seções da inicial continuam valendo", () =
     for (const [, id] of ler(p).matchAll(/href="\.\.\/\.\.\/#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `${p} aponta para #${id}`);
 });
 
+test("cada site tem seu vídeo leve no verso, baixado só ao virar", () => {
+  for (const { id } of fitas) {
+    const arq = path.join(raiz, `assets/media/verso-${id}.mp4`);
+    if (id === "sua") { assert.ok(!fs.existsSync(arq)); continue; }
+    assert.ok(fs.existsSync(arq), id);
+    assert.ok(fs.statSync(arq).size < 900 * 1024, `${id} pesado demais`);
+  }
+  assert.ok(!html.includes("assets/media/verso-"), "o vídeo não pode ser pedido na abertura");
+  assert.match(ler("scripts/locadora/main.js"), /semVideo = calmo \|\| navigator\.connection\?\.saveData/);
+});
+
 test("conceito sem acordo com o negócio fica identificado", () => {
   const astro = fitas.find((f) => f.id === "astro-burger");
   assert.match(astro.attrs, /data-conceito/);

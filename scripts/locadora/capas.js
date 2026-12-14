@@ -3,6 +3,8 @@
 
 export const FRENTE = { w: 640, h: 1096 };
 export const LOMBADA = { w: 164, h: 1096 };
+/* Tela do celular desenhado no verso; o vídeo do site entra exatamente aqui. */
+export const TELA = { x: 133, y: 142, w: 374, h: 690, r: 34 };
 
 const P = "projetos/";
 const M = "projetos/modelos-de-sites/assets/images/";
@@ -315,39 +317,32 @@ export function desenharVerso(id, im, dados, c = tela(FRENTE)) {
   const nome = dados.nome || "Seu negócio";
   ajustar(g, d.fonte, nome, 560, 76); g.fillText(nome, 40, 100);
 
-  const mx = 40, my = 146, mw = 292, mh = 520;
-  g.fillStyle = "#05090f"; g.beginPath(); g.roundRect(mx, my, mw, mh, 34); g.fill();
-  g.save(); g.beginPath(); g.roundRect(mx + 11, my + 11, mw - 22, mh - 22, 25); g.clip();
-  if (im.verso) cobrir(g, im.verso, mx + 11, my + 11, mw - 22, mh - 22, .5, 0);
+  const { x: tx, y: ty, w: tw, h: th, r } = TELA;
+  g.fillStyle = "#05090f"; g.beginPath(); g.roundRect(tx - 13, ty - 13, tw + 26, th + 26, r + 12); g.fill();
+  g.strokeStyle = claro ? "rgba(31,79,156,.35)" : "rgba(255,255,255,.34)"; g.lineWidth = 3; g.stroke();
+  g.save(); g.beginPath(); g.roundRect(tx, ty, tw, th, r); g.clip();
+  if (im.verso) cobrir(g, im.verso, tx, ty, tw, th, .5, 0);
   else {
-    g.fillStyle = "#fff"; g.fillRect(mx, my, mw, mh);
-    g.fillStyle = "#0B1F3A"; g.font = '800 25px "Manrope"'; g.fillText(nome.slice(0, 18), mx + 30, my + 56);
-    g.fillStyle = "#2563EB"; g.fillRect(mx + 11, my + 84, mw, 190);
-    g.fillStyle = "#dde4ee"; [300, 330, 360].forEach((y, i) => g.fillRect(mx + 30, my + y, i === 2 ? 130 : 220, 14));
-    g.fillStyle = "#14B8A6"; g.beginPath(); g.roundRect(mx + 30, my + 410, 232, 56, 14); g.fill();
-    g.fillStyle = "#06182c"; g.font = '800 23px "Manrope"'; g.fillText("Conversar agora", mx + 52, my + 446);
+    g.fillStyle = "#fff"; g.fillRect(tx, ty, tw, th);
+    g.fillStyle = "#0B1F3A"; g.font = '800 34px "Manrope"'; g.fillText(nome.slice(0, 18), tx + 28, ty + 66, tw - 56);
+    g.fillStyle = "#2563EB"; g.fillRect(tx, ty + 104, tw, 264);
+    g.fillStyle = "#dde4ee"; [410, 452, 494].forEach((y, i) => g.fillRect(tx + 28, ty + y, i === 2 ? 180 : 304, 18));
+    g.fillStyle = "#14B8A6"; g.beginPath(); g.roundRect(tx + 28, ty + 572, tw - 56, 78, 18); g.fill();
+    g.fillStyle = "#06182c"; g.font = '800 31px "Manrope"'; g.textAlign = "center"; g.fillText("Conversar agora", tx + tw / 2, ty + 622); g.textAlign = "left";
   }
   g.restore();
 
-  const tx = 362, tl = 244;
-  let y = 176;
-  g.fillStyle = d.tinta; g.font = '800 28px "Manrope"'; g.fillText("Sinopse", tx, y); y += 42;
-  g.fillStyle = texto; g.font = '600 25px "Inter"';
-  for (const l of quebrar(g, dados.sinopse, tl)) { g.fillText(l, tx, y); y += 35; }
-
-  y = 742;
-  g.fillStyle = d.tinta; g.fillRect(40, y - 40, w - 80, 3);
-  g.font = '800 28px "Manrope"'; g.fillText("Ficha técnica", 40, y + 10); y += 58;
+  let y = 902;
   for (const [a, b] of dados.ficha) {
-    g.fillStyle = d.tinta; g.font = '600 25px "Inter"'; g.fillText(a, 40, y);
-    g.fillStyle = texto; ajustar(g, '600 {}px "Inter"', b, 394, 25); g.fillText(b, 206, y);
-    y += 42;
+    g.fillStyle = d.tinta; g.font = '600 26px "Inter"'; g.fillText(a, 40, y);
+    g.fillStyle = texto; ajustar(g, '600 {}px "Inter"', b, 410, 26); g.fillText(b, 190, y);
+    y += 38;
   }
   /* Código de barras: só enfeite, sem dado real. */
-  g.fillStyle = "#fff"; g.fillRect(w - 226, h - 142, 186, 92);
+  g.fillStyle = "#fff"; g.fillRect(w - 226, h - 92, 186, 64);
   g.fillStyle = "#111"; let x = w - 214, n = id.length * 7 + 3;
-  while (x < w - 56) { n = (n * 31 + 17) % 97; const l = 2 + (n % 4) * 1.5; g.fillRect(x, h - 132, l, 72); x += l + 2 + (n % 3) * 2; }
-  marca(g, 40, h - 134, 78, texto);
-  g.fillStyle = texto; g.font = '800 26px "Manrope"'; g.fillText("Marcos Dev", 136, h - 92);
+  while (x < w - 56) { n = (n * 31 + 17) % 97; const l = 2 + (n % 4) * 1.5; g.fillRect(x, h - 84, l, 48); x += l + 2 + (n % 3) * 2; }
+  marca(g, 40, h - 90, 62, texto);
+  g.fillStyle = texto; g.font = '800 26px "Manrope"'; g.fillText("Marcos Dev", 118, h - 52);
   return c;
 }
