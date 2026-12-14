@@ -56,8 +56,8 @@
   }
   addEventListener('resize', () => enquadra());
   /* pontos que mostram o que dá para visitar */
-  const pontos = {}, ALTURA = { vitrine: 0.3, mesa: 0.2, freezer: 0.3, cozinha: 0.3, cerejeira: 0.3 }, NOMES = { vitrine: 'Vitrine', mesa: 'Mesa', freezer: 'Picolés', cozinha: 'História', cerejeira: 'Festas' };
-  for (const id in ALTURA) { const b = el('button', { class: 'ponto', 'aria-label': 'Visitar: ' + NOMES[id] }, '<i></i>'); palco.append(b); pontos[id] = b; b.onclick = () => irCanto(id); }
+  const ABRE_NOME = { vitrine: 1, mesa: 1, freezer: 1 }; const pontos = {}, ALTURA = { vitrine: 0.3, mesa: 0.2, freezer: 0.3, cozinha: 0.3, cerejeira: 0.3 }, NOMES = { vitrine: 'Cardápio de doces', mesa: 'Cardápio de salgados', freezer: 'Cardápio de picolés', cozinha: 'História', cerejeira: 'Festas' };
+  for (const id in ALTURA) { const b = el('button', { class: 'ponto', 'aria-label': 'Visitar: ' + NOMES[id] }, '<i></i>'); palco.append(b); pontos[id] = b; b.onclick = () => irCanto(id); b.setAttribute('aria-label', (ABRE_NOME[id] ? 'Abrir: ' : 'Visitar: ') + NOMES[id]); }
 
   /* ---------- urso fala e reage ---------- */
   const fala = $('#fala'), ficha = $('#ficha'), cena = $('#cena-doce'); let falaT, poseT, parado; const ursoVisto = () => ficha.hidden ? $('.urso', peca.urso.e) : $('.urso', ficha);
@@ -103,7 +103,9 @@
     cozinha: () => `<h2>Como tudo começou</h2><ol class="linha">${HISTORIA.map(([a, t, f, alt]) => `<li><b>${a}</b><span>${t}${f ? `<img src="${IMG}${f}.webp" alt="${alt}" loading="lazy">` : ''}</span></li>`).join('')}</ol><p class="miudo">Fotos: Instagram da loja.</p>`,
     cerejeira: () => `<h2>Festas e encomendas</h2><ul class="pontos">${FESTAS.map((t) => `<li>${t}</li>`).join('')}</ul><a class="principal" href="${Logica.linkAtelie(LOJA)}" target="_blank" rel="noopener">Falar com o ateliê</a><button class="secundario" id="abre-catalogo">Ver o catálogo</button>`,
   };
+  const ABRE = { vitrine: 'Fatias e sobremesas', mesa: 'Salgados', freezer: 'Picolés e gelatos' }; // estas peças abrem direto o cardápio completo
   function irCanto(id) {
+    if (ABRE[id]) return abreCardapio(ABRE[id]);
     vista = id; B.classList.remove('na-loja'); B.classList.toggle('na-vitrine', id === 'vitrine'); $('#voltar').hidden = false; $('#status').hidden = innerWidth < 900; fala.classList.remove('sim'); Object.values(docesEl).forEach((b) => (b.tabIndex = id === 'vitrine' ? 0 : -1));
     painel.hidden = id === 'vitrine'; const dica = $('#dica'); dica.firstElementChild.textContent = 'Toca num doce'; $('#tudo').hidden = id !== 'vitrine'; dica.classList.toggle('some', id !== 'vitrine' || !!irCanto.escolheu); if (id === 'vitrine') Som.vidro(); else { Som.pop(0, 0.8); painel.innerHTML = PAINEIS[id](); painel.querySelectorAll('.cartao').forEach((b) => { b.onclick = () => abrirFicha(b.dataset.id, 0, CANTOS[id]); }); painel.querySelectorAll('[data-grupo]').forEach((b) => (b.onclick = () => abreCardapio(b.dataset.grupo))); if (!CALMO) { painel.animate([{ opacity: 0, translate: '0 24px' }, { opacity: 1, translate: '0 0' }], { duration: 420, delay: 250, easing: SAI, fill: 'backwards' }); [...painel.querySelectorAll('li,.cartao')].forEach((x, i) => x.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 360, delay: 420 + i * 90, easing: SAI, fill: 'backwards' })); } if (id === 'cerejeira') { petalas(14, 60, 20); $('#abre-catalogo').onclick = abreCatalogo; } }
     enquadra();
@@ -114,7 +116,7 @@
   /* tocar no espaço vazio volta para a loja */
   palco.addEventListener('click', (e) => { if (vista === 'loja' || vista === 'caixa' || ultimo > 8) return; if (e.target.closest('button,a,#painel,#fala') || e.target.closest('#p-' + vista)) return; paraLoja(); });
   { const bt = el('button', { id: 'ver-cardapio' }, 'Cardápio'); $('#cantos').append(bt); bt.onclick = () => abreCardapio(); }
-  for (const [id, t] of [['vitrine', 'Vitrine'], ['mesa', 'Mesa'], ['freezer', 'Picolés'], ['cozinha', 'História'], ['cerejeira', 'Festas']]) { const bt = el('button', { 'data-canto': id }, t); $('#cantos').append(bt); bt.onclick = () => irCanto(id); }
+  for (const [id, t] of [['cozinha', 'História'], ['cerejeira', 'Festas']]) { const bt = el('button', { 'data-canto': id }, t); $('#cantos').append(bt); bt.onclick = () => irCanto(id); }
 
   /* ---------- toque: puxar o laço, andar pela loja, mexer nas peças ---------- */
   let dedo = null, ultimo = 0; const base = laco.style.transform;
