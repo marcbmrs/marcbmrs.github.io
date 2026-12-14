@@ -74,10 +74,3 @@ test("cena por dentro: começa e termina fechada, destaca uma camada por passo e
   });
   for (let p = 0; p < 7; p += 0.02) assert.ok(Math.abs(L.sceneAt(p + 0.02).plane.rx - L.sceneAt(p).plane.rx) < 2.5);
 });
-
-test("home: slides, pontos e cenas têm a mesma quantidade", () => {
-  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const part = html.slice(html.indexOf('id="por-dentro"'), html.indexOf('id="trabalhos"'));
-  assert.equal((part.match(/<article>/g) || []).length, 8);
-  assert.equal(/class="xp-dots"[^>]*>(.*?)<\/div>/.exec(part)[1].match(/<i>/g).length, 8);
-});
