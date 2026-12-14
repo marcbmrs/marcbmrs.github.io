@@ -25,11 +25,14 @@ const PRODUTOS = [...CARDAPIO.map((p) => ({ nota: '', ...p, ...DESTAQUES[p.id] }
 const CANTOS = { mesa: ['bolo-pizza', 'cafe-pra-dois', 'croissant-banoffe'], freezer: ['picole-artesanal-pudim', 'picole-artesanal-sensacao-de-morango', 'picole-artesanal-marta-rocha'] };
 // Jornal do Comércio (GE2), outubro de 2026, e Instagram da loja
 const HISTORIA = [
-  ['2007', 'A Carol levou cupcakes para os colegas provarem. Começaram a pedir para comprar.'],
-  ['2015', 'Nasce a fábrica, para dar conta das encomendas de festas.', 'historia-producao', 'A Carol na cozinha de produção, com tortas prontas'],
-  ['2019', 'Abre a primeira loja, com três mesas.'],
-  ['2024', 'A loja muda para um espaço com 50 lugares.', 'historia-loja', 'A Carol de braços abertos no balcão da loja nova'],
-  ['2026', 'Melhor Bolo e Melhor Doce de Viamão, pela Revista Sabores do Sul.', 'historia-premio', 'A Carol com o troféu do Prêmio Revista Sabores do Sul'],
+  ['2007', 'A Carol levou cupcakes para os colegas provarem. Começaram a pedir para comprar.', 'mini/cupcake-individual-sabores', 'Um cupcake da casa', 'Os cupcakes', 1],
+  ['2015', 'Nasce a fábrica, para dar conta das encomendas de festas.', 'historia-producao', 'A Carol na cozinha de produção, com tortas prontas', 'A fábrica'],
+  ['2019', 'Abre a primeira loja, com três mesas.', 'mesa', 'Uma mesinha rosa com duas cadeiras, em miniatura', 'A primeira loja', 1],
+  ['2024', 'A loja muda para um espaço com 50 lugares.', 'historia-loja', 'A Carol de braços abertos no balcão da loja nova', 'A loja nova'],
+  ['2026', 'Melhor Bolo e Melhor Doce de Viamão, pela Revista Sabores do Sul.', 'historia-premio', 'A Carol com o troféu do Prêmio Revista Sabores do Sul', 'O prêmio'],
+];
+// números da casa: Jornal do Comércio (19 anos, 50 lugares) e catálogo 2026.2 (mais de 60 tipos de doces por dia)
+const NUMEROS = [['19', 'anos de doceria'], ['50', 'lugares na loja'], ['60+', 'tipos de doces por dia'],
 ];
 // vitrine do ateliê no painel de Festas: [título, a partir de, foto do cardápio, aba do catálogo]
 const ATELIE = [
@@ -86,4 +89,4 @@ const CAMADAS = [
   ['camada-1-pao-de-lo', 'Pão de ló'], ['camada-2-nata-pessego', 'Nata e pêssego'], ['camada-3-ovos-moles', 'Ovos moles'],
   ['camada-4-massa-chocolate', 'Massa de chocolate'], ['camada-5-nozes', 'Nozes'], ['camada-6-suspiro', 'Suspiro'], ['camada-7-fios-de-ovos', 'Fios de ovos'],
 ];
-if (typeof module !== 'undefined') module.exports = { ATELIE, SUGESTAO, LOJA, PRODUTOS, CAMADAS, HISTORIA, FESTAS, CATALOGO, ENTREGA, DESTAQUES, CANTOS, GRUPOS };
+if (typeof module !== 'undefined') module.exports = { NUMEROS, ATELIE, SUGESTAO, LOJA, PRODUTOS, CAMADAS, HISTORIA, FESTAS, CATALOGO, ENTREGA, DESTAQUES, CANTOS, GRUPOS };

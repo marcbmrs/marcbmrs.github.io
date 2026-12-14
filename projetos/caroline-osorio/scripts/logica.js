@@ -1,6 +1,6 @@
 // Regras puras, sem tela. Testes em tests/logica.test.js
 const Logica = {
-  reais: (v) => 'R$ ' + v.toFixed(2).replace('.', ','),
+  reais: (v) => { const [i, c] = v.toFixed(2).split('.'); return 'R$ ' + i.replace(/\B(?=(\d{3})+$)/g, '.') + ',' + c; },
   horaLocal(data, fuso) { const p = new Intl.DateTimeFormat('en-GB', { timeZone: fuso, hour: '2-digit', minute: '2-digit', hour12: false }).format(data).split(':').map(Number); return (p[0] % 24) + p[1] / 60; },
   aberta: (hora, loja) => hora >= loja.abre && hora < loja.fecha,
   status(hora, loja) { if (Logica.aberta(hora, loja)) return `Aberta até as ${loja.fecha}h`; return `Abre ${hora < loja.abre ? 'hoje' : 'amanhã'} às ${loja.abre}h`; },
