@@ -53,13 +53,13 @@
     const mx = CALMO || TOQUE ? 0 : ponteiro.x, my = CALMO || TOQUE ? 0 : ponteiro.y, forca = vista === 'caixa' ? 7 : vista === 'loja' ? 5 : 2.4;
     const tr = `scale(${cam.e.toFixed(4)}) rotateX(${(cam.rx + my * -forca * 0.4).toFixed(2)}deg) rotateY(${(cam.ry + mx * forca).toFixed(2)}deg) translate3d(${(-cam.x).toFixed(1)}px,${(-cam.y).toFixed(1)}px,${(-cam.z).toFixed(1)}px)`; const mexeu = tr !== quadro.tr || quadro.larg !== innerWidth; if (mexeu) { mundo.style.transform = quadro.tr = tr; quadro.larg = innerWidth; quadro.quieto = 0; } else quadro.quieto = (quadro.quieto || 0) + 1;
     if (!CALMO && !TOQUE && ponteiro.px !== undefined) for (const u of document.querySelectorAll('.urso[data-pose=calmo]')) { const r = u.getBoundingClientRect(); if (!r.width) continue; const dx = limita((ponteiro.px - r.left - r.width / 2) / 420, -1, 1), dy = limita((ponteiro.py - r.top - r.height * 0.3) / 420, -1, 1); u.mx = (u.mx || 0) + (dx - (u.mx || 0)) * k; u.my = (u.my || 0) + (dy - (u.my || 0)) * k; $('.cabeca', u).style.transform = `translate(${u.mx * 2.2}%,${u.my * 0.9}%) rotate(${u.mx * 6}deg)`; }
-    if (vista === 'loja' && quadro.quieto < 3) for (const id in pontos) { const q = peca[id].corpo.getBoundingClientRect(), b = palco.getBoundingClientRect(); pontos[id].style.transform = `translate(${q.left + q.width / 2 - b.left - 22}px,${q.top + q.height * ALTURA[id] - b.top - 22}px)`; }
+    if (vista === 'loja' && (quadro.quieto < 3 || B.classList.contains('abrindo'))) for (const id in pontos) { const q = peca[id].corpo.getBoundingClientRect(), b = palco.getBoundingClientRect(); pontos[id].style.transform = `translate(${q.left + q.width / 2 - b.left - 22}px,${q.top + q.height * ALTURA[id] - b.top - 22}px)`; }
     seguraFala(); requestAnimationFrame(quadro);
   }
   addEventListener('resize', () => enquadra());
   /* pontos que mostram o que dá para visitar */
-  const ABRE_NOME = { vitrine: 1, mesa: 1, freezer: 1 }; const pontos = {}, ALTURA = { vitrine: 0.3, mesa: 0.2, freezer: 0.3, cozinha: 0.3, cerejeira: 0.3 }, NOMES = { vitrine: 'Cardápio de doces', mesa: 'Cardápio de salgados', freezer: 'Cardápio de picolés', cozinha: 'História', cerejeira: 'Festas' };
-  for (const id in ALTURA) { const b = el('button', { class: 'ponto', 'aria-label': 'Visitar: ' + NOMES[id] }, '<i></i>'); palco.append(b); pontos[id] = b; b.onclick = () => irCanto(id); b.setAttribute('aria-label', (ABRE_NOME[id] ? 'Abrir: ' : 'Visitar: ') + NOMES[id]); }
+  const ABRE_NOME = { vitrine: 1, mesa: 1, freezer: 1 }; const pontos = {}, ALTURA = { vitrine: 0.3, mesa: 0.2, freezer: 0.3, cozinha: 0.3, cerejeira: 0.3 }, ROTULOS = { vitrine: 'Doces', mesa: 'Salgados e cafés', freezer: 'Gelados', cozinha: 'História', cerejeira: 'Festas' }, NOMES = { vitrine: 'Cardápio de doces', mesa: 'Cardápio de salgados', freezer: 'Cardápio de picolés', cozinha: 'História', cerejeira: 'Festas' };
+  for (const id in ALTURA) { const b = el('button', { class: 'ponto', 'aria-label': 'Visitar: ' + NOMES[id] }, `<i></i><span>${ROTULOS[id]}</span>`); palco.append(b); pontos[id] = b; b.onclick = () => irCanto(id); b.setAttribute('aria-label', (ABRE_NOME[id] ? 'Abrir: ' : 'Visitar: ') + NOMES[id]); }
 
   /* ---------- urso fala e reage ---------- */
   const fala = $('#fala'), ficha = $('#ficha'), cena = $('#cena-doce'); let falaT, poseT, parado; const ursoVisto = () => ficha.hidden ? $('.urso', peca.urso.e) : $('.urso', ficha);
@@ -76,7 +76,7 @@
     cresce: [{ opacity: 1, transform: 'scale(0) rotate(-14deg)', easing: SAI }, { opacity: 1, transform: 'scale(1.1) rotate(3deg)', offset: 0.6, easing: 'ease-in-out' }, { opacity: 1, transform: 'scale(.97) rotate(-1deg)', offset: 0.82 }, { opacity: 1, transform: 'none' }],
     lado: [{ opacity: 1, transform: 'translateX(-720px) skewX(14deg)', easing: SAI }, { opacity: 1, transform: 'translateX(22px) skewX(-7deg)', offset: 0.62, easing: 'ease-in-out' }, { opacity: 1, transform: 'translateX(0) skewX(3deg)', offset: 0.82 }, { opacity: 1, transform: 'none' }],
   };
-  const chega = (id, ms = 760) => { const p = peca[id]; p.corpo.style.opacity = 1; p.corpo.style.transformOrigin = id === 'letreiro' ? '50% 50%' : '50% 100%'; if (CALMO) return; p.corpo.animate(CHEGA[p.vem], { duration: ms }); if (p.vem === 'cai') Som.batida(ms * 0.00048, 0.16); else Som.pop(0.05, 0.7); };
+  const chega = (id, ms = 760) => { const p = peca[id]; p.corpo.style.opacity = 1; if (pontos[id]) setTimeout(() => { pontos[id].classList.add('vis'); if (!CALMO) pontos[id].animate([{ scale: 0 }, { scale: 1 }], { duration: 380, easing: MOLA }); }, ms * 0.7); p.corpo.style.transformOrigin = id === 'letreiro' ? '50% 50%' : '50% 100%'; if (CALMO) return; p.corpo.animate(CHEGA[p.vem], { duration: ms }); if (p.vem === 'cai') Som.batida(ms * 0.00048, 0.16); else Som.pop(0.05, 0.7); };
   const muda = (e, para, ms, easing) => e.animate([{ transform: e.style.transform }, ...para], { duration: ms, easing, fill: 'forwards' });
   function petalas(n, x, y) { if (CALMO) return; const c = $('#confete'); for (let i = 0; i < n; i++) { const p = el('i', { class: 'petala', style: `left:${x + (Math.random() - 0.5) * 12}%;top:${y}%;background:${['#f3a3c0', '#fbd0de', '#e778a6', '#fff0f4'][i % 4]}` }); c.append(p); const dx = (Math.random() - 0.5) * innerWidth * 0.9, up = 80 + Math.random() * innerHeight * 0.34, r = Math.random() * 900 - 450; p.animate([{ transform: 'translate(0,0) scale(.4)', easing: SAI }, { transform: `translate(${dx * 0.7}px,${-up}px) rotate(${r * 0.5}deg)`, offset: 0.3, easing: 'cubic-bezier(.4,0,.7,.6)' }, { transform: `translate(${dx}px,${innerHeight * 0.8}px) rotate(${r}deg)` }], { duration: 2400 + Math.random() * 1800 }).onfinish = () => p.remove(); } }
   async function abrir(direto) {
@@ -86,7 +86,7 @@
     document.querySelectorAll('.faixa').forEach((x) => x.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 420, delay: 120, easing: 'ease-in', fill: 'forwards' }));
     petalas(34, 50, 46); await dorme(430);
     Som.papel(); B.classList.remove('fechada'); tampa.animate([{ transform: 'none', easing: SAI }, { transform: 'translateY(-160px) rotateZ(-5deg)', offset: 0.3, easing: CAI }, { transform: 'translate3d(500px,-2100px,-500px) rotateZ(48deg) rotateX(50deg)' }], { duration: 1000, fill: 'forwards' }).onfinish = () => tampa.remove(); await dorme(380);
-    vista = 'loja'; ritmo = 1.7; if (palco.clientWidth < 900) pan = -300; enquadra();
+    vista = 'loja'; B.classList.add('abrindo'); ritmo = 1.7; if (palco.clientWidth < 900) pan = -300; enquadra();
     muda(frente, [{ transform: T.frente(-90), offset: 0.62, easing: SAI }, { transform: T.frente(-84), offset: 0.78, easing: CAI }, { transform: T.frente(-90) }], 1050, CAI); Som.batida(0.64, 0.26); await dorme(170);
     muda(esq, [{ transform: T.esq(-122), offset: 0.6 }, { transform: T.esq(-107), offset: 0.82 }, { transform: T.esq(-112) }], 1150, 'ease-in-out'); muda(dir, [{ transform: T.dir(-58), offset: 0.6 }, { transform: T.dir(-73), offset: 0.82 }, { transform: T.dir(-68) }], 1150, 'ease-in-out'); await dorme(520);
     for (const [id, ms] of [['vitrine', 300], ['cozinha', 170], ['freezer', 190], ['mesa', 200], ['cerejeira', 240], ['letreiro', 420]]) { chega(id); await dorme(ms); }
@@ -94,7 +94,7 @@
     chega('urso'); Som.sino(0.5); petalas(26, 50, 30); await dorme(800); naLoja(); ritmo = 3.2;
   }
   function naLoja() {
-    vista = 'loja'; enquadra(); B.classList.add('na-loja'); B.classList.remove('na-vitrine'); $('#painel').hidden = true; $('#tudo').hidden = true; $('#dica').classList.add('some'); $('#voltar').hidden = true; $('#status').hidden = false; Object.values(docesEl).forEach((b) => (b.tabIndex = -1));
+    vista = 'loja'; enquadra(); B.classList.add('na-loja'); B.classList.remove('na-vitrine', 'abrindo'); for (const id in pontos) pontos[id].classList.add('vis'); $('#painel').hidden = true; $('#tudo').hidden = true; $('#dica').classList.add('some'); $('#voltar').hidden = true; $('#status').hidden = false; Object.values(docesEl).forEach((b) => (b.tabIndex = -1));
     if (naLoja.ja) return; naLoja.ja = true; if (aberta) { diz('Mas bah, que bom que tu veio! Toca nas bolinhas para visitar cada canto.', 'aceno', 5600); parado = setTimeout(() => pose('dorme'), 30000); } else { diz(`Zzz... ${Logica.status(hora, LOJA).replace('Abre', 'A loja abre')}. Mas pode espiar.`, null, 5600); pose('dorme'); }
   }
   const painel = $('#painel'); const reaisCartao = (p) => `<button class="cartao" data-id="${p.id}"><span><b>${p.nome}</b><small>${Logica.reais(p.preco)}${p.nota ? ' · ' + p.nota : ''}</small></span>${mini(p.id)}</button>`;

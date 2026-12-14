@@ -74,7 +74,7 @@ footer{text-align:center;padding:34px 20px 44px;background:var(--creme)}footer p
 @media(min-width:900px){#painel{left:auto;right:5vw;bottom:auto;top:50%;transform:translateY(-50%);width:min(400px,34vw);max-height:76%;padding:28px}}
 
 /* ---------- pontos de visita ---------- */
-.ponto{position:absolute;z-index:14;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}.na-loja .ponto{opacity:1;pointer-events:auto}
+.ponto{position:absolute;z-index:14;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}.na-loja .ponto.vis,.abrindo .ponto.vis{opacity:1}.na-loja .ponto{pointer-events:auto}.ponto span{position:absolute;top:38px;left:50%;translate:-50% 0;white-space:nowrap;background:var(--papel);color:var(--forte);font:800 14.5px/1 var(--titulo);padding:8px 12px 6px;border-radius:14px;box-shadow:0 4px 12px rgba(110,30,60,.28)}.ponto span::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;background:var(--papel);rotate:45deg}.ponto:active span{scale:.94}
 .ponto i{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--forte);box-shadow:0 3px 10px rgba(110,30,60,.35)}.ponto::before{content:"";position:absolute;inset:6px;border-radius:50%;border:3px solid var(--forte);animation:pulsa 1.8s ease-out infinite}
 @keyframes pulsa{from{transform:scale(.7);opacity:.9}to{transform:scale(1.9);opacity:0}}
 
