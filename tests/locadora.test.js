@@ -96,3 +96,11 @@ test("conceito sem acordo com o negócio fica identificado", () => {
   assert.match(astro.attrs, /data-conceito/);
   assert.match(css, /\[data-conceito\][^{]*::after \{ content: " \(conceito não oficial\)"/);
 });
+
+test("arquivos da locadora usam uma única versão, para não misturar com o cache", () => {
+  const alvos = ["styles/locadora.css", "styles/locadora-secoes.css", ...fs.readdirSync(path.join(raiz, "scripts/locadora")).map((f) => `scripts/locadora/${f}`)];
+  const versoes = alvos.map((a) => (html.match(new RegExp(`"(?:\\./)?${a.replace(/[.]/g, "\\.")}\\?v=([^"]+)"`)) || [])[1]);
+  assert.ok(versoes.every(Boolean), "arquivo sem versão");
+  assert.equal(new Set(versoes).size, 1);
+  for (const a of alvos) assert.ok(fs.existsSync(path.join(raiz, a)), a);
+});
