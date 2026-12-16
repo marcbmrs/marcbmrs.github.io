@@ -1,0 +1,55 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const L = require('../scripts/logica.js');
+const D = require('../scripts/dados.js');
+const ler = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+
+test('no passeio o cavalo está sempre na tela e a paisagem nunca acaba', () => {
+  for (const tela of [0.8, 1, 2.6, 3.6]) for (let p = -0.5; p <= 2.5; p += 0.05) {
+    const { x, camera } = L.passeio(p, tela); assert.ok(camera >= 0 && camera + tela <= 4.1876); assert.ok(x - camera > 0.3 && x - camera < tela - 0.3, `${tela} ${p}`);
+  }
+  assert.equal(L.passeio(1, 1).x, 2144 / 1024); assert.equal(D.casa.length, 3);
+});
+test('a aula leva só o que foi respondido', () => {
+  const t = L.textoAula({ quem: 'Eu', nivel: null, quando: null });
+  assert.match(t, /Quem vai montar: Eu/); assert.doesNotMatch(t, /null|undefined|Experiência/);
+});
+test('mensagens levam o que a pessoa escolheu e abrem sem destinatário', () => {
+  const t = L.textoPonei({ idade: 6, dia: 'Sábado', hora: D.ponei['Sábado'][0] });
+  assert.match(t, /6 anos/); assert.match(t, /8h às 11h/);
+  assert.ok(L.link(t).startsWith('https://wa.me/?text=')); assert.equal(decodeURIComponent(L.link(t).split('text=')[1]), t);
+  assert.match(L.textoAula({ quem: 'Eu', nivel: 'Nunca montei', quando: 'No fim de semana' }), /Nunca montei/);
+});
+test('telefone não confirmado e preço não entram no site', () => {
+  for (const f of ['index.html', 'scripts/dados.js', 'scripts/logica.js', 'scripts/main.js']) { assert.doesNotMatch(ler(f), /wa\.me\/\d|R\$|99542/, f); }
+});
+test('conceito fora do Google e com aviso', () => {
+  const h = ler('index.html'); assert.match(h, /name="robots" content="noindex/); assert.match(h, /Não é o site oficial/);
+});
+test('toda imagem usada existe', () => {
+  const usadas = [...(ler('index.html') + ler('styles/main.css')).matchAll(/images\/([\w-]+\.webp)/g)].map((m) => m[1]).concat('roseta-mini.webp');
+  for (const n of usadas) assert.ok(fs.existsSync(path.join(__dirname, '../assets/images', n)), 'imagem ' + n);
+});
+test('todo link do menu leva a uma seção', () => {
+  const h = ler('index.html'); for (const [, id] of h.matchAll(/href="#([\w-]+)"/g)) assert.ok(h.includes(`id="${id}"`), id);
+});
+test('o cavalinho entra e sai por fora, salta no meio e acompanha a rolagem para cima', () => {
+  for (const pista of [390, 780, 1800]) {
+    const a = L.cavalinho(0, pista), m = L.cavalinho(0.5, pista), z = L.cavalinho(1, pista);
+    assert.ok(a.x <= -200 && z.x >= pista + 200); assert.equal(m.x, pista / 2); assert.equal(m.pose, 5); assert.ok(m.y > 80);
+  }
+  for (let p = 0; p <= 1; p += 0.01) for (const s of [1, -1]) { const c = L.cavalinho(p, 1800, s); assert.ok(Number.isInteger(c.pose) && c.pose >= 0 && c.pose <= 7 && c.y >= 0); }
+  const antes = 0.5 - 200 / 2200, depois = 0.5 + 200 / 2200;
+  assert.equal(L.cavalinho(antes, 1800, 1).pose, 4); assert.equal(L.cavalinho(depois, 1800, 1).pose, 7); assert.equal(L.cavalinho(depois, 1800, -1).pose, 4);
+});
+test('o nome da placa entra limpo na mensagem, e sem nome ela continua certa', () => {
+  assert.equal(L.textoEquipe('  Ana   Luíza '), 'Oi! Aqui é Ana Luíza. Conheci a equipe pelo site e quero fazer parte. Como começo?');
+  for (const n of ['', '   ', '<>', undefined]) assert.equal(L.textoEquipe(n), 'Oi! Conheci a equipe pelo site e quero fazer parte. Como começo?');
+  assert.equal(L.limpaNome("D'Ávila <b>1"), "D'Ávila b"); assert.ok(L.limpaNome('a'.repeat(40)).length <= 18);
+});
+test('cada botão de WhatsApp da página tem a sua mensagem ligada no código', () => {
+  const js = ler('scripts/main.js'); for (const [, n] of ler('index.html').matchAll(/data-zap="([\w-]+)"/g)) assert.ok(js.includes(`zap('${n}'`), n);
+  assert.match(L.textoCompetir(), /competir/);
+});

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aulas de equitação e estabulagem em Porto Alegre | TR Equestrian Team</title>
+  <meta name="description" content="Aulas de equitação, Clube do Pônei para crianças, estabulagem e equipe de competição em Porto Alegre. Conhece a Tiago Rodrigues Equestrian Team.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#22345c">
+  <link rel="icon" href="assets/images/logo-branco.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Gloock&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/varas.webp">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- Porteira: as varas se encaixam, abrem e o Tiago entra na pista -->
+  <div class="porteira" id="porteira" aria-hidden="true">
+    <div class="folha"><i></i><i></i><i></i></div>
+    <div class="folha"><i></i><i></i><i></i></div>
+    <div class="placa"><img src="assets/images/logo-branco.webp" alt=""><strong>Tiago Rodrigues</strong><span>Equestrian Team</span></div>
+  </div>
+  <script>if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('porteira').remove();</script>
+  <noscript><style>.porteira, .cena video { display: none; }</style></noscript>
+
+  <p class="aviso">Conceito criado pela Marcos Dev. Não é o site oficial.</p>
+  <header class="topo">
+    <nav aria-label="Seções"><a href="#aulas">Aulas</a><a href="#ponei">Pônei</a><a href="#estabulagem">Estabulagem</a><a href="#provas">Provas</a></nav>
+    <a class="falar" data-zap="equipe" href="https://wa.me/" target="_blank" rel="noopener">Falar com a equipe</a>
+    <div class="flamula"><img src="assets/images/logo-branco.webp" alt="Tiago Rodrigues Equestrian Team" width="240" height="240"></div>
+  </header>
+
+  <main>
+    <section class="abertura" id="inicio">
+      <div class="foto"><div class="cena">
+        <img src="assets/images/tiago-salto.webp" alt="Tiago Rodrigues montado em um cavalo castanho, no alto do salto sobre um obstáculo de varas coloridas" width="1536" height="1024" fetchpriority="high">
+        <video id="chegada" src="assets/media/tiago-chegada.mp4" poster="assets/images/pista-vazia.webp" width="1536" height="1024" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      </div></div>
+      <div class="conteudo">
+        <h1>Tua vez de entrar na pista</h1>
+        <p>Aulas de equitação, Clube do Pônei e estabulagem em Porto Alegre, com Tiago Rodrigues.</p>
+        <div class="acoes"><a class="tronco" href="#aulas">Marcar aula experimental</a><a class="tronco" href="#estabulagem">Conhecer a estrutura</a></div>
+      </div>
+    </section>
+
+    <!-- As varas: cada resposta encaixa uma -->
+    <section class="montar" id="aulas">
+      <div class="texto">
+        <h2>Primeira aula</h2>
+        <p class="apoio">Escolhe as varas e monta o teu obstáculo.</p>
+      </div>
+      <div class="obstaculo" id="obstaculo"><div class="cavaleiro" aria-hidden="true"></div><i class="poste"></i><i class="poste"></i></div>
+      <div class="soltas" id="escolhas-aula"></div>
+    </section>
+
+    <div class="passagem" data-salto="cruz" data-lado="1" aria-hidden="true"></div>
+
+    <!-- O obstáculo baixinho -->
+    <section class="ponei" id="ponei">
+      <div class="baia">
+        <div class="texto"><h2>Clube do Pônei</h2><p class="apoio">Aulas para crianças no fim de semana, com vagas limitadas.</p></div>
+        <div class="bicho" id="bicho"><img src="assets/images/ponei-baia.webp" alt="Pônei tordilho de crina clara espiando por cima da meia-porta da baia, com um laço na crina" width="640" height="886" loading="lazy"><img class="laco" id="laco" src="assets/images/laco-sabado.webp" alt="" width="300" height="316"></div>
+      </div>
+      <div class="meia-porta">
+        <button type="button" class="cenoura" id="cenoura" aria-label="Dar uma cenoura para o pônei"><img src="assets/images/cenoura.webp" alt="" width="300" height="116" loading="lazy"></button>
+        <div class="pendura" role="group" aria-labelledby="rotulo-idade"><strong id="rotulo-idade">Idade da criança</strong><div class="idade"><button type="button" data-idade="-1" aria-label="Diminuir a idade">−</button><output id="idade" aria-live="polite"></output><button type="button" data-idade="1" aria-label="Aumentar a idade">+</button></div></div>
+        <div class="pendura" role="group" aria-labelledby="rotulo-dia"><strong id="rotulo-dia">Escolhe o dia</strong><div class="lacos" id="dias"></div></div>
+        <div class="pendura" role="group" aria-labelledby="rotulo-hora"><strong id="rotulo-hora">Horário</strong><div class="placas" id="horas"></div></div>
+        <div class="pendura"><a class="tronco verde" data-zap="ponei" href="https://wa.me/" target="_blank" rel="noopener">Perguntar se tem vaga</a><p class="miudo">Horários divulgados pela equipe em dezembro de 2025. Confirma na conversa.</p></div>
+      </div>
+    </section>
+
+    <div class="passagem" data-salto="muro" data-lado="-1" aria-hidden="true"></div>
+
+    <!-- A roda: gira e mostra cada parte da casa -->
+    <section class="casa" id="estabulagem" data-hora="0">
+      <div class="texto"><h2>A casa do teu cavalo</h2><p class="apoio">Rola a roda e acompanha o dia dele.</p></div>
+      <div class="passeio" id="passeio">
+        <div class="paisagem" id="paisagem"><img src="assets/images/passeio.webp" alt="Piquete de manhã, picadeiro coberto à tarde e baia iluminada à noite" width="3180" height="759" loading="lazy"><div class="solto" id="solto"></div></div>
+        <div class="trilho"><div class="roda" id="roda" aria-hidden="true"><img src="assets/images/roda.webp" alt="" width="640" height="640" loading="lazy"></div><input type="range" id="dia" min="0" max="2" step="0.01" value="0" aria-label="Hora do dia"></div>
+      </div>
+      <div class="horas" id="horas-dia"></div>
+      <div class="fala"><div id="fala" aria-live="polite"></div><a class="tronco verde" data-zap="casa" href="https://wa.me/" target="_blank" rel="noopener">Marcar uma visita</a></div>
+    </section>
+
+    <div class="passagem" data-salto="duplo" data-lado="1" aria-hidden="true"></div>
+
+    <!-- O sino, o placar e as rosetas: o dia de prova -->
+    <section class="provas" id="provas">
+      <div class="texto"><h2>Dia de prova</h2><p class="apoio">Puxa a corda do sino e vê as conquistas da equipe.</p></div>
+      <div class="placar" id="placar" aria-live="polite" aria-atomic="true"><div class="visor"><b id="numero"></b><strong id="rotulo"></strong></div><p id="conquista"></p></div>
+      <div id="rosetas" role="group" aria-label="Conquistas"></div>
+      <button type="button" class="sino" id="sino" aria-label="Tocar o sino e ver a próxima conquista"><img class="corda" src="assets/images/corda.webp" alt="" width="130" height="560" loading="lazy" draggable="false"><img class="badalo" src="assets/images/sino.webp" alt="" width="300" height="411" loading="lazy" draggable="false"></button>
+      <a class="tronco verde" data-zap="competir" href="https://wa.me/" target="_blank" rel="noopener">Quero competir</a>
+      <p class="miudo">Números divulgados pela própria equipe no Instagram.</p>
+    </section>
+  </main>
+
+  <!-- O quarto de selas: um lugar na parede com o nome da pessoa -->
+  <footer class="final" id="contato">
+    <div class="texto"><h2>Vem conhecer a equipe</h2><p class="apoio" id="vaga">Tem um lugar vago na parede. Escreve teu nome na placa.</p></div>
+    <div class="suporte" id="suporte"><img class="capacete" src="assets/images/capacete.webp" alt="" width="380" height="476" loading="lazy"><input id="nome" type="text" maxlength="18" placeholder="Teu nome" aria-label="Teu nome na placa" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" spellcheck="false"></div>
+    <div class="chama"><a class="tronco verde" data-zap="equipe" href="https://wa.me/" target="_blank" rel="noopener">Falar com a equipe</a><a class="insta" href="https://www.instagram.com/trequestrianteam/" target="_blank" rel="noopener">Ver o Instagram</a></div>
+    <p class="miudo">Abertura criada a partir de um vídeo da equipe, melhorado com inteligência artificial. As outras imagens são ilustrativas, também feitas com IA. Conceito da Marcos Dev, não é o site oficial.</p>
+  </footer>
+
+  <script src="scripts/dados.js"></script><script src="scripts/logica.js"></script><script src="scripts/main.js"></script>
+</body>
+</html>
