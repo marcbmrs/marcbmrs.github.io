@@ -48,6 +48,7 @@ Level 7 operational persistence is active as of 2026-09-05 by explicit request f
 - `.kora/context/brand-and-content-identity.md`
 - `.kora/context/hostinger-production-map.md`
 - `.kora/context/canteiropro-product.md`
+- `.kora/context/cliente-climatizacao.md` (cliente Rublesque Climatização; landing publicada em 07/12/2026)
 
 ## Active Local Agents
 
