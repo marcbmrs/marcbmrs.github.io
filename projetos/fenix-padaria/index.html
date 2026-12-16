@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Padaria em Viamão com salgados fritos na hora | Fênix</title>
+  <meta name="description" content="Acende o forno e vê o que sai hoje na Fênix: salgados fritos na hora, Buffet de Vó no fim de semana e a festa montada para os teus convidados.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2a130c">
+  <link rel="icon" href="assets/images/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat+Brush&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="apagado">
+  <p class="aviso">Conceito criado pela Marcos Dev. Não é o site oficial.</p>
+  <header class="topo">
+    <a class="marca" href="#forno" aria-label="Fênix Padaria e Confeitaria, início"><img src="assets/images/logo.webp" alt="" width="320" height="320"></a>
+    <p class="status" id="status"></p>
+    <button class="redondo" id="som" aria-pressed="true" aria-label="Som ligado"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="onda" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="mudo" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  </header>
+  <nav class="abas" aria-label="Partes do site">
+    <a href="#hoje"><img src="assets/images/ui/ic-forno.webp" alt="" width="116" height="116"><span>Hoje</span></a>
+    <a href="#salgados"><img src="assets/images/ui/ic-coxinha.webp" alt="" width="116" height="116"><span>Salgados</span></a>
+    <a href="#festa" class="centro"><img src="assets/images/ui/ic-bolo.webp" alt="" width="116" height="116"><span>Festa</span></a>
+    <a href="#buffet"><img src="assets/images/ui/ic-bule.webp" alt="" width="116" height="116"><span>Buffet</span></a>
+    <button id="ver-comanda"><img src="assets/images/ui/ic-comanda.webp" alt="" width="116" height="116"><span>Comanda</span><b id="conta" hidden>0</b></button>
+  </nav>
+  <div id="pena" aria-hidden="true"><img src="assets/images/pena.webp" alt="" width="260" height="269"></div>
+
+  <main>
+    <section id="forno" aria-label="Forno de barro">
+      <picture class="cena"><source media="(orientation: portrait)" srcset="assets/images/forno-m-apagado.webp"><img src="assets/images/forno-d-apagado.webp" alt="" width="1536" height="1024"></picture>
+      <picture class="cena fogo"><source media="(orientation: portrait)" srcset="assets/images/forno-m-aceso.webp"><img src="assets/images/forno-d-aceso.webp" alt="" width="1536" height="1024"></picture>
+      <div class="ave" id="ave" aria-hidden="true"><i class="asa esq"></i><i class="asa dir"></i><i class="corpo"></i></div>
+      <canvas id="brasas" aria-hidden="true"></canvas>
+      <div class="titulo"><h1>A Fênix não para de voar</h1><p>Padaria e confeitaria em Viamão</p></div>
+      <button class="principal" id="acender">Acender o forno</button>
+    </section>
+
+    <section class="estacao" id="hoje">
+      <div class="cabeca"><h2>Hoje no forno</h2><p>Cada dia da semana tem o seu sabor.</p></div>
+      <div class="dias" id="dias" role="group" aria-label="Dia da semana"></div>
+      <div class="palco-dia" id="palco-dia"></div>
+      <div class="ficha-dia" id="ficha-dia" aria-live="polite"></div>
+    </section>
+
+    <section class="estacao" id="salgados">
+      <div class="cabeca"><h2>Salgados fritos na hora</h2><p class="papel">Prontos em até 20 minutos</p></div>
+      <div class="bancada">
+        <div class="assadeira"><img src="assets/images/assadeira.webp" alt="" width="1200" height="630" loading="lazy"><div id="na-assadeira"></div><div class="vapor" aria-hidden="true"><i></i><i></i><i></i></div></div>
+        <button id="timer" aria-label="Dar corda no timer de 20 minutos"><img src="assets/images/timer.webp" alt="" width="520" height="587" loading="lazy"><svg viewBox="-100 -100 200 200" id="mostrador"></svg></button>
+      </div>
+      <ul class="escolha" id="lista-festa"></ul>
+    </section>
+
+    <section class="estacao larga" id="balcao">
+      <div class="cabeca"><h2>Do balcão</h2><p>Para levar junto ou comer ali mesmo.</p></div>
+      <ul class="trilho" id="trilho" tabindex="0" aria-label="Produtos do balcão"></ul>
+    </section>
+
+    <section class="mesa" id="buffet">
+      <div class="estacao">
+        <div class="cabeca"><h2>Buffet de Vó</h2><p>Levanta as tampas e vê o que tem na mesa.</p></div>
+        <div class="lousa"><img src="assets/images/lousa.webp" alt="" width="620" height="1202" loading="lazy"><p><span>Sábado e domingo</span><b>R$ 34,99</b><span>das 9h30 às 18h30</span><span>café, chá e suco inclusos</span></p></div>
+        <div class="pratos" id="pratos"></div>
+        <form class="gente" id="gente"><div class="conta"><span>Adultos</span><div class="passo" data-quem="adultos"></div></div><div class="conta"><span>Até 7 anos, meia</span><div class="passo" data-quem="criancas"></div></div><p id="gente-total" aria-live="polite"></p><button class="principal" type="submit">Pôr na comanda</button></form>
+      </div>
+    </section>
+
+    <section class="estacao" id="festa">
+      <div class="cabeca"><h2>Monta tua festa</h2><p>Diz quantos vêm. A caixa enche sozinha.</p></div>
+      <div class="caixa"><img src="assets/images/caixa.webp" alt="" width="883" height="1136" loading="lazy"><div id="na-caixa" aria-hidden="true"></div></div>
+      <div class="painel-festa">
+        <div class="passo grande" id="passo-festa"></div>
+        <div class="massa" id="massa"><i></i><input type="range" id="faixa" min="10" max="100" step="10" value="20" aria-label="Quantos convidados"></div>
+        <div id="etiqueta" aria-live="polite"></div>
+        <button class="principal" id="por-festa">Pôr na comanda</button>
+      </div>
+    </section>
+
+    <section class="estacao" id="historia">
+      <div class="cabeca"><h2>Nossa história</h2></div>
+      <div class="caderno"><div id="pagina" aria-live="polite"></div><div id="folha" aria-hidden="true"></div></div>
+      <div class="virar"><button class="redondo" id="volta" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="num"></span><button class="redondo" id="vira" aria-label="Próxima página"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </section>
+
+    <section class="estacao" id="fim">
+      <div class="cabeca"><h2>Toca a campainha</h2><p id="fim-texto">E confere a tua comanda.</p></div>
+      <button id="campainha" aria-label="Tocar a campainha e abrir a comanda"><img src="assets/images/campainha.webp" alt="" width="620" height="600" loading="lazy"></button>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>Av. Plácido Mottin, 950</b>, Cecília, Viamão</p>
+    <p>Segunda a sábado, das 7h30 às 20h30. Domingo, das 8h às 20h.</p>
+    <p><a id="mapa" target="_blank" rel="noopener">Como chegar</a> <a id="insta" target="_blank" rel="noopener">Instagram da Fênix</a></p>
+    <p class="miudo">Conceito criado pela Marcos Dev com informações públicas lidas em 15/12/2026. Não é o site oficial. Imagens ilustrativas e preços de exemplo onde indicado.</p>
+  </footer>
+
+  <dialog id="baguete" aria-labelledby="bag-titulo"><div class="folha">
+    <h2 id="bag-titulo">Monta teu baguete</h2>
+    <div id="pilha" aria-hidden="true"></div>
+    <div class="recheios" id="recheios" role="group" aria-label="Recheios"></div>
+    <div class="tamanho" role="group" aria-label="Tamanho"><button data-meio="0" aria-pressed="true">Inteiro, 25 cm</button><button data-meio="1" aria-pressed="false">Meio</button></div>
+    <button class="principal" id="por-baguete"></button><p class="centro-ex"><small class="ex">preço fictício</small></p>
+    <button class="redondo fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div></dialog>
+
+  <dialog id="comanda" aria-labelledby="com-titulo"><div class="folha nota">
+    <h2 id="com-titulo">Minha comanda</h2>
+    <ul id="linhas"></ul>
+    <p class="total"><span>Total</span><b id="total"></b></p>
+    <a class="principal zap" id="zap" target="_blank" rel="noopener">Abrir no meu WhatsApp</a>
+    <p class="miudo" id="com-nota">Demonstração: como os preços são de exemplo, o pedido não vai para a padaria. Tu escolhe para quem mandar.</p>
+    <button class="redondo fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div></dialog>
+  <p id="fala" role="status" aria-live="polite"></p>
+  <script src="scripts/medidas.js"></script><script src="scripts/dados.js"></script><script src="scripts/logica.js"></script><script src="scripts/som.js"></script><script src="scripts/main.js"></script>
+</body>
+</html>
