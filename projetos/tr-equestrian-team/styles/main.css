@@ -132,4 +132,9 @@ fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
   .abertura { min-height: max(100svh - 86px, 56vw); display: grid; align-items: end; } .foto { position: absolute; inset: 0; height: auto; z-index: -2; -webkit-mask: none; mask: none; } .cena > * { object-position: 50% 70%; }
   .abertura .conteudo { justify-self: end; width: 35%; margin: 0; padding: 0 var(--margem) 34px 0; } .abertura h1 { font-size: clamp(3rem, min(4.9vw, 7.4svh), 6rem); } .abertura p { margin-top: 10px; } .abertura .acoes { margin-top: 14px; gap: 4px; } .tronco { height: 54px; }
 }
+/* contorno das letras que ficam sobre foto: claro nas escuras, escuro nas brancas; o traço fica atrás da letra e não a afina */
+.abertura, .montar, .baia { --contorno: #fff6e4; } .provas { --contorno: #0a1236; } .final { --contorno: #1d0d04; }
+:is(.abertura h1, .montar h2, .pergunta, .baia h2, .provas h2, .final h2) { -webkit-text-stroke: .09em var(--contorno); paint-order: stroke fill; stroke-linejoin: round; }
+:is(.abertura p, .montar .apoio, .soltas .miudo, .baia .apoio, .provas .apoio, .provas > .miudo, .final .apoio, .final .miudo, .insta) { -webkit-text-stroke: 4px var(--contorno); paint-order: stroke fill; stroke-linejoin: round; }
+#rosetas b { -webkit-text-stroke: 4px #0d1530; paint-order: stroke fill; }
 @media (prefers-reduced-motion: reduce) { .cena video { display: none; } html { scroll-behavior: auto; } * { transition-duration: .01s !important; } }
