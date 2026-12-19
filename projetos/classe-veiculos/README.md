@@ -18,6 +18,7 @@ URL: `https://marcosdevweb.com.br/projetos/classe-veiculos/`
 - "Tenho interesse" monta a mensagem com o carro e a troca. `LOJA.whatsapp` está vazio: no conceito nada chega à loja.
 - Links diretos: `#suv`, `#carro-2170`.
 - Com movimento reduzido no aparelho, os carros trocam sem animação.
+- Os carros do salão são pintados num `<canvas>` (`pinta()` em `scripts/main.js`), não em elementos da página: com elementos, o celular travava. Os primeiros carros de cada portão são baixados com a tela parada.
 
 ## Arquivos
 - `scripts/estoque.js`: gerado, não editar à mão.

@@ -4,9 +4,9 @@
   const calmo = matchMedia('(prefers-reduced-motion: reduce)'); const raiz = document.documentElement;
   const IMG = 'assets/images/'; const doId = (id) => ESTOQUE.find((c) => c.id === id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const palco = $('#palco'); const cenaEl = $('#cena'); const camera = $('#camera'); const painel = $('#painel');
+  const palco = $('#palco'); const tela = $('#carros'); const ctx = tela.getContext('2d'); const cenaEl = $('#cena'); const camera = $('#camera'); const painel = $('#painel');
 
-  // ---------- desenho de um carro (usado no salão e na ficha) ----------
+  // ---------- desenho de um carro (usado no giro da ficha) ----------
   const M = 100; // px por metro no tamanho natural do elemento
   function montaCarro(c) {
     const el = document.createElement('div'); el.className = 'carro';
@@ -15,17 +15,24 @@
       const [w, h, lm, am] = c.lados[l]; const i = new Image(w, h); i.alt = ''; i.draggable = false; i.decoding = 'async';
       i.style.cssText = `width:${lm * M}px;height:${am * M}px`; img[l] = i; el.append(i);
     }
-    const s = el.firstChild; let ultimo;
+    const s = el.firstChild; const acesas = {};
     return {
       el, img,
       carrega: (lados) => Promise.all(lados.map((l) => { const i = img[l]; if (!i.src) i.src = `${IMG}carros/${c.id}-${l}.webp`; return i.decode().catch(() => {}); })),
       gira(g) {
-        const p = L.pose(g, c.lados); const w = p.larg * M; const lm = c.lados[p.lado][2] * M;
-        if (!img[p.lado].src) img[p.lado].src = `${IMG}carros/${c.id}-${p.lado}.webp`;
-        if (ultimo !== p.lado) { for (const l in img) img[l].style.opacity = l === p.lado ? 1 : 0; ultimo = p.lado; }
-        img[p.lado].style.transform = `translateX(${(p.espelha ? 1 : -1) * lm * p.estica / 2}px) scale(${(p.espelha ? -1 : 1) * p.estica}, 1)`;
-        s.style.cssText = `width:${w * 1.04}px;height:${w * 0.2}px;left:${-w * 0.52}px;top:${-w * (p.lado === 'perfil' ? 0.1 : 0.16)}px`;
-        return p;
+        const camadas = L.camadas(g, c.lados); let pe = 0; let soma = 0;
+        for (const l in img) {
+          const p = camadas.find((q) => q.lado === l); let forca = p ? p.forca : 0;
+          if (p) {
+            const i = img[l]; if (!i.src) i.src = `${IMG}carros/${c.id}-${l}.webp`;
+            i.style.transform = `translateX(${(p.espelha ? 1 : -1) * c.lados[l][2] * M * p.estica / 2}px) scale(${(p.espelha ? -1 : 1) * p.estica}, 1)`;
+            pe += forca * (l === 'perfil' ? 0.1 : 0.16); soma += forca;
+            // se o outro desenho ainda não chegou, este segura sozinho
+            if (camadas.some((q) => q !== p && !(img[q.lado].complete && img[q.lado].naturalWidth))) forca = 1;
+          }
+          if (acesas[l] !== forca) { acesas[l] = forca; img[l].style.opacity = forca; }
+        }
+        const w = L.pose(g, c.lados).larg * M; s.style.transform = `translate(${-w * 0.52}px, ${-w * pe / soma}px) scale(${w * 1.04 / 400}, ${w * 0.2 / 80})`;
       },
     };
   }
@@ -55,35 +62,59 @@
       t.style.cssText = `left:${b.x - 4}px;top:${v.placa}px;width:${w + 8}px;height:${b.y2 - v.placa}px`; $('#toques').append(t);
     }
   }
+  let medida = '';
   function mede() {
-    const W = palco.clientWidth; const H = palco.clientHeight; const nome = W >= H ? 'computador' : 'celular';
+    const W = palco.clientWidth; const H = palco.clientHeight; const nova = [W, H, painel.offsetHeight].join(); if (nova === medida) return; medida = nova; // nada mudou: não mexe em quem está andando
+    const nome = W >= H ? 'computador' : 'celular';
     const trocou = !cena || cena.nome !== nome; if (trocou) montaCena(nome);
     escala = W / cena.w; offY = Math.min(0, (H - cena.h * escala) * cena.ancora);
     cenaEl.style.transform = `translate(0, ${offY}px) scale(${escala})`;
     const topo = painel.getBoundingClientRect().top; const folga = cena.nome === 'computador' ? 26 : 20;
     lugares = L.lugares(cena, (topo - folga - offY) / escala);
     $$('.anel').forEach((a, i) => { const l = lugares[i]; const k = L.ppm(cena, l.y) / M; a.style.transform = `translate(${l.x}px, ${l.y - 26 * k}px) scale(${k * 1.02})`; a.style.left = a.style.top = 0; });
-    for (const a of ativos.values()) { a.anim = null; if (a.vaga == null) tira(a); else Object.assign(a, lugares[a.vaga], { giro: giroDa(a), clip: null }); desenha(a); }
+    for (const a of ativos.values()) { a.anim = null; if (a.vaga == null) tira(a); else Object.assign(a, lugares[a.vaga], { giro: giroDa(a), clip: null, luz: 0 }); }
+    dpr = Math.min(2, devicePixelRatio || 1); tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr); pinta();
     if (trocou) for (const g in portas) poePorta(portas[g]);
   }
   const giroDa = (a) => lugares[a.vaga].giro;
   const portaoDe = (c) => PORTOES.find((p) => p.id === (c.portoes.includes(grupo) ? grupo : c.portoes[0])) || PORTOES[0];
 
-  function desenha(a) {
-    const k = L.ppm(cena, a.y) / M; a.d.el.style.transform = `translate(${a.x}px, ${a.y}px) scale(${k})`; a.faixa.style.zIndex = Math.round(a.y);
-    a.d.gira(a.giro);
-    const r = a.giro * Math.PI / 180; a.farol.style.transform = `translate(${Math.sin(r) * 330}px, ${Math.cos(r) * 70}px)`; a.farol.style.opacity = Math.abs(a.giro) > 110 ? 0 : a.anim ? 0.9 : 0.35;
-    a.faixa.style.clipPath = a.clip ? `inset(0 ${a.clip[0] < 0 ? cena.w - a.clip[1] : -999}px 0 ${a.clip[0] > 0 ? a.clip[1] : -999}px)` : '';
+  // Os carros do salão são pintados numa tela só: mover dezenas de camadas da página travava o celular.
+  let dpr = 1; let suja = false;
+  const repinta = () => { suja = true; liga(); };
+  function mancha(cores) { const t = document.createElement('canvas'); t.width = t.height = 128; const q = t.getContext('2d'); const g = q.createRadialGradient(64, 64, 0, 64, 64, 64); cores.forEach(([p, c]) => g.addColorStop(p, c)); q.fillStyle = g; q.fillRect(0, 0, 128, 128); return t; }
+  const sombra = mancha([[0, '#000d'], [0.45, '#000d'], [0.7, '#0008'], [1, '#0000']]); const luz = mancha([[0, '#e8f1ffaa'], [0.5, '#a9cdff44'], [1, '#a9cdff00']]);
+  function pinta() {
+    suja = false; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, tela.width, tela.height); ctx.imageSmoothingQuality = 'medium';
+    for (const a of [...ativos.values()].sort((p, q) => p.y - q.y)) {
+      const { bmp, c } = a.g; const todas = L.camadas(a.giro, c.lados); let camadas = todas.filter((p) => bmp[p.lado]); if (!camadas.length) continue;
+      if (camadas.length < todas.length) camadas = [{ ...camadas[0], forca: 1 }]; // o outro desenho ainda não chegou
+      const e = dpr * escala; const k = L.ppm(cena, a.y) / M; ctx.save(); ctx.setTransform(e, 0, 0, e, 0, dpr * offY);
+      if (a.clip) { const [lado, x] = a.clip; ctx.beginPath(); ctx.rect(lado > 0 ? x : x - 9999, -9999, 9999, 19998); ctx.clip(); } // o batente esconde o resto
+      ctx.translate(a.x, a.y); ctx.scale(k, k);
+      const w = L.pose(a.giro, c.lados).larg * M; const pe = camadas.reduce((s, p) => s + p.forca * (p.lado === 'perfil' ? 0.1 : 0.16), 0) / camadas.reduce((s, p) => s + p.forca, 0);
+      ctx.drawImage(sombra, -w * 0.52, -w * pe, w * 1.04, w * 0.2);
+      for (const p of camadas) { const [, , lm, am] = c.lados[p.lado]; const lw = lm * M * p.estica; ctx.save(); if (p.espelha) ctx.scale(-1, 1); ctx.globalAlpha = p.forca; ctx.drawImage(bmp[p.lado], -lw / 2, -am * M, lw, am * M); ctx.restore(); }
+      const r = a.giro * Math.PI / 180; ctx.globalAlpha = (0.35 + 0.55 * a.luz) * (1 - L.suave(95, 125, Math.abs(a.giro)));
+      ctx.drawImage(luz, Math.sin(r) * 330 - 190, Math.cos(r) * 70 - 60, 380, 120); ctx.restore();
+    }
   }
-  function poePorta(p) { p.el.classList.toggle('ativo', p.p > 0); p.folha.style.transform = `translateY(${-p.p * 100}%)`; p.br.style.opacity = p.p; }
+  function poePorta(p) { p.el.classList.toggle('ativo', p.p > 0); const s = L.suave(0, 1, p.p); p.folha.style.transform = `translateY(${-s * 100}%)`; p.br.style.opacity = s; }
   function abre(g) { const p = portas[g]; if (!p) return; if (!p.fundo.style.backgroundImage) p.fundo.style.backgroundImage = p.br.style.backgroundImage = bg('aberto'); p.alvo = 1; liga(); }
 
-  function cria(c) {
-    const faixa = document.createElement('div'); faixa.className = 'faixa'; const d = montaCarro(c);
-    const farol = document.createElement('i'); farol.className = 'farol'; d.el.append(farol); faixa.append(d.el);
-    const a = { c, d, faixa, farol, x: 0, y: 0, giro: 0, vaga: null, clip: null, anim: null }; $('#carros').append(faixa); ativos.set(c.id, a); return a;
+  // Desenhos de cada carro do salão. O arquivo fica guardado; a imagem aberta só enquanto o carro está na tela.
+  const garagem = new Map();
+  function daGaragem(c) {
+    let g = garagem.get(c.id); if (g) return g;
+    const arq = {}; const indo = {};
+    g = { c, bmp: {}, baixa: (l) => (arq[l] ??= fetch(`${IMG}carros/${c.id}-${l}.webp`).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).catch((e) => { delete arq[l]; throw e; })),
+      carrega: (lados) => Promise.all(lados.map((l) => (indo[l] ??= g.baixa(l).then(createImageBitmap).then((b) => { g.bmp[l] = b; repinta(); }).catch(() => { delete indo[l]; })))),
+      solta() { for (const l in g.bmp) { g.bmp[l].close(); delete g.bmp[l]; delete indo[l]; } } };
+    garagem.set(c.id, g); return g;
   }
-  function tira(a) { a.faixa.remove(); if (ativos.get(a.c.id) === a) ativos.delete(a.c.id); }
+  function limpa() { const usa = L.vagas(lista, idx); for (const g of garagem.values()) if (!ativos.has(g.c.id) && !usa.includes(g.c)) g.solta(); }
+  function cria(c) { const a = { c, g: daGaragem(c), x: 0, y: 0, giro: 0, luz: 0, vaga: null, clip: null, anim: null }; ativos.set(c.id, a); a.g.carrega(L.LADOS.map(([l]) => l)); return a; }
+  function tira(a) { if (ativos.get(a.c.id) === a) ativos.delete(a.c.id); limpa(); repinta(); }
 
   // de onde o carro sai: logo atrás do batente mais perto de quem olha
   function boca(c, g) { const b = caixa(g.id); const v = cena.vaos[g.id].vao; const y = (v[2][1] + v[3][1]) / 2; const m = c.lados.perfil[2] / 2 * L.ppm(cena, y); const bat = g.lado > 0 ? b.x : b.x2; return { y, batente: bat, x: bat - g.lado * m * 1.05, m }; }
@@ -95,11 +126,13 @@
   }
   function sai(a, espera) {
     const g = portaoDe(a.c); const b = boca(a.c, g); abre(g.id); a.vaga = null; const s = -g.lado; const sobe = a.y > b.y + 80;
-    a.anim = { ini: 0, espera, dur: 1250, p0: [a.x, a.y], p1: [L.mistura(b.batente + g.lado * b.m * 1.6, a.x, 0.45), b.y + (a.y - b.y) * 0.15], p2: [b.x, b.y], giros: sobe ? [[0, a.giro], [0.3, 90 * s], [0.6, 130 * s], [0.85, 90 * s], [1, 90 * s]] : [[0, a.giro], [0.4, 90 * s], [1, 90 * s]], clip: [g.lado, b.batente, 0.45, 0.8, -1], ease: (t) => t * t * (1.9 - 0.9 * t), fim: () => tira(a) };
+    const veio = !!a.anim; if (veio) espera = 0;
+    a.anim = { ini: 0, espera, dur: 1250, p0: [a.x, a.y], p1: [L.mistura(b.batente + g.lado * b.m * 1.6, a.x, 0.45), b.y + (a.y - b.y) * 0.15], p2: [b.x, b.y], giros: sobe ? [[0, a.giro], [0.3, 90 * s], [0.6, 130 * s], [0.85, 90 * s], [1, 90 * s]] : [[0, a.giro], [0.4, 90 * s], [1, 90 * s]], clip: [g.lado, b.batente, 0.45, 0.8, -1], ease: veio ? (t) => t * (1.25 - 0.25 * t) : (t) => t * t * (1.9 - 0.9 * t), fim: () => tira(a) };
   }
   function desliza(a, vaga, espera) {
     const l = lugares[vaga]; a.vaga = vaga; a.clip = null; const fim = giroDa(a); if (!a.anim && a.x === l.x && a.y === l.y) return;
-    a.anim = { ini: 0, espera, dur: 1100, p0: [a.x, a.y], p1: [(a.x + l.x) / 2, Math.max(a.y, l.y)], p2: [l.x, l.y], giros: [[0, a.giro], [1, fim]], ease: (t) => t * t * (3 - 2 * t) };
+    const veio = !!a.anim; // já vinha andando: continua no embalo em vez de parar e arrancar de novo
+    a.anim = { ini: 0, espera: veio ? 0 : espera, dur: 1100, p0: [a.x, a.y], p1: [(a.x + l.x) / 2, Math.max(a.y, l.y)], p2: [l.x, l.y], giros: [[0, a.giro], [1, fim]], ease: veio ? (t) => 1 - (1 - t) ** 2.4 : (t) => t * t * (3 - 2 * t) };
   }
 
   let rodando = false; let antes = 0;
@@ -109,11 +142,11 @@
     for (const a of [...ativos.values()]) {
       const n = a.anim; if (!n) continue; vivo = true; n.ini += dt;
       const t = Math.min(1, Math.max(0, (n.ini - n.espera) / n.dur)); const e = n.ease(t);
-      a.x = L.curva(n.p0[0], n.p1[0], n.p2[0], e); a.y = L.curva(n.p0[1], n.p1[1], n.p2[1], e); a.giro = L.chaves(n.giros, e);
+      a.x = L.curva(n.p0[0], n.p1[0], n.p2[0], e); a.y = L.curva(n.p0[1], n.p1[1], n.p2[1], e); a.giro = L.chaves(n.giros, e); a.luz = L.mistura(a.luz, t > 0.75 || t <= 0 ? 0 : 1, 1 - Math.exp(-dt / 110));
       if (n.clip) { const [lado, bat, i, f, sentido] = n.clip; const s = L.suave(i, f, e); const solto = sentido > 0 ? s : 1 - s; a.clip = solto >= 1 ? null : [lado, bat - lado * solto * bat * (lado > 0 ? 1 : (cena.w - bat) / bat)]; }
-      if (t >= 1) { a.anim = null; if (n.fim) { n.fim(); continue; } a.clip = null; }
-      desenha(a);
+      if (t >= 1) { a.anim = null; a.luz = 0; if (n.fim) { n.fim(); continue; } a.clip = null; }
     }
+    if (vivo || suja) pinta();
     if (!vivo) for (const g in portas) portas[g].alvo = 0;
     for (const g in portas) { const p = portas[g]; if (p.p !== p.alvo) { vivo = true; const d = dt / 750; p.p = p.alvo > p.p ? Math.min(1, p.p + d) : Math.max(0, p.p - d); poePorta(p); } }
     if (vivo) requestAnimationFrame(quadro); else rodando = false;
@@ -125,13 +158,13 @@
     if (!calmo.matches) { saem.filter((a) => a.vaga != null).sort((a, b) => b.vaga - a.vaga).forEach((a, i) => sai(a, i * 130)); for (const c of novos) abre(portaoDe(c).id); }
     quero.forEach((c, v) => { const a = ativos.get(c.id); if (a && !calmo.matches) desliza(a, v, 120); });
     liga();
-    const prontos = novos.map((c) => { const d = montaCarro(c); return d.carrega(['quarto', 'perfil']); });
+    const prontos = novos.map((c) => daGaragem(c).carrega(['quarto', 'perfil', 'frente']));
     await Promise.race([Promise.all(prontos), new Promise((r) => setTimeout(r, 4000))]);
     if (minha !== vez) return;
-    if (calmo.matches) { saem.forEach(tira); quero.forEach((c, v) => { const a = ativos.get(c.id) || cria(c); a.vaga = v; Object.assign(a, lugares[v]); a.giro = giroDa(a); desenha(a); }); return; }
+    if (calmo.matches) { saem.forEach(tira); quero.forEach((c, v) => { const a = ativos.get(c.id) || cria(c); a.vaga = v; Object.assign(a, lugares[v]); a.giro = giroDa(a); }); limpa(); repinta(); return; }
     const base = saem.length && novos.length > 1 ? 550 : 150;
-    novos.forEach((c, i) => { const a = cria(c); entra(a, quero.indexOf(c), base + i * 420); desenha(a); a.d.carrega(['frente']); });
-    liga();
+    novos.forEach((c, i) => { const a = cria(c); entra(a, quero.indexOf(c), base + i * 420); });
+    limpa(); liga();
   }
   function mostra(g) {
     if (g === grupo && lista.length) return; const l = g === 'ofertas' ? L.daVitrine(ESTOQUE, OFERTAS) : L.doPortao(ESTOQUE, g);
@@ -147,7 +180,8 @@
     $('#resumo').innerHTML = `<h2>${esc(c.nome)} <span>${esc(c.versao)}</span></h2><p class="det">${L.anos(c)} · ${L.milhar(c.km)} km<span class="so-largo"> · ${c.cambio}</span></p><p class="preco">${L.reais(c.preco)} <span class="some">carro ${idx + 1} de ${lista.length}</span></p><button class="ver" type="button" data-carro="${c.id}">Ver fotos</button>`;
     $('#anterior').disabled = $('#proximo').disabled = lista.length < 2;
     $$('#filtros .pilula').forEach((b) => b.setAttribute('aria-pressed', b.dataset.grupo === grupo));
-    const at = $(`#filtros [data-grupo="${grupo}"]`); if (at) { const f = $('#filtros'); f.scrollTo({ left: at.offsetLeft - (f.clientWidth - at.offsetWidth) / 2, behavior: calmo.matches ? 'auto' : 'smooth' }); }
+    // medir a pílula no mesmo toque obrigava a página a se recalcular duas vezes
+    requestAnimationFrame(() => { const at = $(`#filtros [data-grupo="${grupo}"]`); const f = $('#filtros'); if (at) f.scrollTo({ left: at.offsetLeft - (f.clientWidth - at.offsetWidth) / 2, behavior: calmo.matches ? 'auto' : 'smooth' }); });
   }
   $('#filtros').innerHTML = [{ id: 'ofertas', nome: 'Ofertas', n: OFERTAS.length }, ...PORTOES.map((p) => ({ ...p, n: L.doPortao(ESTOQUE, p.id).length }))].map((p) => `<button class="pilula" type="button" data-grupo="${p.id}" aria-pressed="false">${p.nome}<small>${p.n}</small></button>`).join('');
 
@@ -265,7 +299,14 @@
   const h = location.hash.slice(1); const pedeCarro = h.startsWith('carro-') && doId(h.slice(6)); const pedePortao = PORTOES.some((p) => p.id === h);
   lista = L.daVitrine(ESTOQUE, OFERTAS); atualizaPainel(); mede();
   new ResizeObserver(mede).observe(palco); new ResizeObserver(mede).observe(painel);
-  lista.forEach((c, v) => { const a = cria(c); a.vaga = v; Object.assign(a, lugares[v]); a.giro = giroDa(a); a.d.carrega(['quarto']).then(() => a.d.carrega(['perfil', 'frente'])); desenha(a); });
+  lista.forEach((c, v) => { const a = cria(c); a.vaga = v; Object.assign(a, lugares[v]); a.giro = giroDa(a); });
+  // com a tela parada, busca os primeiros carros de cada portão, para saírem na hora do toque
+  async function adianta() {
+    if (navigator.connection?.saveData || calmo.matches) return;
+    const folga = () => new Promise((r) => { const v = () => (rodando || $('dialog[open]') ? setTimeout(v, 400) : window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 200)); v(); });
+    for (const p of PORTOES) for (const c of L.vagas(L.doPortao(ESTOQUE, p.id), 0)) { await folga(); await Promise.all(['quarto', 'perfil', 'frente'].map(daGaragem(c).baixa)).catch(() => {}); }
+    if (cena) { await folga(); new Image().src = `${IMG}salao/aberto-${cena.nome}.webp`; }
+  }
   const acende = () => { if (!raiz.classList.contains('apagado')) return; raiz.classList.replace('apagado', 'acende'); try { sessionStorage.setItem('classe-luz', '1'); } catch { /* sem armazenamento, a abertura repete */ } setTimeout(() => raiz.classList.remove('acende'), 2000); };
-  Promise.race([Promise.all(lista.map((c) => ativos.get(c.id).d.carrega(['quarto']))), new Promise((r) => setTimeout(r, 2500))]).then(() => { acende(); if (pedePortao) mostra(h); if (pedeCarro) abreFicha(pedeCarro.id); });
+  Promise.race([Promise.all(lista.map((c) => daGaragem(c).carrega(['quarto']))), new Promise((r) => setTimeout(r, 2500))]).then(() => { acende(); if (pedePortao) mostra(h); if (pedeCarro) abreFicha(pedeCarro.id); adianta(); });
 })();

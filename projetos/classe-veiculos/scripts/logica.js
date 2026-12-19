@@ -46,13 +46,24 @@ const Logica = {
     const larg = lados[Logica.LADOS[j][0]][2] * (1 - f) + lados[Logica.LADOS[j + 1][0]][2] * f;
     return { lado: nome, espelha: giro < 0 && i > 0, estica: larg / lados[nome][2], larg };
   },
+  // Os desenhos que aparecem num giro e a força de cada um. Perto da troca os dois ficam juntos,
+  // sempre com um deles inteiro, para o carro nunca ficar transparente.
+  camadas(giro, lados) {
+    const a = Math.min(135, Math.abs(giro)); const { larg } = Logica.pose(giro, lados); const j = Math.min(2, Math.floor(a / 45));
+    const t = Logica.suave(j * 45 + 18, j * 45 + 27, a);
+    return [[j, Math.min(1, 2 * (1 - t))], [j + 1, Math.min(1, 2 * t)]].filter(([, f]) => f > 0)
+      .map(([i, forca]) => { const lado = Logica.LADOS[i][0]; return { lado, forca, espelha: giro < 0 && i > 0, estica: larg / lados[lado][2] }; });
+  },
   suave: (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); },
   mistura: (a, b, t) => a + (b - a) * t,
   curva: (p0, p1, p2, t) => (1 - t) * (1 - t) * p0 + 2 * (1 - t) * t * p1 + t * t * p2,
-  // valores em instantes: [[0, a], [0.4, b], [1, c]]
+  // valores em instantes: [[0, a], [0.4, b], [1, c]]. Passa pelos pontos sem parar no meio e sem passar do valor
   chaves(k, t) {
-    for (let i = 1; i < k.length; i++) if (t <= k[i][0]) return Logica.mistura(k[i - 1][1], k[i][1], Logica.suave(k[i - 1][0], k[i][0], t));
-    return k[k.length - 1][1];
+    const n = k.length - 1; if (t <= k[0][0]) return k[0][1]; if (t >= k[n][0]) return k[n][1];
+    const i = k.findIndex((p) => t <= p[0]); const rampa = (q) => (k[q][1] - k[q - 1][1]) / (k[q][0] - k[q - 1][0]);
+    const inclina = (q) => { if (q === 0 || q === n) return 0; const r = rampa(q); const s = rampa(q + 1); return r * s > 0 ? 2 * r * s / (r + s) : 0; };
+    const h = k[i][0] - k[i - 1][0]; const u = (t - k[i - 1][0]) / h; const w = 1 - u;
+    return k[i - 1][1] * (1 + 2 * u) * w * w + h * inclina(i - 1) * u * w * w + k[i][1] * u * u * (3 - 2 * u) - h * inclina(i) * u * u * w;
   },
   ppm: (cena, y) => cena.k * Math.max(1, y - cena.hor),
   // Ninguém para espelhado, senão o nome na grade (FIAT, BYD) fica ao contrário.

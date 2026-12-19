@@ -95,3 +95,20 @@ test('página: conceito avisado, fora do Google e dados estruturados iguais aos 
   assert.ok(LOJA.endereco.includes('1130') && j.address.streetAddress.includes('1130'));
   assert.equal(j.aggregateRating, undefined);
 });
+
+test('a troca de ângulo é gradual e o carro nunca fica transparente', () => {
+  const l = { frente: [1, 1, 1.8, 1.5], quarto: [1, 1, 3.4, 1.5], perfil: [1, 1, 4.2, 1.5], tras: [1, 1, 3.3, 1.5] };
+  const forca = (g) => Object.fromEntries(L.camadas(g, l).map((c) => [c.lado, c.forca]));
+  for (const [g, lado] of [[0, 'frente'], [45, 'quarto'], [-45, 'quarto'], [90, 'perfil'], [135, 'tras'], [170, 'tras']]) assert.deepEqual(forca(g), { [lado]: 1 }, String(g));
+  for (let g = -140; g < 140; g += 0.25) {
+    const a = forca(g); const b = forca(g + 0.25); assert.equal(Math.max(...Object.values(a)), 1, String(g));
+    for (const { 0: lado } of L.LADOS) assert.ok(Math.abs((a[lado] || 0) - (b[lado] || 0)) < 0.1, `${g} ${lado}`);
+  }
+});
+
+test('o giro passa pelos pontos marcados sem parar no meio nem passar do valor', () => {
+  const k = [[0, 45], [0.3, 90], [0.6, 130], [0.85, 90], [1, 90]];
+  for (const [t, v] of k) assert.ok(Math.abs(L.chaves(k, t) - v) < 1e-9, String(t));
+  assert.ok(L.chaves(k, 0.31) - L.chaves(k, 0.29) > 2);
+  for (let t = 0; t <= 1; t += 0.01) { const v = L.chaves(k, t); assert.ok(v >= 45 && v <= 130.0001, String(t)); }
+});
