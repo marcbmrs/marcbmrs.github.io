@@ -35,6 +35,12 @@ test('todo link de WhatsApp vai para o número da equipe e preço não entra no 
 test('site oficial: aparece no Google e não traz nenhum aviso de prévia', () => {
   assert.doesNotMatch(ler('index.html'), /noindex|conceito|prévia|site oficial|intelig[êe]ncia artificial|ilustrativ/i);
 });
+test('só os endereços antigos levam ao domínio da equipe', () => {
+  const js = ler('index.html').match(/<script>(if \(\/\(\^.*?)<\/script>/)[1];
+  const vai = (hostname) => { let para = null; new Function('location', js)({ hostname, search: '?a=1', hash: '#ponei', replace: (u) => { para = u; } }); return para; };
+  for (const h of ['marcosdevweb.com.br', 'www.marcosdevweb.com.br', 'marcbmrs.github.io']) assert.equal(vai(h), 'https://trequestrianteam.com.br/?a=1#ponei', h);
+  for (const h of ['trequestrianteam.com.br', 'www.trequestrianteam.com.br', 'localhost']) assert.equal(vai(h), null, h);
+});
 test('toda imagem usada existe', () => {
   const usadas = [...(ler('index.html') + ler('styles/main.css')).matchAll(/images\/([\w-]+\.webp)/g)].map((m) => m[1]).concat('roseta-mini.webp');
   for (const n of usadas) assert.ok(fs.existsSync(path.join(__dirname, '../assets/images', n)), 'imagem ' + n);

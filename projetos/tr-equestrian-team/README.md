@@ -2,7 +2,7 @@
 
 Site da TR, equipe de hipismo de Porto Alegre. Nasceu como conceito da Marcos Dev e virou o **site oficial** em 19/12/2026, quando a equipe contratou (informado por Marcos). Sem avisos de prévia e liberado para o Google.
 
-- **Estado:** site oficial. URL atual: `https://marcosdevweb.com.br/projetos/tr-equestrian-team/`. Domínio próprio ainda não definido.
+- **Estado:** site oficial. URL: `https://trequestrianteam.com.br/`, na Hostinger (plano Unlimited de Marcos). O endereço antigo, `https://marcosdevweb.com.br/projetos/tr-equestrian-team/`, leva ao domínio por uma linha no começo do `index.html` (só age nos endereços antigos). Cópia em `marcbmrs/trequestrianteam`.
 - **Ideia:** site de rolagem normal, em 2D. Abre com o Tiago chegando a galope, saltando e parando no alto, no centro; depois cada seção usa uma parte do mesmo obstáculo, com uma interação pequena.
   - **Aulas, as varas:** as respostas são varas que montam o obstáculo e a mensagem.
   - **Clube do Pônei, a baia:** idade, dia e horário, pendurados na meia-porta.
