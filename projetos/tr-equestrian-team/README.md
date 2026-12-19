@@ -1,8 +1,8 @@
-# O Percurso: Tiago Rodrigues Equestrian Team (conceito)
+# O Percurso: site oficial da Tiago Rodrigues Equestrian Team
 
-Conceito de site da Marcos Dev para a TR, equipe de hipismo de Porto Alegre, indicada pela Jordana nos comentários do Reel da doceria. **Não é o site oficial** e não foi encomendado pela equipe. Fica fora do Google (`noindex`).
+Site da TR, equipe de hipismo de Porto Alegre. Nasceu como conceito da Marcos Dev e virou o **site oficial** em 19/12/2026, quando a equipe contratou (informado por Marcos). Sem avisos de prévia e liberado para o Google.
 
-- **Estado:** prévia publicada em 16/12/2026 para avaliação, a pedido de Marcos, ainda sem divulgação. URL: `https://marcosdevweb.com.br/projetos/tr-equestrian-team/`.
+- **Estado:** site oficial. URL atual: `https://marcosdevweb.com.br/projetos/tr-equestrian-team/`. Domínio próprio ainda não definido.
 - **Ideia:** site de rolagem normal, em 2D. Abre com o Tiago chegando a galope, saltando e parando no alto, no centro; depois cada seção usa uma parte do mesmo obstáculo, com uma interação pequena.
   - **Aulas, as varas:** as respostas são varas que montam o obstáculo e a mensagem.
   - **Clube do Pônei, a baia:** idade, dia e horário, pendurados na meia-porta.
@@ -23,9 +23,9 @@ Conceito de site da Marcos Dev para a TR, equipe de hipismo de Porto Alegre, ind
 ## O que é real
 Lido no Instagram público `@trequestrianteam` em 16/12/2026: serviços, horários do Clube do Pônei (post de dezembro de 2025), estrutura e conquistas (números da própria equipe). Logo: foto de perfil pública, só 150 px; pedir o arquivo original.
 
-**Abertura:** `assets/media/tiago-chegada.mp4` (2,8 s, sem som, toca uma vez) e depois a foto `tiago-salto.webp`. O movimento é o real do vídeo da equipe (`/reel/DHqc8hLuZ1n/`, a legenda identifica o Tiago), em câmera lenta. A pista, o obstáculo e a foto final foram restaurados com IA a partir dos quadros reais; o rosto é pequeno no vídeo e foi em parte reconstruído com outra foto dele. Quem pede menos movimento no aparelho, ou tem o vídeo bloqueado, vê só a foto. **Falta o Tiago autorizar e confirmar que está fiel antes de divulgar.** As outras imagens são ilustrativas, feitas com IA, e não mostram a estrutura real.
+**Abertura:** `assets/media/tiago-chegada.mp4` (2,8 s, sem som, toca uma vez) e depois a foto `tiago-salto.webp`. O movimento é o real do vídeo da equipe (`/reel/DHqc8hLuZ1n/`, a legenda identifica o Tiago), em câmera lenta. A pista, o obstáculo e a foto final foram restaurados com IA a partir dos quadros reais; o rosto é pequeno no vídeo e foi em parte reconstruído com outra foto dele. Quem pede menos movimento no aparelho, ou tem o vídeo bloqueado, vê só a foto. As outras imagens são ilustrativas, feitas com IA, e não mostram a estrutura real: trocar por fotos da equipe quando ela enviar.
 
-**Não confirmados e fora do site:** preços, telefone e endereço. Por isso o WhatsApp abre sem destinatário (um teste garante).
+**Contato (passado por Marcos em 19/12/2026):** WhatsApp, e-mail, endereço e CNPJ ficam no final da página. Todos os botões abrem o WhatsApp da equipe; o número mora em `scripts/dados.js` e se repete nos links do `index.html` (um teste confere). **Fora do site, por falta de confirmação:** preços.
 
 ## Arquivos
 - `index.html`, `styles/main.css`. `scripts/dados.js`: textos e fatos. `scripts/logica.js`: mensagens e passeios dos cavalos. `scripts/main.js`: interações.

@@ -21,5 +21,5 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 - [Despachante Vicente](despachante-vicente/README.md)
 - [Floricultura Lumertz](floricultura-lumertz/README.md) — prévia de proposta
 - [Ótica D'Olho](otica-de-olho/README.md) — prévia de proposta
-- [Tiago Rodrigues Equestrian Team](tr-equestrian-team/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/tr-equestrian-team/
+- [Tiago Rodrigues Equestrian Team](tr-equestrian-team/README.md) — site oficial do cliente em https://marcosdevweb.com.br/projetos/tr-equestrian-team/
 - [GC Criativos](gc-criativos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/gc-criativos/

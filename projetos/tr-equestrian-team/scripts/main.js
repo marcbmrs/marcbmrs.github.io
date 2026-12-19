@@ -1,7 +1,7 @@
 (function () {
   const L = Logica, $ = (s) => document.querySelector(s), todos = (s) => [...document.querySelectorAll(s)], IMG = 'assets/images/';
   const cria = (tag, classe, html = '') => { const e = document.createElement(tag); if (classe) e.className = classe; e.innerHTML = html; return e; };
-  const zap = (nome, texto) => todos(`[data-zap=${nome}]`).forEach((a) => { a.href = L.link(texto); });
+  const zap = (nome, texto) => todos(`[data-zap=${nome}]`).forEach((a) => { a.href = L.link(DADOS.whatsapp, texto); });
   zap('equipe', L.textoEquipe()); zap('casa', L.textoCasa());
 
   /* ---------- aulas: as respostas são varas na areia; tocar numa delas monta o obstáculo ---------- */

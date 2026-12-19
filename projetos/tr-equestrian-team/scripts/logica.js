@@ -26,8 +26,7 @@
   const limpaNome = (n) => String(n || '').replace(/[^\p{L}\p{M}'’. -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 18).trim();
   const textoEquipe = (nome) => `Oi! ${limpaNome(nome) ? `Aqui é ${limpaNome(nome)}. ` : ''}Conheci a equipe pelo site e quero fazer parte. Como começo?`;
   const textoCompetir = (nivel) => `Oi! Vi as conquistas da equipe no site e quero competir.\n\nCategoria: ${/^Competição/.test(nivel || '') ? nivel : 'Competição'}\n\nComo começo?`;
-  // Sem destinatário de propósito: o telefone da equipe ainda não foi confirmado.
-  const link = (texto) => `https://wa.me/?text=${encodeURIComponent(texto)}`;
+  const link = (numero, texto) => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 
   const api = { lim, passeio, cavalinho, textoAula, textoPonei, textoCasa, limpaNome, textoEquipe, textoCompetir, link };
   if (typeof module !== 'undefined') module.exports = api; else raiz.Logica = api;

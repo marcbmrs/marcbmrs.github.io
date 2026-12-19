@@ -16,10 +16,10 @@ test('a aula leva só o que foi respondido', () => {
   const t = L.textoAula({ quem: 'Eu', nivel: null, quando: null });
   assert.match(t, /Quem vai montar: Eu/); assert.doesNotMatch(t, /null|undefined|Categoria/);
 });
-test('mensagens levam o que a pessoa escolheu e abrem sem destinatário', () => {
+test('mensagens levam o que a pessoa escolheu e abrem no WhatsApp da equipe', () => {
   const t = L.textoPonei({ idade: 6, dia: 'Sábado', hora: D.ponei['Sábado'][0] });
   assert.match(t, /6 anos/); assert.match(t, /8h às 11h/);
-  assert.ok(L.link(t).startsWith('https://wa.me/?text=')); assert.equal(decodeURIComponent(L.link(t).split('text=')[1]), t);
+  const url = L.link(D.whatsapp, t); assert.ok(url.startsWith('https://wa.me/5551991663566?text=')); assert.equal(decodeURIComponent(url.split('text=')[1]), t);
   assert.match(L.textoAula({ quem: 'Eu', nivel: 'Iniciante', quando: 'No fim de semana' }), /Categoria: Iniciante/);
 });
 test('toda mensagem de interesse diz a categoria, para a equipe separar as turmas', () => {
@@ -28,11 +28,12 @@ test('toda mensagem de interesse diz a categoria, para a equipe separar as turma
   assert.match(L.textoPonei({ idade: 6, dia: 'Sábado', hora: '8h às 11h' }), /Categoria: Clube do Pônei/); assert.match(L.textoCasa(), /Categoria: Estabulagem/);
   assert.match(L.textoCompetir('Competição 0,60 m'), /Categoria: Competição 0,60 m\n/); for (const n of [null, 'Iniciante']) assert.match(L.textoCompetir(n), /Categoria: Competição\n/);
 });
-test('telefone não confirmado e preço não entram no site', () => {
-  for (const f of ['index.html', 'scripts/dados.js', 'scripts/logica.js', 'scripts/main.js']) { assert.doesNotMatch(ler(f), /wa\.me\/\d|R\$|99542/, f); }
+test('todo link de WhatsApp vai para o número da equipe e preço não entra no site', () => {
+  for (const f of ['index.html', 'scripts/dados.js', 'scripts/logica.js', 'scripts/main.js']) { assert.doesNotMatch(ler(f), /R\$|99542/, f); }
+  const zaps = [...ler('index.html').matchAll(/wa\.me\/(\d*)/g)]; assert.equal(zaps.length, 6); for (const [, n] of zaps) assert.equal(n, D.whatsapp);
 });
-test('conceito fora do Google e com aviso', () => {
-  const h = ler('index.html'); assert.match(h, /name="robots" content="noindex/); assert.match(h, /Não é o site oficial/);
+test('site oficial: aparece no Google e não traz nenhum aviso de prévia', () => {
+  assert.doesNotMatch(ler('index.html'), /noindex|conceito|prévia|site oficial|intelig[êe]ncia artificial|ilustrativ/i);
 });
 test('toda imagem usada existe', () => {
   const usadas = [...(ler('index.html') + ler('styles/main.css')).matchAll(/images\/([\w-]+\.webp)/g)].map((m) => m[1]).concat('roseta-mini.webp');

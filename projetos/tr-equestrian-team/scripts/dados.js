@@ -1,6 +1,7 @@
 // Textos e fatos do site. Tudo lido no perfil público @trequestrianteam em 16/12/2026.
-// Preços, telefone e endereço não foram confirmados: por isso não aparecem aqui.
+// WhatsApp, e-mail, endereço e CNPJ passados por Marcos em 19/12/2026 (os três últimos ficam no final do index.html). Preços não foram confirmados.
 const DADOS = {
+  whatsapp: '5551991663566',
   instagram: 'https://www.instagram.com/trequestrianteam/',
   aula: {
     quem: ['Eu', 'Meu filho ou filha', 'Nós dois'],
@@ -9,7 +10,7 @@ const DADOS = {
     quando: ['Durante a semana', 'No fim de semana'],
     quandoPonei: ['Sábado', 'Domingo'], // o Clube do Pônei é só no fim de semana
   },
-  // Post de dezembro de 2025 sobre o Clube do Pônei. Conferir com a equipe antes de tornar oficial.
+  // Post de dezembro de 2025 sobre o Clube do Pônei. Falta a equipe confirmar se segue valendo.
   ponei: {
     Sábado: ['8h às 11h', '14h às 16h'],
     Domingo: ['8h às 12h'],
