@@ -47,6 +47,10 @@ test('dados estruturados válidos e iguais aos contatos da página', () => {
   assert.ok(h.includes(equipe.address.postalCode)); assert.equal(equipe.openingHours, undefined);
   for (const u of [equipe.logo, equipe.image]) assert.ok(fs.existsSync(path.join(__dirname, '..', u.replace('https://trequestrianteam.com.br/', ''))), u);
 });
+test('Clube do Pônei: dia de semana ou sábado, sem domingo', () => {
+  assert.deepEqual(Object.keys(D.ponei), ['Dia de semana', 'Sábado']); assert.deepEqual(D.aula.quandoPonei, Object.keys(D.ponei));
+  for (const f of ['index.html', 'scripts/dados.js', 'scripts/main.js']) assert.doesNotMatch(ler(f).replace(/\/\/.*$/gm, ''), /domingo/i, f);
+});
 test('só os endereços antigos levam ao domínio da equipe', () => {
   const js = ler('index.html').match(/<script>(if \(\/\(\^.*?)<\/script>/)[1];
   const vai = (hostname) => { let para = null; new Function('location', js)({ hostname, search: '?a=1', hash: '#ponei', replace: (u) => { para = u; } }); return para; };

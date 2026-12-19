@@ -43,7 +43,7 @@
   mostra();
 
   /* ---------- pônei: ele espia da baia; o dia é um laço que vai para a crina ---------- */
-  const ponei = { idade: 6, dia: 'Sábado', hora: DADOS.ponei['Sábado'][0] }, bicho = $('#bicho'), laco = $('#laco'), FITA = { Sábado: 'laco-sabado', Domingo: 'laco-domingo' };
+  const ponei = { idade: 6, dia: 'Dia de semana', hora: DADOS.ponei['Dia de semana'][0] }, bicho = $('#bicho'), laco = $('#laco'), FITA = { 'Dia de semana': 'laco-semana', Sábado: 'laco-sabado' };
   const ligaPonei = () => { $('#idade').innerHTML = `<b>${ponei.idade}</b> anos`; zap('ponei', L.textoPonei(ponei)); };
   const acena = () => { if (!quieto.matches) bicho.animate([{ rotate: '0deg' }, { rotate: '-3deg', translate: '-1% 3%' }, { rotate: '2deg', translate: '1% -1%' }, { rotate: '-1.5deg', translate: '0 2%' }, { rotate: '0deg' }], { duration: 900, easing: 'ease-in-out' }); };
   const voa = (el, de, fim, tempo) => { // leva um objeto do lugar "de" até onde ele mora, ou dele até "fim"
