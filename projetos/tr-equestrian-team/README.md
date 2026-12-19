@@ -6,7 +6,7 @@ Site da TR, equipe de hipismo de Porto Alegre. Nasceu como conceito da Marcos De
 - **Ideia:** site de rolagem normal, em 2D. Abre com o Tiago chegando a galope, saltando e parando no alto, no centro; depois cada seção usa uma parte do mesmo obstáculo, com uma interação pequena.
   - **Aulas, as varas:** as respostas são varas que montam o obstáculo e a mensagem.
   - **Clube do Pônei, a baia:** idade, dia e horário, pendurados na meia-porta.
-  - **Estabulagem, a roda:** rola pelo dia do cavalo: piquete, picadeiro e baia.
+  - **Estabulagem, a roda:** rola pelo dia do cavalo: piquete, treino na pista e cocheira.
   - **Provas, sino e placar:** cada toque do sino mostra uma conquista e entrega uma roseta.
 - **Elementos realistas:** varas, postes, três obstáculos e as 8 poses do cavalinho são imagens criadas por IA (Codex) tendo o obstáculo real da equipe como modelo; a areia vem da cena da abertura. Recorte e tamanhos: `C:/MarcosDev-Originais/tr-equestrian-team/elementos.py`; originais em `images/j`.
 - **Primeira tela:** a areia da foto continua até embaixo, com o título sobre ela e os dois botões como varas deitadas no chão. O menu é uma vara pintada presa no topo, com o logo numa flâmula que se recolhe ao rolar. No celular o botão de contato fica só nas seções e no rodapé.
@@ -14,7 +14,7 @@ Site da TR, equipe de hipismo de Porto Alegre. Nasceu como conceito da Marcos De
 - **Primeira aula:** as respostas são varas na areia; tocar numa delas encaixa a vara no obstáculo e mostra a próxima pergunta. Com as três, um conjunto genérico vem do fundo da pista, para no alto do salto, e aparece "Pedir um horário" com a mensagem pronta. Tocar numa vara montada troca a resposta. A segunda vara é a categoria: Clube do Pônei (pergunta terça a sexta ou sábado), Iniciante ou Competição, que abre as alturas de 0,60 m a 1,30 m.
 - **Categoria nas mensagens:** aula, Clube do Pônei, Estabulagem e Competição saem com a linha "Categoria:", para a equipe organizar as turmas. A mensagem geral do final não leva categoria.
 - **Clube do Pônei:** o pônei espia de dentro da baia e as escolhas ficam penduradas na meia-porta: idade na ferradura, dia em laços (o escolhido vai para a crina dele) e horário em plaquinhas. A cenoura é só brincadeira: ele come e acena.
-- **Estabulagem:** arrastar a roda (ou tocar em Manhã, Tarde, Noite) faz o dia passar e o cavalo caminhar do piquete ao picadeiro e à baia, onde deita e dorme. As cenas são ilustrativas, não são fotos do lugar.
+- **Estabulagem:** arrastar a roda (ou tocar em Manhã, Tarde, Noite) faz o dia passar e o cavalo sair do piquete, galopar, saltar o obstáculo na pista ao ar livre e ir para a cocheira, onde deita e dorme. Não existe mais picadeiro coberto (Marcos, 19/12/2026). Cena e poses do treino: `treino.py`, originais em `images/r`. As cenas são ilustrativas, não são fotos do lugar.
 - **Dia de prova:** puxar a corda (ou tocar no sino) vira o placar para a próxima conquista; tocar numa roseta vai direto nela. A pista à noite é cena ilustrativa. Sem som.
 - **Final, quarto de selas:** o nome escrito na placa de latão pendura o capacete e entra na mensagem do WhatsApp. O nome não é guardado nem enviado a lugar nenhum pelo site.
 - **Porteira:** ao entrar, seis varas se encaixam com o logo no meio e abrem para a pista; só então o vídeo do Tiago começa. Cerca de 2,5 s, sem som. Toque, tecla ou rolagem pula. Não aparece em link direto para uma seção, nem para quem pede menos movimento.

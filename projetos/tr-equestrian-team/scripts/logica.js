@@ -9,6 +9,15 @@
     return { x, camera: lim(x - tela / 2, 0, Math.max(0, PASSEIO.largura - tela)) };
   };
 
+  // O treino da tarde: perto do obstáculo ele galopa, salta e, parado na Tarde, fica no alto do salto. Longe dali devolve null (anda a passo).
+  const TREINO = { perto: 0.86, vao: 0.46, alto: 0.1, passo: 0.12 };
+  const treino = (x, sentido = 1) => {
+    const d = (x - PASSEIO.paradas[1]) * sentido, u = d / TREINO.vao;
+    if (Math.abs(d) >= TREINO.perto) return null;
+    if (Math.abs(u) >= 1) return { y: 0, pose: ((Math.floor(d / TREINO.passo) % 4) + 4) % 4 };
+    return { y: TREINO.alto * (1 - u * u), pose: u < -0.5 ? 4 : u < 0.3 ? 5 : u < 0.72 ? 6 : 7 };
+  };
+
   // O cavalinho entre as seções. p vai de 0 (fora, à esquerda) a 1 (fora, à direita); sentido -1 = rolando para cima.
   // Medidas na escala da tira de poses. Poses: 0 a 3 galope, 4 decolagem, 5 alto, 6 descida, 7 aterrissagem.
   const SALTO = { vao: 250, alto: 104, largura: 400, passo: 62 };
@@ -29,6 +38,6 @@
   const textoCompetir = (nivel) => `Oi! Vi as conquistas da equipe no site e quero competir.\n\nCategoria: ${/^Competição/.test(nivel || '') ? nivel : 'Competição'}\n\nComo começo?`;
   const link = (numero, texto) => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 
-  const api = { lim, passeio, cavalinho, textoAula, textoPonei, textoCasa, textoServico, limpaNome, textoEquipe, textoCompetir, link };
+  const api = { lim, passeio, treino, cavalinho, textoAula, textoPonei, textoCasa, textoServico, limpaNome, textoEquipe, textoCompetir, link };
   if (typeof module !== 'undefined') module.exports = api; else raiz.Logica = api;
 })(this);

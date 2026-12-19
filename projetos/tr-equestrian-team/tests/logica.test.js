@@ -12,6 +12,15 @@ test('no passeio o cavalo está sempre na tela e a paisagem nunca acaba', () => 
   }
   assert.equal(L.passeio(1, 1).x, 2144 / 1024); assert.equal(D.casa.length, 3);
 });
+test('de tarde o cavalo salta ao ar livre; de manhã e à noite ele não salta', () => {
+  const x = (p) => L.passeio(p, 1).x; assert.equal(L.treino(x(0)), null); assert.equal(L.treino(x(2)), null);
+  const alto = L.treino(x(1)); assert.equal(alto.pose, 5); assert.ok(alto.y > 0.05);
+  for (const s of [1, -1]) for (let p = 0; p <= 2; p += 0.02) { const t = L.treino(x(p), s); if (t) assert.ok(t.y >= 0 && t.y <= alto.y && t.pose >= 0 && t.pose <= 7); }
+  for (const f of ['index.html', 'scripts/dados.js', 'scripts/main.js']) assert.doesNotMatch(ler(f), /coberto|telhado|picadeiro/i, f);
+});
+test('mais de 10 anos aparece na abertura e no placar', () => {
+  assert.match(ler('index.html').split('id="inicio"')[1].split('</section>')[0], /Mais de 10 anos de equipe/); assert.equal(D.conquistas[0].numero, '+10');
+});
 test('a aula leva só o que foi respondido', () => {
   const t = L.textoAula({ quem: 'Eu', nivel: null, quando: null });
   assert.match(t, /Quem vai montar: Eu/); assert.doesNotMatch(t, /null|undefined|Categoria/);

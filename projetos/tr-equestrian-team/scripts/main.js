@@ -72,10 +72,13 @@
   new IntersectionObserver(([v], o) => { if (v.isIntersecting) { bicho.classList.add('espia'); o.disconnect(); } }, { threshold: 0.45 }).observe(bicho.parentElement);
 
   /* ---------- estabulagem: rolar a roda faz o dia passar e o cavalo caminhar até a baia ---------- */
-  const dia = $('#dia'), roda = $('#roda'), solto = $('#solto'), cena = $('#passeio'), VEL = 0.62, REPOUSO = [4, 5, 6]; // VEL em paradas por segundo
+  const dia = $('#dia'), roda = $('#roda'), solto = $('#solto'), cena = $('#passeio'), VEL = 0.62, REPOUSO = [4, null, 6]; // VEL em paradas por segundo; na Tarde quem manda é o treino
   let pCavalo = 0, pRoda = 0, andando = 0, ultimo = 0, hora = -1, sono = 0;
   const horas = DADOS.casa.map((c, i) => { const b = cria('button'); b.type = 'button'; b.textContent = c.hora; b.addEventListener('click', () => vaiPara(i)); $('#horas-dia').append(b); return b; });
-  const pose = (n) => { solto.style.backgroundPositionX = `${(n / 7) * 100}%`; };
+  const pose = (n, t) => { // t: está no treino, com as poses de galope e salto
+    solto.classList.toggle('treina', !!t); solto.style.setProperty('--pula', t ? t.y.toFixed(3) : 0); solto.style.backgroundPositionX = `${((t ? t.pose : n) / 7) * 100}%`;
+  };
+  const treina = (sentido) => L.treino(L.passeio(pCavalo, 1).x, sentido);
   function conta3(i) {
     if (i === hora) return; hora = i; const c = DADOS.casa[i]; $('#estabulagem').dataset.hora = i; horas.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
     $('#fala').innerHTML = `<h3>${c.titulo}</h3><p>${c.texto}</p>`; dia.setAttribute('aria-valuetext', `${c.hora}: ${c.titulo}`);
@@ -88,12 +91,12 @@
   function anda(agora) {
     const dt = Math.min(50, agora - ultimo || 16) / 1000, t = +dia.value, f = t - pCavalo, passo = Math.sign(f) * Math.min(Math.abs(f), VEL * dt); ultimo = agora;
     pCavalo = Math.abs(f) <= VEL * dt ? t : pCavalo + passo; pRoda += (t - pRoda) * (1 - Math.exp(-dt * 14)); if (Math.abs(t - pRoda) < 0.002) pRoda = t; andando = 0;
-    if (pCavalo !== t) { solto.classList.toggle('volta', f < 0); pose(((Math.floor(pCavalo * 9) % 4) + 4) % 4); } else repousa();
+    if (pCavalo !== t) { solto.classList.toggle('volta', f < 0); pose(((Math.floor(pCavalo * 9) % 4) + 4) % 4, treina(f < 0 ? -1 : 1)); } else repousa();
     arruma(); if (pCavalo !== t || pRoda !== t) andando = requestAnimationFrame(anda); else ultimo = 0;
   }
   function repousa() {
-    clearTimeout(sono); if (pCavalo % 1) { pose(5); return; } // a roda ainda está na mão da pessoa, no meio do caminho
-    solto.classList.remove('volta'); pose(REPOUSO[pCavalo]); if (pCavalo === 2) sono = setTimeout(() => { if (pCavalo === 2) pose(7); }, 3200);
+    clearTimeout(sono); if (pCavalo % 1) { pose(5, treina(solto.classList.contains('volta') ? -1 : 1)); return; } // a roda ainda está na mão da pessoa, no meio do caminho
+    solto.classList.remove('volta'); pose(REPOUSO[pCavalo], treina(1)); if (pCavalo === 2) sono = setTimeout(() => { if (pCavalo === 2) pose(7); }, 3200);
   }
   const segue = () => { roda.classList.remove('convida'); clearTimeout(sono); if (quieto.matches) { pCavalo = pRoda = Math.round(+dia.value); repousa(); arruma(); } else andando ||= requestAnimationFrame(anda); };
   function vaiPara(i) { dia.value = i; segue(); }
