@@ -2,28 +2,32 @@
   const L = Logica, $ = (s) => document.querySelector(s), todos = (s) => [...document.querySelectorAll(s)], IMG = 'assets/images/';
   const cria = (tag, classe, html = '') => { const e = document.createElement(tag); if (classe) e.className = classe; e.innerHTML = html; return e; };
   const zap = (nome, texto) => todos(`[data-zap=${nome}]`).forEach((a) => { a.href = L.link(texto); });
-  zap('equipe', L.textoEquipe()); zap('casa', L.textoCasa()); zap('competir', L.textoCompetir());
+  zap('equipe', L.textoEquipe()); zap('casa', L.textoCasa());
 
   /* ---------- aulas: as respostas são varas na areia; tocar numa delas monta o obstáculo ---------- */
-  const PERGUNTAS = [['quem', 'Quem vai montar?'], ['nivel', 'Qual a experiência?'], ['quando', 'Quando é melhor?']], COR = ['0%', '50%', '100%'];
-  const aula = { quem: null, nivel: null, quando: null }, soltas = $('#escolhas-aula'), cavaleiro = $('.cavaleiro'), quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const PERGUNTAS = [['quem', 'Quem vai montar?'], ['nivel', 'Qual a categoria?'], ['quando', 'Quando é melhor?']], COR = ['0%', '50%', '100%'];
+  const aula = { quem: null, nivel: null, quando: null }, soltas = $('#escolhas-aula'); let vendoAltura = false; const cavaleiro = $('.cavaleiro'), quieto = matchMedia('(prefers-reduced-motion: reduce)');
   const varas = PERGUNTAS.map(([k], i) => { // de baixo para cima; tocar numa vara montada devolve a pergunta
     const v = cria('button', 'vara', '<span></span>'); v.type = 'button'; v.hidden = true; v.style.setProperty('--y', COR[i]); v.style.setProperty('--n', i);
-    v.addEventListener('click', () => { aula[k] = null; cavaleiro.classList.remove('veio'); pinta(); mostra(true); }); $('#obstaculo').append(v); return v;
+    v.addEventListener('click', () => { aula[k] = null; vendoAltura = false; cavaleiro.classList.remove('veio'); pinta(); mostra(true); }); $('#obstaculo').append(v); return v;
   });
   const pinta = () => PERGUNTAS.forEach(([k, t], i) => { varas[i].hidden = !aula[k]; varas[i].firstChild.textContent = aula[k] || ''; varas[i].setAttribute('aria-label', `${t} ${aula[k]}. Trocar`); });
+  const opcoes = (k) => (vendoAltura ? DADOS.aula.altura : k === 'quando' && aula.nivel === 'Clube do Pônei' ? DADOS.aula.quandoPonei : DADOS.aula[k]);
   function mostra(foco) {
     const i = PERGUNTAS.findIndex(([k]) => !aula[k]); soltas.replaceChildren();
     if (i < 0) soltas.innerHTML = '<p class="pergunta" tabindex="-1">Obstáculo pronto!</p><a class="tronco verde" data-zap="aula" target="_blank" rel="noopener">Pedir um horário</a><p class="miudo">A equipe confirma o horário e o valor na conversa. Para trocar uma resposta, toca na vara dela.</p>';
     else {
-      const [k, t] = PERGUNTAS[i], f = cria('fieldset'), l = cria('legend', 'pergunta'); l.textContent = t; f.append(l); soltas.append(f);
-      DADOS.aula[k].forEach((r) => { const b = cria('button', 'tronco'); b.type = 'button'; b.textContent = r; b.style.setProperty('--y', COR[i]); b.addEventListener('click', () => encaixa(i, r, b)); f.append(b); });
+      const k = PERGUNTAS[i][0], t = vendoAltura ? 'Qual altura?' : PERGUNTAS[i][1], f = cria('fieldset'), l = cria('legend', 'pergunta'); l.textContent = t; f.append(l); soltas.append(f);
+      f.classList.toggle('alturas', vendoAltura); opcoes(k).forEach((r) => { const b = cria('button', 'tronco'); b.type = 'button'; b.textContent = r; b.style.setProperty('--y', COR[i]); b.addEventListener('click', () => {
+        if (r === 'Competição') { vendoAltura = true; mostra(true); return; } // quem compete diz a altura antes de a vara encaixar
+        const resposta = vendoAltura ? `Competição ${r}` : r; vendoAltura = false; encaixa(i, resposta, b);
+      }); f.append(b); });
       soltas.append(cria('p', 'miudo', '<a data-zap="aula" target="_blank" rel="noopener">Prefiro falar direto com a equipe</a>'));
     }
-    zap('aula', L.textoAula(aula)); if (foco) soltas.querySelector('button, .pergunta').focus({ preventScroll: true });
+    zap('aula', L.textoAula(aula)); zap('competir', L.textoCompetir(aula.nivel)); if (foco) soltas.querySelector('button, .pergunta').focus({ preventScroll: true });
   }
   function encaixa(i, resposta, b) {
-    const de = b.getBoundingClientRect(), v = varas[i]; aula[PERGUNTAS[i][0]] = resposta; pinta(); mostra(true);
+    const de = b.getBoundingClientRect(), v = varas[i]; aula[PERGUNTAS[i][0]] = resposta; if (aula.quando && !opcoes('quando').includes(aula.quando)) aula.quando = null; pinta(); mostra(true);
     const pronto = Object.values(aula).every(Boolean); if (quieto.matches) { cavaleiro.classList.toggle('veio', pronto); return; }
     const para = v.getBoundingClientRect(), x = de.left + de.width / 2 - para.left - para.width / 2, y = de.top + de.height / 2 - para.top - para.height / 2, s = de.width / para.width;
     v.animate([{ transform: `translate(${x}px, ${y}px) scale(${s}) rotate(-1.4deg)` }, { transform: `translate(${x * 0.2}px, -26px) rotate(-5deg)`, offset: 0.62, easing: 'ease-in' }, { transform: 'translateY(3px) rotate(1deg)', offset: 0.85 }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.3, .7, .3, 1)' });

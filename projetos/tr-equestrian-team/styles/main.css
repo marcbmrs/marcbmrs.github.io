@@ -52,6 +52,7 @@ h1, h2 { font-family: var(--titulo); font-weight: 400; line-height: 1.04; text-w
 .soltas { margin-top: 22px; min-height: 270px; } .soltas fieldset { display: grid; gap: 6px; margin: 0 -14px; } .soltas legend { padding: 0 14px; } .soltas .pergunta { margin-bottom: 8px; font: 400 1.65rem/1.1 var(--titulo); color: var(--tinta); outline: 0; }
 .soltas .tronco { width: 100%; height: 54px; background-position-y: var(--y); } .soltas .tronco:nth-of-type(even) { rotate: 1.1deg; } .soltas .miudo { text-align: center; color: var(--tinta); font-weight: 600; } .soltas .miudo a { display: inline-block; padding: 11px 8px; }
 .soltas .tronco:not(.verde) { animation: rola .4s cubic-bezier(.2, .7, .3, 1) backwards; } .soltas .tronco:nth-of-type(2) { animation-delay: .06s; } .soltas .tronco:nth-of-type(3) { animation-delay: .12s; } @keyframes rola { from { transform: translateY(26px); opacity: 0; } }
+.soltas .alturas { grid-template-columns: 1fr 1fr; } .alturas .tronco:last-child:nth-of-type(odd) { grid-column: 1 / -1; width: 50%; justify-self: center; } /* sete alturas, duas por linha */
 .tronco.verde { rotate: none; height: 62px; margin-top: 12px; border-radius: 99px; color: #fff; font-size: 1.15rem; background: linear-gradient(#ffffff2e, #fff0 35%, #0000 60%, #0005), linear-gradient(#0a3a1f80, #0a3a1f80), url(../assets/images/tinta.webp) 0 100% / auto 300%; }
 
 /* passagem: o cavalinho cruza e salta entre as seções, conforme a rolagem (medidas na escala da tira de poses) */

@@ -4,8 +4,10 @@ const DADOS = {
   instagram: 'https://www.instagram.com/trequestrianteam/',
   aula: {
     quem: ['Eu', 'Meu filho ou filha', 'Nós dois'],
-    nivel: ['Nunca montei', 'Já montei um pouco', 'Já salto'],
+    nivel: ['Clube do Pônei', 'Iniciante', 'Competição'], // categorias e alturas passadas por Marcos em 19/12/2026
+    altura: ['0,60 m', '0,80 m', '0,90 m', '1,00 m', '1,10 m', '1,20 m', '1,30 m'], // só aparece em Competição
     quando: ['Durante a semana', 'No fim de semana'],
+    quandoPonei: ['Sábado', 'Domingo'], // o Clube do Pônei é só no fim de semana
   },
   // Post de dezembro de 2025 sobre o Clube do Pônei. Conferir com a equipe antes de tornar oficial.
   ponei: {

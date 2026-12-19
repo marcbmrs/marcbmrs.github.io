@@ -19,12 +19,13 @@
     return { x, y: Math.max(SALTO.alto * (1 - u * u), pose === 4 || pose === 7 ? 18 : 0), pose };
   };
 
-  const textoAula = ({ quem, nivel, quando }) => ['Oi! Vim pelo site e quero marcar uma aula experimental.', '', quem && `Quem vai montar: ${quem}`, nivel && `Experiência: ${nivel}`, quando && `Melhor para mim: ${quando}`].filter((l) => l !== undefined && l !== null).join('\n');
-  const textoPonei = ({ idade, dia, hora }) => ['Oi! Vim pelo site e quero saber do Clube do Pônei.', '', `Idade da criança: ${idade} anos`, `Dia: ${dia}`, `Horário: ${hora}`, '', 'Ainda tem vaga?'].join('\n');
-  const textoCasa = () => 'Oi! Vim pelo site e quero visitar a estrutura para o meu cavalo. Que dia posso ir?';
+  // Toda mensagem de interesse traz a linha "Categoria:", para a equipe separar as turmas.
+  const textoAula = ({ quem, nivel, quando }) => ['Oi! Vim pelo site e quero marcar uma aula experimental.', '', nivel && `Categoria: ${nivel}`, quem && `Quem vai montar: ${quem}`, quando && `Melhor para mim: ${quando}`].filter((l) => l !== undefined && l !== null).join('\n');
+  const textoPonei = ({ idade, dia, hora }) => ['Oi! Vim pelo site e quero saber do Clube do Pônei.', '', 'Categoria: Clube do Pônei', `Idade da criança: ${idade} anos`, `Dia: ${dia}`, `Horário: ${hora}`, '', 'Ainda tem vaga?'].join('\n');
+  const textoCasa = () => 'Oi! Vim pelo site e quero visitar a estrutura para o meu cavalo.\n\nCategoria: Estabulagem\n\nQue dia posso ir?';
   const limpaNome = (n) => String(n || '').replace(/[^\p{L}\p{M}'’. -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 18).trim();
   const textoEquipe = (nome) => `Oi! ${limpaNome(nome) ? `Aqui é ${limpaNome(nome)}. ` : ''}Conheci a equipe pelo site e quero fazer parte. Como começo?`;
-  const textoCompetir = () => 'Oi! Vi as conquistas da equipe no site e quero competir. Como começo?';
+  const textoCompetir = (nivel) => `Oi! Vi as conquistas da equipe no site e quero competir.\n\nCategoria: ${/^Competição/.test(nivel || '') ? nivel : 'Competição'}\n\nComo começo?`;
   // Sem destinatário de propósito: o telefone da equipe ainda não foi confirmado.
   const link = (texto) => `https://wa.me/?text=${encodeURIComponent(texto)}`;
 

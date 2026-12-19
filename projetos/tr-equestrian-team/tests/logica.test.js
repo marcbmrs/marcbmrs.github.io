@@ -14,13 +14,19 @@ test('no passeio o cavalo está sempre na tela e a paisagem nunca acaba', () => 
 });
 test('a aula leva só o que foi respondido', () => {
   const t = L.textoAula({ quem: 'Eu', nivel: null, quando: null });
-  assert.match(t, /Quem vai montar: Eu/); assert.doesNotMatch(t, /null|undefined|Experiência/);
+  assert.match(t, /Quem vai montar: Eu/); assert.doesNotMatch(t, /null|undefined|Categoria/);
 });
 test('mensagens levam o que a pessoa escolheu e abrem sem destinatário', () => {
   const t = L.textoPonei({ idade: 6, dia: 'Sábado', hora: D.ponei['Sábado'][0] });
   assert.match(t, /6 anos/); assert.match(t, /8h às 11h/);
   assert.ok(L.link(t).startsWith('https://wa.me/?text=')); assert.equal(decodeURIComponent(L.link(t).split('text=')[1]), t);
-  assert.match(L.textoAula({ quem: 'Eu', nivel: 'Nunca montei', quando: 'No fim de semana' }), /Nunca montei/);
+  assert.match(L.textoAula({ quem: 'Eu', nivel: 'Iniciante', quando: 'No fim de semana' }), /Categoria: Iniciante/);
+});
+test('toda mensagem de interesse diz a categoria, para a equipe separar as turmas', () => {
+  for (const nivel of ['Clube do Pônei', 'Iniciante', ...D.aula.altura.map((a) => `Competição ${a}`)]) assert.ok(L.textoAula({ quem: 'Eu', nivel, quando: 'Sábado' }).includes(`Categoria: ${nivel}\n`), nivel);
+  assert.deepEqual(D.aula.nivel, ['Clube do Pônei', 'Iniciante', 'Competição']); assert.deepEqual(D.aula.altura, ['0,60 m', '0,80 m', '0,90 m', '1,00 m', '1,10 m', '1,20 m', '1,30 m']);
+  assert.match(L.textoPonei({ idade: 6, dia: 'Sábado', hora: '8h às 11h' }), /Categoria: Clube do Pônei/); assert.match(L.textoCasa(), /Categoria: Estabulagem/);
+  assert.match(L.textoCompetir('Competição 0,60 m'), /Categoria: Competição 0,60 m\n/); for (const n of [null, 'Iniciante']) assert.match(L.textoCompetir(n), /Categoria: Competição\n/);
 });
 test('telefone não confirmado e preço não entram no site', () => {
   for (const f of ['index.html', 'scripts/dados.js', 'scripts/logica.js', 'scripts/main.js']) { assert.doesNotMatch(ler(f), /wa\.me\/\d|R\$|99542/, f); }
