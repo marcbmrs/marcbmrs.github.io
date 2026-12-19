@@ -30,7 +30,7 @@ test('toda mensagem de interesse diz a categoria, para a equipe separar as turma
 });
 test('todo link de WhatsApp vai para o número da equipe e preço não entra no site', () => {
   for (const f of ['index.html', 'scripts/dados.js', 'scripts/logica.js', 'scripts/main.js']) { assert.doesNotMatch(ler(f), /R\$|99542/, f); }
-  const zaps = [...ler('index.html').matchAll(/wa\.me\/(\d*)/g)]; assert.equal(zaps.length, 6); for (const [, n] of zaps) assert.equal(n, D.whatsapp);
+  const zaps = [...ler('index.html').matchAll(/wa\.me\/(\d*)/g)]; assert.equal(zaps.length, 8); for (const [, n] of zaps) assert.equal(n, D.whatsapp);
 });
 test('site oficial: aparece no Google e não traz nenhum aviso de prévia', () => {
   assert.doesNotMatch(ler('index.html'), /noindex|conceito|prévia|site oficial|intelig[êe]ncia artificial|ilustrativ/i);
@@ -44,12 +44,19 @@ test('quem lê sem JavaScript encontra os fatos, iguais aos de dados.js', () => 
 test('dados estruturados válidos e iguais aos contatos da página', () => {
   const h = ler('index.html'), equipe = JSON.parse(h.match(/ld\+json">(.*?)<\/script>/)[1])['@graph'][1];
   assert.equal(equipe.telephone.replace(/\D/g, ''), D.whatsapp); assert.equal(equipe.sameAs[0], D.instagram); assert.ok(h.includes(`mailto:${equipe.email}`));
-  assert.ok(h.includes(equipe.address.postalCode)); assert.equal(equipe.openingHours, undefined);
+  assert.ok(h.includes(equipe.address.postalCode)); assert.deepEqual(equipe.openingHoursSpecification.map((h) => [[].concat(h.dayOfWeek).length, h.opens, h.closes]), [[5, '08:00', '12:00'], [5, '14:00', '18:00'], [1, '08:00', '12:00']]);
+  assert.ok(!JSON.stringify(equipe.openingHoursSpecification).includes('Monday')); for (const t of ['Terça a sábado: 8h às 12h e 14h às 18h', 'Domingo: 8h às 12h', 'Segunda: fechado']) assert.ok(h.includes(t), t);
   for (const u of [equipe.logo, equipe.image]) assert.ok(fs.existsSync(path.join(__dirname, '..', u.replace('https://trequestrianteam.com.br/', ''))), u);
 });
-test('Clube do Pônei: dia de semana ou sábado, sem domingo', () => {
-  assert.deepEqual(Object.keys(D.ponei), ['Dia de semana', 'Sábado']); assert.deepEqual(D.aula.quandoPonei, Object.keys(D.ponei));
-  for (const f of ['index.html', 'scripts/dados.js', 'scripts/main.js']) assert.doesNotMatch(ler(f).replace(/\/\/.*$/gm, ''), /domingo/i, f);
+test('Clube do Pônei: terça a sexta ou sábado, sem domingo', () => {
+  assert.deepEqual(Object.keys(D.ponei), ['Terça a sexta', 'Sábado']); assert.deepEqual(D.aula.quandoPonei, Object.keys(D.ponei));
+  for (const f of ['scripts/dados.js', 'scripts/main.js']) assert.doesNotMatch(ler(f).replace(/\/\/.*$/gm, ''), /domingo/i, f);
+  assert.doesNotMatch(ler('index.html').split('id="ponei"')[1].split('</section>')[0], /domingo/i);
+});
+test('serviços para cavalos: lista completa e mensagens com a categoria certa', () => {
+  const corpo = ler('index.html').split('<main>')[1];
+  for (const s of ['Cocheira', 'Alimentação 3x ao dia', 'Feno ou alfafa, a combinar', 'Cama', 'Selaria', 'Profissional qualificado no trato e manejo dos animais']) assert.ok(corpo.includes(`<li>${s}</li>`), s);
+  for (const s of ['Cavalo aposentado', 'Iniciação de cavalos novos']) { assert.ok(corpo.includes(`<h3>${s}</h3>`), s); assert.match(L.textoServico(s, 'x'), new RegExp(`\\nCategoria: ${s}\\n`)); assert.ok(ler('scripts/main.js').includes(`textoServico('${s}'`), s); }
 });
 test('só os endereços antigos levam ao domínio da equipe', () => {
   const js = ler('index.html').match(/<script>(if \(\/\(\^.*?)<\/script>/)[1];

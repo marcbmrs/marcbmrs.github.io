@@ -23,11 +23,12 @@
   const textoAula = ({ quem, nivel, quando }) => ['Oi! Vim pelo site e quero marcar uma aula experimental.', '', nivel && `Categoria: ${nivel}`, quem && `Quem vai montar: ${quem}`, quando && `Melhor para mim: ${quando}`].filter((l) => l !== undefined && l !== null).join('\n');
   const textoPonei = ({ idade, dia, hora }) => ['Oi! Vim pelo site e quero saber do Clube do Pônei.', '', 'Categoria: Clube do Pônei', `Idade da criança: ${idade} anos`, `Dia: ${dia}`, `Horário: ${hora}`, '', 'Ainda tem vaga?'].join('\n');
   const textoCasa = () => 'Oi! Vim pelo site e quero visitar a estrutura para o meu cavalo.\n\nCategoria: Estabulagem\n\nQue dia posso ir?';
+  const textoServico = (categoria, assunto) => `Oi! Vim pelo site e quero saber sobre ${assunto}.\n\nCategoria: ${categoria}\n\nComo funciona?`;
   const limpaNome = (n) => String(n || '').replace(/[^\p{L}\p{M}'’. -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 18).trim();
   const textoEquipe = (nome) => `Oi! ${limpaNome(nome) ? `Aqui é ${limpaNome(nome)}. ` : ''}Conheci a equipe pelo site e quero fazer parte. Como começo?`;
   const textoCompetir = (nivel) => `Oi! Vi as conquistas da equipe no site e quero competir.\n\nCategoria: ${/^Competição/.test(nivel || '') ? nivel : 'Competição'}\n\nComo começo?`;
   const link = (numero, texto) => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 
-  const api = { lim, passeio, cavalinho, textoAula, textoPonei, textoCasa, limpaNome, textoEquipe, textoCompetir, link };
+  const api = { lim, passeio, cavalinho, textoAula, textoPonei, textoCasa, textoServico, limpaNome, textoEquipe, textoCompetir, link };
   if (typeof module !== 'undefined') module.exports = api; else raiz.Logica = api;
 })(this);

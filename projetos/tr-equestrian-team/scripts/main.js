@@ -2,7 +2,7 @@
   const L = Logica, $ = (s) => document.querySelector(s), todos = (s) => [...document.querySelectorAll(s)], IMG = 'assets/images/';
   const cria = (tag, classe, html = '') => { const e = document.createElement(tag); if (classe) e.className = classe; e.innerHTML = html; return e; };
   const zap = (nome, texto) => todos(`[data-zap=${nome}]`).forEach((a) => { a.href = L.link(DADOS.whatsapp, texto); });
-  zap('equipe', L.textoEquipe()); zap('casa', L.textoCasa());
+  zap('equipe', L.textoEquipe()); zap('casa', L.textoCasa()); zap('aposentado', L.textoServico('Cavalo aposentado', 'um lugar para o meu cavalo aposentado')); zap('iniciacao', L.textoServico('Iniciação de cavalos novos', 'a iniciação de um cavalo novo'));
 
   /* ---------- aulas: as respostas são varas na areia; tocar numa delas monta o obstáculo ---------- */
   const PERGUNTAS = [['quem', 'Quem vai montar?'], ['nivel', 'Qual a categoria?'], ['quando', 'Quando é melhor?']], COR = ['0%', '50%', '100%'];
@@ -43,7 +43,7 @@
   mostra();
 
   /* ---------- pônei: ele espia da baia; o dia é um laço que vai para a crina ---------- */
-  const ponei = { idade: 6, dia: 'Dia de semana', hora: DADOS.ponei['Dia de semana'][0] }, bicho = $('#bicho'), laco = $('#laco'), FITA = { 'Dia de semana': 'laco-semana', Sábado: 'laco-sabado' };
+  const ponei = { idade: 6, dia: 'Terça a sexta', hora: DADOS.ponei['Terça a sexta'][0] }, bicho = $('#bicho'), laco = $('#laco'), FITA = { 'Terça a sexta': 'laco-semana', Sábado: 'laco-sabado' };
   const ligaPonei = () => { $('#idade').innerHTML = `<b>${ponei.idade}</b> anos`; zap('ponei', L.textoPonei(ponei)); };
   const acena = () => { if (!quieto.matches) bicho.animate([{ rotate: '0deg' }, { rotate: '-3deg', translate: '-1% 3%' }, { rotate: '2deg', translate: '1% -1%' }, { rotate: '-1.5deg', translate: '0 2%' }, { rotate: '0deg' }], { duration: 900, easing: 'ease-in-out' }); };
   const voa = (el, de, fim, tempo) => { // leva um objeto do lugar "de" até onde ele mora, ou dele até "fim"
