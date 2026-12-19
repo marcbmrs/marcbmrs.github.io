@@ -35,6 +35,18 @@ test('todo link de WhatsApp vai para o número da equipe e preço não entra no 
 test('site oficial: aparece no Google e não traz nenhum aviso de prévia', () => {
   assert.doesNotMatch(ler('index.html'), /noindex|conceito|prévia|site oficial|intelig[êe]ncia artificial|ilustrativ/i);
 });
+test('quem lê sem JavaScript encontra os fatos, iguais aos de dados.js', () => {
+  const corpo = ler('index.html').split('<main>')[1];
+  for (const c of D.casa) { assert.ok(corpo.includes(c.titulo), c.titulo); assert.ok(corpo.includes(c.texto), c.texto); }
+  for (const c of D.conquistas) assert.ok(corpo.includes(`<p>${c.numero} `), c.rotulo);
+  for (const h of Object.values(D.ponei).flat()) assert.ok(corpo.includes(h), h);
+});
+test('dados estruturados válidos e iguais aos contatos da página', () => {
+  const h = ler('index.html'), equipe = JSON.parse(h.match(/ld\+json">(.*?)<\/script>/)[1])['@graph'][1];
+  assert.equal(equipe.telephone.replace(/\D/g, ''), D.whatsapp); assert.equal(equipe.sameAs[0], D.instagram); assert.ok(h.includes(`mailto:${equipe.email}`));
+  assert.ok(h.includes(equipe.address.postalCode)); assert.equal(equipe.openingHours, undefined);
+  for (const u of [equipe.logo, equipe.image]) assert.ok(fs.existsSync(path.join(__dirname, '..', u.replace('https://trequestrianteam.com.br/', ''))), u);
+});
 test('só os endereços antigos levam ao domínio da equipe', () => {
   const js = ler('index.html').match(/<script>(if \(\/\(\^.*?)<\/script>/)[1];
   const vai = (hostname) => { let para = null; new Function('location', js)({ hostname, search: '?a=1', hash: '#ponei', replace: (u) => { para = u; } }); return para; };

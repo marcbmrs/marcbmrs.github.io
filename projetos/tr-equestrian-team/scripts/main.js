@@ -104,6 +104,7 @@
 
   /* ---------- provas: puxar a corda toca o sino, o placar vira e a conquista ganha a sua roseta ---------- */
   const sino = $('#sino'), corda = $('.corda'), badalo = $('.badalo'), numero = $('#numero'), CONQ = DADOS.conquistas; let atual = 0, giroPlacar = 0;
+  $('#rosetas').replaceChildren(); // o texto inicial do HTML serve a quem lê sem JavaScript, como buscadores e IAs
   const rosetas = CONQ.map((c, i) => { const b = cria('button', '', `<img src="${IMG}roseta-mini.webp" alt="" width="221" height="360" loading="lazy"><b>${c.numero}</b>`); b.type = 'button'; b.setAttribute('aria-label', `${c.numero} ${c.rotulo}`); b.addEventListener('click', () => conta(i)); $('#rosetas').append(b); return b; });
   const vira = (el, t) => { el.textContent = t; if (!quieto.matches) el.animate([{ transform: 'perspective(400px) rotateX(-85deg)' }, { transform: 'none' }], { duration: 90 }); };
   function conta(i, gira = true) {

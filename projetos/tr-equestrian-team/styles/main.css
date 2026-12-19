@@ -1,3 +1,5 @@
+@font-face { font-family: Figtree; font-weight: 300 900; font-display: swap; src: url(../assets/fonts/figtree.woff2) format("woff2"); }
+@font-face { font-family: Gloock; font-weight: 400; font-display: swap; src: url(../assets/fonts/gloock.woff2) format("woff2"); }
 :root { --navy: #22345c; --fundo: #14213f; --ouro: #d9a441; --areia: #dcb985; --creme: #fbf6ea; --tinta: #14213f; --zap: #14743a; --titulo: Gloock, Georgia, serif; --margem: clamp(20px, 5vw, 72px); --topo: 60px; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--topo); }
@@ -31,7 +33,7 @@ h1, h2 { font-family: var(--titulo); font-weight: 400; line-height: 1.04; text-w
 @media (max-height: 480px) { .folha i:nth-child(3) { display: none; } }
 
 /* abertura */
-.abertura { position: relative; overflow: clip; color: #14213f; background: url(../assets/images/pista-areia.webp) 50% 0 / cover; isolation: isolate; }
+.abertura { position: relative; overflow: clip; color: #14213f; background: url(../assets/images/pista-areia-960.webp) 50% 0 / cover; isolation: isolate; }
 .abertura::after { content: ""; position: absolute; inset: auto 0 0; height: 60px; z-index: -1; background: linear-gradient(#fbf6ea00, var(--creme)); }
 .foto { overflow: hidden; height: 44svh; -webkit-mask: linear-gradient(#000 80%, #0000); mask: linear-gradient(#000 80%, #0000); } .cena { position: relative; height: 100%; transform-origin: 51% 42%; } .cena > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 49% 50%; } .cena video { transition: opacity .35s; } .cena video.parou { opacity: 0; }
 .abertura .conteudo { position: relative; margin-top: -44px; padding: 0 var(--margem) 60px; } .abertura h1 { font-size: clamp(3.1rem, 17vw, 6rem); line-height: .94; letter-spacing: -.01em; } .abertura p { color: #0c152c; font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin-top: 14px; max-width: 34ch; }
@@ -117,6 +119,7 @@ fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
 @media (orientation: landscape) and (max-height: 500px) { .foto { height: 56vw; } .abertura h1 { font-size: 3.4rem; } }
 @media (min-width: 860px) {
   :root { --topo: 72px; } .topo { display: flex; height: 56px; padding-left: calc(var(--margem) + 130px); } .topo nav { flex: 1; } .topo .falar { display: flex; } .flamula { width: 104px; padding-top: 32px; }
+  .abertura { background-image: url(../assets/images/pista-areia.webp); }
   .foto { height: max(44svh, 46vw); } .abertura .acoes { margin-inline: 0; max-width: 560px; }
   .montar { --h: clamp(250px, 25vw, 380px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr; gap: 0 clamp(40px, 6vw, 110px); min-height: max(calc(100svh - 56px), calc(var(--h) * 2 + 130px)); padding-block: clamp(72px, 9svh, 110px) 60px; background-image: url(../assets/images/aula-largo.webp); background-position: 50% 100%; }
   .montar .obstaculo { grid-area: 1 / 2 / 3 / 3; align-self: end; margin: 0; } .montar .soltas { grid-area: 2 / 1; align-self: end; margin: 40px 0 0; max-width: 520px; width: 100%; display: grid; align-content: end; } .soltas fieldset { margin: 0; } .soltas legend { padding: 0; } .soltas .pergunta { font-size: 2rem; } .soltas .miudo { text-align: left; }
