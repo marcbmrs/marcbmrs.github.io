@@ -23,3 +23,4 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 - [Ótica D'Olho](otica-de-olho/README.md) — prévia de proposta
 - [Tiago Rodrigues Equestrian Team](tr-equestrian-team/README.md) — site oficial do cliente em https://marcosdevweb.com.br/projetos/tr-equestrian-team/
 - [GC Criativos](gc-criativos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/gc-criativos/
+- [Do Estoque Atacado](do-estoque/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/do-estoque/

@@ -1,0 +1,4 @@
+codigo;nome;detalhe;corredor;tipo;preco;preco_antigo;pecas;oferta_ate;foto;disponivel;presente
+EX-001;Exemplo: kit 6 copos;Vidro, 200 ml;Cozinha;Mesa;7,98;12,00;6;31/12/2026;copos.jpg;sim;nao
+EX-002;Exemplo: vaso;Cerâmica, 20 cm;Decoração;Vasos e plantas;24,90;;;;;sim;sim
+EX-003;Exemplo: sem preço;Aparece como "Na loja";Casa;Limpeza;;;;;;sim;nao

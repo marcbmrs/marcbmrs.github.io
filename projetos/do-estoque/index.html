@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Do Estoque Atacado | Abre o estoque (conceito)</title>
+  <meta name="description" content="Abre o portão e vê as ofertas: utilidades e bazar a preço de atacado, sem CNPJ, em Esteio. Conceito, não é o site oficial.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://marcosdevweb.com.br/projetos/do-estoque/">
+  <meta property="og:title" content="Abre o estoque (conceito)">
+  <meta property="og:description" content="Conceito de site da Marcos Dev para a Do Estoque Atacado. Abre o portão, anda pelos corredores e enche a caixa. Não é o site oficial.">
+  <meta property="og:image" content="https://marcosdevweb.com.br/projetos/do-estoque/assets/images/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portão de aço com a logo da Do Estoque Atacado. Conceito da Marcos Dev.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath d='M7 12l9-4 9 4-9 4zM7 12v10l9 4 9-4V12M16 16v10' fill='none' stroke='%23edae3c' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>(function(d){d.classList.add('js');var v;try{v=sessionStorage.getItem('portao')}catch(e){}if(!location.hash&&!v)d.classList.add('fechado')})(document.documentElement)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800;900&family=Tilt+Neon&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="portao" id="portao" role="dialog" aria-label="Portão do estoque">
+    <div class="folha" id="folha">
+      <img class="aco" src="assets/images/cenario/porta.webp" alt="" width="1024" height="1536" draggable="false">
+      <div class="letreiro"><img src="assets/images/logo-do-estoque.webp" alt="Do Estoque Atacado" width="938" height="359" draggable="false"></div>
+      <button class="abrir" id="abrir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6M6 20l6-6 6 6"/></svg><span>Abrir o estoque</span></button>
+      <p class="aviso-portao">Conceito da Marcos Dev. Não é o site oficial.</p>
+    </div>
+  </div>
+
+  <header class="topo">
+    <a class="marca" href="#ofertas"><img src="assets/images/logo-do-estoque.webp" alt="Do Estoque Atacado, início" width="938" height="359"></a>
+    <button class="ir" type="button" data-abre="loja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg><span><b>Ir até a loja</b><small class="status" id="status"></small></span></button>
+  </header>
+
+  <main id="conteudo">
+    <section class="galpao" id="ofertas" aria-labelledby="t-ofertas">
+      <picture class="fundo"><source media="(min-width: 900px)" srcset="assets/images/cenario/galpao-desktop.webp"><img src="assets/images/cenario/galpao-mobile.webp" alt="" width="1024" height="1536"></picture>
+      <div class="vitrine" id="vitrine">
+        <h1 class="neon" id="t-ofertas"><span id="neon-texto">Ofertas de hoje</span></h1>
+        <p class="exemplo" id="exemplo" hidden></p>
+        <p class="promessa"><b>Sem CNPJ</b> · Sem compra mínima · Até 2x sem juros</p>
+        <div class="andares" id="andares-ofertas"></div>
+        <button class="link mais-ofertas" type="button" id="mais-ofertas" hidden></button>
+        <div class="vazia" id="vazia" hidden><p>As ofertas venceram e saíram sozinhas. Ninguém vê preço velho.</p><button class="botao claro" type="button" id="volta-hoje">Voltar pra hoje</button></div>
+      </div>
+      <nav class="placas" aria-label="Corredores da loja" id="placas"></nav>
+      <div class="atalhos"><button type="button" id="ver-todos"></button><button type="button" data-abre="quem">Pra revender?</button></div>
+    </section>
+
+    <section class="doca" aria-labelledby="t-visita">
+      <picture class="fundo"><source media="(min-width: 900px)" srcset="assets/images/cenario/doca-desktop.webp"><img src="assets/images/cenario/doca-mobile.webp" alt="" width="1024" height="1536" loading="lazy"></picture>
+      <div class="faixa visita">
+      <h2 id="t-visita">Vem buscar</h2>
+      <div class="colunas">
+        <div><h3>Onde</h3><p data-endereco></p><a class="botao" data-mapa target="_blank" rel="noopener">Como chegar</a></div>
+        <div><h3>Horário</h3><dl class="horarios"></dl></div>
+        <div><h3>Pagamento</h3><p>Pix, dinheiro, débito ou crédito em até 2x sem juros.</p></div>
+      </div>
+      </div>
+    </section>
+
+    <footer class="rodape">
+      <p><b>Conceito criado pela Marcos Dev. Não é o site oficial da loja.</b></p>
+      <p>Produtos e preços vistos nos posts de @doestoque entre 9 e 18/12/2026 e podem ter mudado. Os itens com "Preço na loja" são, na maioria, exemplos do conceito e podem não existir na loja. Imagens ilustrativas.</p>
+      <button type="button" class="link" id="simular">Ver as ofertas vencendo</button>
+      <button type="button" class="link" id="rever">Fechar o portão</button>
+    </footer>
+  </main>
+
+  <div class="corredor" id="corredor" role="dialog" aria-labelledby="t-corredor" hidden>
+    <div class="caminho" id="caminho" aria-hidden="true"></div>
+    <div class="chegada" id="chegada">
+      <div class="cabeca"><button class="voltar" type="button" id="voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Galpão</button></div>
+      <h2 class="placa-grande" id="t-corredor" tabindex="-1"></h2>
+      <div class="pilulas" id="tipos-corredor" role="group" aria-label="Tipos de produto"></div>
+      <div class="linha"><p class="nota" id="nota" aria-live="polite"></p><select id="ordem-corredor" aria-label="Ordenar"></select></div>
+      <div class="andares" id="andares-corredor"></div>
+      <button class="botao proximo" type="button" id="proximo"></button>
+    </div>
+  </div>
+
+  <div class="busca" id="busca" role="dialog" aria-label="Procurar no estoque" hidden>
+    <form class="pedido" id="pedido" role="search">
+      <button class="voltar" type="button" id="fecha-busca" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="caixa"><input id="campo" type="search" role="combobox" aria-expanded="false" aria-controls="sugestoes" aria-autocomplete="both" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Caneca, varal…" aria-label="O que tu procura?"><span class="fim" id="fim" aria-hidden="true"></span></div>
+      <button class="botao trazer" type="submit">Trazer</button>
+      <ul class="sugestoes" id="sugestoes" role="listbox" aria-label="Sugestões" hidden></ul>
+    </form>
+    <div class="etiquetas" id="filtros" role="group" aria-label="Filtros"></div>
+    <div class="pilulas" id="tipos-busca" role="group" aria-label="Tipos de produto"></div>
+    <div class="linha"><p class="nota" id="achados" aria-live="polite"></p><button type="button" class="limpar" id="limpar" hidden>Limpar</button><select id="ordem-busca" aria-label="Ordenar"></select></div>
+    <div class="andares" id="andares-busca"></div>
+    <div class="sem-nada" id="sem-nada" hidden><img src="assets/images/cenario/palete.webp" alt="" width="900" height="200" loading="lazy"><p id="sem-texto"></p><a class="botao zap" id="pergunta" target="_blank" rel="noopener">Perguntar pra loja</a><p class="obs">No conceito, tu escolhe pra quem mandar. Nada vai pra loja.</p></div>
+  </div>
+  <div class="entrega" id="entrega" aria-hidden="true"></div>
+
+  <div class="barra" id="barra"><button type="button" class="procura" id="abre-busca"><img src="assets/images/cenario/empilhadeira-mini.webp" alt="" width="160" height="120"><span>O que tu procura?</span></button><button type="button" class="botao lista" id="abre-lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8 3.500 8-3.500v7l-8 3.500-8-3.500zM12 14.500V22M4 11L1.500 8l8-3.200M20 11l2.500-3-8-3.200M12 2v7M9.500 6.800L12 9l2.500-2.200"/></svg><span id="rotulo-lista">Minha caixa</span><b id="total-barra"></b></button></div>
+
+  <dialog id="ficha" aria-labelledby="t-ficha"></dialog>
+  <div class="caixinha" id="caixinha" aria-hidden="true" hidden><div class="cena"><img src="assets/images/cenario/caixa-aberta.webp" alt="" width="720" height="720"><div class="dentro"></div><img class="frente" src="assets/images/cenario/caixa-aberta.webp" alt="" width="720" height="720"></div></div>
+  <dialog id="lista" aria-labelledby="t-lista">
+    <button class="fechar" type="button" data-fecha aria-label="Fechar">×</button>
+    <h2 id="t-lista" tabindex="-1">Minha caixa</h2>
+    <div class="cena" id="cena" aria-hidden="true"><img src="assets/images/cenario/caixa-aberta.webp" alt="" width="720" height="720"><div class="dentro"></div><img class="frente" src="assets/images/cenario/caixa-aberta.webp" alt="" width="720" height="720"><img class="tampa" src="assets/images/cenario/caixa-fechada.webp" alt="" width="720" height="720"><i class="fita"></i>
+      <div class="selo"><img src="assets/images/logo-do-estoque.webp" alt="" width="938" height="359"><p id="selo-itens"></p><b id="selo-total"></b><em id="selo-economia"></em></div></div>
+    <div id="conferir">
+      <ul id="itens"></ul>
+      <p class="obs" id="obs"></p>
+      <div class="pe">
+        <p class="total"><span>Total</span><b id="total"></b></p>
+        <p class="economia" id="economia" hidden></p>
+        <button class="botao largo" type="button" id="fecha-caixa">Fechar a caixa</button>
+      </div>
+    </div>
+    <div id="pronta" hidden>
+      <p class="so-leitor" id="diz-pronta" role="status"></p>
+      <a class="botao zap" id="zap" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+      <p class="obs">No conceito, tu escolhe pra quem mandar. Nada vai pra loja.</p>
+      <button class="botao claro largo" type="button" id="abre-caixa">Abrir e mudar</button>
+      <a class="link rota" data-mapa target="_blank" rel="noopener">Ir até a loja</a>
+    </div>
+  </dialog>
+  <dialog id="loja" aria-labelledby="t-loja">
+    <button class="fechar" type="button" data-fecha aria-label="Fechar">×</button>
+    <h2 id="t-loja">Ir até a loja</h2>
+    <p class="agora" id="agora"></p>
+    <p data-endereco></p>
+    <a class="botao largo" data-mapa target="_blank" rel="noopener">Abrir a rota no mapa</a>
+    <h3>Horário</h3><dl class="horarios"></dl>
+    <h3>Pagamento</h3><p>Pix, dinheiro, débito ou crédito em até 2x sem juros.</p>
+  </dialog>
+  <dialog id="quem" aria-labelledby="t-quem">
+    <button class="fechar" type="button" data-fecha aria-label="Fechar">×</button>
+    <h2 id="t-quem">É pra quem?</h2>
+    <button class="escolha" type="button" data-fecha><b>Pra minha casa</b><span>Tu já tá no lugar certo: não precisa de CNPJ nem de compra mínima.</span></button>
+    <a class="escolha" href="https://www.instagram.com/doestoque.lojista/" target="_blank" rel="noopener"><b>Pra revender</b><span>Lojista tem um canal só dele. Abrir @doestoque.lojista no Instagram.</span></a>
+  </dialog>
+  <p class="so-leitor" id="avisa" aria-live="polite"></p>
+
+  <!-- Catálogo da loja: depois de importar, incluir scripts/catalogo.js antes de dados.js (ver README) -->
+  <script src="scripts/dados.js"></script>
+  <script src="scripts/logica.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
