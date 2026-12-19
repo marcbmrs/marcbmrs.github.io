@@ -1,5 +1,5 @@
 const test = require('node:test'), ok = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
-const L = require('../scripts/logica.js'), { LOJA, DIA_DO_CONCEITO, SETORES, PRODUTOS, APELIDOS, PRESENTES } = require('../scripts/dados.js');
+const L = require('../scripts/logica.js'), { LOJA, DIA_DO_CONCEITO, SETORES, PRODUTOS, APELIDOS, PRESENTES, FICTICIOS } = require('../scripts/dados.js');
 const raiz = path.join(__dirname, '..'), ler = (f) => fs.readFileSync(path.join(raiz, f), 'utf8');
 
 test('dinheiro em português', () => { ok.equal(L.reais(24.99), 'R$ 24,99'); ok.equal(L.reais(1234.5), 'R$ 1.234,50'); });
@@ -31,9 +31,17 @@ test('horário no fuso da loja, com os dias especiais', () => {
   ok.equal(L.agora(new Date('2026-12-19T01:00:00Z'), LOJA.fuso).data, '2026-12-18');
 });
 
+test('preço fictício: todo exemplo tem, sempre marcado, nunca no lugar do preço do post', () => {
+  for (const p of PRODUTOS) { ok.ok(p.preco > 0, p.id + ' sem preço'); ok.equal(!!p.ficticio, p.id in FICTICIOS, p.id); if (p.exemplo) ok.ok(p.ficticio, p.id); }
+  for (const id in FICTICIOS) ok.ok(PRODUTOS.some((p) => p.id === id), id);
+  const r = L.resumo({ 'coz-frigideira': 2, chaleira: 1 }, PRODUTOS, '2026-12-18'); ok.equal(r.ficticios, 1); ok.match(L.mensagem(r), /preço fictício/);
+  ok.doesNotMatch(L.mensagem(L.resumo({ chaleira: 1 }, PRODUTOS, '2026-12-18')), /fictício/); ok.match(ler('scripts/main.js'), /p\.ficticio \? '<small class="ficticio">preço fictício/);
+});
+
 test('lista soma, tira e separa o que não tem preço', () => {
+  const semMixer = PRODUTOS.map((p) => (p.id === 'mixer' ? { ...p, preco: undefined } : p));
   let l = L.muda({}, 'chaleira', 1); l = L.muda(l, 'chaleira', 1); l = L.muda(l, 'mixer', 1);
-  const r = L.resumo(l, PRODUTOS, '2026-12-18'); ok.equal(r.total, 49.98); ok.equal(r.qtd, 3); ok.equal(r.semPreco, 1);
+  const r = L.resumo(l, semMixer, '2026-12-18'); ok.equal(r.total, 49.98); ok.equal(r.qtd, 3); ok.equal(r.semPreco, 1);
   const m = L.mensagem(r); ok.match(m, /2x Chaleira elétrica/); ok.match(m, /Mixer.*ver preço/); ok.match(m, /itens sem preço/);
   ok.deepEqual(L.muda(L.muda({}, 'copos', 1), 'copos', -1), {});
   ok.deepEqual(L.limpa({ chaleira: 2, nada: 1, copos: -3 }, PRODUTOS), { chaleira: 2 });
@@ -69,7 +77,7 @@ test('tipos do corredor, ordem e filtro por tipo', () => {
   ok.equal(L.tipos(coz).reduce((s, t) => s + t.n, 0), coz.length);
   const tipo = (id) => PRODUTOS.find((p) => p.id === id).tipo;
   ok.deepEqual(['chaleira', 'queijeira', 'cas-cortina-de-box', 'nat-saia-de-arvore', 'pet-tapete-comedouro', 'fer-serra-tico-tico', 'fer-arco-de-serra'].map(tipo), ['Eletros', 'Mesa', 'Banheiro', 'Enfeites', 'Comida e água', 'Elétricas', 'Corte']);
-  const m = L.ordena(coz, 'menor', d); ok.equal(m[0].id, 'copos'); ok.equal(L.precoHoje(m.at(-1), d), null); ok.equal(L.ordena(coz, 'maior', d)[0].id, 'boleira'); ok.equal(L.ordena(coz, 'az', d)[1].nome, 'Assadeira');
+  const m = L.ordena(coz, 'menor', d); const v = m.map((p) => L.precoHoje(p, d)); ok.deepEqual(v, [...v].sort((a, b) => a - b)); ok.equal(L.precoHoje(L.ordena([{ nome: 'a' }, ...coz], 'menor', d).at(-1), d), null); ok.equal(L.precoHoje(L.ordena(coz, 'maior', d)[0], d), v.at(-1)); ok.equal(L.ordena(coz, 'az', d)[1].nome, 'Assadeira');
   ok.ok(L.busca(ix, '', { setor: 'cozinha', tipo: 'Mesa' }, d).itens.every((p) => p.tipo === 'Mesa'));
 });
 
@@ -99,7 +107,6 @@ test('dados: setor válido, id único, imagem e procedência', () => {
   ok.equal(new Set(PRODUTOS.map((p) => p.id)).size, PRODUTOS.length);
   for (const p of PRODUTOS) {
     ok.ok(SETORES.some((s) => s.id === p.setor), p.id); ok.ok(p.post || p.exemplo, p.id + ' sem procedência');
-    if (p.exemplo) ok.equal(p.preco, undefined, p.id + ' de exemplo não leva preço');
     ok.ok(fs.existsSync(path.join(raiz, `assets/images/produtos/${p.id}.webp`)), p.id + ' sem imagem'); ok.ok(fs.existsSync(path.join(raiz, `assets/images/produtos/mini/${p.id}.webp`)), p.id + ' sem miniatura');
   }
   for (const s of SETORES) { ok.ok(L.doSetor(PRODUTOS, s.id, DIA_DO_CONCEITO).length >= 40, s.id + ' com menos de 40'); ok.ok(fs.existsSync(path.join(raiz, `assets/images/cenario/corredor-${s.id}.webp`)), s.id); }

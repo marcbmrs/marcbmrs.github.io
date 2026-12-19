@@ -25,7 +25,7 @@
     return `<article class="vaga${prazo ? ' tem-prazo' : ''}">
       <button class="peca${p.fundo ? ' com-fundo' : ''}" type="button" data-ficha="${p.id}" aria-label="Ver ${nome}"><img src="${figura(p)}" alt="" width="384" height="384" ${i < 12 ? 'decoding="sync"' : 'loading="lazy" decoding="async"'}></button>
       <div class="etiqueta">${prazo ? `<span class="prazo${prazo.urgente ? ' urgente' : ''}">${prazo.texto}</span>` : ''}
-        <div class="dizeres${cada ? ' de-kit' : ''}"><h3>${nome}</h3>${cada ? `<p class="cada">${L.reais(cada)} cada</p>` : ''}</div><p class="preco">${v ? `<small>R$</small> ${L.reais(v).slice(3)}` : '<em><i>Preço </i>na loja</em>'}</p></div>
+        <div class="dizeres${cada ? ' de-kit' : ''}"><h3>${nome}</h3>${cada ? `<p class="cada">${L.reais(cada)} cada</p>` : ''}</div><p class="preco${v >= 100 ? ' longo' : ''}">${v ? `<small>R$</small> ${L.reais(v).slice(3)}` : '<em><i>Preço </i>na loja</em>'}</p>${v && p.ficticio ? '<small class="ficticio">preço fictício</small>' : ''}</div>
       <button class="mais" type="button" data-mais="${p.id}" aria-label="Pôr ${nome} na caixa">+</button>${onde ? `<button class="onde" type="button" data-onde="${p.id}" aria-label="Ir até ${nome} no corredor ${esc(nomeSetor(p.setor))}"><span>${esc(nomeSetor(p.setor))}</span></button>` : ''}</article>`;
   }
   const nomeSetor = (id) => SETORES.find((s) => s.id === id).nome;
@@ -155,7 +155,7 @@
     const total = r.total || !r.qtd ? L.reais(r.total) : 'Ver na loja', itens = `${r.qtd} ${r.qtd === 1 ? 'item' : 'itens'}`;
     $('#total').textContent = total; $('#fecha-caixa').hidden = !r.qtd;
     $('#selo-itens').textContent = itens + (r.total && r.semPreco ? ' · alguns sem preço' : ''); $('#selo-total').textContent = total; $('#selo-economia').textContent = r.economia ? `Economizou ${L.reais(r.economia)}` : '';
-     $('#economia').hidden = !r.economia; $('#economia').textContent = `Tu economiza ${L.reais(r.economia)}`; $('#obs').textContent = r.semPreco ? 'Tem item sem preço no total. A loja confirma.' : '';
+     $('#economia').hidden = !r.economia; $('#economia').textContent = `Tu economiza ${L.reais(r.economia)}`; $('#obs').textContent = [r.semPreco ? 'Tem item sem preço no total. A loja confirma.' : '', r.ficticios ? 'Tem preço fictício nesta soma.' : ''].join(' ').trim();
     const z = $('#zap'); z.href = L.link(LOJA.whatsapp, L.mensagem(r));
   }
   function muda(id, n) { lista = L.muda(lista, id, n); guarda(); pintaLista(); }
@@ -203,8 +203,8 @@
     const p = acha(id), v = L.precoHoje(p, hoje), pz = prazoDe(p);
     $('#ficha').innerHTML = `<button class="fechar" type="button" data-fecha aria-label="Fechar">×</button><div class="palco${p.fundo ? ' com-fundo' : ''}"><img src="${figura(p, true)}" alt="" width="600" height="600"></div>
       ${pz ? `<span class="prazo${pz.urgente ? ' urgente' : ''}">${pz.texto}</span>` : ''}<h2 id="t-ficha">${esc(p.nome)}</h2><p>${esc(p.det)}</p>
-      <p class="preco">${p.de && v ? `<s>${L.reais(p.de)}</s> ` : ''}${v ? L.reais(v) : 'Preço na loja'}</p>${L.cada(p, hoje) ? `<p class="cada">Sai ${L.reais(L.cada(p, hoje))} cada peça</p>` : ''}${L.economia(p, hoje) ? `<p class="economia">Tu economiza ${L.reais(L.economia(p, hoje))}</p>` : ''}
-      <p class="obs">${p.exemplo ? 'Produto de exemplo do conceito. Não vimos este item nos posts da loja.' : !p.post ? 'Preço e estoque podem mudar. A loja confirma.' : `Visto no post da loja em ${p.visto}. Pode ter mudado. <a href="https://www.instagram.com/p/${p.post}/" target="_blank" rel="noopener">Ver o post</a>`}</p>
+      <p class="preco">${p.de && v ? `<s>${L.reais(p.de)}</s> ` : ''}${v ? L.reais(v) : 'Preço na loja'}</p>${v && p.ficticio ? '<small class="ficticio">preço fictício</small>' : ''}${L.cada(p, hoje) ? `<p class="cada">Sai ${L.reais(L.cada(p, hoje))} cada peça</p>` : ''}${L.economia(p, hoje) ? `<p class="economia">Tu economiza ${L.reais(L.economia(p, hoje))}</p>` : ''}
+      <p class="obs">${p.exemplo ? 'Produto de exemplo do conceito. Não vimos este item nos posts da loja.' : !p.post ? 'Preço e estoque podem mudar. A loja confirma.' : `Visto no post da loja em ${p.visto}. Pode ter mudado.`}</p>
       <button class="botao" type="button" data-poe="${p.id}">Pôr na caixa</button>`;
     $('#ficha').showModal();
   }

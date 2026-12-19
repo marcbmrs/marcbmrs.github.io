@@ -72,6 +72,11 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .peca img{position:relative;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 5px 5px #000a);transition:transform .25s}
 .peca:active img{transform:scale(.96)}
 .etiqueta{position:relative;padding:4px 8px 5px 9px;border:2px solid var(--ouro);border-radius:9px;background:#0b0b0bf2;pointer-events:none}
+.ficticio{font:600 9px/1 var(--titulo);color:#b5ad9d;letter-spacing:.01em}
+.etiqueta .longo{letter-spacing:-.045em}
+.tres .longo small{margin-right:-2px;font-size:.5em}
+.etiqueta .ficticio{position:absolute;left:5px;bottom:-4px;padding:0 3px;border-radius:3px;background:#0b0b0b;white-space:nowrap}
+#ficha .ficticio{display:block;margin:-8px 0 8px;font-size:11px}
 .dizeres{display:grid;align-content:center;min-height:27px}
 .etiqueta h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:700 12.5px/1.1 var(--titulo);color:#e9e3d6}
 .de-kit h3{display:block;white-space:nowrap;text-overflow:ellipsis}

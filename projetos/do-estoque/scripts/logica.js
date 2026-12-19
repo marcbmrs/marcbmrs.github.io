@@ -54,11 +54,11 @@ const Logica = {
   limpa(lista, produtos) { const ids = new Set(produtos.map((p) => p.id)); return Object.fromEntries(Object.entries(lista || {}).filter(([id, q]) => Number.isInteger(q) && q > 0 && q < 100 && ids.has(id))); },
   resumo(lista, produtos, hoje) {
     const itens = Object.entries(lista).map(([id, q]) => { const p = produtos.find((x) => x.id === id); const v = Logica.precoHoje(p, hoje); return { p, q, v, sub: v ? Math.round(v * q * 100) / 100 : null }; });
-    return { itens, qtd: itens.reduce((s, i) => s + i.q, 0), total: Math.round(itens.reduce((s, i) => s + (i.sub || 0), 0) * 100) / 100, semPreco: itens.filter((i) => !i.v).length, economia: Math.round(itens.reduce((s, i) => s + Logica.economia(i.p, hoje) * i.q, 0) * 100) / 100 };
+    return { itens, qtd: itens.reduce((s, i) => s + i.q, 0), total: Math.round(itens.reduce((s, i) => s + (i.sub || 0), 0) * 100) / 100, semPreco: itens.filter((i) => !i.v).length, ficticios: itens.filter((i) => i.v && i.p.ficticio).length, economia: Math.round(itens.reduce((s, i) => s + Logica.economia(i.p, hoje) * i.q, 0) * 100) / 100 };
   },
   mensagem(r) {
     const l = r.itens.map((i) => `• ${i.q}x ${i.p.nome}${i.p.det ? ` (${i.p.det})` : ''}${i.v ? ': ' + Logica.reais(i.sub) : ': ver preço'}`);
-    return ['Oi! Montei minha lista no site:', '', ...l, '', `Total: ${Logica.reais(r.total)}${r.semPreco ? ' + itens sem preço' : ''}`, 'Ainda tem tudo na loja?'].join('\n');
+    return ['Oi! Montei minha lista no site:', '', ...l, '', `Total: ${Logica.reais(r.total)}${r.semPreco ? ' + itens sem preço' : ''}`, ...(r.ficticios ? ['(Site conceito: tem preço fictício nesta lista.)'] : []), 'Ainda tem tudo na loja?'].join('\n');
   },
   // ---------- busca: sem acento, aceita plural, apelido e erro de digitação ----------
   limpo: (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''),
