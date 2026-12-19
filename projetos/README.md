@@ -24,3 +24,4 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 - [Tiago Rodrigues Equestrian Team](tr-equestrian-team/README.md) — site oficial do cliente em https://trequestrianteam.com.br/
 - [GC Criativos](gc-criativos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/gc-criativos/
 - [Do Estoque Atacado](do-estoque/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/do-estoque/
+- [Classe Veículos](classe-veiculos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/classe-veiculos/

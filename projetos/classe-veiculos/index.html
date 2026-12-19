@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Classe Veículos | Seminovos em Viamão (conceito)</title>
+  <meta name="description" content="Entra no salão, toca num portão e os carros saem da garagem. Conceito de site para a Classe Veículos, de Viamão. Não é o site oficial.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://marcosdevweb.com.br/projetos/classe-veiculos/">
+  <meta property="og:title" content="Toca no portão e o carro sai (conceito)">
+  <meta property="og:description" content="Conceito de site da Marcos Dev para a Classe Veículos, de Viamão. Não é o site oficial.">
+  <meta property="og:image" content="https://marcosdevweb.com.br/projetos/classe-veiculos/assets/images/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Salão da Classe Veículos com seis portões e três carros no meio. Conceito da Marcos Dev.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a1120">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3fa5'/%3E%3Cpath d='M23 10c-3-5-12-3-14 4s3 11 9 9c3-1 5-3 6-5' fill='none' stroke='%23fff' stroke-width='3.500' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>(function(d){d.classList.add('js');var v;try{v=sessionStorage.getItem('classe-luz')}catch(e){}if(!v&&!location.hash)d.classList.add('apagado')})(document.documentElement)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/salao/fechado-celular.webp" media="(max-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="assets/images/salao/fechado-computador.webp" media="(min-aspect-ratio: 1/1)">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"AutoDealer","name":"Classe Veículos","url":"https://www.classeveiculos.com.br/","foundingDate":"2001","address":{"@type":"PostalAddress","streetAddress":"Av. Senador Salgado Filho, 1130","addressLocality":"Viamão","addressRegion":"RS","postalCode":"94475-000","addressCountry":"BR"},"openingHours":["Mo-Fr 08:30-18:20","Sa 08:30-14:00"],"sameAs":["https://www.instagram.com/classeveiculos_/"]}
+  </script>
+</head>
+<body>
+  <main class="palco" id="palco">
+    <div class="camera" id="camera">
+      <div class="cena" id="cena">
+        <div class="fundo" id="fundo"></div>
+        <div id="vaos"></div>
+        <img class="letreiro" id="letreiro" src="assets/images/logo-classe.svg" alt="" width="146" height="80">
+        <div id="aneis"><i class="anel"></i><i class="anel"></i><i class="anel"></i></div>
+        <div id="carros"></div>
+        <div id="toques"></div>
+      </div>
+    </div>
+    <div class="veu" aria-hidden="true"></div>
+    <div class="escuro" aria-hidden="true"></div>
+
+    <header class="topo">
+      <img src="assets/images/logo-classe.svg" alt="Classe Veículos" width="146" height="80">
+      <p class="aviso">Conceito da Marcos Dev. Não é o site oficial.</p>
+      <button class="status" id="status" type="button" data-abre="loja"></button>
+    </header>
+
+    <div class="chamada">
+      <h1>Seminovos em Viamão</h1>
+      <p>Toca num portão e os carros saem da garagem.</p>
+    </div>
+
+    <section class="painel" id="painel" aria-label="Carros no salão">
+      <div class="agora">
+        <button class="seta" id="anterior" type="button" aria-label="Carro anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="resumo" id="resumo" aria-live="polite"></div>
+        <button class="seta" id="proximo" type="button" aria-label="Próximo carro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Escolher o tipo de carro"></div>
+      <nav class="abas" aria-label="Menu">
+        <button type="button" data-abre="lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3l2.500-5h11L20 13v3M4 16h16M4 16v2.500M20 16v2.500M7.500 13h.01M16.500 13h.01"/></svg>Ver todos</button>
+        <button type="button" data-abre="troca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg>Trocar o meu</button>
+        <button type="button" data-abre="loja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg>A loja</button>
+        <button type="button" class="zap" data-abre="zap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.500 19zM9 9c0 3.500 2.500 6 6 6"/></svg>WhatsApp</button>
+      </nav>
+    </section>
+  </main>
+
+  <dialog class="folha ficha" id="ficha" aria-labelledby="ficha-nome"></dialog>
+
+  <dialog class="folha" id="lista" aria-labelledby="lista-t">
+    <div class="cabeca"><h2 id="lista-t">Todos os carros</h2><button class="fecha" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="corpo">
+      <label class="busca"><span class="some">Buscar carro</span><input id="busca" type="search" placeholder="Modelo, marca ou cor" autocomplete="off" enterkeyhint="search"></label>
+      <div class="tetos" id="tetos" role="group" aria-label="Preço máximo"></div>
+      <p class="conta" id="conta" aria-live="polite"></p>
+      <ul class="cartoes" id="cartoes"></ul>
+    </div>
+  </dialog>
+
+  <dialog class="folha" id="troca" aria-labelledby="troca-t">
+    <div class="cabeca"><h2 id="troca-t">Trocar o meu carro</h2><button class="fecha" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <form class="corpo campos" id="form-troca">
+      <p>Conta qual é o teu carro. A loja recebe tudo numa mensagem só e te responde com a avaliação.</p>
+      <label>Modelo<input name="modelo" required placeholder="Ex.: Gol 1.0" autocomplete="off"></label>
+      <div class="dupla"><label>Ano<input name="ano" inputmode="numeric" maxlength="4" placeholder="2015"></label><label>Km<input name="km" inputmode="numeric" maxlength="9" placeholder="90.000"></label></div>
+      <button class="botao verde" type="submit">Ver a mensagem</button>
+    </form>
+  </dialog>
+
+  <dialog class="folha" id="loja" aria-labelledby="loja-t">
+    <div class="cabeca"><h2 id="loja-t">A loja</h2><button class="fecha" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="corpo" id="loja-corpo"></div>
+  </dialog>
+
+  <dialog class="folha menor" id="zap" aria-labelledby="zap-t">
+    <div class="cabeca"><h2 id="zap-t">Mensagem pronta</h2><button class="fecha" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="corpo">
+      <p class="bolha" id="bolha"></p>
+      <a class="botao verde" id="zap-link" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+      <p class="miudo">Neste conceito o WhatsApp abre sem destinatário: nada chega à loja.</p>
+    </div>
+  </dialog>
+
+  <dialog class="visor" id="visor" aria-label="Foto ampliada">
+    <div class="trilho" id="visor-trilho"></div>
+    <button class="fecha" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
+
+  <noscript><p class="sem-js">Este conceito precisa de JavaScript para mover os carros. O estoque da loja está em <a href="https://www.classeveiculos.com.br/">classeveiculos.com.br</a>.</p></noscript>
+  <script src="scripts/estoque.js"></script>
+  <script src="scripts/dados.js"></script>
+  <script src="scripts/logica.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
