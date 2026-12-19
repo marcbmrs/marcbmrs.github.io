@@ -42,7 +42,7 @@ test('só os endereços antigos levam ao domínio da equipe', () => {
   for (const h of ['trequestrianteam.com.br', 'www.trequestrianteam.com.br', 'localhost']) assert.equal(vai(h), null, h);
 });
 test('toda imagem usada existe', () => {
-  const usadas = [...(ler('index.html') + ler('styles/main.css')).matchAll(/images\/([\w-]+\.webp)/g)].map((m) => m[1]).concat('roseta-mini.webp');
+  const usadas = [...(ler('index.html') + ler('styles/main.css')).matchAll(/images\/([\w-]+\.(?:webp|jpg))/g)].map((m) => m[1]).concat('roseta-mini.webp');
   for (const n of usadas) assert.ok(fs.existsSync(path.join(__dirname, '../assets/images', n)), 'imagem ' + n);
 });
 test('todo link do menu leva a uma seção', () => {
