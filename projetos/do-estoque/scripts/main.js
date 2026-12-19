@@ -204,7 +204,7 @@
     $('#ficha').innerHTML = `<button class="fechar" type="button" data-fecha aria-label="Fechar">×</button><div class="palco${p.fundo ? ' com-fundo' : ''}"><img src="${figura(p, true)}" alt="" width="600" height="600"></div>
       ${pz ? `<span class="prazo${pz.urgente ? ' urgente' : ''}">${pz.texto}</span>` : ''}<h2 id="t-ficha">${esc(p.nome)}</h2><p>${esc(p.det)}</p>
       <p class="preco">${p.de && v ? `<s>${L.reais(p.de)}</s> ` : ''}${v ? L.reais(v) : 'Preço na loja'}</p>${v && p.ficticio ? '<small class="ficticio">preço fictício</small>' : ''}${L.cada(p, hoje) ? `<p class="cada">Sai ${L.reais(L.cada(p, hoje))} cada peça</p>` : ''}${L.economia(p, hoje) ? `<p class="economia">Tu economiza ${L.reais(L.economia(p, hoje))}</p>` : ''}
-      <p class="obs">${p.exemplo ? 'Produto de exemplo do conceito. Não vimos este item nos posts da loja.' : !p.post ? 'Preço e estoque podem mudar. A loja confirma.' : `Visto no post da loja em ${p.visto}. Pode ter mudado.`}</p>
+      ${p.desc ? `<p class="descricao">${esc(p.desc)}</p>` : ''}
       <button class="botao" type="button" data-poe="${p.id}">Pôr na caixa</button>`;
     $('#ficha').showModal();
   }

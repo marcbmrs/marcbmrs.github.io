@@ -13,6 +13,7 @@ class Importar(unittest.TestCase):
         ps, ss, erros = I.ler(I.texto_do(RAIZ / 'ferramentas/modelo-catalogo.csv'))
         self.assertEqual((len(ps), erros), (3, [])); self.assertEqual([s['id'] for s in ss], ['cozinha', 'decoracao', 'casa'])
         self.assertEqual((ps[0]['preco'], ps[0]['de'], ps[0]['un'], ps[0]['ate']), (7.98, 12.0, 6, '2026-12-31')); self.assertNotIn('preco', ps[2])
+        self.assertEqual(ps[0]['desc'], 'Seis copos de vidro pro dia a dia.'); self.assertNotIn('desc', ps[1])
 
     def test_dinheiro(self):
         for s, v in {'R$ 1.234,50': 1234.5, '1234.50': 1234.5, '24,9': 24.9, '1.234': 1234, '': None}.items(): self.assertEqual(I.dinheiro(s), v, s)

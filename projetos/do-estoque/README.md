@@ -43,6 +43,10 @@ URL pública: https://marcosdevweb.com.br/projetos/do-estoque/
 
 Corredor novo na planilha vira placa sozinho e usa a foto do corredor Casa até ter uma própria. Testado no navegador com 5.000 produtos fictícios: a lista entra aos poucos, conforme a rolagem. Atualizar preço ou oferta é importar a planilha de novo e publicar; não há painel nem estoque em tempo real.
 
+## Descrições
+
+Cada produto tem uma descrição curta (`DESCRICOES` em `scripts/dados.js`; texto original em `C:\MarcosDev-Originais\doestoque\descricoes.txt`). Foi escrita pela Marcos Dev a partir da foto e do que o post informa, sem marca, potência ou garantia. No catálogo real, vem da coluna opcional `descricao`.
+
 ## Preços fictícios
 
 Os 228 produtos sem preço nos posts (a lista está em `FICTICIOS`, em `scripts/dados.js`) usam um valor de mercado pesquisado em 19/12/2026, uns 10% mais baixo, só para mostrar como o site fica. Na prateleira, na ficha, na caixa e na mensagem aparece "preço fictício". O preço visto em post nunca é trocado, e nada disso entra com o catálogo real. Pesquisa com fontes: `C:\MarcosDev-Originais\doestoque\precos\` (150 vistos em busca ou equivalente, 78 estimados); para regravar, `aplica-precos.py`.
@@ -53,8 +57,8 @@ Os 228 produtos sem preço nos posts (a lista está em `FICTICIOS`, em `scripts/
 
 ## Fontes e originais
 
-- Produtos e preços: posts de `@doestoque` de 9 a 18/12/2026, lidos em 18/12/2026. O código de cada post fica em `dados.js`; a ficha mostra só a data, sem link, para ninguém sair do site. Vários preços são de promoções que já passaram: reconferir antes de uso real.
-- **São 254 produtos, de 40 a 45 por corredor, mas só 29 vieram dos posts.** Os outros 225 têm `exemplo: true`: levam preço fictício e a ficha avisa. Todo o corredor Pet é de exemplo.
+- Produtos e preços: posts de `@doestoque` de 9 a 18/12/2026, lidos em 18/12/2026. O código de cada post fica em `dados.js`; a ficha não mostra a origem, só o rodapé, para não atrapalhar a experiência. Vários preços são de promoções que já passaram: reconferir antes de uso real.
+- **São 254 produtos, de 40 a 45 por corredor, mas só 29 vieram dos posts.** Os outros 225 têm `exemplo: true`: levam preço fictício, com aviso. O rodapé diz que são exemplos. Todo o corredor Pet é de exemplo.
 - Exemplos: a lista fica em `C:\MarcosDev-Originais\doestoque\codex\catalogo\catalogo.txt`. `montar.py` faz os pedidos ao Codex (folhas de 6 produtos) e `recortar.py` recorta as imagens e reescreve só o bloco de exemplos de `dados.js`. Depois, rodar `C:\MarcosDev-Originais\doestoque\minis.py` (miniaturas da prateleira).
 - Horário e endereço: Google e destaque do Instagram. O horário de 18 a 20/12 vem do post "Liquida Natal".
 - Logo: recortada da imagem do site atual da loja. Pedir o arquivo original antes de uso real.

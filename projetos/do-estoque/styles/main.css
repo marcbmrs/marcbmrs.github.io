@@ -223,6 +223,7 @@ dialog[open]{animation:folha .35s cubic-bezier(.2,.8,.2,1)}
 #ficha .palco img{width:min(62vw,280px);height:auto;aspect-ratio:1;object-fit:contain;margin:auto}
 #ficha h2{font-size:27px;margin:8px 0 2px}
 #ficha .preco{margin:10px 0;font-size:38px}
+#ficha .descricao{max-width:34ch;margin:10px auto 12px;font-size:16px;line-height:1.4;color:#e9e3d6;text-wrap:balance}
 #ficha s{font-size:.5em;color:#bdb6a8}
 #ficha .botao{width:100%;min-height:56px;margin-top:8px}
 .obs{font-size:14px;color:#c9c2b4;margin:8px 0}

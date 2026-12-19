@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 OBRIGATORIAS = ['codigo', 'nome', 'corredor']
-COLUNAS = OBRIGATORIAS + ['detalhe', 'tipo', 'preco', 'preco_antigo', 'pecas', 'oferta_ate', 'foto', 'disponivel', 'presente']
+COLUNAS = OBRIGATORIAS + ['detalhe', 'descricao', 'tipo', 'preco', 'preco_antigo', 'pecas', 'oferta_ate', 'foto', 'disponivel', 'presente']
 FOTOS = ['.png', '.jpg', '.jpeg', '.webp']
 
 
@@ -79,6 +79,7 @@ def ler(texto):
                 ruim.append(f'{coluna} não entendi: "{l[coluna]}"')
         if 'ate' in p and 'preco' not in p: ruim.append('oferta sem preço')
         if 'de' in p and 'preco' in p and p['de'] <= p['preco']: ruim.append('preço antigo não é maior que o atual')
+        if l.get('descricao'): p['desc'] = l['descricao']
         if slug(l.get('presente', '')) in ('sim', 's', '1'): p['presente'] = True
         if ruim:
             erros.append(f'Linha {n} ({l["nome"] or l["codigo"] or "vazia"}): ' + '; '.join(ruim))

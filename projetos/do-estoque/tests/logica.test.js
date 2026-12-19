@@ -38,6 +38,12 @@ test('preço fictício: todo exemplo tem, sempre marcado, nunca no lugar do pre�
   ok.doesNotMatch(L.mensagem(L.resumo({ chaleira: 1 }, PRODUTOS, '2026-12-18')), /fictício/); ok.match(ler('scripts/main.js'), /p\.ficticio \? '<small class="ficticio">preço fictício/);
 });
 
+test('todo produto tem descrição curta e própria, sem nota de origem na ficha', () => {
+  for (const p of PRODUTOS) ok.ok(p.desc?.length >= 25 && p.desc.length <= 110, `${p.id}: ${p.desc?.length}`);
+  ok.equal(new Set(PRODUTOS.map((p) => p.desc)).size, PRODUTOS.length);
+  ok.doesNotMatch(ler('scripts/main.js'), /Visto no post|Produto de exemplo/); ok.match(ler('index.html'), /podem não existir na loja/);
+});
+
 test('lista soma, tira e separa o que não tem preço', () => {
   const semMixer = PRODUTOS.map((p) => (p.id === 'mixer' ? { ...p, preco: undefined } : p));
   let l = L.muda({}, 'chaleira', 1); l = L.muda(l, 'chaleira', 1); l = L.muda(l, 'mixer', 1);
