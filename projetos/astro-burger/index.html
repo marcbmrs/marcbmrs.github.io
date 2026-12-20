@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@700&family=Yeseva+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/main.css?v=3">
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -110,7 +110,7 @@
   <section class="faixa elementos" id="signos">
     <div class="cabeca">
       <h2>Fogo, terra, ar e água</h2>
-      <p>São 12 lanches, um para cada signo. Toca no lanche para abrir na roda ou no + para pôr na sacola.</p>
+      <p>São 12 lanches, um para cada signo. Toca no lanche para abrir na roda ou no + para montar do teu jeito.</p>
     </div>
     <div class="quadro" id="quadro"></div>
   </section>
@@ -127,7 +127,7 @@
     <div class="chamada">
       <p class="situacao" data-situacao></p>
       <h2>Em casa, para levar ou na mesa</h2>
-      <p>Monta a sacola aqui e o pedido chega escrito no WhatsApp da casa.</p>
+      <p>Monta a sacola, escolhe como pagar e receber, e o pedido chega escrito no WhatsApp da casa.</p>
       <a class="principal whats" data-zap href="https://wa.me/5551993284838" target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.3 15l-.4-.2-2.6.7.7-2.5-.2-.4A8.1 8.1 0 0 1 12 3.9ZM8.4 7.3c-.2 0-.5.1-.7.4-.3.3-1 .9-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.9-1.3.2-.6.2-1.2.1-1.3l-.6-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.5l.5-.5.3-.5v-.5l-.9-2c-.2-.6-.4-.6-.6-.6h-.7Z"/></svg>Pedir pelo WhatsApp</a>
      <a class="ver" href="https://menu.brendi.com.br/o-astro-burger" target="_blank" rel="noopener">Abrir o cardápio completo</a>
     </div>
@@ -175,27 +175,71 @@
 
   <dialog class="gaveta" id="sacola" aria-labelledby="sacola-titulo">
     <button class="x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
-    <h2 id="sacola-titulo">Tua sacola</h2>
+    <h2 id="sacola-titulo" tabindex="-1">Tua sacola</h2>
     <p class="situacao" data-situacao></p>
+    <ol class="rumo" id="rumo" aria-label="Etapas do pedido"><li>Sacola</li><li>Pagamento</li><li>Entrega</li></ol>
     <div class="nada"><p>Ainda não tem nada aqui. Gira a roda e escolhe o teu signo.</p><button class="principal" type="button" data-fechar>Escolher um lanche</button></div>
-    <div class="rola"><ul id="sacola-itens"></ul>
-    <div class="item sugestao" id="sugestao" hidden><img src="assets/images/acompanhamentos/batata-palito.webp" alt="" width="64" height="64"><p><b>Vai uma batata junto?</b><br>Batata palito, R$ 9,90</p><button class="mais" type="button" data-mais="batata-palito" aria-label="Colocar batata palito na sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
-    <div class="fecho">
-      <fieldset class="modo"><legend class="so-leitor">Como receber</legend><label><input type="radio" name="modo" value="entrega" checked><span>Entrega</span></label><label><input type="radio" name="modo" value="retirada"><span>Retirada</span></label></fieldset>
-      <p class="soma"><span>Total dos itens</span><b id="sacola-total"></b></p>
-      <p class="obs" id="sacola-obs">A taxa de entrega começa em R$ 5,00 e é confirmada na conversa.</p>
-      <a class="principal whats" data-zap href="https://wa.me/5551993284838" target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.3 15l-.4-.2-2.6.7.7-2.5-.2-.4A8.1 8.1 0 0 1 12 3.9ZM8.4 7.3c-.2 0-.5.1-.7.4-.3.3-1 .9-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.9-1.3.2-.6.2-1.2.1-1.3l-.6-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.5l.5-.5.3-.5v-.5l-.9-2c-.2-.6-.4-.6-.6-.6h-.7Z"/></svg>Enviar pelo WhatsApp</a>
+
+    <div class="rola" data-etapa="1"><ul id="sacola-itens"></ul></div>
+
+    <div class="rola" data-etapa="2" hidden>
+      <fieldset class="quando"><legend class="so-leitor">Quando pagar</legend><label><input type="radio" name="quando" value="online" checked><span>Pagar online</span></label><label><input type="radio" name="quando" value="receber"><span>Pagar ao receber</span></label></fieldset>
+      <fieldset class="sistema" id="sistema"><legend class="so-leitor">Forma de pagamento</legend>
+        <p class="sol"><span>Total</span><b id="sol-total"></b></p>
+      </fieldset>
+      <fieldset class="bandeiras" id="bandeiras" hidden><legend>Qual é a bandeira do vale?</legend></fieldset>
+      <div class="campo" id="campo-troco" hidden><label for="troco">Troco para quanto? <small>Deixa vazio se não precisa</small></label><input id="troco" data-campo="troco" inputmode="decimal" autocomplete="off" placeholder="R$ 100,00" aria-describedby="falta"></div>
     </div>
+
+    <div class="rola" data-etapa="3" hidden>
+      <svg class="viagem" id="viagem" viewBox="0 -36 400 204" aria-hidden="true"></svg>
+      <fieldset class="destinos"><legend class="so-leitor">Entrega ou retirada</legend>
+        <label><input type="radio" name="modo" value="entrega"><span><b>Entrega</b>O lanche viaja até a tua casa</span></label>
+        <label><input type="radio" name="modo" value="retirada"><span><b>Retirada</b>Tu busca na Astro Burger</span></label>
+      </fieldset>
+      <div class="pouso" id="pouso" hidden>
+        <div class="campo cep"><label for="cep">CEP <small>se souber, eu preencho a rua</small></label><input id="cep" data-campo="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="cep-diz"><p id="cep-diz" role="status"></p></div>
+        <div class="campo rua"><label for="rua">Rua</label><input id="rua" data-campo="rua" autocomplete="address-line1" aria-describedby="falta"></div>
+        <div class="campo"><label for="numero">Número</label><input id="numero" data-campo="numero" autocomplete="off" aria-describedby="falta"></div>
+        <div class="campo"><label for="bairro">Bairro</label><input id="bairro" data-campo="bairro" autocomplete="address-level3" aria-describedby="falta"></div>
+        <div class="campo comp"><label for="complemento">Complemento <small>se tiver</small></label><input id="complemento" data-campo="complemento" autocomplete="address-line2"></div>
+      </div>
+      <p class="retira" id="retira" hidden>Rua Tapuias, 62, Parque Índio Jari. Fica pronto em 20 a 40 minutos.</p>
+    </div>
+
+    <div class="fecho">
+      <p class="soma"><span>Total dos itens</span><b id="sacola-total"></b></p>
+      <p class="obs" id="sacola-obs"></p>
+      <p class="falta" id="falta" role="alert"></p>
+      <div class="botoes">
+        <button class="voltar-etapa" id="voltar-etapa" type="button" hidden>Voltar</button>
+        <button class="principal" id="avancar" type="button">Escolher o pagamento</button>
+        <a class="principal whats" id="enviar" href="https://wa.me/5551993284838" target="_blank" rel="noopener" hidden><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.3 15l-.4-.2-2.6.7.7-2.5-.2-.4A8.1 8.1 0 0 1 12 3.9ZM8.4 7.3c-.2 0-.5.1-.7.4-.3.3-1 .9-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.9-1.3.2-.6.2-1.2.1-1.3l-.6-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.3 0-.4.1-.5l.5-.5.3-.5v-.5l-.9-2c-.2-.6-.4-.6-.6-.6h-.7Z"/></svg>Enviar pedido</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="gaveta montar" id="montar" aria-labelledby="montar-titulo">
+    <button class="x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+    <h2 id="montar-titulo" tabindex="-1" autofocus></h2>
+    <div class="rola" id="montar-rola">
+      <div class="cena-lanche" id="montar-cena" aria-hidden="true"><img class="lanche" id="montar-lanche" alt=""></div>
+      <div id="montar-corpo"></div>
+    </div>
+    <div class="fecho"><p class="falta" id="montar-falta" role="alert"></p><button class="principal" id="montar-pronto" type="button"></button></div>
   </dialog>
 
   <button class="pular" id="pular" type="button">Pular abertura</button>
 
-  <script src="scripts/dados.js"></script>
+  <script src="scripts/dados.js?v=3"></script>
   <script src="scripts/camadas.js"></script>
-  <script src="scripts/logica.js"></script>
+  <script src="scripts/montagem.js?v=3"></script>
+  <script src="scripts/logica.js?v=3"></script>
   <script src="scripts/glifos.js"></script>
-  <script src="scripts/main.js"></script>
-  <script src="scripts/sacola.js"></script>
+  <script src="scripts/montar.js?v=3"></script>
+  <script src="scripts/main.js?v=3"></script>
+  <script src="scripts/etapas.js?v=3"></script>
+  <script src="scripts/sacola.js?v=3"></script>
   <script src="scripts/animacoes.js"></script>
 </body>
 </html>

@@ -16,6 +16,16 @@ const ACOMPANHAMENTOS = [
   { id: 'piscininha-de-cheddar', nome: 'Piscininha de cheddar', preco: 18.9, detalhe: 'Para molhar o lanche e a batata' },
 ];
 
+// Formas de pagamento ativas na Brendi (cardápio público, 20/12/2026). O Pix só existe online; o vale só aceita duas bandeiras
+const PAGAMENTOS = [
+  { id: 'pix', quando: 'online', nome: 'Pix' },
+  { id: 'credito-online', quando: 'online', nome: 'Crédito', brendi: 'Cartão de crédito' },
+  { id: 'credito', quando: 'receber', nome: 'Crédito', brendi: 'Cartão de crédito' },
+  { id: 'debito', quando: 'receber', nome: 'Débito', brendi: 'Cartão de débito' },
+  { id: 'dinheiro', quando: 'receber', nome: 'Dinheiro' },
+  { id: 'vale', quando: 'receber', nome: 'Vale-refeição', bandeiras: ['Alelo', 'Sodexo'] },
+];
+
 // Segunda a sábado, das 19h às 23h30 (cardápio público, 13/12/2026)
 const FUNCIONAMENTO = { dias: [1, 2, 3, 4, 5, 6], abre: 19 * 60, fecha: 23 * 60 + 30 };
 const ELEMENTOS = [
@@ -64,4 +74,4 @@ const SIGNOS = [
     estrelas: [[26, 8], [18, 22], [30, 30], [20, 88], [50, 72], [70, 60], [84, 54], [94, 62], [86, 72]], linhas: [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 5]] },
 ];
 
-if (typeof module !== 'undefined') module.exports = { CARDAPIO, WHATSAPP, ACOMPANHAMENTOS, SIGNOS, ELEMENTOS, FUNCIONAMENTO };
+if (typeof module !== 'undefined') module.exports = { CARDAPIO, WHATSAPP, ACOMPANHAMENTOS, PAGAMENTOS, SIGNOS, ELEMENTOS, FUNCIONAMENTO };

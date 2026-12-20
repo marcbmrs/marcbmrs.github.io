@@ -186,7 +186,7 @@
     $('#periodo').textContent = `${s.signo}, ${Logica.periodo(SIGNOS, i)}`;
     $('#preco').textContent = `A partir de ${Logica.preco(s.preco)}`;
     $('#ingredientes').textContent = s.ingredientes + '.';
-    $('#pedir').textContent = `Pôr na sacola por ${Logica.preco(s.preco)}`;
+    $('#pedir').textContent = `Montar o meu por ${Logica.preco(s.preco)}`;
     desenharCeu(s);
     // a roda pode passar por vários signos em um giro: só o último entra
     const minha = ++vez;
@@ -288,8 +288,9 @@
   $('#pedir').addEventListener('click', async () => {
     if (ocupado) return;
     const l = lanche; const id = SIGNOS[atual].id;
+    const op = await Montar.abrir(id); if (!op) return;
     await fechar();
-    Sacola.adicionar(id, l.foto);
+    Sacola.adicionar(id, l.foto, op);
     if (!calmo) l.el.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 0, transform: 'scale(.3)', offset: 0.55, easing: MOLA }, { opacity: 1, transform: 'none' }], { duration: 1150 });
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && corpo.dataset.modo === 'aberto' && !document.querySelector('dialog[open]')) fechar(); });
@@ -354,7 +355,7 @@
   /* ---------- seções ---------- */
   $('#quadro').innerHTML = ELEMENTOS.map((e) => `<div class="elemento ${e.id}"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${e.traco}"/></svg>${e.nome}</h3>${e.signos.map((id) => {
     const i = SIGNOS.findIndex((s) => s.id === id); const s = SIGNOS[i];
-    return `<div class="item"><button type="button" class="carta" data-i="${i}"><img src="${CAMADAS[id].foto}" width="820" height="${Math.round(820 * CAMADAS[id].p)}" alt="" loading="lazy"><span class="carta-nome">${s.burger}</span><span class="carta-data">${Logica.periodo(SIGNOS, i)}</span><span class="carta-preco">${Logica.preco(s.preco)}</span></button><button class="mais" type="button" data-mais="${id}" aria-label="Colocar ${s.burger} na sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>`;
+    return `<div class="item"><button type="button" class="carta" data-i="${i}"><img src="${CAMADAS[id].foto}" width="820" height="${Math.round(820 * CAMADAS[id].p)}" alt="" loading="lazy"><span class="carta-nome">${s.burger}</span><span class="carta-data">${Logica.periodo(SIGNOS, i)}</span><span class="carta-preco">${Logica.preco(s.preco)}</span></button><button class="mais" type="button" data-mais="${id}" aria-label="Montar o ${s.burger}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>`;
   }).join('')}</div>`).join('');
   $('#lados').innerHTML = ACOMPANHAMENTOS.map((a) => `<div class="item lado"><img src="assets/images/acompanhamentos/${a.id}.webp" width="600" height="600" alt="" loading="lazy"><p class="carta-nome">${a.nome}</p><p class="carta-data">${a.detalhe}</p><p class="carta-preco">${Logica.preco(a.preco)}</p><button class="mais" type="button" data-mais="${a.id}" aria-label="Colocar ${a.nome} na sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>`).join('');
   $('#quadro').addEventListener('click', async (e) => {

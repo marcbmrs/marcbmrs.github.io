@@ -254,30 +254,24 @@ blockquote footer{margin-top:6px;font:400 14px/1.3 Outfit,system-ui,sans-serif;c
 .zap-fixo{position:fixed;z-index:18;right:16px;bottom:max(16px,env(safe-area-inset-bottom));display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#25d366;color:#04240f;box-shadow:0 6px 18px rgba(0,0,0,.5);transform:scale(0);visibility:hidden;transition:transform .4s var(--mola),visibility .4s}
 .zap-fixo.visivel{transform:none;visibility:visible}.zap-fixo .zap{width:34px;height:34px}
 .chamada .ver{display:inline-block;margin-top:8px}
-.gaveta{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:min(88svh,760px);padding:24px 20px max(18px,env(safe-area-inset-bottom));border:0;border-top:1.5px solid var(--ouro);border-radius:24px 24px 0 0;background:#2a070d;color:var(--creme)}
+.gaveta{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;overflow:hidden;max-height:min(92svh,780px);padding:24px 20px max(18px,env(safe-area-inset-bottom));border:0;border-top:1.5px solid var(--ouro);border-radius:24px 24px 0 0;background:#2a070d;color:var(--creme)}
 .gaveta[open]{display:flex;flex-direction:column;animation:gaveta .42s var(--sai)}
 @keyframes gaveta{from{transform:translateY(100%)}}
 .gaveta::backdrop{background:rgba(8,1,3,.72)}
-.gaveta h2{font-size:30px;padding-right:50px}.gaveta>.situacao{margin-top:6px;font-size:15px;color:var(--areia)}
+.gaveta h2{font-size:30px;padding-right:50px}.gaveta h2:focus{outline:0}.gaveta>.situacao{margin-top:5px;font-size:16px;color:var(--areia)}.gaveta:not([data-passo="1"])>.situacao{display:none}.gaveta:not([data-passo="1"]) h2{font-size:clamp(22px,6.6vw,30px)}
 .rola{flex:1 1 auto;overflow:auto;min-height:0;margin:12px -20px 0;padding:0 20px}
 .rola ul{list-style:none}
 .rola li{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,198,41,.2)}
-.rola img{object-fit:contain}.rola li>div>p:last-child{color:var(--ouro);font-weight:600}
+.rola img{object-fit:contain}
 .item-nome{font-weight:700;font-size:18px;line-height:1.2}
 .passos{display:flex;align-items:center}.passos span{min-width:22px;text-align:center;font-weight:700;font-size:18px}
 .passos button{display:grid;place-items:center;width:44px;height:44px;color:var(--ouro)}
-.sugestao{grid-template-columns:64px 1fr auto;align-items:center;gap:12px;margin-top:14px;padding:10px 12px;border-radius:16px;background:#48101a;line-height:1.35}
-.sugestao>.mais{position:static;box-shadow:none}
 .fecho{flex:none;padding-top:14px}
-.modo{border:0;display:grid;grid-template-columns:1fr 1fr;border-radius:24px;background:#16040a}
-.modo label{cursor:pointer}.modo input{position:absolute;opacity:0}
-.modo span{display:block;line-height:46px;border-radius:23px;text-align:center;font-weight:600;color:var(--areia)}
-.modo input:checked+span{background:var(--creme);color:var(--vinho)}.modo input:focus-visible+span{outline:3px solid var(--ouro-claro);outline-offset:2px}
 .soma{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:17px}.soma b{font:400 30px/1 "Yeseva One",serif;color:var(--ouro)}
 .obs{margin:5px 0 14px;font-size:14px;line-height:1.4;color:var(--areia)}
 .fecho .principal,.nada .principal{width:100%}
 .nada{display:none;margin:26px 0 10px;font-size:18px;line-height:1.45}.nada .principal{margin-top:22px}
-.vazia .nada{display:block}.vazia .rola,.vazia .fecho{display:none}
+.vazia .nada{display:block}.vazia .rola,.vazia .fecho,.vazia .rumo{display:none}
 @media (min-width:600px) and (max-width:899px){.orbitas{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:900px) and (min-height:560px){
   .topo{padding-right:176px}
@@ -295,3 +289,109 @@ blockquote footer{margin-top:6px;font:400 14px/1.3 Outfit,system-ui,sans-serif;c
 @media (hover:hover){.mais:hover{transform:scale(1.12)}.whats:hover{background:#4be084}.botao-sacola:hover{background:#48101a}.passos button:hover{color:var(--ouro-claro)}}
 @media (max-width:599px){.cabeca h2{padding-right:52px}}
 @media (max-width:359px){.rola li{grid-template-columns:52px minmax(0,1fr) auto;gap:8px}.rola li img{width:52px;height:52px}.item-nome{font-size:16px}.passos button{width:40px}}
+
+/* ---------- etapas do pedido: pagamento e entrega ---------- */
+/* rumo: três estrelas que se ligam conforme o pedido anda */
+.rumo{flex:none;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;font-size:14px;font-weight:600;color:var(--areia)}
+.rumo li{position:relative;padding-top:27px;text-align:center}
+.rumo li::before{content:"";position:absolute;z-index:1;left:50%;top:0;width:24px;height:24px;margin-left:-12px;background:#8a4a3c;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);scale:.75;transition:scale .5s var(--mola),background .3s}
+.rumo li+li::after{content:"";position:absolute;top:11px;right:calc(50% + 15px);width:calc(100% - 30px);height:2px;background:linear-gradient(90deg,var(--ouro) 50%,rgba(240,201,160,.28) 50%) 100% 0/200% 100%;transition:background-position .6s var(--sai)}
+.rumo .feito::before,.rumo .agora::before{background:var(--ouro);scale:1}.rumo .agora::before{scale:1.35}
+.rumo li.feito::after,.rumo li.agora::after{background-position:0 0}
+.rumo .agora{color:var(--ouro-claro)}
+
+/* pagamento: cada forma é um astro em volta do total; o escolhido sobe para o topo */
+@property --giro{syntax:"<angle>";inherits:true;initial-value:0deg}
+.gaveta fieldset{border:0;min-width:0}
+.sistema{--giro:0deg;--r:clamp(96px,15.5svh,122px);position:relative;height:calc(var(--r)*2 + 108px);max-width:400px;margin:0 auto;transition:--giro .9s var(--sai)}
+.sistema::before{content:"";position:absolute;left:50%;top:calc(50% - 10px);width:calc(var(--r)*2);aspect-ratio:1;translate:-50% -50%;border:1.5px solid rgba(255,198,41,.42);border-radius:50%}
+.sol{position:absolute;left:50%;top:calc(50% - 10px);display:grid;place-content:center;width:108px;height:108px;translate:-50% -50%;border-radius:50%;text-align:center;font-size:14px;font-weight:600;line-height:1.1;color:var(--vinho);background:radial-gradient(circle at 38% 32%,#fff1c2,#ffc629 52%,#f08a1c);box-shadow:0 0 44px rgba(255,160,30,.5)}
+.sol b{display:block;margin-top:3px;font:400 20px/1 "Yeseva One",serif}
+.astro{--a:calc(var(--i)*var(--p) + var(--giro));position:absolute;left:50%;top:calc(50% - 10px);width:108px;margin:-31px 0 0 -54px;display:grid;justify-items:center;cursor:pointer;transform:rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1))}
+.astro input,.destinos input,.bandeiras input{position:absolute;opacity:0}
+.astro svg{width:62px;height:62px;overflow:visible;transition:scale .45s var(--mola),filter .3s}
+.astro span{margin-top:2px;padding:1px 8px;border-radius:11px;font-size:15px;font-weight:600;line-height:1.35;white-space:nowrap;color:var(--creme);background:#2a070d;transition:background .25s,color .25s}
+.astro .volta{fill:none;stroke:var(--ouro);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;opacity:0;transition:stroke-dashoffset .6s var(--sai)}
+.astro :checked~svg{scale:1.1;filter:drop-shadow(0 0 12px rgba(255,190,60,.75))}.astro :checked~svg .volta{stroke-dashoffset:0;opacity:1}
+.astro :checked~span{margin-top:6px;background:var(--ouro);color:var(--vinho)}
+.astro :focus-visible~span,.destinos :focus-visible+span,.bandeiras :focus-visible+span{outline:3px solid var(--ouro-claro);outline-offset:2px}
+.bandeiras,.campo{animation:surge .45s var(--sai)}
+@keyframes surge{from{opacity:0;transform:translateY(14px)}}
+.bandeiras{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:4px}.bandeiras legend{margin-bottom:8px;font-weight:600;font-size:16px}
+.bandeiras label{position:relative;cursor:pointer}.bandeiras span{display:block;line-height:46px;border-radius:23px;text-align:center;font-weight:600;background:#48101a}
+.bandeiras :checked+span{background:var(--ouro);color:var(--vinho)}
+.campo label{display:block;margin-bottom:5px;font-weight:600;font-size:16px}.campo small{font-size:14px;font-weight:400;color:var(--areia)}
+.campo input{width:100%;height:48px;padding:0 14px;border:1.5px solid #a0605a;border-radius:12px;background:#16040a;color:var(--creme);font:500 17px Outfit,system-ui,sans-serif}
+.campo input::placeholder{color:#b58b79}.campo input:focus{outline:0;border-color:var(--ouro);box-shadow:inset 0 0 0 1px var(--ouro)}.campo [aria-invalid=true]{border-color:#ff9d7a}
+
+/* entrega: quem viaja, o lanche ou a pessoa */
+.viagem{display:block;width:100%;max-width:420px;margin:0 auto;overflow:visible}
+.viagem text{font:600 15px Outfit,system-ui,sans-serif;fill:var(--areia);text-anchor:middle}
+.viagem .trilho{fill:none;stroke:rgba(255,198,41,.6);stroke-width:2.5;stroke-dasharray:.1 9;stroke-linecap:round}
+.viagem .alvo{opacity:0;transition:opacity .4s}.viagem[data-modo=entrega] .casa,.viagem[data-modo=retirada] .aqui{opacity:1}
+.destinos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.destinos label{position:relative;display:grid;cursor:pointer}
+.destinos span{padding:13px 12px 14px;border-radius:16px;text-align:center;font-size:15px;line-height:1.3;color:var(--areia);background:#48101a;transition:background .25s,color .25s}
+.destinos b{transition:color .25s;display:block;margin-bottom:2px;font:400 23px/1.15 "Yeseva One",serif;color:var(--creme)}
+.destinos :checked+span{background:var(--ouro);color:var(--vinho)}.destinos :checked+span b{color:var(--vinho)}
+.pouso{display:grid;grid-template-columns:1fr 1fr 104px;gap:12px;margin-top:16px;padding-bottom:6px}.pouso .rua{grid-column:span 2}.pouso .comp{grid-column:span 2}
+.retira{margin-top:16px;text-align:center;font-size:16px;line-height:1.4;animation:surge .45s var(--sai);padding-bottom:4px}
+.obs:empty{margin:0 0 14px}
+.falta{font-weight:600;font-size:15px;color:#ffc2a6}.falta:not(:empty){margin:-4px 0 12px}
+.botoes{display:flex;gap:10px}.fecho .botoes .principal{flex:1;width:auto}
+.fecho .botoes .whats{display:flex}
+.voltar-etapa{flex:none;min-height:58px;padding:0 20px;border-radius:29px;font-weight:600;font-size:17px;color:var(--creme);background:#48101a}
+.gaveta:not([data-passo="1"]) .soma{margin-top:0}.gaveta[data-passo="2"] .soma{display:none}
+@media (max-width:359px){.astro{width:96px;margin-left:-48px}.astro span{font-size:14px;padding:1px 5px}.sistema{--r:96px}.sol{width:94px;height:94px}.voltar-etapa{padding:0 14px}}
+
+/* ---------- montar o lanche: opções e extras em órbita ---------- */
+.montar h2{font-size:clamp(22px,6.6vw,30px)}
+.montar .rola{margin-top:4px;overflow-x:hidden}
+.cena-lanche{position:sticky;z-index:5;top:0;height:178px;margin:0 -20px;background:linear-gradient(#2a070d 88%,transparent);box-shadow:0 -8px #2a070d}
+.cena-lanche::before{content:"";position:absolute;left:50%;top:50%;width:min(100% - 68px,336px);height:88px;translate:-50% -50%;rotate:-8deg;border:2px solid rgba(255,198,41,.5);border-radius:50%}
+.cena-lanche img{position:absolute;left:50%;top:50%;height:auto;filter:drop-shadow(0 5px 7px rgba(0,0,0,.55));will-change:transform}
+.cena-lanche .lanche{z-index:2;left:calc(50% - 74px);top:14px;width:148px;height:150px;object-fit:contain}
+.escolhas{display:grid;gap:8px;margin-top:18px}.escolhas.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.escolhas legend,.turbina h3{margin-bottom:9px;font:400 21px/1.2 "Yeseva One",serif;color:var(--creme)}
+.escolhas label{position:relative;display:grid;cursor:pointer}.escolhas input{position:absolute;opacity:0}
+.escolhas span{display:grid;justify-items:center;align-content:center;min-height:52px;padding:9px 6px;border-radius:14px;border:2px solid transparent;text-align:center;font-size:15px;font-weight:600;line-height:1.2;background:#48101a;transition:background .2s,border-color .2s}
+.escolhas small,.extras small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:var(--areia)}
+.escolhas img{max-width:72px;height:40px;margin-bottom:6px;object-fit:contain}.escolhas img[height="72"]{height:66px}
+.corte{width:34px;height:34px;margin-bottom:6px}
+.escolhas :checked+span{border-color:var(--ouro);background:#6b1219}.escolhas :focus-visible+span{outline:3px solid var(--ouro-claro);outline-offset:2px}
+.sem{grid-column:1/-1}#montar-corpo>:first-child{margin-top:6px}
+.turbina{margin-top:22px}.turbina h3{margin:0 0 2px;padding:0;border:0;box-shadow:none}.turbina>p{font-size:15px;line-height:1.35;color:var(--areia)}
+.casas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.casas button{position:relative;display:grid;justify-items:center;gap:3px;padding:9px 2px 8px;border-radius:14px;font-size:14px;font-weight:600;background:#48101a}
+.casas svg{width:24px;fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}
+.casas [aria-pressed=true]{background:var(--c);color:#2a070d}.casas [aria-pressed=true] svg{stroke:#2a070d}
+.casas b{position:absolute;right:4px;top:4px;min-width:20px;border-radius:10px;font-size:13px;line-height:20px;background:var(--ouro);color:var(--vinho)}.casas b:empty{display:none}
+.extras{margin-top:4px}
+.rola .extras li{grid-template-columns:64px minmax(0,1fr) auto;gap:12px;min-height:60px;padding:6px 0}
+.rola .extras p{font-size:16px;font-weight:600;line-height:1.2;color:var(--creme)}
+.extras img{width:64px;height:44px}.extras .tem p{color:var(--ouro)}
+.extras [data-poe]{border-radius:50%;background:#48101a}.extras [data-poe]:disabled{opacity:.35}
+.montar .fecho .principal{width:100%}.montar .falta:not(:empty){margin:0 0 10px}
+@media (max-height:700px){.cena-lanche{position:relative;height:160px}.cena-lanche .lanche{top:6px}}
+@media (min-width:900px) and (min-height:560px){.cena-lanche{margin:0 -32px}}
+
+/* sacola: o que foi escolhido em cada lanche */
+.rola li>div>p.feito-de{margin-top:3px;font-size:14px;font-weight:400;line-height:1.35;color:var(--areia)}
+.rola li>div>p.item-preco{color:var(--ouro);font-weight:600}
+.mexer{min-height:36px;margin-top:2px;font-size:15px;font-weight:600;color:var(--creme);text-decoration:underline;text-decoration-color:rgba(255,198,41,.6);text-underline-offset:4px}
+
+/* pagar online ou ao receber: os astros do outro grupo são engolidos pelo sol */
+.quando{flex:none;display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px;border-radius:24px;background:#16040a}
+.quando label{position:relative;cursor:pointer}.quando input{position:absolute;opacity:0}
+.quando span{display:block;line-height:46px;border-radius:23px;text-align:center;font-weight:600;color:var(--areia);transition:background .25s,color .25s}
+.quando :checked+span{background:var(--creme);color:var(--vinho)}.quando :focus-visible+span{outline:3px solid var(--ouro-claro);outline-offset:2px}
+.astro{transition:scale .6s var(--sai),opacity .35s,visibility .35s}
+.astro.fora{scale:.1;opacity:0;visibility:hidden}
+
+/* CEP */
+.pouso .cep{grid-column:span 3;display:grid;grid-template-columns:138px 1fr;column-gap:12px;align-items:center}.cep label{grid-column:1/-1}
+.cep p{font-size:15px;line-height:1.3;color:var(--areia)}
+.cep.buscando p::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border:2px solid var(--ouro);border-left-color:transparent;border-radius:50%;vertical-align:-2px;animation:girar .7s linear infinite}
+@keyframes girar{to{transform:rotate(1turn)}}
+.rola{scrollbar-width:thin;scrollbar-color:#8a4a3c transparent}
+@media (max-width:359px){.escolhas.tres{gap:6px}.escolhas label{min-width:0}.escolhas span{padding:9px 2px;font-size:14px}.escolhas img{max-width:60px}}

@@ -7,13 +7,21 @@
   SIGNOS.forEach((s) => { PRODUTOS[s.id] = { id: s.id, nome: s.burger, preco: s.preco, foto: CAMADAS[s.id].foto }; });
   ACOMPANHAMENTOS.forEach((a) => { PRODUTOS[a.id] = { ...a, foto: `assets/images/acompanhamentos/${a.id}.webp` }; });
 
-  const estado = { qtd: {}, modo: 'entrega' };
+  // linhas: [{ id, op, qtd }]. op são as escolhas do lanche; acompanhamento não tem
+  let linhas = [];
+  const signoDe = (id) => SIGNOS.find((s) => s.id === id);
+  const completo = (l) => {
+    const s = signoDe(l.id); if (!s) return { ...PRODUTOS[l.id], qtd: l.qtd };
+    return { ...PRODUTOS[l.id], qtd: l.qtd, preco: Logica.unitario(s, l.op, MONTAGEM), escolhas: Logica.escolhas(s, l.op, MONTAGEM) };
+  };
   try { // guarda a sacola se a pessoa fechar a página
-    const g = JSON.parse(localStorage.getItem('astro-sacola') || '{}');
-    for (const id in g) if (PRODUTOS[id] && Number.isInteger(g[id]) && g[id] > 0 && g[id] < 100) estado.qtd[id] = g[id];
+    JSON.parse(localStorage.getItem('astro-sacola-2') || '[]').forEach((l) => {
+      if (!PRODUTOS[l.id] || !Number.isInteger(l.qtd) || l.qtd < 1 || l.qtd > 99) return;
+      try { completo(l); linhas.push(l); } catch { /* opção que saiu do cardápio */ }
+    });
   } catch { /* sem armazenamento, a sacola vale só nesta visita */ }
 
-  const itens = () => Object.entries(estado.qtd).map(([id, qtd]) => ({ ...PRODUTOS[id], qtd }));
+  const itens = () => linhas.map(completo);
   const botao = $('#ver-sacola'); const gaveta = $('#sacola'); const lista = $('#sacola-itens');
 
   function desenhar() {
@@ -22,20 +30,27 @@
     $('#sacola-valor').textContent = n ? Logica.preco(total) : 'Sacola';
     botao.setAttribute('aria-label', n ? `Ver sacola: ${n} ${n === 1 ? 'item' : 'itens'}, ${Logica.preco(total)}` : 'Ver sacola, vazia');
     gaveta.classList.toggle('vazia', !n);
-    const velhos = new Set([...lista.children].map((x) => x.dataset.id));
-    lista.innerHTML = l.map((i) => `<li data-id="${i.id}"><img src="${i.foto}" alt="" width="72" height="72"><div><p class="item-nome">${i.nome}</p><p>${Logica.preco(i.preco * i.qtd)}</p></div><div class="passos"><button type="button" data-menos aria-label="Tirar 1 ${i.nome}">${sinal('M5 12h14')}</button><span>${i.qtd}</span><button type="button" data-somar aria-label="Mais 1 ${i.nome}">${sinal('M5 12h14M12 5v14')}</button></div></li>`).join('');
-    if (gaveta.open && !calmo) [...lista.children].forEach((x) => { if (!velhos.has(x.dataset.id)) x.animate([{ opacity: 0, transform: 'translateX(40px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }); });
-    const sugerir = n > 0 && !ACOMPANHAMENTOS.some((a) => estado.qtd[a.id]);
-    $('#sugestao').hidden = !sugerir;
+    const curto = (t) => t.split(',')[0].toLowerCase(); const frase = (t) => t[0].toUpperCase() + t.slice(1);
+    const resumo = (i) => frase(i.escolhas.filter((x) => x.nome).map((x) => (x.rotulo === 'Troca' ? `troca por ${curto(x.nome)}` : `${x.qtd > 1 ? `${x.qtd}x ` : ''}${curto(x.nome)}`)).join(', '));
+    lista.innerHTML = l.map((i, k) => `<li data-k="${k}"><img src="${i.foto}" alt="" width="72" height="72"><div><p class="item-nome">${i.nome}</p>${i.escolhas ? `<p class="feito-de">${resumo(i)}</p>` : ''}<p class="item-preco">${Logica.preco(Logica.total([i]))}</p>${i.escolhas ? `<button class="mexer" type="button" data-mexer aria-label="Mudar ${i.nome}">Mudar</button>` : ''}</div><div class="passos"><button type="button" data-menos aria-label="Tirar 1 ${i.nome}">${sinal('M5 12h14')}</button><span>${i.qtd}</span><button type="button" data-somar aria-label="Mais 1 ${i.nome}">${sinal('M5 12h14M12 5v14')}</button></div></li>`).join('');
     $('#sacola-total').textContent = Logica.preco(total);
-    const link = Logica.linkWhatsapp(WHATSAPP, Logica.textoPedido(l, estado.modo));
-    todos('[data-zap]').forEach((a) => { a.href = link; });
-    try { localStorage.setItem('astro-sacola', JSON.stringify(estado.qtd)); } catch { /* idem */ }
+    Etapas.mudou(l, total);
+    try { localStorage.setItem('astro-sacola-2', JSON.stringify(linhas)); } catch { /* idem */ }
   }
   const sinal = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  function mudar(id, d) {
-    const q = (estado.qtd[id] || 0) + d;
-    if (q > 0) estado.qtd[id] = Math.min(q, 99); else delete estado.qtd[id];
+  function juntar(id, op, qtd = 1) {
+    const igual = linhas.find((l) => l.id === id && Logica.mesmaEscolha(l.op, op));
+    if (igual) igual.qtd = Math.min(igual.qtd + qtd, 99); else linhas.push({ id, op, qtd });
+    desenhar();
+  }
+  function mudar(k, d) {
+    const l = linhas[k]; l.qtd = Math.min(l.qtd + d, 99); if (l.qtd < 1) linhas.splice(k, 1);
+    desenhar();
+  }
+  async function mexer(k) {
+    const l = linhas[k]; const op = await Montar.abrir(l.id, l.op); if (!op) return;
+    linhas.splice(k, 1); const igual = linhas.find((x) => x.id === l.id && Logica.mesmaEscolha(x.op, op));
+    if (igual) igual.qtd = Math.min(igual.qtd + l.qtd, 99); else linhas.splice(k, 0, { ...l, op });
     desenhar();
   }
 
@@ -46,7 +61,7 @@
   const suave = (k) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
   const ponto = (v, k) => { const u = 1 - k; return [u * u * v.a[0] + 2 * u * k * v.m[0] + k * k * v.b[0], u * u * v.a[1] + 2 * u * k * v.m[1] + k * k * v.b[1]]; };
   function chegar(v) {
-    v.img.remove(); mudar(v.id, 1);
+    v.img.remove(); juntar(v.id, v.op);
     botao.animate([{ transform: 'none' }, { transform: 'translate(5px,-7px) scale(1.24,.84)' }, { transform: 'scale(.92,1.1)' }, { transform: 'none' }], { duration: 460, easing: 'ease-out' });
     $('#sacola-n').animate([{ transform: 'scale(2)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.5,.5,1)' });
     for (let i = 0; i < 34; i++) { const g = ale(0, 6.28); const f = ale(0.08, 0.46); brasas.push({ x: v.b[0], y: v.b[1], vx: Math.cos(g) * f, vy: Math.sin(g) * f, vida: 1, gasta: ale(0.0014, 0.003), r: ale(1, 2.8) }); }
@@ -78,9 +93,9 @@
     for (const b of brasas) { b.vida -= b.gasta * dt; b.vy += 0.0004 * dt; b.x += b.vx * dt; b.y += b.vy * dt; c.fillStyle = `rgba(255,${150 + 80 * b.vida | 0},60,${Math.max(b.vida, 0)})`; c.beginPath(); c.arc(b.x, b.y, b.r, 0, 6.3); c.fill(); }
     if (voos.length || brasas.length) requestAnimationFrame(quadro); else { rodando = false; tela.width = tela.height = 0; }
   }
-  function adicionar(id, origem) {
+  function adicionar(id, origem, op = null) {
     $('#sacola-aviso').textContent = `${PRODUTOS[id].nome} na sacola.`;
-    if (calmo || gaveta.open || !origem) { mudar(id, 1); return; }
+    if (calmo || gaveta.open || !origem) { juntar(id, op); return; }
     const r = origem.getBoundingClientRect(); const s = botao.querySelector('.sacola-icone').getBoundingClientRect();
     const img = new Image(); img.src = PRODUTOS[id].foto; img.alt = ''; img.className = 'voando'; img.style.width = r.width + 'px'; img.style.height = r.height + 'px'; document.body.append(img);
     const a = [r.left + r.width / 2, r.top + r.height / 2]; const b = [s.left + s.width / 2, s.top + s.height / 2];
@@ -88,22 +103,27 @@
     // sai para o lado oposto e para baixo, e só então sobe: a curva de um cometa
     const m = [a[0] - lado * Math.min(longe * 0.35, innerWidth * 0.3), Math.min(a[1], innerHeight) - longe * 0.25];
     if (!rodando) { const d = Math.min(devicePixelRatio || 1, 1.5); tela.width = innerWidth * d; tela.height = innerHeight * d; c.setTransform(d, 0, 0, d, 0, 0); }
-    voos.push({ id, img, a, b, m, lado, larg: r.width, alt: r.height, t0: performance.now(), ms: 720 + Math.min(longe * 0.35, 420) });
+    voos.push({ id, op, img, a, b, m, lado, larg: r.width, alt: r.height, t0: performance.now(), ms: 720 + Math.min(longe * 0.35, 420) });
     if (!rodando) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); }
   }
 
-  document.addEventListener('click', (e) => {
+  document.addEventListener('click', async (e) => {
     const mais = e.target.closest('[data-mais]'); if (!mais) return;
-    adicionar(mais.dataset.mais, mais.closest('.item')?.querySelector('img'));
+    const id = mais.dataset.mais; const op = signoDe(id) ? await Montar.abrir(id) : null;
+    if (signoDe(id) && !op) return; // desistiu de montar
+    adicionar(id, mais.closest('.item')?.querySelector('img'), op);
   });
   lista.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return; const id = b.closest('li').dataset.id; const menos = 'menos' in b.dataset;
-    mudar(id, menos ? -1 : 1);
-    const volta = lista.querySelector(`[data-id="${id}"] [data-${menos ? 'menos' : 'somar'}]`); (volta || gaveta.querySelector('.x')).focus();
+    const b = e.target.closest('button'); if (!b) return; const k = Number(b.closest('li').dataset.k);
+    if ('mexer' in b.dataset) { mexer(k); return; }
+    const menos = 'menos' in b.dataset; const antes_ = linhas.length; mudar(k, menos ? -1 : 1);
+    const volta = linhas.length === antes_ && lista.querySelector(`[data-k="${k}"] [data-${menos ? 'menos' : 'somar'}]`); (volta || gaveta.querySelector('.x')).focus();
   });
-  botao.addEventListener('click', () => gaveta.showModal());
+  const abrir = () => { Etapas.ir(1); gaveta.showModal(); };
+  botao.addEventListener('click', abrir);
+  // com a sacola cheia, o WhatsApp só abre depois de escolher pagamento e entrega
+  todos('[data-zap]').forEach((a) => a.addEventListener('click', (e) => { if (itens().length) { e.preventDefault(); abrir(); } }));
   gaveta.addEventListener('click', (e) => { if (e.target === gaveta || e.target.closest('.x') || e.target.closest('[data-fechar]')) gaveta.close(); });
-  gaveta.querySelectorAll('[name=modo]').forEach((r) => r.addEventListener('change', () => { estado.modo = r.value; $('#sacola-obs').textContent = r.value === 'entrega' ? 'A taxa de entrega começa em R$ 5,00 e é confirmada na conversa.' : 'Fica pronto em 20 a 40 minutos.'; desenhar(); }));
   // o botão do WhatsApp só aparece depois da primeira tela, para não cobrir a roda
   new IntersectionObserver(([e]) => $('#zap-fixo').classList.toggle('visivel', !e.isIntersecting), { threshold: 0.35 }).observe($('#palco'));
   desenhar();
