@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Casa Tradição Goulart | O telhado abre (conceito)</title>
+  <meta name="description" content="Abre o telhado da maquete, monta teu evento no salão e sai com o pedido de orçamento pronto. Conceito de site da Marcos Dev para a Casa Tradição Goulart, de Viamão. Não é o site oficial.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://marcosdevweb.com.br/projetos/casa-tradicao-goulart/">
+  <meta property="og:title" content="Abre o telhado e monta teu evento (conceito)">
+  <meta property="og:description" content="Conceito de site da Marcos Dev para a Casa Tradição Goulart, de Viamão. Não é o site oficial.">
+  <meta property="og:image" content="https://marcosdevweb.com.br/projetos/casa-tradicao-goulart/assets/images/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Maquete de um salão de madeira com o telhado aberto, mesas redondas e mesa de café. Conceito da Marcos Dev.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1b1638">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1638'/%3E%3Cpath d='M5 15 15 9M17 9l10 6' stroke='%23e8864a' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M8 18h16v7H8z' fill='%23f2b955'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="modulepreload" href="scripts/maquete.js">
+  <link rel="modulepreload" href="scripts/vendor/three-0.170.0.module.min.js">
+</head>
+<body>
+  <a class="pular" href="#montagens">Pular a maquete</a>
+  <header class="topo">
+    <p class="aviso">Conceito da Marcos Dev. <b>Não é o site oficial.</b></p>
+    <a class="marca" href="#maquete">Casa Tradição <b>Goulart</b></a>
+  </header>
+
+  <main>
+    <section class="palco" id="maquete" data-luz="noite" aria-label="Maquete do salão">
+      <div class="ceu" aria-hidden="true"><i class="manha"></i><i class="tarde"></i><i class="noite"></i></div>
+      <canvas id="tela" aria-hidden="true"></canvas>
+      <img id="reserva" alt="" hidden>
+
+      <div class="frase" id="frase">
+        <h1>Abre o telhado e monta <em>teu evento.</em></h1>
+        <p>Escolhe a ocasião e quantas pessoas vêm. O salão se arruma na tua frente.</p>
+        <button class="bt" id="abrir" type="button">Abrir o telhado</button>
+      </div>
+
+      <form class="painel" id="painel" hidden novalidate>
+        <div class="trilha"><span id="conta">1 de 4</span><i><b id="barra"></b></i><button type="button" class="fecha" id="fechar">Fechar o telhado</button></div>
+
+        <fieldset class="passo" data-passo="0"><legend tabindex="-1">Qual é a ocasião?</legend><div class="opcoes cartoes" id="ocasioes"></div><p class="dica" id="montagem"></p></fieldset>
+
+        <fieldset class="passo" data-passo="1" hidden><legend tabindex="-1">Quantas pessoas vêm?</legend>
+          <div class="numero"><button type="button" id="menos" aria-label="5 pessoas a menos">−</button><output id="total" for="pessoas">40</output><button type="button" id="mais" aria-label="5 pessoas a mais">+</button></div>
+          <input type="range" id="pessoas" min="10" max="100" value="40" aria-label="Número de convidados">
+          <label class="caixa"><input type="checkbox" id="acima"> Vão ser mais de 100</label>
+          <p class="dica" id="lotacao" aria-live="polite"></p></fieldset>
+
+        <fieldset class="passo" data-passo="2" hidden><legend tabindex="-1">Vai ter coffee break?</legend>
+          <div class="opcoes duas"><label><input type="radio" name="cafe" value="sim"><span>Sim, quero</span></label><label><input type="radio" name="cafe" value="nao" checked><span>Não precisa</span></label></div>
+          <p class="dica">A Casa tem padaria e confeitaria. O que vai na mesa vocês combinam no orçamento.</p></fieldset>
+
+        <fieldset class="passo" data-passo="3" hidden><legend tabindex="-1">Quando seria?</legend>
+          <div class="opcoes tres" id="periodos"></div>
+          <label class="data" for="data">Data, se já souber<input type="date" id="data" aria-describedby="erro"></label>
+          <p class="erro" id="erro" role="alert"></p></fieldset>
+
+        <div class="passo resumo" data-passo="4" hidden><h2 tabindex="-1">Teu pedido está pronto</h2><dl id="lista"></dl>
+          <button class="bt" type="button" id="copiar">Mandar no WhatsApp</button>
+          <p class="dica" id="retorno" role="status">Abre o WhatsApp da Casa com a mensagem já escrita. Só vai quando tu tocar em enviar.</p>
+          <details><summary>Ver a mensagem</summary><p class="balao" id="mensagem"></p></details></div>
+
+        <div class="anda" id="anda"><button type="button" class="volta" id="voltar">Voltar</button><button type="submit" class="bt" id="seguir">Continuar</button></div>
+      </form>
+      <p class="gira" id="gira" hidden>Arrasta para girar</p>
+    </section>
+
+    <section class="dia" id="dia" aria-labelledby="dia-titulo">
+      <svg class="oculto" aria-hidden="true" focusable="false"><defs><pattern id="xadrez" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#f6ecd8"/><rect width="12" height="24" fill="#b8282a" opacity=".45"/><rect width="24" height="12" fill="#b8282a" opacity=".45"/></pattern></defs></svg>
+      <header class="dia-cab">
+        <p class="selo">Desde 1991</p>
+        <h2 id="dia-titulo">Na beira da <span class="junto">RS-040</span>, um dia na Casa</h2>
+        <p>Das 7h30 às 21h, cada canto tem a sua hora.</p>
+      </header>
+
+      <article class="cena" data-cena="padaria" data-h0="7.5" data-h1="9.9">
+        <div class="cena-palco">
+          <div class="ceu" aria-hidden="true"><i></i></div>
+          <div class="cena-texto">
+            <div class="relogio" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><g class="marcas"><path d="M30 6v5M30 49v5M6 30h5M49 30h5"/></g><path class="ponteiro h" d="M30 30V16"/><path class="ponteiro m" d="M30 30V9"/><circle cx="30" cy="30" r="2.6"/></svg></div>
+            <p class="hora">7h30</p>
+            <h3>A primeira fornada</h3>
+            <p>O dia começa no forno da padaria. Pães, cucas e salgados para quem chega cedo ou pega a estrada para as praias.</p>
+            <a class="ir" href="https://www.casatradicaogoulart.com.br/padaria/">Ver a padaria</a>
+          </div>
+          <div class="arte-caixa">
+            <div class="quadro q-padaria" aria-hidden="true"><span class="pc " data-t="0 0.3" style="left:11.484%;top:-0.812%;width:76.761%;height:74.471%;--dy:6cqw;--s0:.94"><img src="assets/images/dia/padaria-forno.webp" alt="" decoding="async" loading="lazy"></span><span class="pc fogo" data-t="0.16 0.42" style="left:29.308%;top:30.586%;width:41.477%;height:34.672%;--s0:.15"><img src="assets/images/dia/padaria-fogo.webp" alt="" decoding="async" loading="lazy"></span><span class="grupo" data-t=".28 .56" style="--dx:-62cqw"><span class="pc " style="left:0.975%;top:58.859%;width:62.247%;height:39.751%;"><img src="assets/images/dia/padaria-assadeira.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " style="left:6.18%;top:64.585%;width:51.927%;height:25.641%;"><img src="assets/images/dia/padaria-paes-crus.webp" alt="" decoding="async" loading="lazy"></span><span class="pc surge" data-t="0.5 0.8" style="left:6.269%;top:64.63%;width:51.749%;height:25.597%;"><img src="assets/images/dia/padaria-paes-assados.webp" alt="" decoding="async" loading="lazy"></span></span><span class="pc " data-t="0.6 0.86" data-e="volta" style="left:53.689%;top:58.254%;width:46.238%;height:39.911%;--dy:-75cqw;--dr:-9deg"><img src="assets/images/dia/padaria-cuca-de-uva.webp" alt="" decoding="async" loading="lazy"></span><span class="pc surge vapor" data-t="0.62 0.9" style="left:8.62%;top:39.529%;width:40.508%;height:37.687%;"><img src="assets/images/dia/padaria-fumaca.webp" alt="" decoding="async" loading="lazy"></span><b class="rotulo" data-t=".86 1" style="left:66%;top:52%">cuca</b></div>
+            <figure class="polaroide" data-t=".25 .55" style="--dx:60px;--dr:16deg"><picture><source srcset="assets/images/setor-padaria-640w.avif" type="image/avif"><img src="assets/images/setor-padaria-640w.webp" width="640" height="640" loading="lazy" alt="Assadeira com pães dourados da padaria da Casa"></picture><figcaption>Da padaria da Casa</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="cena" data-cena="loja" data-h0="9.9" data-h1="11.5">
+        <div class="cena-palco">
+          <div class="ceu" aria-hidden="true"><i></i></div>
+          <div class="cena-texto">
+            <div class="relogio" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><g class="marcas"><path d="M30 6v5M30 49v5M6 30h5M49 30h5"/></g><path class="ponteiro h" d="M30 30V16"/><path class="ponteiro m" d="M30 30V9"/><circle cx="30" cy="30" r="2.6"/></svg></div>
+            <p class="hora">10h</p>
+            <h3>A prateleira colonial</h3>
+            <p>Doces, melado, biscoitos e lembranças gaúchas para levar na viagem ou dar de presente. Toca num pote.</p>
+            <p class="etiqueta" id="etiqueta" aria-live="polite"></p>
+            <a class="ir" href="https://www.casatradicaogoulart.com.br/produtos-coloniais/">Ver os produtos coloniais</a>
+          </div>
+          <div class="arte-caixa">
+            <div class="quadro q-loja" aria-hidden="false"><span class="pc " data-t="0 0.3" style="left:6.644%;top:18.843%;width:86.661%;height:82.022%;--dy:8cqw;--s0:.96"><img src="assets/images/dia/loja-prateleira.webp" alt="" decoding="async" loading="lazy"></span><span class="pc pote" data-t="0.2 0.44" data-e="volta" style="left:16.536%;top:-0.276%;width:20.105%;height:31.786%;--dy:-70cqw;--dr:-9deg" role="button" tabindex="0" aria-label="Biscoitos caseiros" data-nome="Biscoitos caseiros"><img src="assets/images/dia/loja-biscoitos.webp" alt="" decoding="async" loading="lazy"></span><span class="pc pote" data-t="0.235 0.475" data-e="volta" style="left:32.914%;top:4.87%;width:15.642%;height:26.259%;--dy:-70cqw;--dr:9deg" role="button" tabindex="0" aria-label="Geleias" data-nome="Geleias"><img src="assets/images/dia/loja-geleia.webp" alt="" decoding="async" loading="lazy"></span><span class="pc pote" data-t="0.27 0.51" data-e="volta" style="left:46.189%;top:6.153%;width:12.807%;height:25.364%;--dy:-70cqw;--dr:-9deg" role="button" tabindex="0" aria-label="Melado" data-nome="Melado"><img src="assets/images/dia/loja-melado.webp" alt="" decoding="async" loading="lazy"></span><span class="pc pote" data-t="0.305 0.545" data-e="volta" style="left:57.237%;top:3.693%;width:15.514%;height:27.471%;--dy:-70cqw;--dr:9deg" role="button" tabindex="0" aria-label="Doces em calda" data-nome="Doces em calda"><img src="assets/images/dia/loja-doce-de-abobora.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.34 0.58" data-e="volta" style="left:69.894%;top:0.204%;width:13.777%;height:31.165%;--dy:-70cqw;--dr:-9deg"><img src="assets/images/dia/loja-pote-1.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.375 0.615" data-e="volta" style="left:14.767%;top:36.419%;width:14.331%;height:23.641%;--dy:-70cqw;--dr:9deg"><img src="assets/images/dia/loja-pote-2.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.41 0.65" data-e="volta" style="left:25.131%;top:34.776%;width:16.157%;height:25.578%;--dy:-70cqw;--dr:-9deg"><img src="assets/images/dia/loja-pote-3.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.445 0.685" data-e="volta" style="left:38.955%;top:34.731%;width:10.966%;height:24.808%;--dy:-70cqw;--dr:9deg"><img src="assets/images/dia/loja-pote-1.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.48 0.72" data-e="volta" style="left:48.625%;top:36.12%;width:14.097%;height:23.666%;--dy:-70cqw;--dr:-9deg"><img src="assets/images/dia/loja-geleia.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.515 0.755" data-e="volta" style="left:59.476%;top:33.93%;width:14.864%;height:26.32%;--dy:-70cqw;--dr:9deg"><img src="assets/images/dia/loja-doce-de-abobora.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.55 0.79" data-e="volta" style="left:71.146%;top:36.992%;width:13.921%;height:22.965%;--dy:-70cqw;--dr:-9deg"><img src="assets/images/dia/loja-pote-2.webp" alt="" decoding="async" loading="lazy"></span><span class="pc pote" data-t="0.585 0.825" data-e="volta" style="left:19.357%;top:64.636%;width:17.631%;height:25.551%;--dy:-70cqw;--dr:9deg" role="button" tabindex="0" aria-label="Doces de amendoim" data-nome="Doces de amendoim"><img src="assets/images/dia/loja-pe-de-moleque.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.62 0.86" data-e="volta" style="left:37.415%;top:63.071%;width:16.899%;height:26.752%;--dy:-70cqw;--dr:-9deg"><img src="assets/images/dia/loja-pote-3.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.655 0.895" data-e="volta" style="left:53.939%;top:66.13%;width:14.382%;height:23.725%;--dy:-70cqw;--dr:9deg"><img src="assets/images/dia/loja-pote-2.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.69 0.93" data-e="volta" style="left:65.772%;top:61.547%;width:17.487%;height:27.647%;--dy:-70cqw;--dr:-9deg"><img src="assets/images/dia/loja-biscoitos.webp" alt="" decoding="async" loading="lazy"></span><span class="pc pote" data-t="0.725 0.965" data-e="volta" style="left:-0.726%;top:56.238%;width:24.688%;height:44.465%;--dy:-70cqw;--dr:9deg" role="button" tabindex="0" aria-label="Lembranças gaúchas, como cuia e erva" data-nome="Lembranças gaúchas, como cuia e erva"><img src="assets/images/dia/loja-cuia.webp" alt="" decoding="async" loading="lazy"></span><span class="pc escorre" data-t="0.86 1" style="left:49.337%;top:-3.704%;width:6.498%;height:18.192%;"><img src="assets/images/dia/loja-melado-escorrendo.webp" alt="" decoding="async" loading="lazy"></span></div>
+            <figure class="polaroide" data-t=".2 .5" style="--dx:60px;--dr:16deg"><picture><source srcset="assets/images/setor-produtos-coloniais-640w.avif" type="image/avif"><img src="assets/images/setor-produtos-coloniais-640w.webp" width="640" height="640" loading="lazy" alt="Potes de geleia e doces na loja colonial da Casa"></picture><figcaption>Da loja colonial</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="cena" data-cena="brasa" data-h0="11.5" data-h1="14.9">
+        <div class="cena-palco">
+          <div class="ceu" aria-hidden="true"><i></i></div>
+          <div class="cena-texto">
+            <div class="relogio" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><g class="marcas"><path d="M30 6v5M30 49v5M6 30h5M49 30h5"/></g><path class="ponteiro h" d="M30 30V16"/><path class="ponteiro m" d="M30 30V9"/><circle cx="30" cy="30" r="2.6"/></svg></div>
+            <p class="hora">11h30</p>
+            <h3>Hora da brasa</h3>
+            <p>Buffet com grelhados todos os dias: de segunda a sexta, das 11h30 às 14h; no fim de semana, até as 15h. E o Angus vem da própria fazenda.</p>
+            <a class="ir" href="https://www.casatradicaogoulart.com.br/restaurante/">Ver o restaurante</a>
+            <a class="ir" href="https://www.casatradicaogoulart.com.br/carnes-nobres/">Ver as carnes nobres</a>
+          </div>
+          <div class="arte-caixa">
+            <div class="quadro q-brasa" aria-hidden="true"><span class="pc " data-t="0 0.3" style="left:5.098%;top:-2.281%;width:89.914%;height:86.656%;--dy:6cqw;--s0:.95"><img src="assets/images/dia/brasa-churrasqueira.webp" alt="" decoding="async" loading="lazy"></span><span class="pc surge pulsa" data-t="0.2 0.45" style="left:13.3%;top:48.349%;width:73.529%;height:22.883%;"><img src="assets/images/dia/brasa-brasa.webp" alt="" decoding="async" loading="lazy"></span><span class="pc fogo" data-t="0.3 0.55" style="left:13.774%;top:27.877%;width:72.879%;height:40.562%;--s0:.12"><img src="assets/images/dia/brasa-chamas.webp" alt="" decoding="async" loading="lazy"></span><span class="pc chia" data-t="0.4 0.66" style="left:4.407%;top:19.091%;width:91.132%;height:23.345%;--dx:-90cqw"><img src="assets/images/dia/brasa-espeto-1.webp" alt="" decoding="async" loading="lazy"></span><span class="pc chia atraso" data-t="0.5 0.76" style="left:4.624%;top:39.811%;width:90.699%;height:19.122%;--dx:90cqw"><img src="assets/images/dia/brasa-espeto-2.webp" alt="" decoding="async" loading="lazy"></span><span class="pc surge faisca" data-t="0.55 0.75" style="left:17.721%;top:13.171%;width:62.888%;height:49.039%;"><img src="assets/images/dia/brasa-faiscas.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.7 0.94" data-e="volta" style="left:45.542%;top:59.458%;width:45.953%;height:41.56%;--dx:70cqw;--dr:7deg"><img src="assets/images/dia/brasa-tabua-angus.webp" alt="" decoding="async" loading="lazy"></span><b class="rotulo" data-t=".9 1" style="left:78%;top:58%">Angus da própria fazenda</b></div>
+            <figure class="polaroide" data-t=".25 .55" style="--dx:60px;--dr:16deg"><picture><source srcset="assets/images/setor-restaurante-640w.avif" type="image/avif"><img src="assets/images/setor-restaurante-640w.webp" width="640" height="640" loading="lazy" alt="Espetos assando na brasa do restaurante da Casa"></picture><figcaption>Da churrasqueira da Casa</figcaption></figure>
+            <figure class="polaroide segunda" data-t=".55 .85" style="--dx:-60px;--dr:-16deg"><picture><source srcset="assets/images/setor-carnes-nobres-640w.avif" type="image/avif"><img src="assets/images/setor-carnes-nobres-640w.webp" width="640" height="640" loading="lazy" alt="Cortes de carne nobre na tábua, com fogo ao fundo"></picture><figcaption>Carnes nobres</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="cena" data-cena="confeitaria" data-h0="14.9" data-h1="18.4">
+        <div class="cena-palco">
+          <div class="ceu" aria-hidden="true"><i></i></div>
+          <div class="cena-texto">
+            <div class="relogio" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><g class="marcas"><path d="M30 6v5M30 49v5M6 30h5M49 30h5"/></g><path class="ponteiro h" d="M30 30V16"/><path class="ponteiro m" d="M30 30V9"/><circle cx="30" cy="30" r="2.6"/></svg></div>
+            <p class="hora">15h</p>
+            <h3>Bolo por encomenda</h3>
+            <p>A confeitaria faz bolos de aniversário e de casamento sob encomenda. Camada por camada, do jeito da Casa.</p>
+            <a class="ir" href="https://www.casatradicaogoulart.com.br/confeitaria/">Ver a confeitaria</a>
+          </div>
+          <div class="arte-caixa">
+            <div class="quadro q-confeitaria" aria-hidden="true"><span class="pc " data-t="0 0.25" style="left:17.099%;top:57.356%;width:65.647%;height:41.515%;--dy:6cqw;--s0:.94"><img src="assets/images/dia/confeitaria-boleira.webp" alt="" decoding="async" loading="lazy"></span><span class="pc pousa" data-t="0.2 0.42" data-e="volta" style="left:21.946%;top:39.233%;width:56.041%;height:42.585%;--dy:-80cqw"><img src="assets/images/dia/confeitaria-bolo-camada-1.webp" alt="" decoding="async" loading="lazy"></span><span class="pc pousa" data-t="0.36 0.58" data-e="volta" style="left:28.513%;top:24.55%;width:42.9%;height:36.394%;--dy:-80cqw"><img src="assets/images/dia/confeitaria-bolo-camada-2.webp" alt="" decoding="async" loading="lazy"></span><span class="pc pousa" data-t="0.52 0.74" data-e="volta" style="left:34.379%;top:9.174%;width:31.259%;height:30.786%;--dy:-80cqw"><img src="assets/images/dia/confeitaria-bolo-camada-3.webp" alt="" decoding="async" loading="lazy"></span><span class="pc escorre" data-t="0.72 0.86" style="left:34.118%;top:8.789%;width:31.763%;height:22.171%;"><img src="assets/images/dia/confeitaria-cobertura.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.82 0.92" data-e="volta" style="left:44.877%;top:2.482%;width:10.044%;height:17.69%;--dy:-45cqw;--dr:-30deg"><img src="assets/images/dia/confeitaria-morango-1.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.86 0.96" data-e="volta" style="left:38.724%;top:5.858%;width:12.679%;height:16.21%;--dy:-45cqw;--dr:30deg"><img src="assets/images/dia/confeitaria-morango-2.webp" alt="" decoding="async" loading="lazy"></span><span class="pc " data-t="0.9 1" data-e="volta" style="left:49.298%;top:3.842%;width:11.603%;height:17.74%;--dy:-45cqw;--dr:-30deg"><img src="assets/images/dia/confeitaria-morango-3.webp" alt="" decoding="async" loading="lazy"></span><b class="rotulo" data-t=".94 1" style="left:6%;top:34%">aniversário<br>e casamento</b></div>
+            <figure class="polaroide" data-t=".25 .55" style="--dx:60px;--dr:16deg"><picture><source srcset="assets/images/setor-confeitaria-640w.avif" type="image/avif"><img src="assets/images/setor-confeitaria-640w.webp" width="640" height="640" loading="lazy" alt="Bolo de chocolate com morangos da confeitaria da Casa"></picture><figcaption>Da confeitaria da Casa</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="cena" data-cena="salao" data-h0="18.4" data-h1="20.5">
+        <div class="cena-palco">
+          <div class="ceu" aria-hidden="true"><i></i></div>
+          <div class="cena-texto">
+            <div class="relogio" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><g class="marcas"><path d="M30 6v5M30 49v5M6 30h5M49 30h5"/></g><path class="ponteiro h" d="M30 30V16"/><path class="ponteiro m" d="M30 30V9"/><circle cx="30" cy="30" r="2.6"/></svg></div>
+            <p class="hora">19h</p>
+            <h3>E à noite, o salão é teu</h3>
+            <p>Até 100 pessoas, estrutura independente e a cozinha da Casa por perto. Monta o evento na maquete e sai com o pedido pronto.</p>
+            <a class="bt" href="#maquete" id="ao-salao">Montar meu evento</a>
+          </div>
+          <div class="arte-caixa">
+            <div class="quadro q-salao" aria-hidden="false"><img class="festa" src="assets/images/montagem-festa.webp" width="900" height="900" loading="lazy" alt="Maquete do salão montado para festa, com mesas redondas e convidados"><span class="pc " data-t="0.05 0.3" style="left:-4.769%;top:-7.315%;width:109.538%;height:49.63%;--dy:-30cqw"><img src="assets/images/dia/salao-varal-lampadas-apagado.webp" alt="" decoding="async" loading="lazy"></span><span class="pc acende" data-t="0.35 0.9" style="left:-4.769%;top:-7.407%;width:109.538%;height:49.722%;"><img src="assets/images/dia/salao-varal-lampadas-aceso.webp" alt="" decoding="async" loading="lazy"></span></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="placa-lugar">
+        <div class="placa" role="group" aria-labelledby="placa-nome">
+          <p class="placa-nome" id="placa-nome">Casa Tradição Goulart</p>
+          <p class="placa-estado" id="estado"><b>Todos os dias</b><span>das 7h30 às 21h</span></p>
+          <p class="placa-linha">Águas Claras, Viamão, na RS-040, caminho das praias</p>
+          <a class="bt claro" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20Tradi%C3%A7%C3%A3o%20Goulart%20Viam%C3%A3o" target="_blank" rel="noopener">Traçar a rota</a>
+        </div>
+        <p class="nota">Fotos do site oficial da Casa, usadas só neste conceito. As peças animadas são reconstruções feitas com IA a partir delas, não o catálogo. Horários lidos no site oficial em 20/12/2026.</p>
+      </div>
+    </section>
+
+    <section class="montagens" id="montagens">
+      <div class="cab"><h2>O mesmo salão, cinco jeitos</h2><p>Toca numa montagem para ver na maquete.</p></div>
+      <div class="trilho" id="trilho"></div>
+      <p class="nota">As montagens são ilustrativas, não a planta do salão. A Casa divulga espaço para até 100 pessoas, com configuração flexível e estrutura independente do restante.</p>
+    </section>
+
+    <section class="duvidas">
+      <h2>Antes de pedir</h2>
+      <details><summary>Montar aqui já reserva a data?</summary><p>Não. A maquete só organiza o teu pedido. Data, valores e o que está incluso, quem confirma é a Casa.</p></details>
+      <details><summary>E se forem mais de 100 pessoas?</summary><p>O espaço divulgado é para até 100. Marca "mais de 100" e o pedido já sai perguntando se é possível.</p></details>
+      <details><summary>Que tipos de evento a Casa cita?</summary><p>Palestras, cursos, workshops, premiações, coquetéis, confraternizações e coffee break.</p></details>
+      <details><summary>Onde fica?</summary><p>Em Águas Claras, Viamão, na RS-040, caminho das praias.</p></details>
+      <a class="bt" href="#maquete" id="denovo">Montar meu evento</a>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>Este site é um conceito.</b> Foi criado pela <a href="https://marcosdevweb.com.br/">Marcos Dev</a> por iniciativa própria, sem pedido nem aprovação da Casa Tradição Goulart. A maquete é uma ilustração.</p>
+    <p>Informações lidas em 20/12/2026 no <a href="https://www.casatradicaogoulart.com.br/">site oficial da Casa</a>. É lá que se fala com ela de verdade.</p>
+  </footer>
+  <script type="module" src="scripts/main.js"></script>
+  <script type="module" src="scripts/dia.js"></script>
+</body>
+</html>
