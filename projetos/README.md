@@ -25,3 +25,4 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 - [GC Criativos](gc-criativos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/gc-criativos/
 - [Do Estoque Atacado](do-estoque/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/do-estoque/
 - [Classe Veículos](classe-veiculos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/classe-veiculos/
+- [D'Kar Veículos](dkar-veiculos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/dkar-veiculos/

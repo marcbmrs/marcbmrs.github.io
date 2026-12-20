@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>D'Kar Veículos | O mirante (conceito)</title>
+  <meta name="description" content="Carros e motos no alto do Morro da Cruz, com Porto Alegre acesa lá embaixo. Conceito de site da Marcos Dev para a D'Kar Veículos. Não é o site oficial.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://marcosdevweb.com.br/projetos/dkar-veiculos/">
+  <meta property="og:title" content="Lá de cima, todo sonho cabe na cidade (conceito)">
+  <meta property="og:description" content="Conceito de site da Marcos Dev para a D'Kar Veículos, de Porto Alegre. Não é o site oficial.">
+  <meta property="og:image" content="https://marcosdevweb.com.br/projetos/dkar-veiculos/assets/images/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Carro num mirante à noite, com a cruz do morro e Porto Alegre acesa ao fundo. Conceito da Marcos Dev.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#050b1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050b1e'/%3E%3Cpath d='M4 20c5-1 6-7 13-7 5 0 6 4 11 6' fill='none' stroke='%23f3bd55' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>(function(d){d.classList.add('js');var v;try{v=sessionStorage.getItem('dkar-luz')}catch(e){}if(!v&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('apagado')})(document.documentElement)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/cenario/cidade.webp">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a class="pular" href="#estoque">Ir para o estoque</a>
+  <header class="topo" id="topo">
+    <a href="#mirante" class="logo"><img src="assets/images/logo-dkar.webp" width="285" height="74" alt="D'Kar Veículos"></a>
+    <span class="status" id="status"></span>
+    <a class="bt-topo" href="#estoque">Estoque</a>
+  </header>
+
+  <main>
+    <section class="mirante" id="mirante" aria-label="Mirante: um veículo por vez">
+      <div class="cena" id="cena" aria-hidden="true">
+        <div class="cidade"><img src="assets/images/cenario/cidade.webp" alt="" width="1536" height="1024"><canvas id="luzes"></canvas></div>
+        <img class="cruz" src="assets/images/cenario/cruz.webp" alt="">
+        <img class="piso" src="assets/images/cenario/piso.webp" alt="">
+        <div class="vaga" id="vaga"></div>
+      </div>
+      <div class="frase"><h1>Lá de cima, todo sonho <em>cabe na cidade.</em></h1><a class="chama" href="#brindes">Vê os brindes da loja</a></div>
+      <a class="placa-cruz" href="#historia"><b>Morro da Cruz</b>onde tudo começou</a>
+      <button class="seta esq" id="ant" type="button" aria-label="Veículo anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="seta dir" id="prox" type="button" aria-label="Próximo veículo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="painel">
+        <div class="ficha" id="ficha" aria-live="polite"></div>
+        <div class="faixas" id="faixas" role="group" aria-label="Faixa de preço"></div>
+      </div>
+    </section>
+
+    <section class="brindes" id="brindes">
+      <div class="palco" id="palco">
+        <div class="titulo"><h2>Aqui o carro <em>não vai sozinho.</em></h2><p>Toca no que tu queres levar junto.</p></div>
+        <picture><source media="(min-width:760px)" srcset="assets/images/cenario/porta-malas-largo.webp" width="1536" height="1024"><img src="assets/images/cenario/porta-malas-alto.webp" width="1024" height="1330" loading="lazy" alt="Carro no mirante com o porta-malas aberto e iluminado, cheio de brindes: videogame, celular, micro-ondas, geladeira, TV e ar-condicionado"></picture>
+        <div class="pontos" id="pontos"></div>
+      </div>
+      <div class="escolha">
+        <div class="linha" id="opcoes" role="group" aria-label="Brindes e benefícios"></div>
+        <div class="acoes"><a class="ouro" id="zapBrinde" target="_blank" rel="noopener"></a><a class="linha-bt" href="#estoque">Escolher o carro</a></div>
+        <p class="nota">Cada brinde varia conforme a negociação. <span id="prazo"></span></p>
+      </div>
+    </section>
+
+    <section class="estoque" id="estoque">
+      <div class="cabeca">
+        <h2>Cada luz, <em>um carro.</em></h2>
+        <p id="resumo"></p>
+      </div>
+      <form class="filtros" onsubmit="return false">
+        <label class="busca"><span>Procurar</span><input id="busca" type="search" placeholder="Corolla, automático, 2020" autocomplete="off"></label>
+        <div class="linha" id="tipos" role="group" aria-label="Tipo"></div>
+        <div class="linha" id="precos" role="group" aria-label="Preço"></div>
+      </form>
+      <ul class="grade" id="grade"></ul>
+      <p class="vazio" id="vazio" hidden>Nenhum veículo com esse filtro. Tenta outra palavra ou outra faixa.</p>
+      <button class="mais" id="mais" type="button">Mostrar mais</button>
+    </section>
+
+    <section class="historia" id="historia">
+      <div class="cabeca">
+        <h2>O caminho <em>até aqui.</em></h2>
+        <p>Quem compra na D'Kar compra do Derik e da Karol.</p>
+      </div>
+      <ol class="placas">
+        <li><span>O morro</span><h3>Dois adolescentes do Morro da Cruz</h3><p>Nascidos e criados na comunidade, se conheceram com 15 e 16 anos. O nome da loja é dos dois: D de Derik, Kar de Karol.</p></li>
+        <li><span>Três carros</span><h3>Um estoque que se contava nos dedos</h3><p>Começaram com três carros, pouca estrutura e marmita feita em casa para economizar.</p></li>
+        <li><span>O vendaval</span><h3>Um outdoor caiu em cima de tudo</h3><p>Os poucos carros que tinham foram atingidos. A loja ficou seis meses fechada, e eles recomeçaram.</p></li>
+        <li><span>Tu estás aqui</span><h3>Oscar Pereira, 2065</h3><p>Hoje são <b id="total"></b> nesta página, de carro popular a picape a diesel. E eles dizem que é só o começo.</p></li>
+      </ol>
+      <div class="video">
+        <iframe id="reel" src="https://www.instagram.com/reel/DhEMfY9yEsD/embed/" title="Vídeo: Derik e Karol contam a história da D'Kar" loading="lazy" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <a class="link" href="https://www.instagram.com/dkar.veiculos/reel/DhEMfY9yEsD/" target="_blank" rel="noopener">Abrir no Instagram</a>
+      </div>
+    </section>
+
+    <section class="aurora" id="visita">
+      <img src="assets/images/cenario/aurora.webp" alt="Porto Alegre amanhecendo, vista do alto do morro" width="1536" height="1024" loading="lazy">
+      <div class="visita">
+        <h2>Vem buscar <em>o teu.</em></h2>
+        <p class="end">Av. Professor Oscar Pereira, 2065<br>Glória, Porto Alegre</p>
+        <p class="hora">Segunda a sexta, 9h às 18h. Sábado, 9h às 16h.<br><b id="status2"></b></p>
+        <div class="acoes">
+          <a class="ouro" id="zapFim" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <a class="linha-bt" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Professor+Oscar+Pereira+2065+Porto+Alegre" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>Conceito da Marcos Dev, não é o site oficial da D'Kar Veículos.</b> Preços e quilometragem lidos no site da loja em 20/12/2026; podem ter mudado. O cenário, os veículos no mirante e o carro com os brindes foram feitos com IA; brindes conforme o cartaz da loja de 11/12/2026; as fotos da ficha são as reais.</p>
+    <p><a href="https://dkarveiculospoa.com.br/" target="_blank" rel="noopener">Site oficial da loja</a> <a href="https://www.instagram.com/marcosdevrs/" target="_blank" rel="noopener">Marcos Dev</a></p>
+  </footer>
+
+  <dialog class="folha" id="folha" aria-labelledby="fTitulo"><div class="dentro" id="dentro"></div></dialog>
+
+  <script src="scripts/estoque.js"></script>
+  <script src="scripts/dados.js"></script>
+  <script src="scripts/logica.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
