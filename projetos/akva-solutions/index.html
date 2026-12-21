@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#080808">
+<title>AKVA Solutions | Drop Cavalaria • Prévia independente</title>
+<link rel="stylesheet" href="styles/main.css">
+<script defer src="scripts/main.js"></script>
+</head>
+<body>
+<header>
+<a href="#" class="brand" aria-label="AKVA Solutions, início"><svg viewBox="0 0 46 44" width="44" height="44" fill="currentColor" aria-hidden="true"><path d="M2 40 14 25 5 28 17 15 9 17 23 7 24 1 30 7 37 4 35 11 44 24 38 30 27 23 19 42H9l13-20L5 40zm28-27 3 4 1-4Z" fill-rule="evenodd"/></svg>AKVA<small>SOLUTIONS</small></a>
+<nav><a href="#drop">Coleção</a><button data-act="info">Como funciona</button><button data-act="panel">Produção</button></nav>
+<button data-act="bag" class="bag" aria-label="Abrir sacola"><svg width="22" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 8h16l2 16H2zM8 11V6a4 4 0 0 1 8 0v5"/></svg><span>Sacola</span><b id="count">0</b></button>
+</header>
+<main>
+<section class="hero" data-line="" aria-label="Showroom: Cavalaria Hipomóvel e Mecanizada">
+<div class="side hipo" aria-hidden="true"><div class="ph" id="ph-hipo"></div><span class="era">Hipomóvel</span></div>
+<div class="side meca" aria-hidden="true"><div class="ph" id="ph-meca"></div>
+<svg class="mira" viewBox="0 0 200 200" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="3" fill="currentColor"/><path d="M100 14v52M100 134v52M14 100h52M134 100h52M76 100h8M116 100h8M100 76v8M100 116v8"/><path d="M152 48l-12 12M48 152l12-12" opacity=".5"/></svg>
+<span class="era">Mecanizada</span></div>
+<div class="lanca" aria-hidden="true"></div>
+<div class="punho" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></div>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Dividir a tela entre Hipomóvel e Mecanizada">
+<div class="copy">
+<div class="label">Drop 01 &nbsp;/&nbsp; Sob encomenda</div>
+<h1>Sempre de<br>Cavalaria<span>.</span></h1>
+<div class="lados" role="group" aria-label="Escolha a linha">
+<button data-act="line" data-value="hipo" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 21 17 7" stroke="currentColor" stroke-width="2"/><path d="M22 2l-9 3 6 6z" fill="currentColor"/></svg>Hipomóvel</button>
+<button data-act="line" data-value="meca" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>Mecanizada</button>
+</div>
+<div id="story" aria-live="polite"></div>
+<a class="tudo" href="#drop">Ver coleção completa <span aria-hidden="true">↓</span></a>
+</div>
+<small class="demo">Prévia independente · Sem vendas reais</small>
+</section>
+<div class="faixa" aria-hidden="true"><div><span>Hipomóvel</span><i></i><span>Mecanizada</span><i></i><span>Sempre de Cavalaria</span><i></i><span>Hipomóvel</span><i></i><span>Mecanizada</span><i></i><span>Sempre de Cavalaria</span><i></i></div></div>
+<section id="drop">
+<div class="row"><h2>O drop<span>.</span></h2><div id="filters"></div></div>
+<p id="nota">Peças sob encomenda · Preços e tamanhos ilustrativos</p>
+<div id="grid"></div>
+</section>
+<section class="passos" aria-labelledby="passos-t">
+<h2 id="passos-t">Do pedido ao lote<span>.</span></h2>
+<ol>
+<li><b>01</b><strong>Você escolhe</strong><span>Estampa, tamanho e pagamento, tudo aqui no site.</span></li>
+<li><b>02</b><strong>O lote se forma</strong><span>Cada pedido pago soma uma peça à produção do drop.</span></li>
+<li><b>03</b><strong>Fabricação e envio</strong><span>As peças são feitas depois do fechamento e então enviadas.</span></li>
+</ol>
+<button class="cta fantasma" data-act="panel">Ver o lote de produção <span aria-hidden="true">↗</span></button>
+</section>
+</main>
+<footer>AKVA Solutions · Conceito por Marcos Dev <span><button data-act="carga">Rever abertura</button> &nbsp;·&nbsp; <button data-act="panel">Painel de produção ↗</button></span></footer>
+<dialog aria-labelledby="title"><button class="close" aria-label="Fechar" data-act="close">×</button><div id="view"></div></dialog>
+</body></html>

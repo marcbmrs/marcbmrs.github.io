@@ -27,3 +27,4 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 - [Classe Veículos](classe-veiculos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/classe-veiculos/
 - [D'Kar Veículos](dkar-veiculos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/dkar-veiculos/
 - [Casa Tradição Goulart](casa-tradicao-goulart/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/casa-tradicao-goulart/
+- [AKVA Solutions](akva-solutions/README.md) — conceito de loja sob encomenda (noindex) em https://marcosdevweb.com.br/projetos/akva-solutions/
