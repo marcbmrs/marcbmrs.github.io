@@ -21,6 +21,8 @@ const views = [
   ...['camiseta-mecanizada','patch-mecanizada','bone-cavalaria','moletom-hipomovel'].map((n,i)=>
     [['Peça','Produto'],['Detalhe','Detalhe'],['Em uso','Em uso']].map(([l,a],j)=>[n+'-'+(j+1),l,a+' de '+products[INVENTADO+i][0]+', produto inventado para a prévia',2]))
 ]
+// Segunda foto do cartão (aparece ao passar o mouse ou sozinha nos destaques) e peças em destaque na grade.
+const vira = [1,2,1,1,2,2,2,2], destaque = [0,1]
 const selos = ['','Imagem ilustrativa','Produto inventado']
 const selo = k => k?'<s>'+selos[k]+'</s>':''
 const lines = {
@@ -107,8 +109,8 @@ function filter(c){
   category = c
   $('#filters').innerHTML = ['Tudo','Camisetas','Patches','Moletons','Bonés'].map(c=>button('filter',c,c,'aria-pressed="'+(category===c)+'"')).join('')
   $('#grid').innerHTML = products.map(([name,type,price,img],id)=>category==='Tudo'||category===type?
-    button('product',`<span class="frame ${img}">${picture(img,name)}${selo(views[id][0][3])}</span>${lineOf[id]?'<em>'+lines[lineOf[id]].name+'</em>':''}<i aria-hidden="true">↗</i><b>${name}</b><small>${money(price)}</small>`,id,
-    'class="card'+(line&&lineOf[id]===line?' vez':'')+'"'):'').join('')
+    button('product',`<span class="frame ${img}">${picture(img,name)}${selo(views[id][0][3])}</span><span class="frame vira ${views[id][vira[id]][0]}">${picture(views[id][vira[id]][0],'')}${selo(views[id][vira[id]][3])}</span>${lineOf[id]?'<em>'+lines[lineOf[id]].name+'</em>':''}<i aria-hidden="true">↗</i><b>${name}</b><small>${money(price)}</small>`,id,
+    'class="card'+(line&&lineOf[id]===line?' vez':'')+(destaque.includes(id)?' destaque':'')+'"'):'').join('')
   $('#nota').innerHTML = (line?'Linha '+lines[line].name+' em destaque · ':'')+'Peças sob encomenda · Preços e tamanhos ilustrativos'
 }
 function openView(title,body,wide){
@@ -122,12 +124,25 @@ function detail(id,view=0){
   product = +id
   const [name,type,price,,desc] = products[id], v = views[id]
   size = unico.includes(type)?'Único':''
-  openView(name,`<div class="galeria"><div class="frame ${v[view][0]}">${picture(v[view][0],v[view][2],'(max-width:800px) 100vw, 420px')}${selo(v[view][3])}</div>
+  openView(name,`<div class="galeria"><div class="trilho">${v.map(x=>`<button class="slide frame ${x[0]}" data-act="zoom" aria-label="Ampliar foto: ${x[1]}">${picture(x[0],x[2],'(max-width:800px) 100vw, 420px')}${selo(x[3])}</button>`).join('')}</div>
     ${v.length>1?'<div class="vistas minis" role="group" aria-label="Fotos da peça">'+v.map((x,i)=>button('view','<span class="frame '+x[0]+'">'+picture(x[0],'','80px')+'</span><span>'+x[1]+'</span>',i,'aria-pressed="'+(i===view)+'"')).join('')+'</div>':''}</div>
     <div class="ficha">${lineOf[id]?'<em>Linha '+lines[lineOf[id]].name+'</em>':''}<b class="preco">${money(price)}</b><p>${desc}</p>
     ${size?'<span>Tamanho único</span>':'<span id="tam">Escolha o tamanho</span><p class="sizes" role="group" aria-labelledby="tam">'+['P','M','G','GG','XG'].map(s=>button('size',s,s,'aria-pressed="false"')).join('')+'</p>'}
     <small class="aviso">Sob encomenda: a peça é fabricada depois do fechamento do drop e então enviada. Valores ilustrativos.</small>
     <div class="barra"><div role="alert"></div><b>${money(price)}</b>${cta('add','Adicionar à sacola')}</div></div>`,true)
+  const trilho = $('.trilho')
+  let espera
+  trilho.addEventListener('scroll',()=>{clearTimeout(espera);espera=setTimeout(()=>marcar(Math.round(trilho.scrollLeft/trilho.clientWidth)),90)})
+  if(view) trilho.scrollLeft = view*trilho.clientWidth
+}
+function marcar(i){
+  document.querySelectorAll('[data-act=view]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.value===i))
+  document.querySelectorAll('.slide.zoom').forEach(s=>s.classList.remove('zoom'))
+}
+function irPara(i){
+  const trilho = $('.trilho')
+  trilho.scrollTo({left:i*trilho.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+  marcar(+i)
 }
 function change(key,delta){
   state.cart[key]=(state.cart[key]||0)+delta
@@ -139,8 +154,8 @@ function lines_(items,edit,novo={},bars){
   const max = Math.max(1,...Object.values(items))
   return Object.entries(items).sort().map(([key,qty])=>{
     const [id,s]=key.split('/')
-    const [name,,price]=products[id]
-    return `<div class="line${novo[key]?' novo':''}"><div>${name}${novo[key]?' <mark>+'+novo[key]+' agora</mark>':''}<small>${s} · ${money(price*qty)}</small></div><div class="sizes">
+    const [name,,price,img]=products[id]
+    return `<div class="line${novo[key]?' novo':''}"><span class="frame mini ${img}">${picture(img,'','56px')}</span><div>${name}${novo[key]?' <mark>+'+novo[key]+' agora</mark>':''}<small>${s} · ${money(price*qty)}</small></div><div class="sizes">
     ${edit?button('minus','−',key,'aria-label="Diminuir quantidade"'):''}${qty} un.
     ${edit?button('plus','+',key,'aria-label="Aumentar quantidade"'):''}</div>${bars?'<u style="--w:'+qty/max*100+'%"></u>':''}</div>`
   }).join('')
@@ -170,8 +185,12 @@ function confirmOrder(){
 }
 function panel(novo){
   const mostra = novo==='novo'?fresh:{}
+  const soma = {hipo:0,meca:0,'':0}
+  for(const [key,n] of Object.entries(state.paid)) soma[lineOf[key.split('/')[0]]] += n
+  const maior = Math.max(1,soma.hipo,soma.meca)
+  const porLinha = '<div class="linhas">'+['hipo','meca'].map(l=>`<div><span>${lines[l].name}</span><b>${soma[l]}</b><u style="--w:${soma[l]/maior*100}%"></u></div>`).join('')+'</div>'+(soma['']?'<small class="semlinha">Fora das duas linhas: '+soma['']+' peça(s)</small>':'')
   openView('Produção · Drop 01','<p>Somente pagamentos simulados neste navegador. Peças agrupadas por modelo e tamanho.</p><b class="line">'+state.orders+' pedido(s) · '+total(state.paid)+' peça(s)</b>'+
-    (state.orders?lines_(state.paid,false,mostra,true)+cta('csv','Baixar produção em CSV')+button('reset','Limpar pedidos simulados'):'<p>Simule uma compra para montar o primeiro lote.</p>'+cta('close','Voltar à loja')))
+    (state.orders?porLinha+lines_(state.paid,false,mostra,true)+cta('csv','Baixar produção em CSV')+button('reset','Limpar pedidos simulados'):'<p>Simule uma compra para montar o primeiro lote.</p>'+cta('close','Voltar à loja')))
 }
 function exportCSV(){
   const rows = Object.entries(state.paid).sort().map(([key,n])=>{
@@ -188,7 +207,12 @@ const actions={
   filter,product:detail,lineProduct:detail,bag,panel,csv:exportCSV,
   line:v=>setLine(v===line?'':v),
   heroView:i=>{heroView=+i;hero.dataset.view=i;story();$('[data-act=heroView][aria-pressed=true]').focus()},
-  view:i=>{detail(product,+i);$('[data-act=view][aria-pressed=true]').focus()},
+  view:irPara,
+  zoom:(v,e,b)=>{
+    if(!b.classList.toggle('zoom')) return
+    const r=b.getBoundingClientRect(), teclado=!e.detail
+    b.querySelector('img').style.transformOrigin = teclado?'50% 50%':((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'
+  },
   close:()=>dialog.close(),
   info:()=>openView('Como funciona','<p>Escolha a estampa e o tamanho. Durante o drop, os pedidos pagos formam o lote que segue para produção. O envio acontece depois da fabricação.</p><p>Esta prévia usa preços e opções de exemplo. Nenhum pedido será enviado.</p>'+cta('close','Entendi')),
   size:s=>{
@@ -209,7 +233,7 @@ const actions={
 }
 document.addEventListener('click',event=>{
   const b=event.target.closest('[data-act]')
-  if(b) actions[b.dataset.act](b.dataset.value)
+  if(b) actions[b.dataset.act](b.dataset.value,event,b)
 })
 dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close()})
 

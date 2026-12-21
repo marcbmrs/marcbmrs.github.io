@@ -45,6 +45,18 @@ Pedidas por Marcos a partir de uma lista de sete sugestões do Claude (ele escol
 - **Comprar sem rolar.** Na ficha do celular, preço e "Adicionar à sacola" ficam fixos no rodapé.
 - Verificação: `node tests/preview.cjs` em 320, 390 e 1366 px, cobrindo a oscilação, as duas vistas da Mecanizada e o botão visível sem rolar.
 
+## Versão 6 — coleção, galeria, sacola e painel (21/12/2026)
+
+Sugestões 3, 4, 6 e 7 da lista do Claude, pedidas por Marcos.
+
+- **Coleção:** Camiseta Hipomóvel e Long Range ficam em destaque, maiores. Cada cartão tem uma segunda foto, que aparece com o mouse ou o foco; nos destaques ela alterna sozinha em telas de toque.
+- **Galeria:** as fotos da ficha arrastam para o lado, as miniaturas acompanham, e um toque na foto amplia o ponto tocado. Trocar de foto não apaga mais o tamanho escolhido.
+- **Sacola, pagamento e painel** mostram a miniatura de cada peça.
+- **Painel:** resumo do lote por linha (Hipomóvel e Mecanizada), acima da lista por modelo e tamanho. O CSV não mudou.
+- Verificação: `node tests/preview.cjs` em 320, 390 e 1366 px, cobrindo destaques, arraste e ampliação, tamanho preservado, miniaturas e soma por linha. O gesto de arrastar com o dedo foi simulado pela rolagem; não testado em aparelho físico.
+
+- **Imagem de compartilhamento (21/12/2026):** `assets/images/compartilhamento.jpg` (1200x630) e as marcações de compartilhamento no `index.html`, para o link mostrar capa no WhatsApp. Foi publicada a opção A (tela dividida); as três opções e o HTML de origem ficam em `C:\MarcosDev-Originais\akva-solutions\images\compartilhamento\`. A página continua `noindex`.
+
 - Abra `index.html`. Layout em `styles/main.css`, catálogo e fluxo em `scripts/main.js`.
 - Seis fotos selecionadas dos anexos, mais o recorte `blindado-arte` (380 e 760 px), e otimizadas em AVIF e WebP. Fontes em `C:\MarcosDev-Originais\akva-solutions\images`. A cópia independente `previa-akva.html` na pasta acima é um retrato da entrega e precisa ser atualizada se o site mudar.
 - Marca gráfica provisória, preços, nomes e variações ilustrativos. Confirmar catálogo, licença das fotos, identidade e prazos antes de qualquer uso público.

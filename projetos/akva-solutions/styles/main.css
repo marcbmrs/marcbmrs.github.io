@@ -254,3 +254,59 @@ footer span{display:inline-flex;align-items:center;flex-wrap:wrap}
 .meca .uso img{object-position:50% 30%}
 .barra{position:sticky;bottom:0;margin:16px -24px -32px;padding:12px 24px calc(12px + env(safe-area-inset-bottom));background:#141414f2;border-top:1px solid #383838;backdrop-filter:blur(6px);z-index:1}
 }
+
+/* Coleção com ritmo: destaques maiores e segunda foto */
+#grid{grid-auto-flow:dense}
+.card{display:flex;flex-direction:column}
+.card .vira{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .45s;pointer-events:none}
+.card:hover .vira,.card:focus-visible .vira{opacity:1}
+.card i{float:none;position:absolute;right:0;bottom:24px;margin:0}
+.card b{padding-right:26px}
+.destaque{grid-column:span 2;grid-row:span 2}
+.destaque .frame{aspect-ratio:auto;flex:1;min-height:300px}
+.destaque .vira{bottom:62px;height:auto}
+.destaque b{font-size:20px}
+@media(hover:none){.destaque .vira{animation:troca 9s 2s infinite}.destaque+.destaque .vira{animation-delay:6.5s}}
+@keyframes troca{0%,44%,100%{opacity:0}52%,92%{opacity:1}}
+/* Galeria de arrastar e ampliar */
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1;max-height:38svh;margin-bottom:12px;overscroll-behavior-x:contain;background:#1c1c1c}
+.trilho::-webkit-scrollbar{display:none}
+#view .slide{flex:0 0 100%;height:100%;aspect-ratio:auto;max-height:none;margin:0;scroll-snap-align:center;min-height:0;cursor:zoom-in;border:0;border-radius:0;background:none;padding:0}
+#view .slide img{transition:transform .35s}
+#view .slide.zoom{cursor:zoom-out}
+#view .slide.zoom img{transform:scale(2.3)!important}
+#view .slide:focus-visible{outline-offset:-3px}
+/* Sacola com foto */
+.line{flex-wrap:nowrap;align-items:center}
+.line>div:first-of-type{flex:1;min-width:0}
+.line:has(u){flex-wrap:wrap}
+.line:has(u)>div:first-of-type{flex:1 1 40%}
+.frame.mini{flex:0 0 52px;width:52px;aspect-ratio:1;margin:0}
+#view .frame.mini{aspect-ratio:1;max-height:none;margin:0}
+b.line{display:flex}
+/* Painel: o lote por linha */
+.linhas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.linhas div{background:#1d1d1d;padding:12px;display:grid;gap:6px}
+.linhas span{font:bold 11px ui-monospace,Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase;color:#ccc}
+.linhas b{font:400 34px/1 Anton,Impact,sans-serif}
+.linhas u{height:5px;background:#333;position:relative;text-decoration:none}
+.linhas u:after{content:'';position:absolute;inset:0;width:var(--w);background:var(--red);transform-origin:left;animation:enche .8s cubic-bezier(.2,.8,.2,1) backwards}
+.semlinha{display:block;color:#bbb;margin-bottom:10px}
+@media(min-width:801px){dialog.largo .trilho{max-height:none;aspect-ratio:4/5}}
+@media(max-width:800px){
+.destaque{grid-row:auto}
+.destaque .frame{aspect-ratio:1;flex:none;min-height:0}
+.destaque .vira{bottom:auto}
+}
+.destaque .frame picture,.mini picture{position:absolute;inset:0}
+.frame.mini{position:relative}
+.frame.mini img{transform:none!important;object-position:50% 42%!important;scale:1!important}
+.frame.mini.patch img{object-position:50% 78%!important;transform:scale(2.2)!important;transform-origin:50% 78%}
+.destaque .blindado-arte img{object-position:50% 50%}
+@media(min-width:801px){.destaque .frame{min-height:0}}
+@media(min-width:801px){
+.destaque{grid-row:auto}
+.destaque .frame{aspect-ratio:5/4;flex:none;min-height:0}
+.destaque .vira{bottom:auto}
+.destaque .campo img,.destaque .cavalo img{object-position:50% 30%}
+}
