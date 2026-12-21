@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zé Lemos Automóveis | Qual vai ser a tua próxima chave? (conceito)</title>
+  <meta name="description" content="Toca numa chave do painel e veja os carros e motos que combinam contigo. Conceito independente da Marcos Dev para a Zé Lemos Automóveis, de Pelotas. Não é o site oficial.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://marcosdevweb.com.br/projetos/ze-lemos-automoveis/">
+  <meta property="og:title" content="Qual vai ser a tua próxima chave? (conceito)">
+  <meta property="og:description" content="Conceito independente da Marcos Dev para a Zé Lemos Automóveis, de Pelotas. Não é o site oficial.">
+  <meta property="og:image" content="https://marcosdevweb.com.br/projetos/ze-lemos-automoveis/assets/images/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Painel de chaves com etiquetas vermelhas e a pergunta Qual vai ser a tua próxima chave. Conceito da Marcos Dev.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1d2024">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"AutoDealer","name":"Zé Lemos Automóveis","url":"https://www.zelemosautomoveis.com.br/","address":{"@type":"PostalAddress","streetAddress":"Rua Doutor Amarante, 780","addressLocality":"Pelotas","addressRegion":"RS","addressCountry":"BR"},"sameAs":["https://www.instagram.com/zelemosautomoveis/"]}
+  </script>
+</head>
+<body>
+  <a class="pular" href="#painel">Pular para o painel de chaves</a>
+
+  <p class="aviso">Conceito independente da Marcos Dev · Site não oficial</p>
+
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="Zé Lemos Automóveis, início">
+      <svg class="marca__desenho" viewBox="0 0 160 46" aria-hidden="true">
+        <path d="M30 13c8-6 20-9 34-9 10 0 17 3 24 8l14 2c5 1 8 3 9 5" fill="none" stroke="#e93a45" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M44 12c5-3 12-4 20-4 6 0 11 2 15 4" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-linecap="round"/>
+        <text x="80" y="34" text-anchor="middle" class="marca__nome">ZÉ LEMOS</text>
+        <text x="80" y="44.5" text-anchor="middle" class="marca__sub">AUTOMÓVEIS</text>
+      </svg>
+    </a>
+    <nav class="topo__nav" aria-label="Seções">
+      <a href="#painel">Painel</a>
+      <a href="#estoque">Estoque</a>
+      <a href="#loja">A loja</a>
+      <button type="button" class="topo__chaveiro" data-abrir="chaveiro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-argola"/></svg>
+        Chaveiro <span class="contador" data-contador>0</span>
+      </button>
+      <button type="button" class="botao botao--vermelho botao--pequeno" data-abrir="mensagem">Preparar mensagem</button>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="balcao" aria-labelledby="titulo">
+      <div class="balcao__texto">
+        <p class="balcao__onde">Pelotas · Rua Doutor Amarante, 780</p>
+        <h1 id="titulo">Qual vai ser a tua <span>próxima chave?</span></h1>
+        <div class="cafe">
+          <button type="button" class="cafe__botao" id="cafe" aria-expanded="false" aria-controls="cafe-convite">
+            <svg class="cafe__xicara" viewBox="0 0 48 40" aria-hidden="true"><use href="#i-xicara"/></svg>
+            <span>Chega mais, aceita um café?</span>
+          </button>
+          <div class="cafe__convite" id="cafe-convite" role="dialog" aria-modal="false" aria-labelledby="cafe-titulo" hidden>
+            <p id="cafe-titulo"><strong>O café é lá na loja.</strong> Aqui tu já separa as chaves que te interessam e marca a visita pra conhecer de perto.</p>
+            <div class="cafe__acoes">
+              <a class="botao botao--vermelho botao--pequeno" href="#painel" data-ir-painel>Escolher uma chave</a>
+              <button type="button" class="botao botao--fantasma botao--pequeno" data-fechar-cafe>Agora não</button>
+            </div>
+          </div>
+        </div>
+        <div class="balcao__acoes">
+          <a class="botao botao--vermelho" href="#painel" data-ir-painel>Escolher uma chave</a>
+          <a class="botao botao--claro" href="#estoque">Ver estoque</a>
+        </div>
+      </div>
+
+      <div class="vitrine">
+        <svg class="vitrine__arco" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><use href="#i-arco"/></svg>
+        <span class="pilar pilar--e" aria-hidden="true"></span>
+        <span class="pilar pilar--d" aria-hidden="true"></span>
+        <div class="painel" id="painel" tabindex="-1">
+          <p class="painel__placa" id="painel-titulo">Painel de chaves <span>· toca numa</span></p>
+          <ul class="painel__ganchos" aria-labelledby="painel-titulo" data-ganchos>
+            <!-- Preenchido por scripts/main.js. -->
+          </ul>
+        </div>
+        <div class="bancada" aria-hidden="true">
+          <svg class="bancada__xicara" viewBox="0 0 120 80"><use href="#i-xicara-grande"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="estoque" id="estoque" aria-labelledby="estoque-titulo">
+      <div class="secao__topo">
+        <div>
+          <p class="sobretitulo">Para quem já sabe o que quer</p>
+          <h2 id="estoque-titulo">Todas as chaves do painel</h2>
+          <p class="secao__nota">Amostra com <span data-total>20</span> anúncios do site da loja, lida em 21/12/2026. Preço e disponibilidade podem ter mudado.</p>
+        </div>
+        <div class="filtros" role="group" aria-label="Filtrar estoque">
+          <div class="segmentado" role="radiogroup" aria-label="Tipo">
+            <button type="button" role="radio" aria-checked="true" data-tipo="todos">Todos</button>
+            <button type="button" role="radio" aria-checked="false" data-tipo="carro">Carros</button>
+            <button type="button" role="radio" aria-checked="false" data-tipo="moto">Motos</button>
+          </div>
+          <label class="ordem">
+            <span class="sr">Ordenar</span>
+            <select data-ordem>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <ul class="grade" data-grade aria-live="polite"></ul>
+    </section>
+
+    <section class="loja" id="loja" aria-labelledby="loja-titulo">
+      <picture class="loja__foto">
+        <source type="image/avif" srcset="assets/images/loja-fachada-toro-360w.avif 360w, assets/images/loja-fachada-toro-600w.avif 600w" sizes="(min-width: 960px) 520px, 100vw">
+        <source type="image/webp" srcset="assets/images/loja-fachada-toro-360w.webp 360w, assets/images/loja-fachada-toro-600w.webp 600w" sizes="(min-width: 960px) 520px, 100vw">
+        <img src="assets/images/loja-fachada-toro-600w.webp" width="600" height="450" loading="lazy" alt="Fiat Toro vermelha na frente da Zé Lemos, sob a cobertura curva e entre os pilares vermelhos da loja.">
+      </picture>
+      <div class="loja__texto">
+        <p class="sobretitulo">A loja</p>
+        <h2 id="loja-titulo">Zé Lemos Automóveis</h2>
+        <p class="loja__slogan">“A sua conquista é o nosso motor.”<small>Frase de um banner do site da loja</small></p>
+        <ul class="loja__fatos">
+          <li><strong>Carros e motos</strong> de várias marcas, em Pelotas.</li>
+          <li><strong>Mais de 30 anos</strong>, como diz a bio do Instagram da loja.</li>
+          <li><strong>Rua Doutor Amarante, 780</strong>, Pelotas (RS).</li>
+        </ul>
+        <div class="loja__links">
+          <a class="botao botao--claro botao--pequeno" href="https://www.instagram.com/zelemosautomoveis/" target="_blank" rel="noopener">Instagram da loja</a>
+          <a class="botao botao--fantasma botao--pequeno" href="https://www.zelemosautomoveis.com.br/" target="_blank" rel="noopener">Site oficial da loja</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Conceito independente da Marcos Dev.</strong> Não é o site oficial da Zé Lemos Automóveis e não foi encomendado pela loja. Fotos e dados de uma amostra do site da loja, lida em 21/12/2026. A marca ao topo foi redesenhada para este conceito. Nada é enviado: a mensagem é só uma prévia.</p>
+    <p>Feito por <a href="https://marcosdevweb.com.br/" target="_blank" rel="noopener">Marcos Dev</a> · Marca que Ganha Vida: sites interativos sob medida.</p>
+  </footer>
+
+  <nav class="abas" aria-label="Atalhos">
+    <a class="aba" href="#painel" data-ir-painel><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gancho"/></svg><span>Painel</span></a>
+    <a class="aba" href="#estoque"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-carro"/></svg><span>Estoque</span></a>
+    <button type="button" class="aba aba--centro" data-abrir="chaveiro"><span class="aba__argola"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-argola"/></svg><span class="contador" data-contador>0</span></span><span>Chaveiro</span></button>
+    <button type="button" class="aba" data-abrir="duelo"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-duelo"/></svg><span>Duelo</span></button>
+    <button type="button" class="aba" data-abrir="mensagem"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whats"/></svg><span>Mensagem</span></button>
+  </nav>
+
+  <!-- Folhas -->
+  <dialog class="folha" id="folha-sugestoes" aria-labelledby="sug-titulo">
+    <div class="folha__pega" aria-hidden="true"></div>
+    <button type="button" class="folha__fechar" data-fechar aria-label="Voltar ao painel">×</button>
+    <div class="folha__corpo" data-sugestoes></div>
+  </dialog>
+
+  <dialog class="folha folha--ficha" id="folha-ficha" aria-labelledby="ficha-titulo">
+    <div class="folha__pega" aria-hidden="true"></div>
+    <button type="button" class="folha__fechar" data-fechar aria-label="Fechar ficha">×</button>
+    <div class="folha__corpo" data-corpo-ficha></div>
+  </dialog>
+
+  <dialog class="folha" id="folha-chaveiro" aria-labelledby="chaveiro-titulo">
+    <div class="folha__pega" aria-hidden="true"></div>
+    <button type="button" class="folha__fechar" data-fechar aria-label="Fechar chaveiro">×</button>
+    <div class="folha__corpo" data-chaveiro></div>
+  </dialog>
+
+  <dialog class="folha" id="folha-duelo" aria-labelledby="duelo-titulo">
+    <div class="folha__pega" aria-hidden="true"></div>
+    <button type="button" class="folha__fechar" data-fechar aria-label="Fechar duelo">×</button>
+    <div class="folha__corpo" data-duelo></div>
+  </dialog>
+
+  <dialog class="folha" id="folha-mensagem" aria-labelledby="msg-titulo">
+    <div class="folha__pega" aria-hidden="true"></div>
+    <button type="button" class="folha__fechar" data-fechar aria-label="Fechar mensagem">×</button>
+    <div class="folha__corpo" data-mensagem></div>
+  </dialog>
+
+  <p class="sr" aria-live="polite" data-anuncio></p>
+
+  <!-- Desenhos reaproveitados -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fbfcfd"/><stop offset=".3" stop-color="#b5bbc2"/><stop offset=".5" stop-color="#f1f3f5"/><stop offset=".78" stop-color="#868d95"/><stop offset="1" stop-color="#d9dde1"/>
+      </linearGradient>
+      <linearGradient id="g-lamina" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#9aa1a8"/><stop offset=".35" stop-color="#eef1f3"/><stop offset=".55" stop-color="#c4c9ce"/><stop offset="1" stop-color="#7d848b"/>
+      </linearGradient>
+      <linearGradient id="g-couro" x1="0" y1="0" x2=".35" y2="1">
+        <stop offset="0" stop-color="#e93a45"/><stop offset=".45" stop-color="#c3172a"/><stop offset="1" stop-color="#8b0c19"/>
+      </linearGradient>
+      <linearGradient id="g-fob" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#4a4e55"/><stop offset=".4" stop-color="#25282d"/><stop offset="1" stop-color="#0f1113"/>
+      </linearGradient>
+      <radialGradient id="g-latao" cx=".35" cy=".3" r=".8">
+        <stop offset="0" stop-color="#fbeab0"/><stop offset=".45" stop-color="#c49a3a"/><stop offset="1" stop-color="#6f5214"/>
+      </radialGradient>
+      <linearGradient id="g-porcelana" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#d9d3ca"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1ece5"/><stop offset="1" stop-color="#bdb5aa"/>
+      </linearGradient>
+      <filter id="f-sombra" x="-30%" y="-20%" width="160%" height="150%">
+        <feDropShadow dx="3" dy="6" stdDeviation="3.5" flood-color="#000" flood-opacity=".5"/>
+      </filter>
+
+      <symbol id="i-arco" viewBox="0 0 400 120">
+        <path d="M0 120 C60 20 340 20 400 120" fill="none" stroke="#c3172a" stroke-width="10"/>
+        <path d="M14 120 C70 36 330 36 386 120" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+        <g stroke="rgba(255,255,255,.12)" stroke-width="1.5">
+          <path d="M40 120 L70 50"/><path d="M80 120 L100 42"/><path d="M120 120 L132 37"/><path d="M160 120 L166 34"/><path d="M200 120 V33"/><path d="M240 120 L234 34"/><path d="M280 120 L268 37"/><path d="M320 120 L300 42"/><path d="M360 120 L330 50"/>
+        </g>
+      </symbol>
+
+      <symbol id="i-xicara" viewBox="0 0 48 40">
+        <path class="vapor" d="M17 10c-3-3 3-5 0-9M24 10c-3-3 3-5 0-9M31 10c-3-3 3-5 0-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <path d="M8 15h28v8c0 7-6 12-14 12S8 30 8 23z" fill="currentColor"/>
+        <path d="M36 17h3a5 5 0 0 1 0 10h-4" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M4 37h36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="i-xicara-grande" viewBox="0 0 120 80">
+        <ellipse cx="58" cy="72" rx="50" ry="7" fill="rgba(0,0,0,.22)"/>
+        <ellipse cx="58" cy="68" rx="46" ry="8" fill="url(#g-porcelana)"/>
+        <ellipse cx="58" cy="66" rx="30" ry="4" fill="rgba(0,0,0,.08)"/>
+        <path d="M32 30h52v14c0 14-11 22-26 22S32 58 32 44z" fill="url(#g-porcelana)"/>
+        <path d="M84 34h6a9 9 0 0 1 0 18h-8" fill="none" stroke="url(#g-porcelana)" stroke-width="5"/>
+        <ellipse cx="58" cy="30" rx="26" ry="5" fill="#f4efe8"/>
+        <ellipse cx="58" cy="30.5" rx="22" ry="3.6" fill="#5b3318"/>
+        <ellipse cx="54" cy="29.8" rx="9" ry="1.2" fill="#8a5a33" opacity=".7"/>
+        <path d="M34 40h48" stroke="#c3172a" stroke-width="3"/>
+        <g class="vapor" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.4" stroke-linecap="round">
+          <path d="M48 22c-5-5 5-8 0-14"/><path d="M58 20c-5-5 5-8 0-14"/><path d="M68 22c-5-5 5-8 0-14"/>
+        </g>
+      </symbol>
+
+      <symbol id="i-argola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 4.5v4" stroke="currentColor" stroke-width="2.6"/></symbol>
+      <symbol id="i-gancho" viewBox="0 0 24 24"><path d="M12 3v7a4 4 0 1 1-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="3.5" r="1.8" fill="currentColor"/></symbol>
+      <symbol id="i-carro" viewBox="0 0 24 24"><path d="M4 15l1.6-5A2 2 0 0 1 7.5 8.6h9a2 2 0 0 1 1.9 1.4L20 15v3a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1h-9v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="14.5" r="1.2" fill="currentColor"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-duelo" viewBox="0 0 24 24"><rect x="2.5" y="5" width="8" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="5" width="8" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-whats" viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c.4 2.4 2.6 4.6 5 5l1.2-1.4-1.8-.9-.8.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.8-.9-1.8z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <noscript><style>.painel__ganchos{display:none}</style></noscript>
+  <script src="scripts/dados.js"></script>
+  <script src="scripts/estoque.js"></script>
+  <script src="scripts/logica.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>

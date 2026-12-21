@@ -1,0 +1,59 @@
+// Confere o que o HTML promete ao Google e a quem compartilha: noindex, aviso de conceito,
+// JSON-LD válido com endereço da bio e nenhuma informação inventada (telefone, horário, nota).
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const raiz = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+const LOJA = require('../scripts/dados.js');
+
+test('a página é conceito: noindex e aviso visível', () => {
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.match(html, /Conceito independente da Marcos Dev · Site não oficial/);
+});
+
+test('JSON-LD é válido e usa o endereço da bio, não o do mapa antigo', () => {
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m, 'bloco JSON-LD presente');
+  const d = JSON.parse(m[1]);
+  assert.equal(d['@type'], 'AutoDealer');
+  assert.equal(d.name, LOJA.nome);
+  assert.equal(d.address.streetAddress, LOJA.rua);
+  assert.equal(d.address.addressLocality, 'Pelotas');
+  assert.ok(!/Marc[ií]lio/i.test(m[1]), 'sem o endereço do mapa do Linktree');
+  for (const campo of ['telephone', 'openingHours', 'openingHoursSpecification', 'aggregateRating', 'review', 'foundingDate']) {
+    assert.equal(d[campo], undefined, `sem ${campo} inventado`);
+  }
+});
+
+test('sem número de WhatsApp ou link de envio real nesta etapa', () => {
+  assert.equal(LOJA.whatsapp, '');
+  assert.ok(!/wa\.me\/|api\.whatsapp\.com/.test(html));
+  const js = fs.readFileSync(path.join(raiz, 'scripts', 'main.js'), 'utf8');
+  assert.ok(!/wa\.me\/|api\.whatsapp\.com/.test(js));
+});
+
+test('imagem de compartilhamento existe e tem 1200x630', () => {
+  assert.match(html, /og:image" content="[^"]*compartilhar\.jpg"/);
+  const buf = fs.readFileSync(path.join(raiz, 'assets', 'images', 'compartilhar.jpg'));
+  // Lê largura e altura do primeiro marcador SOF do JPEG.
+  let i = 2, w = 0, h = 0;
+  while (i < buf.length) {
+    const marca = buf[i + 1], tam = buf.readUInt16BE(i + 2);
+    if (marca >= 0xc0 && marca <= 0xc2) { h = buf.readUInt16BE(i + 5); w = buf.readUInt16BE(i + 7); break; }
+    i += 2 + tam;
+  }
+  assert.deepEqual([w, h], [1200, 630]);
+});
+
+test('toda foto citada no estoque existe nas duas larguras e dois formatos', () => {
+  const E = require('../scripts/estoque.js');
+  const faltando = [];
+  for (const v of E) for (const f of v.fotos) for (const w of ['360w', '600w']) for (const ext of ['avif', 'webp']) {
+    const nome = `${v.cod}-${String(f.n).padStart(2, '0')}-${w}.${ext}`;
+    if (!fs.existsSync(path.join(raiz, 'assets', 'images', 'estoque', nome))) faltando.push(nome);
+  }
+  assert.deepEqual(faltando, []);
+});
