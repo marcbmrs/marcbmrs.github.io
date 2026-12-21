@@ -18,6 +18,7 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 - [Sigma — diagnóstico de prospecção](sigma-prospeccao/README.md) — formulário público para levantamento de requisitos e orçamento, com respostas em planilha privada
 - [Clínica Blanche](clinica-blanche/README.md) — prévia de proposta (noindex) em https://marcosdevweb.com.br/projetos/clinica-blanche/
 - [CT Império](ct-imperio/README.md)
+- [CT Império — A arena](ct-imperio-arena/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/ct-imperio-arena/
 - [Despachante Vicente](despachante-vicente/README.md)
 - [Floricultura Lumertz](floricultura-lumertz/README.md) — prévia de proposta
 - [Ótica D'Olho](otica-de-olho/README.md) — prévia de proposta
