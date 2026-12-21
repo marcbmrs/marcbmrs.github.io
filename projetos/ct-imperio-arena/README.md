@@ -11,6 +11,7 @@ Estado: **só local**, não publicado e não mostrado à academia. O site atual 
 - Ideia central: a pessoa entra na arena. O portão de grade amarela, desenhado a partir da fachada real, se abre e revela o capacete do emblema.
 - Âncoras reais: emblema, preto e amarelo da fachada, frase da própria academia "Estrutura de império. Foco de espartano.", equipamentos das marcas mostradas no site atual.
 - Promessa central (pedido de Marcos em 21/12/2026): "Atendimento humanizado. Equipamentos de última geração.", frase que a academia já usa no site atual. É o título da abertura e vira a seção "Os dois pilares da arena": I. atendimento (avaliação física, treino no app, professor no salão, trecho real de avaliação) e II. equipamentos (foto Hammer Strength e marcas). "Estrutura de império · Foco de espartano" ficou como selo.
+- Troca de seção (21/12/2026): antes de cada seção uma barra de supino é montada (eixo abre, anilhas encaixam, a barra sobe uma vez) com a carga subindo de 20 a 120 kg; o título sobe como uma repetição; e uma barra dourada no topo mostra a carga = quanto da página já foi rolado. Tudo desliga com movimento reduzido.
 - Ação principal: o desafio de 4 respostas (objetivo, aulas coletivas, tempo de plano, dia e turno), que indica o plano e abre a mensagem da aula experimental no WhatsApp.
 
 ## O que a página faz

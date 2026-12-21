@@ -214,6 +214,48 @@
     pilares.forEach((p) => p.classList.add('visto'));
   }
 
+  // ---------- Troca de seção: barra montada, título que sobe, carga no topo ----------
+  const PESOS = ['20 KG', '40 KG', '60 KG', '80 KG', '100 KG', '120 KG'];
+  const lado = (classe) => `<span class="barra__lado ${classe}"><i class="barra__anilha" style="--i:0"></i><i class="barra__anilha" style="--i:1"></i><i class="barra__anilha" style="--i:2"></i><i class="barra__trava" style="--i:3"></i></span>`;
+  const blocos = $$('main > .bloco');
+  blocos.forEach((bloco, n) => {
+    const barra = document.createElement('div');
+    barra.className = 'barra';
+    barra.setAttribute('aria-hidden', 'true');
+    barra.innerHTML = `<span class="barra__eixo"></span>${lado('barra__lado--esq')}${lado('barra__lado--dir')}<span class="barra__peso">${PESOS[n % PESOS.length]}</span>`;
+    bloco.before(barra);
+    const h2 = $('h2', bloco);
+    if (h2) h2.innerHTML = `<span class="h2__linha"><span class="h2__texto">${h2.innerHTML}</span></span>`;
+    let i = 0;
+    [...bloco.children].forEach((filho) => {
+      if (filho.matches('h2, .sobretitulo')) return;
+      filho.classList.add('sobe');
+      filho.style.setProperty('--i', i++);
+    });
+  });
+  const marcar = (el) => el.classList.add(el.classList.contains('barra') ? 'montada' : 'entrou');
+  const animados = [...$$('.barra'), ...blocos];
+  if ('IntersectionObserver' in window && !semMovimento) {
+    const obsSecao = new IntersectionObserver((itens) => itens.forEach((it) => {
+      if (it.isIntersecting) { marcar(it.target); obsSecao.unobserve(it.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    animados.forEach((el) => obsSecao.observe(el));
+  } else {
+    animados.forEach(marcar);
+  }
+
+  const carga = document.createElement('span');
+  carga.className = 'carga';
+  $('.topo').append(carga);
+  let pedido = 0;
+  const atualizaCarga = () => {
+    pedido = 0;
+    const total = document.documentElement.scrollHeight - innerHeight;
+    carga.style.setProperty('--carga', total > 0 ? Math.min(1, scrollY / total).toFixed(4) : 0);
+  };
+  addEventListener('scroll', () => { if (!pedido) pedido = requestAnimationFrame(atualizaCarga); }, { passive: true });
+  atualizaCarga();
+
   // ---------- Links diretos ----------
   function porHash() {
     if (location.hash === '#desafio') abrirDesafio();
