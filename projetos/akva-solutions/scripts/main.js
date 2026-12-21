@@ -3,7 +3,7 @@ const products = [
   ['Camiseta Hipomóvel','Camisetas',11990,'campo','O cavaleiro e a lança vermelha ocupam as costas da camiseta preta.'],
   ['Long Range','Camisetas',9700,'blindado-arte','O blindado sob o céu listrado da estampa Long Range Shooting Club.'],
   ['Patch Cavalaria','Patches',3800,'patch','Cavaleiro em contraste sobre fundo preto. Compare a aplicação na bolsa e no colete.'],
-  ['Moletom AKVA','Moletons',17990,'moletom','Capuz preto, cordão vermelho e lettering AKVA no peito.'],
+  ['Moletom AKVA','Moletons',17990,'moletom-akva-extra-1','Capuz preto, cordão vermelho e lettering AKVA no peito.'],
   // Do índice 4 em diante: produtos inventados para a prévia, com imagens geradas. Acrescentar só no fim.
   ['Camiseta Mecanizada','Camisetas',11990,'camiseta-mecanizada-1','Blindado sobre lagartas e o risco vermelho nas costas da camiseta preta.'],
   ['Patch Mecanizada','Patches',3800,'patch-mecanizada-1','Blindado bordado em contraste sobre fundo preto, com velcro.'],
@@ -17,7 +17,7 @@ const views = [
   [['campo','Costas','Camiseta Hipomóvel vista de costas'],['cavalo','A cavalo','Cavaleiro em campo usando a camiseta'],['hipomovel-extra-1','Peça','Camiseta Hipomóvel estendida, imagem ilustrativa',1],['hipomovel-extra-2','Detalhe','Detalhe da estampa Hipomóvel, imagem ilustrativa',1]],
   [['blindado-arte','A estampa','Estampa Long Range com o blindado'],['long-range-extra-1','Peça','Camiseta Long Range estendida, imagem ilustrativa',1],['long-range-extra-2','Em uso','Camiseta Long Range vista de costas, imagem ilustrativa',1]],
   [['patch','Na bolsa','Patch Cavalaria aplicado na bolsa'],['colete','No colete','Patch Cavalaria aplicado no colete'],['patch-cavalaria-extra-1','Peça','Patch Cavalaria em fundo escuro, imagem ilustrativa',1],['patch-cavalaria-extra-2','Detalhe','Detalhe do bordado do patch, imagem ilustrativa',1]],
-  [['moletom','No corpo','Moletom AKVA preto com cordão vermelho'],['moletom-akva-extra-1','Peça','Moletom AKVA estendido, imagem ilustrativa',1],['moletom-akva-extra-2','Detalhe','Detalhe do cordão vermelho, imagem ilustrativa',1]],
+  [['moletom-akva-extra-1','Peça','Moletom AKVA estendido, imagem ilustrativa',1],['moletom-akva-extra-2','Detalhe','Detalhe do cordão vermelho, imagem ilustrativa',1],['moletom','No corpo','Moletom AKVA preto com cordão vermelho']],
   ...['camiseta-mecanizada','patch-mecanizada','bone-cavalaria','moletom-hipomovel'].map((n,i)=>
     [['Peça','Produto'],['Detalhe','Detalhe'],['Em uso','Em uso']].map(([l,a],j)=>[n+'-'+(j+1),l,a+' de '+products[INVENTADO+i][0]+', produto inventado para a prévia',2]))
 ]
@@ -93,7 +93,7 @@ function filter(c){
   category = c
   $('#filters').innerHTML = ['Tudo','Camisetas','Patches','Moletons','Bonés'].map(c=>button('filter',c,c,'aria-pressed="'+(category===c)+'"')).join('')
   $('#grid').innerHTML = products.map(([name,type,price,img],id)=>category==='Tudo'||category===type?
-    button('product',`<span class="frame ${img}">${picture(img,name)}${selo(id>=INVENTADO?2:0)}</span>${lineOf[id]?'<em>'+lines[lineOf[id]].name+'</em>':''}<i aria-hidden="true">↗</i><b>${name}</b><small>${money(price)}</small>`,id,
+    button('product',`<span class="frame ${img}">${picture(img,name)}${selo(views[id][0][3])}</span>${lineOf[id]?'<em>'+lines[lineOf[id]].name+'</em>':''}<i aria-hidden="true">↗</i><b>${name}</b><small>${money(price)}</small>`,id,
     'class="card'+(line&&lineOf[id]===line?' vez':'')+'"'):'').join('')
   $('#nota').innerHTML = (line?'Linha '+lines[line].name+' em destaque · ':'')+'Peças sob encomenda · Preços e tamanhos ilustrativos'
 }

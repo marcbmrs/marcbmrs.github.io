@@ -35,6 +35,7 @@ Pedido de Marcos: experiência premium e interativa que una as duas Cavalarias, 
 - **Não verificado:** aparelho físico, leitor de tela, Safari e Firefox. As fotos reais têm 800 px e perdem nitidez em telas grandes.
 - **Para o Codex:** não recriar a abertura nem reordenar `products`. O empacotador da cópia independente fica em `C:\MarcosDev-Originais\akva-solutions\` e corta de `function picture` até o comentário `// fim-picture`.
 
+- 21/12/2026: a capa do Moletom AKVA passou a ser a imagem ilustrativa da peça estendida, com selo, a pedido de Marcos; a foto real segue na galeria como "No corpo".
 - Abra `index.html`. Layout em `styles/main.css`, catálogo e fluxo em `scripts/main.js`.
 - Seis fotos selecionadas dos anexos, mais o recorte `blindado-arte` (380 e 760 px), e otimizadas em AVIF e WebP. Fontes em `C:\MarcosDev-Originais\akva-solutions\images`. A cópia independente `previa-akva.html` na pasta acima é um retrato da entrega e precisa ser atualizada se o site mudar.
 - Marca gráfica provisória, preços, nomes e variações ilustrativos. Confirmar catálogo, licença das fotos, identidade e prazos antes de qualquer uso público.
