@@ -36,6 +36,15 @@ Pedido de Marcos: experiência premium e interativa que una as duas Cavalarias, 
 - **Para o Codex:** não recriar a abertura nem reordenar `products`. O empacotador da cópia independente fica em `C:\MarcosDev-Originais\akva-solutions\` e corta de `function picture` até o comentário `// fim-picture`.
 
 - 21/12/2026: a capa do Moletom AKVA passou a ser a imagem ilustrativa da peça estendida, com selo, a pedido de Marcos; a foto real segue na galeria como "No corpo".
+## Versão 5 — três melhorias de design (21/12/2026)
+
+Pedidas por Marcos a partir de uma lista de sete sugestões do Claude (ele escolheu 1, 2 e 5).
+
+- **Lança balançando.** Enquanto ninguém escolhe um lado, a divisão oscila devagar entre os dois (classe `balanca`); para no primeiro toque, arraste ou escolha, e não roda com redução de movimento.
+- **Lado Mecanizada.** O fundo passou a ser a Camiseta Mecanizada em uso (produto inventado, com selo na lateral). A estampa Long Range virou a segunda vista do lado. O botão acompanha a vista: "Em uso" abre a Camiseta Mecanizada e "Long Range" abre a Long Range.
+- **Comprar sem rolar.** Na ficha do celular, preço e "Adicionar à sacola" ficam fixos no rodapé.
+- Verificação: `node tests/preview.cjs` em 320, 390 e 1366 px, cobrindo a oscilação, as duas vistas da Mecanizada e o botão visível sem rolar.
+
 - Abra `index.html`. Layout em `styles/main.css`, catálogo e fluxo em `scripts/main.js`.
 - Seis fotos selecionadas dos anexos, mais o recorte `blindado-arte` (380 e 760 px), e otimizadas em AVIF e WebP. Fontes em `C:\MarcosDev-Originais\akva-solutions\images`. A cópia independente `previa-akva.html` na pasta acima é um retrato da entrega e precisa ser atualizada se o site mudar.
 - Marca gráfica provisória, preços, nomes e variações ilustrativos. Confirmar catálogo, licença das fotos, identidade e prazos antes de qualquer uso público.

@@ -26,8 +26,8 @@ const selo = k => k?'<s>'+selos[k]+'</s>':''
 const lines = {
   hipo:{name:'Hipomóvel',split:80,product:0,text:'A cavalo, com a lança vermelha. A Cavalaria na sua forma de origem.',
     views:[['cavalo','A cavalo','Cavaleiro em campo usando a camiseta AKVA'],['campo','A estampa','Camiseta Hipomóvel vista de costas']]},
-  meca:{name:'Mecanizada',split:20,product:1,text:'O mesmo espírito sobre lagartas. O blindado ocupa a estampa Long Range.',
-    views:[['blindado-arte','A estampa','Estampa Long Range com o blindado']]}
+  meca:{name:'Mecanizada',split:20,product:4,text:'O mesmo espírito sobre lagartas. O blindado ocupa as costas da camiseta.',
+    views:[['camiseta-mecanizada-3','Em uso','Camiseta Mecanizada vista de costas, produto inventado para a prévia',4],['blindado-arte','Long Range','Estampa Long Range com o blindado',1]]}
 }
 const $ = s => document.querySelector(s)
 const dialog = $('dialog'), hero = $('.hero'), range = $('#split')
@@ -55,19 +55,31 @@ function button(action,label,value='',extra=''){
 function cta(action,label,value=''){return button(action,label,value,'class="cta"')}
 
 /* Showroom: a divisão entre as duas linhas */
+// Enquanto ninguém escolhe, a lança balança sozinha para mostrar os dois lados.
+function parar(){
+  if(!hero.classList.contains('balanca')) return
+  hero.classList.add('arrasta')
+  hero.style.setProperty('--s',getComputedStyle(hero).getPropertyValue('--s'))
+  hero.classList.remove('balanca')
+  void hero.offsetWidth
+  hero.classList.remove('arrasta')
+}
+function balancar(){ if(!line && !dialog.open) hero.classList.add('balanca') }
+hero.addEventListener('animationend',e=>{ if(e.target===hero && e.animationName==='abre') balancar() })
 function setSplit(v){
   v = Math.max(14,Math.min(86,+v))
   hero.style.setProperty('--s',v)
   range.value = v
 }
 function story(){
-  const l = lines[line]
+  const l = lines[line], alvo = l ? l.views[heroView][3] ?? l.product : 0
   $('#story').innerHTML = l ? `<p><b>Linha ${l.name}.</b> ${l.text}</p>
     ${l.views.length>1?'<div class="vistas" role="group" aria-label="Fotos da linha">'+l.views.map((v,i)=>button('heroView',v[1],i,'aria-pressed="'+(i===heroView)+'"')).join('')+'</div>':''}
-    ${cta('lineProduct','Ver '+products[l.product][0]+' <span aria-hidden="true">'+money(products[l.product][2])+'</span>',l.product)}`
+    ${cta('lineProduct','Ver '+products[alvo][0]+' <span aria-hidden="true">'+money(products[alvo][2])+'</span>',alvo)}`
     : '<p>Duas formas de combater, uma só arma. Escolha um lado ou arraste a lança.</p>'
 }
 function setLine(next,keepSplit){
+  parar()
   line = lines[next] ? next : ''
   heroView = 0
   hero.dataset.line = line
@@ -78,6 +90,7 @@ function setLine(next,keepSplit){
   filter(category)
 }
 range.addEventListener('input',()=>{
+  parar()
   hero.classList.add('arrasta')
   setSplit(range.value)
   const next = range.value>62?'hipo':range.value<38?'meca':''
@@ -85,7 +98,8 @@ range.addEventListener('input',()=>{
 })
 ;['change','pointerup','keyup','blur'].forEach(e=>range.addEventListener(e,()=>hero.classList.remove('arrasta')))
 $('#ph-hipo').innerHTML = lines.hipo.views.map((v,i)=>picture(v[0],v[2],'100vw',!i)).join('')
-$('#ph-meca').innerHTML = picture('blindado-arte',lines.meca.views[0][2],'(max-width:800px) 100vw, 50vw',true)
+$('#ph-meca').innerHTML = picture('blindado-arte',lines.meca.views[1][2],'(max-width:800px) 100vw, 50vw')
+$('#ph-meca-uso').innerHTML = picture('camiseta-mecanizada-3',lines.meca.views[0][2],'100vw',true)
 if('IntersectionObserver' in window) new IntersectionObserver(([e])=>hero.classList.toggle('fora',!e.isIntersecting)).observe(hero)
 
 /* Coleção */
@@ -113,7 +127,7 @@ function detail(id,view=0){
     <div class="ficha">${lineOf[id]?'<em>Linha '+lines[lineOf[id]].name+'</em>':''}<b class="preco">${money(price)}</b><p>${desc}</p>
     ${size?'<span>Tamanho único</span>':'<span id="tam">Escolha o tamanho</span><p class="sizes" role="group" aria-labelledby="tam">'+['P','M','G','GG','XG'].map(s=>button('size',s,s,'aria-pressed="false"')).join('')+'</p>'}
     <small class="aviso">Sob encomenda: a peça é fabricada depois do fechamento do drop e então enviada. Valores ilustrativos.</small>
-    <div role="alert"></div>${cta('add','Adicionar à sacola')}</div>`,true)
+    <div class="barra"><div role="alert"></div><b>${money(price)}</b>${cta('add','Adicionar à sacola')}</div></div>`,true)
 }
 function change(key,delta){
   state.cart[key]=(state.cart[key]||0)+delta
@@ -205,6 +219,7 @@ function carga(force){
   try { visto = sessionStorage.getItem('akva-carga'); sessionStorage.setItem('akva-carga',1) } catch {}
   if(!force && (visto || matchMedia('(prefers-reduced-motion:reduce)').matches)) return
   if(dialog.open) dialog.close()
+  parar()
   const el = document.createElement('div')
   el.className = 'carga'
   const fila = (n,nome,w,h) => Array.from({length:n},(_,i)=>`<img src="${asset(nome)}" width="${w}" height="${h}" alt="" style="--i:${i}">`).join('')
@@ -217,7 +232,7 @@ function carga(force){
   function fim(){ el.remove(); hero.style.animationDelay = '' ; document.removeEventListener('keydown',tecla) }
   function tecla(e){ if(e.key==='Escape') fim() }
   document.addEventListener('keydown',tecla)
-  actions.pular = () => { hero.style.animationName = 'none'; fim() }
+  actions.pular = () => { fim(); balancar() }
   el.addEventListener('click',e=>{ if(!e.target.closest('button')) actions.pular() })
   el.querySelector('button').focus({preventScroll:true})
 }
