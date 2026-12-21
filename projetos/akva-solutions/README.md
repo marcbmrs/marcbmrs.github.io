@@ -55,7 +55,7 @@ Sugestões 3, 4, 6 e 7 da lista do Claude, pedidas por Marcos.
 - **Painel:** resumo do lote por linha (Hipomóvel e Mecanizada), acima da lista por modelo e tamanho. O CSV não mudou.
 - Verificação: `node tests/preview.cjs` em 320, 390 e 1366 px, cobrindo destaques, arraste e ampliação, tamanho preservado, miniaturas e soma por linha. O gesto de arrastar com o dedo foi simulado pela rolagem; não testado em aparelho físico.
 
-- **Imagem de compartilhamento (21/12/2026):** `assets/images/compartilhamento.jpg` (1200x630) e as marcações de compartilhamento no `index.html`, para o link mostrar capa no WhatsApp. Foi publicada a opção A (tela dividida); as três opções e o HTML de origem ficam em `C:\MarcosDev-Originais\akva-solutions\images\compartilhamento\`. A página continua `noindex`.
+- **Imagem de compartilhamento (21/12/2026):** `assets/images/capa-compartilhamento.jpg` (1200x630) e as marcações de compartilhamento no `index.html`, para o link mostrar capa no WhatsApp. Marcos escolheu a opção C (foto real da Camiseta Hipomóvel com três peças); as três opções e o HTML de origem ficam em `C:\MarcosDev-Originais\akva-solutions\images\compartilhamento\`. A página continua `noindex`.
 
 - Abra `index.html`. Layout em `styles/main.css`, catálogo e fluxo em `scripts/main.js`.
 - Seis fotos selecionadas dos anexos, mais o recorte `blindado-arte` (380 e 760 px), e otimizadas em AVIF e WebP. Fontes em `C:\MarcosDev-Originais\akva-solutions\images`. A cópia independente `previa-akva.html` na pasta acima é um retrato da entrega e precisa ser atualizada se o site mudar.
