@@ -32,3 +32,11 @@ test('todas as imagens declaram largura e altura, e os arquivos existem', () => 
     assert.ok(fs.existsSync(path.join(__dirname, '..', src)), src);
   }
 });
+
+test('imagem de compartilhamento usa endereço completo e o arquivo existe', () => {
+  const og = html.match(/<meta property="og:image" content="([^"]+)"/)[1];
+  assert.match(og, /^https:\/\/marcosdevweb\.com\.br\/projetos\/ct-imperio-arena\//);
+  const arquivo = og.replace(/^https:\/\/[^/]+\/projetos\/ct-imperio-arena\//, '').split('?')[0];
+  assert.ok(fs.existsSync(path.join(__dirname, '..', arquivo)), arquivo);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+});
