@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Duda Calçados | A parede de caixas (conceito)</title>
+  <meta name="description" content="Puxa uma caixa da parede, abre a tampa e pergunta pelo teu número. Conceito independente da Marcos Dev para a Duda Calçados, da Santa Isabel, em Viamão. Não é o site oficial.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://marcosdevweb.com.br/projetos/duda-calcados/">
+  <meta property="og:title" content="A parede de caixas (conceito)">
+  <meta property="og:description" content="Conceito independente da Marcos Dev para a Duda Calçados, da Santa Isabel, em Viamão. Não é o site oficial.">
+  <meta property="og:image" content="https://marcosdevweb.com.br/projetos/duda-calcados/assets/images/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Parede de caixas de sapato com etiquetas e a frase Puxa uma caixa, abre a tampa. Conceito da Marcos Dev.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d0d0f">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Outfit:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ShoeStore","name":"Duda Calçados","address":{"@type":"PostalAddress","streetAddress":"Av. Liberdade, 1572","addressLocality":"Viamão","addressRegion":"RS","addressCountry":"BR"},"sameAs":["https://www.instagram.com/dudacalcadosrs/"]}
+  </script>
+</head>
+<body>
+  <a class="pular" href="#parede">Pular para a parede de caixas</a>
+
+  <p class="aviso">Conceito independente da Marcos Dev · Site não oficial</p>
+
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="Duda Calçados, início">
+      <span class="marca__nome">Duda</span>
+      <span class="marca__sub">Calçados</span>
+    </a>
+    <div class="topo__lado">
+      <p class="topo__local">Santa Isabel · Viamão</p>
+      <button class="som" type="button" id="som" aria-pressed="false" aria-label="Efeitos sonoros" title="Efeitos sonoros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="som__ondas" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="som__mudo" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="abertura" aria-labelledby="titulo">
+      <h1 id="titulo">O teu próximo par<br><em>está aqui dentro.</em></h1>
+      <p class="abertura__texto"><strong>Puxa uma caixa e descobre.</strong> Depois pergunta se tem no teu número na Santa Isabel.</p>
+
+      <div class="ocasioes" role="group" aria-label="Filtrar por ocasião" id="ocasioes"></div>
+      <p class="ocasioes__estado" id="estado-filtro" aria-live="polite"></p>
+    </section>
+
+    <section class="parede" id="parede" aria-label="Parede de caixas">
+      <div class="parede__luz" aria-hidden="true"></div>
+      <div class="parede__prateleiras" id="prateleiras"></div>
+      <noscript><p class="semjs">Esta parede precisa de JavaScript para abrir as caixas.</p></noscript>
+      <p class="parede__nota">Seleção de exemplo com fotos das publicações da loja, lidas em 22/12/2026. Aparecer aqui não quer dizer que o par está disponível.</p>
+    </section>
+
+    <section class="passos" aria-labelledby="passos-titulo">
+      <h2 id="passos-titulo">Como funciona</h2>
+      <ol class="passos__lista">
+        <li><span class="passos__n">1</span><div><strong>Puxa a caixa</strong><p>A etiqueta mostra o par, como na prateleira da loja.</p></div></li>
+        <li><span class="passos__n">2</span><div><strong>Abre e escolhe o número</strong><p>Arrasta a tampa pra cima. Dá pra guardar vários pares, cada um com o seu número.</p></div></li>
+        <li><span class="passos__n">3</span><div><strong>Pergunta tudo de uma vez</strong><p>O balcão monta uma mensagem só, com os modelos e os números. Quem confirma se tem é a loja.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="loja" id="loja" aria-labelledby="loja-titulo">
+      <h2 id="loja-titulo">A loja</h2>
+      <div class="loja__cartao">
+        <p class="loja__nome">Duda Calçados · Santa Isabel</p>
+        <p class="loja__endereco">Av. Liberdade, 1572<br>Santa Isabel, Viamão, RS</p>
+        <div class="loja__acoes">
+          <a class="botao botao--claro" href="https://www.google.com/maps/place/?q=place_id:ChIJBf3G8M-dGZURPoUpd8zeIMU" target="_blank" rel="noopener">Ver no mapa</a>
+          <a class="botao botao--linha" href="https://www.instagram.com/dudacalcadosrs/" target="_blank" rel="noopener">Instagram da loja</a>
+        </div>
+        <p class="loja__fonte">Endereço conforme o Google Maps em 22/12/2026. Horário e telefone não aparecem aqui porque não foram confirmados.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Isto é uma demonstração.</strong> Conceito criado pela Marcos Dev por iniciativa própria. A Duda Calçados não encomendou, não revisou e não aprovou esta página. Marcas e fotos pertencem aos seus donos.</p>
+    <p>Nenhuma mensagem é enviada por aqui e nada sai do teu aparelho.</p>
+    <p><a href="https://marcosdevweb.com.br/" target="_blank" rel="noopener">Marcos Dev</a></p>
+  </footer>
+
+  <nav class="abas" aria-label="Atalhos">
+    <a class="abas__item" href="#parede">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M3 12h18M3 20h18M6 4v8M14 4v8M10 12v8M18 12v8"/></svg>
+      <span>Parede</span>
+    </a>
+    <button class="abas__balcao" type="button" id="abrir-balcao" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-4h14l2 4M4 9v10h16V9M9 13h6"/></svg>
+      <span>Balcão</span>
+      <span class="abas__conta" id="conta-balcao" hidden>0</span>
+    </button>
+    <a class="abas__item" href="#loja">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg>
+      <span>Loja</span>
+    </a>
+  </nav>
+
+  <!-- Palco: a caixa fora da parede, sobre o balcão. -->
+  <dialog class="palco" id="palco" aria-labelledby="palco-nome">
+    <div class="palco__coluna" id="palco-coluna">
+      <div class="palco__ambiente" aria-hidden="true"></div>
+      <div class="palco__bancada" aria-hidden="true"></div>
+      <div class="palco__foco" aria-hidden="true"></div>
+
+      <div class="palco__topo">
+        <button class="palco__voltar" type="button" id="palco-voltar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <span>Devolver à parede</span>
+        </button>
+        <div class="palco__lado">
+          <p class="palco__aviso">Conceito · não oficial</p>
+          <button class="som" type="button" id="som-palco" aria-pressed="false" aria-label="Efeitos sonoros" title="Efeitos sonoros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="som__ondas" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="som__mudo" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+        </div>
+      </div>
+
+      <div class="cena" id="cena">
+        <div class="cx cx--tampa" aria-hidden="true">
+          <div class="tampa">
+            <div class="face t-topo"><span class="t-marca"><b>Duda</b><i>Calçados</i></span></div>
+            <i class="face t-forro"></i>
+            <i class="face t-frente"></i>
+            <i class="face t-tras"></i>
+            <i class="face t-esq"></i>
+            <i class="face t-dir"></i>
+          </div>
+        </div>
+        <div class="cx cx--fundo" aria-hidden="true">
+          <i class="face f-bancada"></i>
+          <i class="face f-sombra"></i>
+          <i class="face f-piso"></i>
+          <i class="face f-lado-d"></i>
+          <i class="face f-fundo-t"></i>
+        </div>
+        <div class="cx cx--seda-b" aria-hidden="true"><div class="seda seda--b"><i class="face"></i></div></div>
+        <div class="cena__brilho" aria-hidden="true"></div>
+        <figure class="par" id="par">
+          <span class="par__raios" aria-hidden="true"></span>
+          <span class="par__sombra" aria-hidden="true"></span>
+          <span class="par__flutua"><span class="par__inclina"><picture id="par-foto"></picture></span></span>
+        </figure>
+        <div class="poeira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="cx cx--frente" aria-hidden="true">
+          <i class="face f-lado-e"></i>
+          <div class="face f-testeira" id="testeira"></div>
+        </div>
+        <div class="cx cx--seda-a" aria-hidden="true"><div class="seda seda--a"><div class="face"><span class="selo"><b>Duda</b></span></div></div></div>
+
+        <button class="cena__pega" type="button" id="pega">
+          <span class="visualmente-oculto">Abrir a caixa</span>
+        </button>
+        <p class="cena__dica" id="dica" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>
+          Arrasta a tampa pra cima ou toca na caixa
+        </p>
+      </div>
+
+      <button class="par__toque" type="button" id="par-toque" aria-haspopup="dialog"><span class="visualmente-oculto">Ver a foto original</span></button>
+      <p class="palco__ia">Ilustração gerada com IA</p>
+      <button class="original" type="button" id="ver-original" aria-haspopup="dialog">
+        <picture id="original-mini"></picture>
+        <span>Ver foto original</span>
+      </button>
+
+      <div class="ficha" id="ficha">
+        <button class="ficha__balcao" type="button" id="ir-balcao-topo" hidden>Balcão</button>
+        <p class="ficha__marca" id="palco-marca"></p>
+        <h2 class="ficha__nome" id="palco-nome"></h2>
+        <p class="ficha__detalhe" id="palco-detalhe"></p>
+
+        <fieldset class="numeros">
+          <legend>Qual é o teu número?</legend>
+          <div class="numeros__lista" id="numeros"></div>
+        </fieldset>
+        <p class="ficha__nota" id="palco-grade"></p>
+
+        <div class="ficha__acoes">
+          <button class="botao botao--claro" type="button" id="guardar" disabled>Escolhe um número</button>
+          <p class="ficha__confirma" id="confirma" tabindex="-1" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+            <span id="confirma-texto"></span>
+          </p>
+          <div class="ficha__depois" id="depois" hidden>
+            <button class="botao botao--linha" type="button" id="continuar">Continuar escolhendo</button>
+            <button class="botao botao--claro" type="button" id="ir-balcao">Ver meu balcão</button>
+          </div>
+        </div>
+        <p class="visualmente-oculto" id="palco-status" role="status"></p>
+        <p class="ficha__fonte">O calçado em destaque é uma imagem ilustrativa gerada com IA a partir da foto da loja; detalhes podem diferir. Vale a <a id="palco-post" href="#" target="_blank" rel="noopener">publicação da loja</a>, lida em 22/12/2026.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Foto original da publicação, ampliável. -->
+  <dialog class="original-folha" id="original" aria-labelledby="original-titulo">
+    <div class="original-folha__topo">
+      <p id="original-titulo">Foto original</p>
+      <button class="folha__fechar" type="button" id="original-fechar" aria-label="Fechar a foto original">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="original-folha__area" id="original-area">
+      <button class="original-folha__zoom" type="button" id="original-zoom" aria-label="Ampliar a foto">
+        <picture id="original-foto"></picture>
+      </button>
+    </div>
+    <p class="original-folha__legenda">Foto real da <a id="original-post" href="#" target="_blank" rel="noopener">publicação da loja</a>, lida em 22/12/2026, sem edição além do tamanho. Toca na foto para ampliar.</p>
+  </dialog>
+
+  <!-- Balcão: os pares guardados e a mensagem pronta. -->
+  <dialog class="folha" id="balcao" aria-labelledby="balcao-titulo">
+    <div class="folha__pega" id="balcao-pega" aria-hidden="true"></div>
+    <div class="folha__cabeca">
+      <div>
+        <h2 id="balcao-titulo">No balcão</h2>
+        <p class="folha__sub" id="balcao-sub">Uma mensagem só, com todos os pares.</p>
+      </div>
+      <button class="folha__fechar" type="button" id="balcao-fechar" aria-label="Fechar o balcão">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="folha__corpo">
+      <div class="balcao__vazio" id="balcao-vazio">
+        <p><strong>O balcão está vazio.</strong></p>
+        <p>Puxa uma caixa da parede, abre e guarda o par com o teu número.</p>
+      </div>
+      <ul class="balcao__lista" id="balcao-lista"></ul>
+
+      <div class="balcao__mensagem" id="balcao-mensagem" hidden>
+        <h3>Prévia da mensagem</h3>
+        <pre class="balcao__texto" id="mensagem-texto" tabindex="0"></pre>
+        <p class="balcao__motivo" id="whatsapp-motivo">Neste conceito a mensagem não é enviada: o WhatsApp da loja da Santa Isabel ainda não foi confirmado. O número pedido não garante que o par esteja disponível.</p>
+        <button class="balcao__limpar" type="button" id="limpar">Esvaziar o balcão</button>
+        <div class="balcao__pe">
+          <div class="balcao__acoes">
+            <button class="botao botao--claro" type="button" id="copiar">Copiar mensagem</button>
+            <button class="botao botao--linha" type="button" id="whatsapp" aria-describedby="whatsapp-motivo" aria-disabled="true">Abrir no WhatsApp</button>
+          </div>
+          <p class="balcao__status" id="balcao-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="scripts/dados.js"></script>
+  <script src="scripts/logica.js"></script>
+  <script src="scripts/som.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
