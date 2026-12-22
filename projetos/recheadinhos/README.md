@@ -114,3 +114,7 @@ Pendente:
 - **WhatsApp da casa.** O Linktree aponta para `wa.me/555122953715905`, que tem um dígito a mais. Enquanto Marcos não confirmar o número, o botão final aparece como "WhatsApp da casa a confirmar". Para ligar, basta preencher `WHATSAPP` em `scripts/dados.js`.
 - **Leitura pela IA.** Não foi testado se a IA da Brendi desta casa lê a mensagem. Marcos faz o teste real; não mandar mensagem à casa.
 - **Publicada em 22/12/2026**, a pedido de Marcos ("pode publicar pra eu ver no celular"), junto com a terceira versão.
+
+## Compartilhamento em 22/12/2026
+
+Open Graph e Twitter Card usam assets/images/og-mata-mata.jpg (1200 × 630), com as fotos de Carne de Panela e Cura TPM do projeto e identificação de conceito independente. O envio pelo WhatsApp continua desativado.
