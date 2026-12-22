@@ -343,7 +343,11 @@
     el.folhaPouso.classList.remove('chegou');
     el.folhaTexto.textContent = p.texto;
     el.folhaOpcoes.innerHTML = opcoesHtml(p, 'f');
-    el.folhaProximo.textContent = `Próximo planeta: ${proximoPlaneta(p.id).nome}`;
+    const prox = proximoPlaneta(p.id);
+    el.folhaProximo.innerHTML = `<img src="assets/images/planeta-${prox.id}.webp" alt="" width="640" height="640">
+      <span class="folha-proximo-texto"><span class="folha-proximo-rotulo">Próximo planeta</span><span class="folha-proximo-nome">${prox.nome}</span></span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    el.folhaProximo.setAttribute('aria-label', `Próximo planeta: ${prox.nome}`);
     sincronizarCaixas();
     contarNaFolha();
   }

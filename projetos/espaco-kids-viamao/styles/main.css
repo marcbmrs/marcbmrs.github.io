@@ -463,9 +463,24 @@ dialog { color: var(--tinta-escura); }
 }
 .botao-primario:active { transform: translateY(3px); box-shadow: 0 1px 0 #D6A815; }
 .folha-proximo {
-  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; margin-top: 8px;
-  border: 0; background: none; font-weight: 800; color: var(--azul); text-decoration: underline; text-underline-offset: 4px;
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin-top: 12px; padding: 8px 18px 8px 10px;
+  border: 0; border-radius: 22px; background: var(--azul); color: #FFFFFF; text-align: left;
+  box-shadow: 0 5px 0 #173C93, 0 10px 20px rgba(37, 87, 200, .25);
+  transition: transform .16s var(--suave), box-shadow .16s var(--suave);
 }
+.folha-proximo:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #173C93, 0 14px 24px rgba(37, 87, 200, .3); }
+.folha-proximo:active { transform: translateY(4px); box-shadow: 0 1px 0 #173C93, 0 4px 10px rgba(37, 87, 200, .25); }
+.folha-proximo:focus-visible { outline: 3px solid var(--tinta-escura); outline-offset: 3px; }
+.folha-proximo img {
+  width: 48px; height: 48px; flex: none; max-width: none; border-radius: 50%;
+  background: rgba(255, 255, 255, .16); padding: 3px; transition: transform .35s var(--mola);
+}
+.folha-proximo:hover img { transform: rotate(-8deg) scale(1.08); }
+.folha-proximo-texto { flex: 1; display: grid; line-height: 1.15; }
+.folha-proximo-rotulo { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; opacity: .85; }
+.folha-proximo-nome { font-family: var(--titulo); font-weight: 900; font-size: 20px; }
+.folha-proximo svg { width: 26px; height: 26px; flex: none; transition: transform .2s var(--suave); }
+.folha-proximo:hover svg { transform: translateX(4px); }
 
 .confirmar { border: 0; border-radius: 24px; padding: 24px; width: min(420px, 92vw); background: var(--papel); }
 .confirmar::backdrop { background: rgba(10, 17, 64, .5); }
