@@ -195,3 +195,7 @@ Prévia local revisada no Chrome. O script público respondeu 200 sem o campo ms
 - Teto de 68.900 aplicado exatamente. Corolla e Fit guardados, comparação direta e cabines lado a lado funcionando. Ao tirar o Fit, a pergunta personalizada foi preservada. Sugestão editorial para evitar duas perguntas seguidas sobre visita.
 - Pendente em scripts/main.js. Família → guardar Corolla e Fit → Comparar agora → fechar duelo por X ou Esc. Volta às sugestões, mas mantém #duelo e joga foco no X. Recarregar reabre o duelo. Restaurar rota e foco do convite, testar os dois fechamentos.
 - Acabamento sugerido. Diferenciar o total da última etiqueta da sequência numérica, trazer a xícara ao convite móvel e destacar ano e carroceria no resumo de preço empatado. Sem alteração funcional nesta revisão.
+
+### Correção pós-publicação (22/12/2026)
+
+Pendência anotada pelo Codex: com as sugestões abertas, "Comparar agora" → fechar o duelo (X ou Esc) deixava `#duelo` no endereço e jogava o foco no X, e recarregar reabria o duelo. Agora o endereço volta para a folha que ficou por cima (`#chave-familia`), o convite "Comparar agora" continua na lista e recebe o foco de volta, e recarregar reabre as sugestões. Conferido no navegador com o X e com o Esc por teclado real. Testes 24/24 e console sem erros. Publicada em 22/12/2026 a pedido de Marcos ("pode publicar a correção").

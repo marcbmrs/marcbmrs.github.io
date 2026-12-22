@@ -193,6 +193,7 @@
       try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
     }
     var corpo = $('.folha__corpo', d); if (corpo) corpo.scrollTop = 0;
+    d._hash = hash || null;
     if (hash) history.replaceState(null, '', '#' + hash);
   }
 
@@ -202,7 +203,9 @@
       if (nome === 'sugestoes') devolverChaves();
       if (nome === 'zoom') irFoto(atual.zoom, true);
       var aberta = Object.keys(folhas).filter(function (n) { return folhas[n].open; });
-      if (!aberta.length) history.replaceState(null, '', location.pathname + location.search);
+      // O endereço volta para a folha que ficou por cima (ou para a página, se não sobrar nenhuma).
+      var topoNome = aberta[aberta.length - 1], hashTopo = topoNome && folhas[topoNome]._hash;
+      history.replaceState(null, '', hashTopo ? '#' + hashTopo : location.pathname + location.search);
       atualizarTudo();
       var volta = d._gatilho; d._gatilho = null;
       if (nome === 'zoom') volta = $('[data-zoom="' + atual.zoom + '"]') || volta;
@@ -722,8 +725,10 @@
     if (folhas.duelo.open) renderDuelo();
     if (folhas.sugestoes.open) {
       // Volta para a mesma chave, no mesmo limite e na mesma altura da lista.
-      var corpo = $('.folha__corpo', folhas.sugestoes), y = corpo.scrollTop;
+      var corpo = $('.folha__corpo', folhas.sugestoes), y = corpo.scrollTop, convite = $('[data-comparar-agora]');
+      var codConvite = convite && convite.getAttribute('data-comparar-agora');
       renderListaSugestoes(L.sugerir(E, atual.intencao, estado.tetos[atual.intencao]));
+      if (codConvite && guardado(codConvite)) convidarDuelo(codConvite); // o convite (e o foco de volta) continuam ali
       corpo.scrollTop = y;
     }
   }
