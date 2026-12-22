@@ -129,6 +129,81 @@ body[data-ceu="claro"] .ceu-nuvem { opacity: .7; background: #FFFFFF; }
 body[data-ceu="dourado"] .ceu-sol { opacity: .9; }
 body[data-ceu="claro"] .ceu-sol { opacity: .8; left: 8%; bottom: -110px; transform: none; }
 
+/* ---------- Abertura (2,7 s, some sozinha mesmo se o JS falhar) ---------- */
+.abertura { display: none; }
+html.abrindo { overflow: hidden; }
+.abrindo .abertura {
+  position: fixed; inset: 0; z-index: 100; display: block; overflow: hidden; cursor: pointer;
+  background: radial-gradient(90% 60% at 50% 70%, #2B3C9C 0%, #101A55 55%, #0A1140 100%);
+  animation: abertura-sai .45s cubic-bezier(.6, 0, .8, .4) 2.25s forwards;
+}
+@keyframes abertura-sai { to { opacity: 0; transform: scale(1.08); visibility: hidden; pointer-events: none; } }
+.abertura-arte { position: absolute; inset: 0; }
+.abertura-estrelas {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 20%, #fff 50%, transparent 55%), radial-gradient(1px 1px at 30% 64%, #fff 50%, transparent 55%),
+    radial-gradient(2px 2px at 52% 14%, #FFE9A6 50%, transparent 55%), radial-gradient(1.2px 1.2px at 74% 40%, #fff 50%, transparent 55%),
+    radial-gradient(1.6px 1.6px at 88% 76%, #fff 50%, transparent 55%), radial-gradient(1px 1px at 8% 88%, #fff 50%, transparent 55%),
+    radial-gradient(1.3px 1.3px at 64% 92%, #CFE0FF 50%, transparent 55%);
+  background-size: 260px 300px;
+  animation: estrelas-entram .4s ease both;
+}
+@keyframes estrelas-entram { from { opacity: 0; } }
+/* riscos de velocidade quando o foguete sobe */
+.abertura-riscos {
+  position: absolute; inset: -50% 0; opacity: 0;
+  background-image:
+    linear-gradient(transparent 55%, rgba(255,255,255,.75) 85%, transparent), linear-gradient(transparent 60%, rgba(255,233,166,.8) 88%, transparent),
+    linear-gradient(transparent 50%, rgba(255,255,255,.55) 82%, transparent), linear-gradient(transparent 62%, rgba(255,255,255,.7) 90%, transparent),
+    linear-gradient(transparent 58%, rgba(207,224,255,.7) 86%, transparent);
+  background-size: 2px 190px, 2px 260px, 1.5px 170px, 2px 230px, 1.5px 210px;
+  background-position: 10% 0, 30% 90px, 58% 30px, 78% 140px, 92% 60px;
+  background-repeat: repeat-y;
+  animation: riscos .9s cubic-bezier(.4, 0, .9, .6) 1.25s both;
+}
+@keyframes riscos { 0% { opacity: 0; transform: translateY(-10%); } 25% { opacity: 1; } 100% { opacity: .5; transform: translateY(40%); } }
+.abertura-contagem { position: absolute; left: 0; right: 0; top: 14%; display: grid; place-items: center; height: 30vh; }
+.abertura-contagem b {
+  grid-area: 1 / 1; font-family: var(--titulo); font-weight: 900; font-size: clamp(110px, 32vw, 220px); line-height: 1;
+  color: var(--amarelo); text-shadow: 0 8px 0 #D6A815, 0 20px 40px rgba(5, 8, 40, .5); opacity: 0;
+  animation: contar .42s var(--mola) both;
+}
+.abertura-contagem b:nth-child(1) { animation-delay: .12s; }
+.abertura-contagem b:nth-child(2) { animation-delay: .54s; color: var(--coral); text-shadow: 0 8px 0 #B83A30, 0 20px 40px rgba(5, 8, 40, .5); }
+.abertura-contagem b:nth-child(3) { animation-delay: .96s; color: var(--verde); text-shadow: 0 8px 0 #1E9A74, 0 20px 40px rgba(5, 8, 40, .5); }
+@keyframes contar { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; transform: scale(1.08); } 75% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+.abertura-foguete {
+  position: absolute; left: 50%; bottom: 13%; width: clamp(150px, 42vw, 230px); aspect-ratio: 1; margin-left: calc(clamp(150px, 42vw, 230px) / -2);
+  animation: tremer .07s linear .62s 9 alternate, decolar-abertura .85s cubic-bezier(.45, 0, .7, .45) 1.25s forwards;
+}
+.abertura-foguete::before {
+  content: ""; position: absolute; left: 50%; bottom: -6%; width: 120%; height: 18%; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 150, 110, .55), transparent); animation: brilho-base .9s ease .3s both;
+}
+@keyframes brilho-base { from { opacity: 0; } }
+.abertura-foguete img { width: 100%; height: 100%; max-width: none; position: relative; filter: drop-shadow(0 10px 14px rgba(5, 8, 40, .5)); }
+@keyframes tremer { from { translate: -1.5px 0; } to { translate: 1.5px 0; } }
+@keyframes decolar-abertura { 0% { transform: translateY(0); } 12% { transform: translateY(10px) scale(1.03, .95); } 100% { transform: translateY(-125vh) scale(.9, 1.1); } }
+.abertura-fumaca {
+  position: absolute; left: 50%; bottom: -8%; width: 160%; height: 40%; transform: translateX(-50%) scale(.2); border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 249, 236, .95), rgba(207, 196, 168, .55) 60%, transparent);
+  animation: fumaca .9s ease-out 1.15s both;
+}
+@keyframes fumaca { 0% { opacity: 0; transform: translateX(-50%) scale(.2); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) translateY(40px) scale(1.6); } }
+.abertura-nome {
+  position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; color: var(--papel);
+  font-family: var(--titulo); font-weight: 900; font-size: clamp(18px, 5vw, 28px); letter-spacing: .02em;
+  animation: nome .5s var(--suave) .15s both, nome-sai .3s ease 1.25s forwards;
+}
+@keyframes nome { from { opacity: 0; transform: translateY(10px); } }
+@keyframes nome-sai { to { opacity: 0; } }
+.abertura-pular {
+  position: absolute; right: 14px; top: calc(14px + env(safe-area-inset-top)); min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 2px solid rgba(255, 249, 236, .5); background: rgba(10, 17, 64, .4); color: var(--papel); font-weight: 800; font-size: 14px;
+}
+.abertura.saindo { animation: abertura-sai .3s ease forwards !important; }
+
 /* ---------- Topo ---------- */
 .faixa-previa {
   background: var(--amarelo); color: var(--tinta-escura);

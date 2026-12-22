@@ -38,7 +38,8 @@ async function abre({ w = 390, h = 844, toque = true, reduzido = false } = {}) {
   if (reduzido) await c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   const js = async (expression) => { const r = await c('Runtime.evaluate', { expression: `(async () => { ${expression} })()`, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
-  const vai = async (u) => { await c('Page.navigate', { url: 'about:blank' }); await espera(150); const f = new Promise((r) => ouve.set('Page.loadEventFired', r)); await c('Page.navigate', { url: u }); await Promise.race([f, espera(15000)]); await espera(400); };
+  const vai = async (u) => { await c('Page.navigate', { url: 'about:blank' }); await espera(150); const f = new Promise((r) => ouve.set('Page.loadEventFired', r)); await c('Page.navigate', { url: u }); await Promise.race([f, espera(15000)]); await espera(400); await js(`for (let i = 0; i < 70 && document.documentElement.classList.contains('abrindo'); i++) await new Promise((r) => setTimeout(r, 50)); return true;`); };
+  const vaiCru = async (u) => { await c('Page.navigate', { url: 'about:blank' }); await espera(150); const f = new Promise((r) => ouve.set('Page.loadEventFired', r)); await c('Page.navigate', { url: u }); await Promise.race([f, espera(15000)]); };
   const centro = (sel) => js(`const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2];`);
   const toca = async (x, y) => { await c('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await espera(40); await c('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await espera(120); };
   const tocaEm = async (sel) => { await js(`document.querySelector(${JSON.stringify(sel)}).scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 120));`); const [x, y] = await centro(sel); await toca(x, y); };
@@ -51,7 +52,7 @@ async function abre({ w = 390, h = 844, toque = true, reduzido = false } = {}) {
   const digita = (text) => c('Input.insertText', { text });
   const tira = async (arq) => { if (!CAPTURAS) return; const r = await c('Page.captureScreenshot', { format: 'jpeg', quality: 88 }); writeFileSync(join(CAPTURAS, arq), Buffer.from(r.data, 'base64')); };
   const fecha = async () => { await Promise.race([c('Browser.close').catch(() => {}), espera(3000)]); try { p.kill(); } catch {} await espera(500); try { rmSync(dir, { recursive: true, force: true }); } catch {} };
-  return { c, js, espera, vai, centro, toca, tocaEm, arrasta, tecla, digita, tira, fecha, erros, externos };
+  return { c, js, espera, vai, vaiCru, centro, toca, tocaEm, arrasta, tecla, digita, tira, fecha, erros, externos };
 }
 
 
@@ -79,6 +80,29 @@ const congela = (sel, fracao) => `
   document.querySelector('#folha').getAnimations().forEach((a) => a.finish());
   return an.length;`;
 const solta = (sel) => `document.querySelector(${JSON.stringify(sel)}).getAnimations().forEach((a) => a.play()); return true;`;
+
+// ---------- 0. abertura ----------
+console.log('\nAbertura');
+{
+  const b = await abre();
+  await b.vaiCru(BASE);
+  const t0 = Date.now();
+  ok(await b.js(`return document.documentElement.classList.contains('abrindo') && getComputedStyle(document.querySelector('#abertura')).display === 'block';`), 'abertura aparece ao entrar pela página inicial');
+  await b.js(`for (let i = 0; i < 80 && document.documentElement.classList.contains('abrindo'); i++) await new Promise((r) => setTimeout(r, 50)); return true;`);
+  const dur = Date.now() - t0;
+  ok(dur <= 3000 && await b.js(`return !document.documentElement.classList.contains('abrindo') && getComputedStyle(document.documentElement).overflow !== 'hidden';`), 'abertura termina em até 3 segundos e libera a página', dur + ' ms');
+  await b.vaiCru(BASE); await b.espera(300);
+  await b.toca(195, 420); await b.espera(400);
+  ok(await b.js(`return !document.documentElement.classList.contains('abrindo');`), 'um toque pula a abertura');
+  await b.vaiCru(BASE + '#movimento'); await b.espera(300);
+  ok(await b.js(`return !document.documentElement.classList.contains('abrindo') && document.querySelector('#folha').open;`), 'link direto vai sem abertura');
+  ok(b.erros.length === 0, 'sem erros', b.erros.join(' | '));
+  await b.fecha();
+  const r = await abre({ reduzido: true });
+  await r.vaiCru(BASE); await r.espera(200);
+  ok(await r.js(`return !document.documentElement.classList.contains('abrindo');`), 'movimento reduzido: sem abertura');
+  await r.fecha();
+}
 
 // ---------- 1. celular: cena do guia ----------
 console.log('\nCelular 390×844 (toque)');

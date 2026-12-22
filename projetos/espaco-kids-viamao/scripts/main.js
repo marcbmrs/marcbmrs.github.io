@@ -805,7 +805,26 @@
     }, { threshold: 0.6 }).observe($('.missao-cabeca'));
   }
 
+  // ---------- Abertura ----------
+  function prepararAbertura() {
+    const raiz = document.documentElement;
+    if (!raiz.classList.contains('abrindo')) return;
+    const ab = $('#abertura');
+    let fim = 0;
+    const encerrar = (rapido) => {
+      if (!raiz.classList.contains('abrindo')) return;
+      window.clearTimeout(fim);
+      const tirar = () => { raiz.classList.remove('abrindo'); };
+      if (rapido) { ab.classList.add('saindo'); window.setTimeout(tirar, 300); } else tirar();
+    };
+    fim = window.setTimeout(() => encerrar(false), 2700);
+    ab.addEventListener('click', () => encerrar(true));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') encerrar(true); }, { once: true });
+    window.addEventListener('hashchange', () => encerrar(false), { once: true });
+  }
+
   // ---------- Início ----------
+  prepararAbertura();
   el.mapa.dataset.vista = 'mapa';
   el.tituloMapa.setAttribute('tabindex', '-1');
   montarMapa();

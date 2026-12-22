@@ -12,6 +12,7 @@ Explicar o que a criança pode fazer no turno inverso ao da escola. Foguete, ast
 
 ## O que a página faz
 
+0. **Abertura (2,7 s).** Contagem 3, 2, 1 com o foguete tremendo na base, decolagem com fumaça e riscos de velocidade, e a página aparece. Um toque, Esc, Enter ou "Pular abertura" encerram na hora. Não aparece em links diretos (`#movimento`, `#missao`) nem com movimento reduzido. Se o JavaScript falhar, ela some sozinha pelo CSS.
 1. **Decolagem.** Faixa "Prévia conceitual independente · Marcos Dev", nome em texto (sem logo), astronauta acenando e foguete sobre uma plataforma, com nebulosa, estrelas de tamanhos variados e um anel orbital fino atrás da dupla. Selo "Ilustração conceitual", título **Missão Contraturno**, "Enquanto você trabalha, seu filho descobre um universo de possibilidades.", "Contraturno escolar em Viamão para crianças de 4 a 12 anos." e "Segunda a sexta, das 7h às 19h.". Depois, a pergunta **Em que turno a criança estuda?** com "De manhã", "À tarde" e "Explorar sem escolher". Em 320 × 568 a pergunta e os dois botões aparecem inteiros acima da barra. Ao escolher, o foguete da abertura decola, a página desce até o mapa e o foguete do mapa chega do alto.
 2. **Céu conforme o turno.** Escola de manhã: céu dourado, "Vamos explorar a tarde". Escola à tarde: azul claro com sol baixo, "Vamos explorar a manhã". Sem escolha: noite estrelada, "Explore o contraturno". O resumo ("Escola de manhã · Contraturno à tarde") e "Trocar turno" ficam no mapa e na revisão; trocar mantém os interesses e muda a mensagem.
 3. **Mapa.** Uma ilustração navegável com caminho pontilhado em zigue-zague: coluna no celular, "W" a partir de 720 px e painel fixo ao lado a partir de 960 px. Cada planeta tem o nome legível e, quando há escolhas, um selo verde com marca e número ("2 escolhidos"). "Ver em lista" mostra os mesmos planetas com as mesmas caixas e o mesmo estado.
@@ -38,7 +39,7 @@ Mensagem da cena do guia: "Oi! Procuro contraturno à tarde. Tenho interesse em 
 - `scripts/logica.js`: dados dos planetas, turnos, estado, mensagens, rascunho e link. Sem DOM; é a única fonte para mapa, lista, folha e revisão.
 - `scripts/main.js`: montagem do mapa, voo do foguete, folha, rotas por fragmento, revisão e barra.
 - `tests/logica.test.js` e `tests/pagina.test.js`: 18 testes de regra e de página (`node --test tests/*.test.js`).
-- `tests/navegador.mjs`: 52 verificações em Chrome sem janela (toque, teclado, movimento reduzido e quatro tamanhos). Também salva capturas, inclusive do meio do voo.
+- `tests/navegador.mjs`: 58 verificações (inclui a abertura) em Chrome sem janela (toque, teclado, movimento reduzido e quatro tamanhos). Também salva capturas, inclusive do meio do voo.
 - `assets/images/`: foguete, astronauta (acenando e com a lista) e os cinco planetas, em AVIF e WebP de 640 px com fundo transparente.
 - `assets/fonts/nunito-sans.woff2` e `nunito-sans-OFL.txt`: Nunito Sans (licença OFL). Títulos usam a fonte arredondada do sistema quando existe (iPhone) e Nunito Sans nas demais.
 - `assets/icons/favicon.svg`.
@@ -152,3 +153,9 @@ Ajustes recomendados antes da apresentação, ainda sem alteração no site
 3. Em index.html, antecipar o horário divulgado na abertura e conferir se os botões continuam visíveis em 320 × 568.
 
 Evidências privadas em `C:\MarcosDev-Originais\espaco-kids-viamao\revisao\codex-*.jpg`. Esta rodada complementa o relato anterior sobre movimento reduzido.
+
+## Compartilhamento
+
+Capa local [Missão Contraturno](assets/images/og-espaco-kids-viamao.jpg) em JPEG de 1200 × 630 px e 126.810 bytes. Composição com Nunito Sans e as ilustrações da própria prévia. Fontes editáveis em `C:\MarcosDev-Originais\espaco-kids-viamao\images\opengraph\` (capa.html e render.cjs). Open Graph e Twitter Card no index.html apontam para o domínio do conceito. Preservados o aviso de prévia e noindex.
+
+Na revisão, a página pública respondeu HTTP 200 ainda sem og:image. A alteração de compartilhamento permanece local. Capa conferida visualmente, dimensões verificadas e 19 testes Node aprovados, incluindo consistência de URL, descrição e imagem. Após publicação autorizada, validar o JPEG público e a prévia nos aplicativos.
