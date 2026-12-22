@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ponto 10 Viamão | Roupas de R$ 10 a R$ 35, monta teu look</title>
+  <meta name="description" content="Abre o provador da Ponto 10: monta o look com peças de R$ 10 a R$ 35, vê quanto falta para o cupom do Natal Premiado e reserva pelo WhatsApp na loja Santa Isabel ou Centro.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14215a">
+  <link rel="icon" href="assets/images/logo-ponto-10.svg" type="image/svg+xml">
+  <meta property="og:title" content="Ponto 10 Viamão: teu look cabe no bolso">
+  <meta property="og:description" content="Monta o look no provador e reserva pelo WhatsApp. Conceito, não é o site oficial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+    {"@type":"ClothingStore","name":"Ponto 10 Santa Isabel","telephone":"(51) 3045-2030","priceRange":"R$ 10 a R$ 35","address":{"@type":"PostalAddress","streetAddress":"Av. Liberdade, 1577","addressLocality":"Viamão","addressRegion":"RS","addressCountry":"BR"},"sameAs":["https://www.instagram.com/pontodezviamao/"]},
+    {"@type":"ClothingStore","name":"Loja Ponto 10 Viamão Centro","telephone":"(51) 99385-1980","priceRange":"R$ 10 a R$ 35","address":{"@type":"PostalAddress","streetAddress":"Av. Bento Gonçalves, 1061","addressLocality":"Viamão","addressRegion":"RS","addressCountry":"BR"},"sameAs":["https://www.instagram.com/pontodezviamaocentro/"]}
+  ]}</script>
+</head>
+<body class="fechado">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 200 200">
+      <rect width="200" height="200" rx="18" fill="#14215a"/>
+      <text x="100" y="58" text-anchor="middle" fill="#fff" font-family="Archivo, 'Arial Black', sans-serif" font-weight="900" font-size="40" letter-spacing="1">PONTO</text>
+      <text x="100" y="150" text-anchor="middle" fill="#ffd200" stroke="#14215a" stroke-width="2" font-family="Archivo, 'Arial Black', sans-serif" font-weight="900" font-size="112" letter-spacing="-6">10</text>
+      <text x="64" y="178" text-anchor="middle" fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing=".5">A LEGÍTIMA</text>
+      <text x="140" y="179" text-anchor="middle" fill="#fff" font-size="15" letter-spacing="1">★★★★★</text>
+    </symbol>
+  </svg>
+
+  <p class="aviso">Conceito criado pela Marcos Dev. Não é o site oficial.</p>
+
+  <header class="topo">
+    <a class="marca" href="#provador" aria-label="Ponto 10 Viamão, início"><svg><use href="#logo"/></svg></a>
+    <a class="sair" href="#arara">Ver loja ↓</a>
+    <p class="status" id="status" aria-live="polite"></p>
+    <button class="sacola-topo" type="button" data-abre-sacola aria-label="Abrir a sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b class="conta" hidden>0</b></button>
+  </header>
+
+  <main>
+    <section id="provador" aria-label="Provador">
+      <div class="palco" id="palco">
+        <img class="fundo" src="assets/images/cenario/fundo.webp" alt="" width="900" height="1350">
+        <div class="espelho" id="espelho">
+          <img class="moldura" src="assets/images/cenario/espelho-aceso.webp" alt="" width="800" height="1200">
+          <div class="look" id="look" aria-live="polite"></div>
+          <img class="suporte" src="assets/images/cenario/suporte.webp" alt="" width="400" height="800">
+        </div>
+        <div class="cortinas" aria-hidden="true">
+          <img class="varao" src="assets/images/cenario/varao.webp" alt="" width="1200" height="200">
+          <img class="cortina esq" src="assets/images/cenario/cortina.webp" alt="" width="500" height="1500">
+          <img class="cortina dir" src="assets/images/cenario/cortina.webp" alt="" width="500" height="1500">
+          <svg class="bordado"><use href="#logo"/></svg>
+        </div>
+        <button class="seta ant" id="ant" type="button" aria-label="Peça anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="seta prox" id="prox" type="button" aria-label="Próxima peça"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="placa" id="placa" type="button" hidden></button>
+        <p class="dica-desliza" aria-hidden="true">Desliza para trocar · toca na peça para levar</p>
+        <div class="abertura">
+          <h1>O provador é<br>todo teu.</h1>
+          <p>Combina as peças e vê quanto fica.<br><strong>De R$ 10 a R$ 35 por peça</strong></p>
+          <button class="principal" id="abrir" type="button">Entrar no provador</button>
+          <small>Ou desliza a cortina para o lado</small>
+        </div>
+      </div>
+
+      <div class="controles" id="controles">
+        <div class="linha-topo">
+          <h2>Monta teu look</h2>
+          <div class="para" id="para" role="radiogroup" aria-label="Para quem é o look"></div>
+        </div>
+        <div class="ferramentas">
+          <button id="limite" type="button" aria-haspopup="dialog">Meu orçamento</button>
+          <button id="salvos" type="button" aria-haspopup="dialog">Meus looks</button>
+        </div>
+        <div class="slots" id="slots" role="tablist" aria-label="Tipo de peça"></div>
+        <ul class="trilho" id="trilho" aria-label="Peças para provar"></ul>
+        <div class="foco" id="foco" aria-live="polite"></div>
+        <div class="cupom-barra" id="barra-look"></div>
+        <div class="total-look">
+          <p><span id="saldo">Total do look</span><strong id="total-look">R$ 0,00</strong></p>
+          <button id="salvar" type="button" aria-label="Salvar look"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 5 6-1 12 6c6-7 15-1 9 6Z"/></svg></button>
+          <button class="principal" id="levar-look" type="button">Pôr o look na sacola</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="arara" class="secao">
+      <div class="cabeca">
+        <h2>A arara</h2>
+        <p>Peças e preços reais, tirados dos posts da loja de 10 a 18/12. Preço muda: a loja confirma na hora.</p>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+      <div class="filtros precos" id="precos" role="group" aria-label="Filtrar por preço"></div>
+      <p class="contagem" id="contagem" aria-live="polite"></p>
+      <ul class="grade" id="grade"></ul>
+    </section>
+
+    <section id="presente" class="secao">
+      <div class="cabeca">
+        <span class="selo-natal">Natal</span>
+        <h2>Presente sem erro</h2>
+        <p>Diz para quem é, o tamanho e quanto queres gastar. A gente abre a caixa com três ideias e monta a tua lista de Natal.</p>
+      </div>
+      <div class="assistente" id="assistente">
+        <ul class="lista-natal" id="lista-natal" aria-label="Tua lista de Natal"></ul>
+        <div class="passos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="passo" id="passo"></div>
+      </div>
+    </section>
+
+    <section id="lojas" class="secao">
+      <div class="cabeca">
+        <h2>As duas lojas</h2>
+        <p>Escolhe a mais perto. Cada uma tem o seu WhatsApp.</p>
+      </div>
+      <div class="cartoes-loja" id="cartoes-loja"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <svg class="logo-rodape"><use href="#logo"/></svg>
+    <p><strong>Conceito criado pela Marcos Dev. Não é o site oficial da Ponto 10.</strong></p>
+    <p>Peças, preços e tamanhos: legendas dos posts de <a href="https://www.instagram.com/pontodezviamao/" target="_blank" rel="noopener">@pontodezviamao</a>, de 10 a 18/12/2026. As imagens das peças foram recriadas a partir das fotos da loja, sem modelo, e o cenário do provador é ilustrativo. O logo foi redesenhado para esta demonstração.</p>
+  </footer>
+
+  <nav class="abas" aria-label="Partes do site">
+    <a href="#arara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .6-2 1.6V11l9 6v1H3v-1l9-6"/></svg><span>Arara</span></a>
+    <a href="#presente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></svg><span>Presente</span></a>
+    <a href="#provador" class="centro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M5 3c3 3 3 15 0 18M19 3c-3 3-3 15 0 18"/></svg><span>Provador</span></a>
+    <a href="#lojas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lojas</span></a>
+    <button type="button" data-abre-sacola><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span>Sacola</span><b class="conta" hidden>0</b></button>
+  </nav>
+
+  <dialog class="folha" id="painel" aria-labelledby="painel-titulo">
+    <div class="pega" aria-hidden="true"></div>
+    <div class="folha-topo"><h2 id="painel-titulo"></h2><button class="x" data-fecha aria-label="Fechar">×</button></div>
+    <div id="opcoes"></div>
+  </dialog>
+
+  <dialog class="folha" id="rapida" aria-labelledby="rapida-nome">
+    <div class="pega" aria-hidden="true"></div>
+    <div class="rapida-topo"><img id="rapida-img" src="" alt="" width="240" height="240"><div><h2 id="rapida-nome"></h2><strong id="rapida-preco"></strong></div><button class="x" type="button" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="rapida-per">Qual tamanho?</p>
+    <div class="tams" id="rapida-tams" role="group" aria-label="Tamanho"></div>
+    <button class="principal" id="rapida-por" type="button">Pôr na sacola</button>
+    <button class="voltar" id="rapida-sem" type="button">Não sei o tamanho, vejo com a loja</button>
+  </dialog>
+
+  <dialog class="folha" id="sacola" aria-labelledby="sacola-titulo">
+    <div class="pega" aria-hidden="true"></div>
+    <div class="folha-topo"><h2 id="sacola-titulo">Tua sacola</h2><button class="x" type="button" data-fecha aria-label="Fechar a sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="vazia-msg"><img src="assets/images/cenario/sacola.webp" alt="" width="400" height="400" loading="lazy"><p>A sacola está vazia. Monta um look no provador ou passa pela arara.</p><button class="principal" type="button" data-fecha>Escolher peças</button></div>
+    <ul class="itens" id="itens"></ul>
+    <div class="cupom-barra" id="barra-sacola"></div>
+    <fieldset class="escolha-loja"><legend>Reservar em qual loja?</legend><div id="escolha-loja"></div></fieldset>
+    <p class="total"><span>Total</span><strong id="total-sacola">R$ 0,00</strong></p>
+    <p class="falta-tam" id="falta-tam" hidden></p>
+    <a class="principal zap" id="pedir" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>Reservar no WhatsApp</a>
+    <p class="nota">A mensagem vai pronta. A loja confirma se tem a peça e o tamanho.</p>
+  </dialog>
+
+  <script src="scripts/pecas.js"></script>
+  <script src="scripts/medidas.js"></script>
+  <script src="scripts/dados.js"></script>
+  <script src="scripts/logica.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
