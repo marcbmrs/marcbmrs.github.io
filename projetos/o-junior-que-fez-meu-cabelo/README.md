@@ -67,3 +67,9 @@ node projetos/o-junior-que-fez-meu-cabelo/tests/navegador.mjs C:/MarcosDev-Origi
 ## URL pública esperada
 
 `https://marcosdevweb.com.br/projetos/o-junior-que-fez-meu-cabelo/` (mesmo padrão dos outros conceitos), quando Marcos autorizar a publicação.
+
+### Contato e ambientes das seções (22/12/2026)
+
+- **WhatsApp direto:** botão redondo na barra de baixo, botão no fecho e envio da cadeira abrem a conversa com o Júnior, com texto pronto e sem envio automático. O número é o público da bio do Instagram dele; Marcos autorizou colocá-lo no repositório em 22/12/2026. Fica em `scripts/logica.js` (`WHATSAPP_JUNIOR`) e nos links do `index.html`.
+- **Seções com ambiente próprio:** atendimento em fundo claro (consultório), transformações em chocolate, dúvidas em papel quadriculado de laboratório, vídeos com brilho magenta.
+- **Pontes científicas:** quatro animações em SVG entre as seções (hélice de queratina, pontes de enxofre, escala de pH, escamas da cutícula), com legenda curta. Animam só quando estão na tela, ficam paradas com movimento reduzido e são escondidas do leitor de tela.

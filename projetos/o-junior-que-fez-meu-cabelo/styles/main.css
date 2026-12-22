@@ -535,3 +535,89 @@ textarea:focus { border-color: var(--champagne); outline: none; }
 .moldura-texto { margin: 0; color: var(--marfim-2); font-size: 15px; }
 .moldura-texto a { color: var(--champagne); white-space: nowrap; }
 @media (min-width: 640px) { .molduras { gap: 18px; } }
+
+/* ---------- Contato rápido pelo WhatsApp ---------- */
+.barra-zap { flex: 0 0 50px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #0B2E17; box-shadow: 0 6px 20px rgba(37, 211, 102, .25); }
+.barra-zap svg { width: 26px; height: 26px; }
+.barra-zap:focus-visible { outline: 2px solid var(--marfim); outline-offset: 3px; }
+.rotulo-curto { display: none; }
+@media (max-width: 400px) {
+  .barra { gap: 8px; }
+  .barra button { padding: 0 12px; font-size: 14px; min-width: 0; }
+  .rotulo-longo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .rotulo-curto { display: inline; }
+}
+.fecho-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+.fecho .fecho-acoes .botao { margin-top: 0; }
+.botao.zap { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: #0B2E17; border-color: #25D366; font-weight: 600; text-decoration: none; }
+.botao.zap svg { width: 20px; height: 20px; }
+
+/* ---------- Cada seção com seu ambiente ---------- */
+.secao { position: relative; isolation: isolate; }
+.secao::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; background: var(--faixa, transparent); }
+.secao.atendimento { --faixa: #EFE6DB; color: #1E1619; padding-bottom: 80px; }
+.atendimento .secao-rotulo, .atendimento h2 em { color: #8A5A3C; }
+.atendimento .secao-intro, .atendimento .passos-visita p { color: rgba(30, 22, 25, .74); }
+.atendimento .passos-visita li { border-color: rgba(73, 48, 39, .22); }
+.atendimento .passo-num { -webkit-text-stroke-color: #8A5A3C; }
+.secao.transformacoes { --faixa: radial-gradient(ellipse 80% 60% at 85% 0%, rgba(217, 183, 122, .16), transparent 60%), linear-gradient(#2B1C17, #1E1411); padding-bottom: 80px; }
+.secao.duvidas { --faixa: repeating-linear-gradient(0deg, rgba(217, 183, 122, .07) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(217, 183, 122, .07) 0 1px, transparent 1px 28px), #15111A; padding-bottom: 80px; }
+.secao.videos { --faixa: radial-gradient(ellipse 60% 45% at 12% 8%, rgba(196, 38, 120, .22), transparent 70%), var(--ameixa); padding-bottom: 72px; }
+.secao.fecho { --faixa: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(217, 183, 122, .14), transparent 70%), var(--ameixa); }
+
+/* ---------- Pontes científicas entre as seções ---------- */
+.ponte { position: relative; padding: 34px 22px 26px; text-align: center; overflow: hidden; }
+.ponte-helice { background: var(--ameixa); }
+.ponte-cistina { background: #EFE6DB; color: #1E1619; }
+.ponte-ph { background: linear-gradient(#1E1411, #15111A); }
+.ponte-cuticula { background: linear-gradient(#15111A, var(--ameixa)); }
+.ponte-arte { display: block; width: min(100%, 900px); height: auto; margin: 0 auto; overflow: visible; }
+.ponte-legenda { margin: 14px auto 0; max-width: 32em; font-size: 13px; letter-spacing: .02em; color: var(--marfim-2); }
+.ponte-legenda b { font-weight: 600; color: var(--champagne); }
+.ponte-cistina .ponte-legenda { color: rgba(30, 22, 25, .74); }
+.ponte-cistina .ponte-legenda b { color: #8A5A3C; }
+.ponte-arte * { animation-play-state: paused; }
+.ponte.ativa .ponte-arte * { animation-play-state: running; }
+
+/* hélice de queratina */
+.h-a, .h-b { animation: helice 2.4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.45s); }
+.h-a { fill: var(--champagne); }
+.h-b { fill: var(--magenta); opacity: .9; animation-delay: calc(var(--i) * -.45s - 2.4s); }
+@keyframes helice { from { transform: translateY(-36px); } to { transform: translateY(36px); } }
+
+/* pontes de enxofre */
+.c-cadeia { fill: none; stroke: #8A5A3C; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--sai); }
+.c-atomo { fill: #493027; opacity: 0; transition: opacity .4s; transition-delay: calc(var(--i) * 80ms); }
+.c-ponte { opacity: 0; transition: opacity .6s 1.4s; }
+.c-ponte line { stroke: var(--magenta); stroke-width: 3; stroke-dasharray: 4 5; }
+.c-ponte circle { fill: var(--magenta); transform-box: fill-box; transform-origin: center; animation: pulsa 1.8s ease-in-out infinite; }
+.c-ponte text { font: 600 14px var(--sans); fill: var(--magenta); }
+.ponte-cistina.ativa .c-cadeia { stroke-dashoffset: 0; }
+.ponte-cistina.ativa .c-atomo, .ponte-cistina.ativa .c-ponte { opacity: 1; }
+@keyframes pulsa { 50% { transform: scale(1.25); } }
+
+/* escala de pH */
+.ph-ticks line { stroke: rgba(245, 239, 232, .5); }
+.ph-ticks text { font: 12px var(--sans); fill: var(--marfim-2); text-anchor: middle; }
+.ph-marca { transform: translate(500px, 48px); transition: transform 1.8s var(--sai); }
+.ph-marca path { fill: var(--marfim); }
+.ph-marca text { font: 600 13px var(--sans); fill: var(--marfim); text-anchor: middle; }
+.ph-faixa { fill: none; stroke: var(--marfim); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0; transition: opacity .6s 1.6s; }
+.ponte-ph.ativa .ph-marca { transform: translate(386px, 48px); }
+.ponte-ph.ativa .ph-faixa { opacity: 1; }
+
+/* cutícula */
+.cu-fio { fill: #493027; }
+.cu-escama { fill: #D9B77A; stroke: #493027; stroke-width: 2; transform-box: fill-box; transform-origin: 0% 100%; transform: rotate(-26deg); animation: escama 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.14s); }
+@keyframes escama { to { transform: rotate(0deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ponte-arte *, .ponte-arte *::before { animation: none !important; transition: none !important; }
+  .h-b { transform: translateY(0); }
+  .c-cadeia { stroke-dashoffset: 0; }
+  .c-atomo, .c-ponte, .ph-faixa { opacity: 1; }
+  .ph-marca { transform: translate(386px, 48px); }
+  .cu-escama { transform: rotate(-8deg); }
+}
+@media (max-width: 760px) { .ponte-arte { width: 760px; max-width: none; position: relative; left: 50%; translate: -50% 0; margin: 0; } }
+.ponte { margin-top: -1px; margin-bottom: -1px; z-index: 1; }

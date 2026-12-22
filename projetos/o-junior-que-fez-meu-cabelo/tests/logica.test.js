@@ -20,10 +20,11 @@ test('texto livre: acentos, quebras de linha e limite', () => {
   const e = { ...L.estadoInicial(), texto: '  Tenho   cabelo\ncacheado\r\ne fino ' };
   assert.equal(L.montarMensagem(e), 'Oi, Júnior! Tenho cabelo cacheado e fino. Podemos conversar sobre um horário?');
   assert.equal(L.limparTexto('á'.repeat(500)).length, L.LIMITE_TEXTO);
-  const url = L.linkCompartilhar(L.montarMensagem(e));
-  assert.ok(url.startsWith('https://wa.me/?text='));
+  const url = L.linkJunior(L.montarMensagem(e));
+  assert.ok(url.startsWith('https://wa.me/5551993875271?text='));
+  assert.ok(/^\d+$/.test(L.WHATSAPP_JUNIOR) && L.WHATSAPP_JUNIOR.startsWith('55'));
   assert.equal(decodeURIComponent(url.split('text=')[1]), L.montarMensagem(e));
-  assert.doesNotMatch(url, /wa\.me\/\d/, 'sem número de destino');
+  assert.match(url, /^https:\/\/wa\.me\/5551993875271\?text=/, 'vai direto para o número do Júnior');
 });
 
 test('não duplica: "ainda não sei" some quando há algo para mudar; sugestão vira frase própria', () => {

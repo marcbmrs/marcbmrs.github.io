@@ -147,8 +147,9 @@ export function montarMensagem(e) {
   return `Oi, Júnior! ${frases.join(' ')} Podemos conversar sobre um horário?`;
 }
 
-// Compartilhamento sem destinatário: a pessoa escolhe o contato no WhatsApp.
-export const linkCompartilhar = (texto) => 'https://wa.me/?text=' + encodeURIComponent(texto);
+// WhatsApp do Júnior (número público da bio do Instagram; uso autorizado por Marcos em 22/12/2026).
+export const WHATSAPP_JUNIOR = '5551993875271';
+export const linkJunior = (texto) => `https://wa.me/${WHATSAPP_JUNIOR}?text=` + encodeURIComponent(texto);
 
 export const FERRAMENTAS = ['cortes', 'cores', 'fio', 'cuidados', 'junior', 'inspiracoes', 'cadeira', 'escolhas', 'opcoes'];
 export const ferramentaDoHash = (h) => { const n = String(h || '').replace(/^#/, ''); return FERRAMENTAS.includes(n) ? n : null; };

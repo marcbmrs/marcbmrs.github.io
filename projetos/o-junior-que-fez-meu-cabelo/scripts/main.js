@@ -393,7 +393,7 @@ function desenhaMensagem() {
   const t = memoria.mensagemEditada ?? L.montarMensagem(E);
   $('[data-mensagem]').value = t; $('[data-aviso-edicao]').hidden = memoria.mensagemEditada === null; atualizaLink();
 }
-const atualizaLink = () => { $('[data-whatsapp]').href = L.linkCompartilhar($('[data-mensagem]').value); };
+const atualizaLink = () => { $('[data-whatsapp]').href = L.linkJunior($('[data-mensagem]').value); };
 $('[data-mensagem]').addEventListener('input', (e) => { memoria.mensagemEditada = e.target.value; $('[data-aviso-edicao]').hidden = false; atualizaLink(); });
 $('[data-acao="refazer"]').addEventListener('click', () => { memoria.mensagemEditada = null; desenhaMensagem(); });
 const alterna = (lista, id, exclusivo) => (lista.includes(id) ? lista.filter((x) => x !== id) : exclusivo.includes(id) ? [id] : [...lista.filter((x) => !exclusivo.includes(x)), id]);
@@ -457,3 +457,11 @@ const inicial = L.ferramentaDoHash(location.hash);
 if (inicial) { history.replaceState({ folha: false }, '', location.href); abrir(inicial, { historico: 'nenhum' }); }
 // expõe para os testes de navegador
 window.__junior = { estado: () => E, memoria, pronta };
+
+// Pontes científicas: animam só quando estão na tela.
+(() => {
+  const pontes = document.querySelectorAll('.ponte');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { pontes.forEach((p) => p.classList.add('ativa')); return; }
+  const io = new IntersectionObserver((itens) => itens.forEach((i) => i.target.classList.toggle('ativa', i.isIntersecting)), { threshold: 0.35 });
+  pontes.forEach((p) => io.observe(p));
+})();
