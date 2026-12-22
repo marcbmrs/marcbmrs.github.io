@@ -423,6 +423,33 @@ $('[data-acao="voltar-cena"]').addEventListener('click', fechar);
   itens.forEach((el) => io.observe(el));
 })();
 
+// ---------- vídeos: a nossa capa até o toque, depois o player do YouTube ali mesmo ----------
+// Nada do YouTube carrega antes do toque; o player usa o domínio sem cookies.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.trilho-videos a.video');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const id = new URL(a.href).searchParams.get('v');
+  if (!/^[\w-]{11}$/.test(id)) return;
+  e.preventDefault();
+  const titulo = a.querySelector('.video-titulo').textContent;
+  const caixa = document.createElement('div');
+  caixa.className = 'video tocando';
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+  f.title = `Vídeo do Júnior: ${titulo}`;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  caixa.append(f);
+  const li = a.parentElement;
+  a.replaceWith(caixa);
+  const link = document.createElement('a');
+  link.className = 'video-fora'; link.href = a.href; link.target = '_blank'; link.rel = 'noopener';
+  link.textContent = 'Abrir no YouTube';
+  li.append(link);
+  f.focus();
+});
+
 // ---------- início ----------
 desenhaContador();
 abertura();

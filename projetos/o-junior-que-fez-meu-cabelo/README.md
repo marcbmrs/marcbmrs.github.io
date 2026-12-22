@@ -16,7 +16,7 @@ Abaixo do J, ao rolar (pedido de Marcos, 22/12/2026):
 - **Como é o atendimento:** quatro passos genéricos da visita (conversa, olhar no fio, transformação, cuidado em casa), sem preço nem horário.
 - **Transformações:** molduras de antes e depois vazias, reservadas para fotos reais com autorização de cada cliente. Nenhuma foto inventada.
 - **Dúvidas de cabelo:** seis perguntas frequentes, já com as respostas à mostra, gerais e educativas, sem promessa nem diagnóstico.
-- **Vídeos dele:** oito vídeos públicos do canal no YouTube, em grade, só com título e link (abre no YouTube). O fundo dos cartões usa as nossas ilustrações do fio, não as miniaturas dele.
+- **Vídeos dele:** oito vídeos públicos do canal no YouTube, em grade; tocar na capa troca pela reprodução do YouTube ali mesmo (domínio sem cookies, carrega só no toque). O fundo dos cartões usa as nossas ilustrações do fio, não as miniaturas dele.
 
 ## Estado
 
