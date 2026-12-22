@@ -18,7 +18,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#1d2024">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    document.documentElement.classList.add('js');
+    // Abertura da marca: uma vez por visita, nunca em link direto (#) nem com movimento reduzido.
+    try {
+      if (sessionStorage.getItem('zl-entrada') || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('sem-entrada');
+      else sessionStorage.setItem('zl-entrada', '1');
+    } catch (e) { document.documentElement.classList.add('sem-entrada'); }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -28,6 +35,33 @@
   </script>
 </head>
 <body>
+  <!-- Abertura de 2,8 s com a marca redesenhada para o conceito. Some sozinha pelo CSS; um toque ou tecla pula. -->
+  <div class="entrada" aria-hidden="true" data-entrada>
+    <div class="entrada__palco">
+      <svg class="entrada__marca" viewBox="0 0 160 50">
+        <defs>
+          <linearGradient id="g-brilho" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#fff" stop-opacity=".95"/>
+            <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" begin="1.25s" dur=".75s" fill="freeze"/>
+          </linearGradient>
+        </defs>
+        <path class="entrada__teto" pathLength="1" d="M30 13c8-6 20-9 34-9 10 0 17 3 24 8l14 2c5 1 8 3 9 5" fill="none" stroke="#e93a45" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="entrada__vidro" pathLength="1" d="M44 12c5-3 12-4 20-4 6 0 11 2 15 4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.4" stroke-linecap="round"/>
+        <g class="entrada__nome">
+          <text x="80" y="34" text-anchor="middle" class="marca__nome">ZÉ LEMOS</text>
+          <text x="80" y="34" text-anchor="middle" class="marca__nome entrada__reflexo">ZÉ LEMOS</text>
+        </g>
+        <text x="80" y="45" text-anchor="middle" class="marca__sub entrada__sub">AUTOMÓVEIS</text>
+      </svg>
+      <span class="entrada__linha"></span>
+    </div>
+    <p class="entrada__aviso">Conceito independente da Marcos Dev · Site não oficial</p>
+  </div>
+
   <a class="pular" href="#painel">Pular para o painel de chaves</a>
 
   <p class="aviso">Conceito independente da Marcos Dev · Site não oficial</p>

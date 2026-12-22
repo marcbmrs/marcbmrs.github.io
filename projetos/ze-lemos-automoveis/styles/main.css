@@ -605,3 +605,36 @@ p { margin: 0; }
   .quadro { margin-top: 8px; }
   .painel__topo { min-height: 30px; }
 }
+
+/* Abertura da marca (2,8 s no total): o teto do carro se desenha, o nome sobe com um brilho,
+   o fio vermelho do balcão se abre e a cortina some enquanto as chaves começam a balançar. */
+.entrada {
+  position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(70% 45% at 50% 46%, #3a1217 0%, #16171a 55%, #0b0c0e 100%);
+  animation: entrada-sai .55s cubic-bezier(.6, 0, .2, 1) 2.25s forwards;
+}
+.sem-entrada .entrada, .entrada.fora { display: none; }
+.entrada__palco { position: relative; display: grid; justify-items: center; gap: 18px; }
+.entrada__marca { width: min(74vw, 440px); height: auto; overflow: visible; animation: entrada-marca-sai .55s cubic-bezier(.6, 0, .2, 1) 2.2s forwards; }
+.entrada__teto, .entrada__vidro { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.entrada__teto { animation: entrada-desenha .75s cubic-bezier(.65, 0, .25, 1) .15s forwards; filter: drop-shadow(0 0 3px rgba(233, 58, 69, .8)); }
+.entrada__vidro { animation: entrada-desenha .5s cubic-bezier(.65, 0, .25, 1) .55s forwards; }
+.entrada__nome { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: entrada-nome .55s cubic-bezier(.2, .9, .3, 1) .7s forwards; }
+.entrada__reflexo { fill: url(#g-brilho); }
+.entrada__sub { opacity: 0; letter-spacing: .9em; animation: entrada-sub .7s cubic-bezier(.2, .9, .3, 1) .95s forwards; }
+.entrada__linha {
+  display: block; width: min(64vw, 380px); height: 2px; border-radius: 2px; transform: scaleX(0);
+  background: linear-gradient(90deg, transparent, #d21e31 18%, #ff4655 50%, #d21e31 82%, transparent);
+  box-shadow: 0 0 14px rgba(210, 30, 49, .8); animation: entrada-linha .6s cubic-bezier(.65, 0, .25, 1) 1.15s forwards;
+}
+.entrada__aviso { position: absolute; left: 0; right: 0; bottom: calc(18px + var(--seguro-baixo)); text-align: center; font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, .6); }
+.entrada.saindo { animation: entrada-sai .3s ease-out forwards; }
+.entrada.saindo .entrada__marca { animation: none; }
+@keyframes entrada-desenha { to { stroke-dashoffset: 0; } }
+@keyframes entrada-nome { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes entrada-sub { to { opacity: 1; letter-spacing: .32em; } }
+@keyframes entrada-linha { to { transform: scaleX(1); } }
+@keyframes entrada-marca-sai { to { opacity: 0; transform: translateY(-14vh) scale(.6); } }
+@keyframes entrada-sai { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) { .entrada { display: none; } }
+

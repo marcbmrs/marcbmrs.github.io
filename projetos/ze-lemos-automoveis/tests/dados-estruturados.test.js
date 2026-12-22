@@ -77,3 +77,15 @@ test('ambiente: toda imagem citada existe, a abertura não espera e nenhum PNG p
   assert.ok(!/loading="lazy"/.test(xicara));
   assert.match(html, /ilustrações geradas por IA/, 'o rodapé avisa que o ambiente é ilustração');
 });
+
+test('abertura da marca: até 3 s, sem esconder o aviso e sem prender quem chega por link ou com movimento reduzido', () => {
+  const css = fs.readFileSync(path.join(raiz, 'styles', 'main.css'), 'utf8');
+  const m = /\.entrada \{[^}]*animation: entrada-sai ([\d.]+)s [^;]* ([\d.]+)s forwards/.exec(css);
+  assert.ok(m, 'a cortina some sozinha pelo CSS');
+  assert.ok(Number(m[1]) + Number(m[2]) <= 3, `abertura em até 3 s (tem ${Number(m[1]) + Number(m[2])} s)`);
+  const bloco = /<div class="entrada"[\s\S]*?<\/div>\s*<\/div>|<div class="entrada"[\s\S]*?entrada__aviso[\s\S]*?<\/p>/.exec(html)[0];
+  assert.match(bloco, /aria-hidden="true"/);
+  assert.match(html, /entrada__aviso">Conceito independente da Marcos Dev/);
+  assert.match(html, /sessionStorage\.getItem\('zl-entrada'\) \|\| location\.hash \|\| matchMedia\('\(prefers-reduced-motion: reduce\)'\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.entrada \{ display: none; \} \}/);
+});

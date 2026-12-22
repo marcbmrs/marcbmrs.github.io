@@ -16,6 +16,24 @@
   var filtro = { tipo: 'todos', ordem: 'menor' };
   var atual = { intencao: null, cod: null, mensagem: null, recado: '', lado: 'fora', zoom: 0 };
 
+  /* Abertura da marca: o CSS a tira sozinho em 2,8 s; aqui um toque ou tecla pula, e ela sai do caminho. */
+  var entrada = $('[data-entrada]');
+  var comEntrada = !!entrada && !document.documentElement.classList.contains('sem-entrada') && !semMovimento();
+  if (entrada) {
+    if (!comEntrada) entrada.remove();
+    else {
+      var tirarEntrada = function () {
+        if (!entrada.isConnected) return;
+        entrada.classList.add('saindo');
+        setTimeout(function () { entrada.remove(); }, 320);
+      };
+      entrada.addEventListener('pointerdown', tirarEntrada);
+      document.addEventListener('keydown', tirarEntrada, { once: true });
+      entrada.addEventListener('animationend', function (e) { if (e.target === entrada && e.animationName === 'entrada-sai') entrada.remove(); });
+      setTimeout(function () { if (entrada.isConnected) entrada.remove(); }, 3600); // aba em segundo plano não prende a tela
+    }
+  }
+
   var CHAVE_TODAS = { id: 'todas', nome: 'Ver todas', tipoChave: 'carro' };
   var NOMES_DUVIDA = { km: 'quilometragem', combustivel: 'combustível', marca: 'marca', motor: 'motor', portas: 'portas' };
   var CHAVE_IMG = { w: 848, h: 1420 }; // recorte das ilustrações chave-couro e chave-moto
@@ -104,7 +122,7 @@
     $$('.gancho__chave').forEach(function (k, i) {
       k.classList.remove('balanca', 'tilinta');
       void k.offsetWidth;
-      k.style.setProperty('--atraso', (inicial ? .25 : 0) + i * .07 + 's');
+      k.style.setProperty('--atraso', (inicial ? (comEntrada ? 2.3 : .25) : 0) + i * .07 + 's'); // com a abertura, balançam quando a cortina sobe
       k.classList.add('balanca');
     });
   }

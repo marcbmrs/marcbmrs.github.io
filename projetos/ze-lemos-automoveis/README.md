@@ -199,3 +199,29 @@ Prévia local revisada no Chrome. O script público respondeu 200 sem o campo ms
 ### Correção pós-publicação (22/12/2026)
 
 Pendência anotada pelo Codex: com as sugestões abertas, "Comparar agora" → fechar o duelo (X ou Esc) deixava `#duelo` no endereço e jogava o foco no X, e recarregar reabria o duelo. Agora o endereço volta para a folha que ficou por cima (`#chave-familia`), o convite "Comparar agora" continua na lista e recebe o foco de volta, e recarregar reabre as sugestões. Conferido no navegador com o X e com o Esc por teclado real. Testes 24/24 e console sem erros. Publicada em 22/12/2026 a pedido de Marcos ("pode publicar a correção").
+
+### Abertura da marca (22/12/2026)
+
+Pedido de Marcos: "abertura breve de o máximo 3 segundos com a Logo dele". São **2,8 s**, toda em CSS (`.entrada`, no fim de `styles/main.css`), com a marca redesenhada para o conceito:
+1. O teto vermelho do carro se desenha.
+2. "ZÉ LEMOS" sobe, com um brilho passando.
+3. "AUTOMÓVEIS" se fecha no lugar.
+4. O fio vermelho do balcão se abre.
+5. A cortina some enquanto as chaves começam a balançar.
+
+Regras:
+- Aparece uma vez por visita (`sessionStorage`, `zl-entrada`).
+- Não aparece em link direto com `#` nem com movimento reduzido.
+- Um toque ou qualquer tecla pula a abertura.
+- Ela some sozinha mesmo sem JavaScript, e um limite de 3,6 s a tira se a aba ficar em segundo plano.
+- O aviso de conceito fica visível durante a abertura.
+
+Verificação:
+- Teste novo garante: até 3 s, aviso presente, regras de pular.
+- Testes: 25 de 25 passando.
+- Quadros conferidos em 390×844 com a animação pausada em 0,5 s, 1 s, 1,95 s e 2,5 s.
+- Toque pula. Segunda visita sem abertura. Console sem erros.
+- Captura em `capturas\rodada-2\abertura-390-quadro-1950ms.png`.
+- Falta ver o ritmo num celular real.
+
+Publicada em 22/12/2026 a pedido de Marcos ("pode publicar a abertura").
