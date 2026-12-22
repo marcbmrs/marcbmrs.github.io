@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TV dos Guri | Sua TV com tudo que você merece (conceito)</title>
+<meta name="description" content="Conceito independente da Marcos Dev para a TV dos Guri. Catálogo ilustrativo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060912">
+<meta property="og:title" content="TV dos Guri | Sua TV com tudo que você merece (conceito)">
+<meta property="og:description" content="Conceito independente da Marcos Dev. Site não oficial, Catálogo ilustrativo.">
+<meta property="og:image" content="https://marcosdevweb.com.br/projetos/tv-dos-guri/assets/images/compartilhar.jpg">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/telas/interestelar-960w.avif 960w, assets/images/telas/interestelar-1536w.avif 1536w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="styles/main.css">
+<script>
+/* Abertura: aparece a cada carregamento. Movimento reduzido pula. */
+if (/movimento=reduzido/.test(location.search)) document.documentElement.classList.add('sem-abertura');
+</script>
+</head>
+<body>
+<div class="abertura" id="abertura" aria-hidden="true">
+  <i class="abertura__luz"></i>
+  <div class="abertura__marca">
+    <p class="marca"><b>TV</b><span>dos Guri</span></p>
+    <p class="abertura__frase">Sua TV com tudo que você merece</p>
+  </div>
+</div>
+<p class="aviso"><span>Conceito independente da Marcos Dev · Site não oficial · Catálogo ilustrativo</span></p>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="TV dos Guri, início"><b>TV</b><span>dos Guri</span></a>
+  <nav class="topo__nav" aria-label="Seções">
+    <a href="#aovivo">Ao vivo</a>
+    <a href="#filmes">Filmes</a>
+    <a href="#series">Séries</a>
+    <a href="#infantil">Infantil</a>
+    <a href="#tvs" class="topo__tvs">TVs à venda</a>
+  </nav>
+  <button class="botao botao--pequeno" type="button" data-falar>Chama agora</button>
+</header>
+
+<main>
+  <section class="destaque" id="inicio" aria-labelledby="chamada">
+    <div class="destaque__fotos" id="destaque-fotos" aria-hidden="true">
+      <picture class="ativa" data-id="interestelar">
+        <source type="image/avif" srcset="assets/images/telas/interestelar-960w.avif 960w, assets/images/telas/interestelar-1536w.avif 1536w" sizes="100vw">
+        <img src="assets/images/telas/interestelar-960w.webp" srcset="assets/images/telas/interestelar-960w.webp 960w, assets/images/telas/interestelar-1536w.webp 1536w" sizes="100vw" alt="" width="1536" height="864" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="destaque__texto">
+      <p class="olho">Streams · Filmes · Séries</p>
+      <h1 id="chamada">Sua TV com tudo que você merece</h1>
+      <p class="destaque__apoio">Na TV, no celular ou no computador. A gente instala contigo pelo WhatsApp.</p>
+      <div class="destaque__acoes">
+        <button class="botao" type="button" data-falar="canais">Quero ver Streams</button>
+        <button class="botao botao--vidro" type="button" data-falar="tv">Quero comprar TV</button>
+        <button class="botao botao--vidro" type="button" data-falar="produto">Quero comprar aparelhos</button>
+      </div>
+      <div class="destaque__agora">
+        <button class="destaque__titulo" type="button" id="destaque-abrir"><small>Em destaque</small><span id="destaque-nome">Interestelar</span></button>
+        <div class="destaque__pontos" id="destaque-pontos" role="group" aria-label="Trocar o destaque"></div>
+      </div>
+    </div>
+  </section>
+
+  <ul class="promessas" aria-label="Como é o serviço">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6M9 14v4"/><rect x="18" y="8" width="4" height="10" rx="1"/></svg><div><b>Na TV, no celular ou no PC</b><span>Assiste onde for melhor pra ti.</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.2 18.6z"/><path d="M9 10.5l2 2 4-4"/></svg><div><b>Instalação com ajuda</b><span>Os Guri te acompanham pelo WhatsApp.</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="2.5"/><path d="M7 7V5h10v2"/></svg><div><b>Preço que cabe no bolso</b><span>O valor quem passa são os Guri, na conversa.</span></div></li>
+  </ul>
+
+  <section class="referencias" id="marcas" aria-labelledby="marcas-titulo">
+    <h2 id="marcas-titulo">Streams</h2>
+    <ul aria-label="Plataformas de streaming">
+      <li><img class="logo-netflix" src="assets/images/marcas/netflix.svg" alt="Netflix" loading="lazy"></li>
+      <li><img class="logo-disney" src="assets/images/marcas/disney.svg" alt="Disney+" loading="lazy"></li>
+      <li><img class="logo-prime" src="assets/images/marcas/prime.svg" alt="Prime Video" loading="lazy"></li>
+      <li><img class="logo-star" src="assets/images/marcas/star.svg" alt="Star+" loading="lazy"></li>
+      <li><img class="logo-globoplay" src="assets/images/marcas/globoplay.svg" alt="Globoplay" loading="lazy"></li>
+      <li><img class="logo-max" src="assets/images/marcas/max.svg" alt="Max" loading="lazy"></li>
+    </ul>
+    <dl class="canais">
+        <div><dt>Esportes</dt><dd>
+          <img class="logo-espn" src="assets/images/marcas/espn.svg" alt="ESPN" loading="lazy">
+          <img class="logo-sportv" src="assets/images/marcas/sportv.svg" alt="SporTV" loading="lazy">
+          <img class="logo-fox-sports" src="assets/images/marcas/fox-sports.svg" alt="Fox Sports" loading="lazy">
+        </dd></div>
+        <div><dt>Filmes e séries</dt><dd>
+          <img class="logo-fox" src="assets/images/marcas/fox.svg" alt="FOX" loading="lazy">
+          <img class="logo-tnt" src="assets/images/marcas/tnt.svg" alt="TNT" loading="lazy">
+          <img class="logo-warner" src="assets/images/marcas/warner.svg" alt="Warner Channel" loading="lazy">
+          <img class="logo-universal" src="assets/images/marcas/universal.svg" alt="Universal TV" loading="lazy">
+        </dd></div>
+        <div><dt>Variedades</dt><dd>
+          <img class="logo-multishow" src="assets/images/marcas/multishow.svg" alt="Multishow" loading="lazy">
+          <img class="logo-gnt" src="assets/images/marcas/gnt.svg" alt="GNT" loading="lazy">
+          <img class="logo-viva" src="assets/images/marcas/viva.svg" alt="Viva" loading="lazy">
+          <img class="logo-mtv" src="assets/images/marcas/mtv.svg" alt="MTV" loading="lazy">
+          <img class="logo-history" src="assets/images/marcas/history.svg" alt="History" loading="lazy">
+        </dd></div>
+        <div><dt>TV aberta</dt><dd>
+          <picture><source type="image/avif" srcset="assets/images/marcas/band-192w.avif"><img src="assets/images/marcas/band-192w.webp" alt="Band" loading="lazy"></picture>
+          <picture><source type="image/avif" srcset="assets/images/marcas/record-192w.avif"><img src="assets/images/marcas/record-192w.webp" alt="Record" loading="lazy"></picture>
+          <img class="logo-sbt" src="assets/images/marcas/sbt.svg" alt="SBT" loading="lazy">
+          <picture><source type="image/avif" srcset="assets/images/marcas/redetv-192w.avif"><img src="assets/images/marcas/redetv-192w.webp" alt="RedeTV!" loading="lazy"></picture>
+        </dd></div>
+    </dl>
+  </section>
+
+  <section class="aparelhos" id="aparelhos" aria-labelledby="ap-titulo">
+    <div>
+      <h2 id="ap-titulo">Funciona na minha TV?</h2>
+      <p>Escolhe o aparelho ou pede ajuda pra identificar.</p>
+    </div>
+    <button class="botao botao--vidro" type="button" data-falar="canais" data-compatibilidade>Consultar compatibilidade <span aria-hidden="true">→</span></button>
+  </section>
+
+  <div id="fileiras"></div>
+  <noscript><p class="semjs">Ative o JavaScript para ver a programação de demonstração. Para falar com a TV dos Guri, use o Instagram @tv_dosguri.</p></noscript>
+
+  <section class="tvs" id="tvs" aria-labelledby="tvs-titulo">
+    <div class="tvs__texto">
+      <p class="olho olho--amarelo">Loja dos Guri · TVs à venda</p>
+      <h2 id="tvs-titulo">Quer uma TV nova? Os Guri também vendem.</h2>
+      <p>Escolhe o tamanho e vê como ela fica perto de um sofá de três lugares. Depois é só chamar.</p>
+      <div class="tamanhos" id="tamanhos" role="radiogroup" aria-label="Tamanho da TV em polegadas"></div>
+      <p class="tvs__medida" id="tvs-medida" aria-live="polite"></p>
+      <button class="botao botao--amarelo" type="button" id="tvs-quero">Quero saber dessa TV</button>
+      <p class="nota">Medidas ilustrativas, sem modelo, preço ou estoque definidos.</p>
+    </div>
+    <div class="parede" aria-hidden="true">
+      <div class="tela" id="tela">
+        <picture>
+          <source type="image/avif" srcset="assets/images/telas/jogo-480w.avif 480w, assets/images/telas/jogo-960w.avif 960w" sizes="(min-width: 900px) 40vw, 80vw">
+          <img src="assets/images/telas/jogo-480w.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+        </picture>
+        <i class="tela__pe"></i>
+        <span class="tela__larg"><b id="tela-larg"></b></span>
+      </div>
+      <svg class="sofa" viewBox="0 0 400 130" preserveAspectRatio="xMidYMax meet"><path d="M30 60c0-18 12-30 30-30h280c18 0 30 12 30 30v8c14 0 24 9 24 22v32H6V90c0-13 10-22 24-22z"/><path class="sofa__linha" d="M140 34v54M260 34v54M30 88h340"/></svg>
+      <span class="parede__regua">sofá de 3 lugares · 2 m</span>
+    </div>
+  </section>
+
+  <section class="produtos" aria-labelledby="produtos-titulo">
+    <h2 id="produtos-titulo">Já tem TV? Veja os aparelhos</h2>
+    <div class="produtos__lista">
+      <button type="button" data-produto="box">
+        <picture>
+          <source type="image/avif" srcset="assets/images/aparelhos/aparelho-box-192w.avif 1x, assets/images/aparelhos/aparelho-box-384w.avif 2x">
+          <img src="assets/images/aparelhos/aparelho-box-192w.webp" srcset="assets/images/aparelhos/aparelho-box-192w.webp 1x, assets/images/aparelhos/aparelho-box-384w.webp 2x" width="192" height="192" loading="lazy" decoding="async" alt="">
+        </picture>
+        <strong>Aparelho Box</strong><span></span><b>Consultar ›</b>
+      </button>
+      <button type="button" data-produto="stick">
+        <picture>
+          <source type="image/avif" srcset="assets/images/aparelhos/fire-stick-192w.avif 1x, assets/images/aparelhos/fire-stick-384w.avif 2x">
+          <img src="assets/images/aparelhos/fire-stick-192w.webp" srcset="assets/images/aparelhos/fire-stick-192w.webp 1x, assets/images/aparelhos/fire-stick-384w.webp 2x" width="192" height="192" loading="lazy" decoding="async" alt="">
+        </picture>
+        <strong>Fire Stick 3ª geração</strong><span></span><b>Consultar ›</b>
+      </button>
+    </div>
+    <p class="nota">Imagens ilustrativas. Confirma o valor, a disponibilidade e a compatibilidade com a tua TV pelo WhatsApp.</p>
+  </section>
+
+  <section class="passos" aria-labelledby="passos-titulo">
+    <h2 id="passos-titulo">Em três passos tu tá assistindo</h2>
+    <ol>
+      <li><b>1</b><div><strong>Chama no WhatsApp</strong><span>Diz onde tu quer assistir.</span></div></li>
+      <li><b>2</b><div><strong>A gente instala contigo</strong><span>Passo a passo, na conversa.</span></div></li>
+      <li><b>3</b><div><strong>Senta e aproveita</strong><span>Controle na mão e pipoca do lado.</span></div></li>
+    </ol>
+  </section>
+
+  <div class="ajuda">
+    <section class="gabriel" aria-labelledby="gabriel-titulo">
+      <div class="atendente"><span aria-hidden="true"><svg viewBox="0 0 48 48"><path class="pele" d="M9 48c1-11 7-16 15-16s14 5 15 16z"/><circle class="pele" cx="24" cy="20" r="8.5"/><path d="M13.5 22v-3a10.5 10.5 0 0 1 21 0v3M35 26c0 4-3.5 5.5-8 5.5"/><path class="fone" d="M11.5 20h3.5v7h-3.5zM33 20h3.5v7H33z"/></svg></span><div><p class="olho">Atendimento</p><h2 id="gabriel-titulo">Gabriel</h2></div></div>
+      <p>Opa! Tá em dúvida se precisa de um aparelho novo? Me conta qual TV tu tem.</p>
+      <button type="button" class="botao contato-verde" data-falar data-gabriel>Falar com o Gabriel</button>
+    </section>
+    <section class="duvidas" aria-labelledby="faq-titulo">
+      <h2 id="faq-titulo">Dúvidas frequentes</h2>
+      <details name="faq"><summary>Preciso comprar um aparelho?</summary><p>Depende do modelo da tua TV. Antes de comprar, <a href="#aparelhos">consulta a compatibilidade</a>. Se não souber o modelo, pede ajuda pra identificar.</p></details>
+      <details name="faq"><summary>Posso assistir pelo celular ou PC?</summary><p>O atendimento orienta o uso em celular e computador. Informa qual aparelho e sistema tu usa para conferir os requisitos.</p></details>
+      <details name="faq"><summary>Como funciona a instalação e o suporte?</summary><p>A equipe orienta a instalação pelo WhatsApp. Informa teu aparelho e, se já começou, em qual etapa surgiu a dúvida.</p></details>
+      <details name="faq"><summary>Quanto custa e o que está incluído?</summary><p>As capas são ilustrativas. Pergunta pelo título ou canal que te interessa e confirma a disponibilidade, o valor e as condições antes de contratar.</p></details>
+      <details name="faq"><summary>Como escolher o tamanho da TV?</summary><p>Mede a largura do espaço e <a href="#tvs">compara as telas com o sofá</a>. Confirma as medidas do modelo com a base antes de comprar.</p></details>
+      <details name="faq"><summary>Como são a entrega, o pagamento e a garantia?</summary><p>Informa o produto e a cidade para consultar frete e prazo. Pede também as formas de pagamento e a garantia do modelo escolhido.</p></details>
+      <button class="botao botao--vidro" type="button" data-falar data-duvida>Ainda tenho dúvidas</button>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <p><strong>Conceito independente da Marcos Dev.</strong> A TV dos Guri não encomendou, não revisou e não aprovou esta página. Os títulos, canais e plataformas ilustram a prévia. A disponibilidade não foi confirmada pela empresa.</p>
+  <p>Perfil da empresa: <a href="https://www.instagram.com/tv_dosguri/" rel="noopener">@tv_dosguri</a> · Site feito por <a href="https://marcosdevweb.com.br/" rel="noopener">Marcos Dev</a></p>
+</footer>
+
+<nav class="abas" aria-label="Atalhos">
+  <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Início</a>
+  <a href="#marcas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12"/></svg>Streams</a>
+  <a href="#tvs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8"/></svg>TVs</a>
+  <button type="button" data-falar aria-haspopup="dialog"><img src="assets/icons/whatsapp.svg" alt="" width="24" height="24">WhatsApp</button>
+</nav>
+
+<dialog class="folha folha--detalhe" id="detalhe" aria-labelledby="detalhe-titulo">
+  <button class="folha__fechar" type="button" data-fechar aria-label="Fechar">✕</button>
+  <div class="detalhe__capa" id="detalhe-capa"></div>
+  <div class="detalhe__corpo">
+    <p class="olho" id="detalhe-olho"></p>
+    <h2 id="detalhe-titulo"></h2>
+    <p id="detalhe-sinopse"></p>
+    <button class="botao" type="button" id="detalhe-quero">Como funciona na minha TV?</button>
+    <p class="nota">Catálogo ilustrativo. Consulte a disponibilidade com a equipe.</p>
+  </div>
+</dialog>
+
+<dialog class="folha" id="falar" aria-labelledby="falar-titulo">
+  <button class="folha__fechar" type="button" data-fechar aria-label="Fechar">✕</button>
+  <p class="olho">Atendimento pelo WhatsApp</p>
+  <h2 id="falar-titulo">Bora conversar, guri?</h2>
+  <div class="guia-escolhas" role="group" aria-labelledby="falar-titulo">
+    <button type="button" data-interesse="canais" aria-pressed="false">Streams</button>
+    <button type="button" data-interesse="tv" aria-pressed="false">Comprar TV</button>
+    <button type="button" data-interesse="produto" aria-pressed="false">Aparelhos</button>
+  </div>
+  <div id="guia">
+    <div id="guia-canais" hidden>
+      <p id="onde">Onde tu quer assistir?</p>
+      <div class="chips" id="aparelhos-lista" role="group" aria-labelledby="onde"></div>
+      <label class="campo" id="modelo-campo" hidden><span>Marca ou modelo (opcional)</span><input id="modelo" maxlength="60" autocomplete="off" placeholder="Ex.: Samsung CU8000"></label>
+    </div>
+    <label class="campo" id="guia-compra" hidden><span id="guia-pergunta"></span><select id="guia-opcao"></select></label>
+    <a id="comparar-tv" href="#tvs" hidden>Comparar tamanhos na sala</a>
+    <p id="guia-resumo"></p>
+    <button class="botao contato-verde" type="button" id="whatsapp" disabled aria-describedby="falar-motivo">Continuar no WhatsApp</button>
+    <p class="nota" id="falar-motivo" role="status"></p>
+    <details id="editar">
+      <summary>Ver e editar mensagem</summary>
+      <label class="campo"><span>Tua mensagem</span><textarea id="mensagem" rows="4"></textarea></label>
+      <div class="folha__acoes">
+        <button class="botao botao--vidro" type="button" id="copiar">Copiar mensagem</button>
+        <button type="button" id="restaurar" hidden>Usar sugestão</button>
+      </div>
+    </details>
+  </div>
+</dialog>
+
+<p class="visualmente-oculto" id="anuncio" aria-live="polite"></p>
+<script src="scripts/contato.js"></script>
+<script src="scripts/dados.js"></script>
+<script src="scripts/logica.js"></script>
+<script src="scripts/main.js"></script>
+</body>
+</html>
