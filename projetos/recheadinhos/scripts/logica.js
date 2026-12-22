@@ -11,7 +11,16 @@
     return { dia, min: Number(p.hour) * 60 + Number(p.minute) };
   }
 
+  function dataNoFuso(data, fuso) {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: fuso, year: 'numeric', month: '2-digit', day: '2-digit' }).format(data);
+  }
+  function pausaEm(casa, data) {
+    const hoje = dataNoFuso(data, casa.fuso);
+    return (casa.pausas || []).find((p) => hoje >= p.de && hoje < p.ate) || null;
+  }
   function situacao(casa, data) {
+    const pausa = pausaEm(casa, data);
+    if (pausa) { const [, mm, dd] = pausa.ate.split('-'); return { aberto: false, pausa: true, texto: `Fechado: ${pausa.nome} · volta ${dd}/${mm}` }; }
     const { dia, min: m } = agoraNoFuso(data, casa.fuso);
     const h = casa.horario[dia];
     if (h && m >= min(h[0]) && m < min(h[1])) return { aberto: true, texto: `Aberto até ${h[1].replace(':00', 'h').replace(':', 'h')}` };
@@ -109,7 +118,51 @@
     return lista.sort((a, b) => a.i - b.i);
   }
 
-  const L = { situacao, semana, embaralha, torneio, textoCampeao, etiquetas, sem, agoraNoFuso };
+
+  /* ---------- Pedido pelo WhatsApp ---------- */
+  // Item: { tipo: 'xis' | 'bebida', id, nome (exato da Brendi), preco, qtd, obs }
+  const preco = (n) => 'R$ ' + Number(n).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const total = (itens) => Math.round(itens.reduce((s, i) => s + i.preco * i.qtd, 0) * 100) / 100;
+  const contar = (itens) => itens.reduce((s, i) => s + i.qtd, 0);
+  const lerCep = (t) => { const n = String(t || '').replace(/\D/g, ''); return n.length === 8 ? n : null; };
+  const limpa = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+
+  function faltaEntrega(e) {
+    if (!e.modo) return { campo: 'modo', texto: 'Escolhe entrega ou retirada.' };
+    if (e.modo === 'entrega') {
+      const a = e.endereco || {};
+      if (!limpa(a.rua)) return { campo: 'rua', texto: 'Falta a rua.' };
+      if (!limpa(a.numero)) return { campo: 'numero', texto: 'Falta o número.' };
+      if (!limpa(a.bairro)) return { campo: 'bairro', texto: 'Falta o bairro.' };
+    }
+    if (!limpa(e.nome)) return { campo: 'nome', texto: 'Diz teu nome para a casa chamar.' };
+    return null;
+  }
+  const faltaPagamento = (e, formas) => (formas.some((f) => f.id === e.pagamento) ? null : { campo: 'pagamento', texto: 'Escolhe como vai pagar.' });
+
+  function textoPedido(itens, e = {}, formas = []) {
+    if (!itens.length) return 'Oi! Quero fazer um pedido.';
+    const linhas = itens.flatMap((i) => [
+      `${i.qtd}x ${i.nome}: ${preco(i.preco * i.qtd)}`,
+      ...(limpa(i.obs) ? [`Observação: ${limpa(i.obs)}`] : []),
+    ]);
+    const fim = [`Total dos itens: ${preco(total(itens))}`];
+    const forma = formas.find((f) => f.id === e.pagamento);
+    if (forma) fim.push(`Forma de pagamento: ${forma.brendi}`);
+    if (e.modo === 'retirada') fim.push('Vou retirar no local.');
+    if (e.modo === 'entrega') {
+      const a = e.endereco;
+      fim.push('É para entrega.', `Endereço: ${limpa(a.rua)}, ${limpa(a.numero)}, bairro ${limpa(a.bairro)}${a.cidade ? `, ${limpa(a.cidade)}` : ''}`);
+      if (limpa(a.complemento)) fim.push(`Complemento: ${limpa(a.complemento)}`);
+      if (limpa(a.referencia)) fim.push(`Referência: ${limpa(a.referencia)}`);
+      if (lerCep(a.cep)) fim.push(`CEP: ${lerCep(a.cep).replace(/(\d{5})/, '$1-')}`);
+    }
+    if (limpa(e.nome)) fim.push(`Nome: ${limpa(e.nome)}`);
+    return ['Oi! Quero fazer este pedido:', '', ...linhas, '', ...fim].join('\n');
+  }
+  const linkWhatsapp = (numero, texto) => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+
+  const L = { situacao, pausaEm, semana, preco, total, contar, lerCep, faltaEntrega, faltaPagamento, textoPedido, linkWhatsapp, embaralha, torneio, textoCampeao, etiquetas, sem, agoraNoFuso };
   if (typeof module === 'object' && module.exports) module.exports = { Logica: L };
   else raiz.Logica = L;
 })(typeof self !== 'undefined' ? self : this);

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { Logica: L } = require('../scripts/logica.js');
-const { CASA, XIS } = require('../scripts/dados.js');
+const { CASA, XIS, WHATSAPP, PAGAMENTOS, BEBIDAS } = require('../scripts/dados.js');
 const raiz = path.join(__dirname, '..');
 const ids = XIS.map((x) => x.id);
 
@@ -19,9 +19,61 @@ test('são os nove xis listados na Brendi, cada um com foto, miniatura e ficha',
   assert.ok(!ids.includes('calabresa'), 'o Xis Calabresa estava indisponível');
 });
 
-test('nenhum preço no site: o valor fica na Brendi', () => {
-  const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8') + fs.readFileSync(path.join(raiz, 'scripts/dados.js'), 'utf8');
-  assert.doesNotMatch(html, /R\$\s?\d/);
+test('preços da Brendi nos nove xis e nas bebidas, em reais', () => {
+  for (const x of XIS) assert.ok(typeof x.preco === 'number' && x.preco > 20 && x.preco < 80, x.id);
+  assert.equal(BEBIDAS.length, 11);
+  assert.ok(!BEBIDAS.some((b) => /sprite/i.test(b.nome)), 'Sprite está em falta');
+  assert.equal(L.preco(54.9), 'R$ 54,90');
+  assert.equal(L.preco(1234.5), 'R$ 1.234,50');
+  assert.equal(L.total([{ preco: 54.9, qtd: 1 }, { preco: 8, qtd: 2 }]), 70.9);
+});
+
+const itensTeste = [
+  { tipo: 'xis', id: 'carne-de-panela', nome: 'Xis Carne de Panela', preco: 54.9, qtd: 1, obs: '  sem   tomate ' },
+  { tipo: 'xis', id: 'salada', nome: 'Xis Salada', preco: 37.9, qtd: 2, obs: '' },
+  { tipo: 'bebida', id: 'coca-lata', nome: 'Coca-Cola Lata 350 ml', preco: 8, qtd: 2 },
+];
+
+test('mensagem do pedido para entrega, uma informação por linha', () => {
+  const e = { modo: 'entrega', pagamento: 'pix', nome: 'Ana', endereco: { cep: '90410006', rua: 'Av. Protásio Alves', numero: '100', complemento: 'ap 3', bairro: 'Petrópolis', referencia: '', cidade: 'Porto Alegre' } };
+  assert.equal(L.textoPedido(itensTeste, e, PAGAMENTOS), [
+    'Oi! Quero fazer este pedido:', '',
+    '1x Xis Carne de Panela: R$ 54,90', 'Observação: sem tomate',
+    '2x Xis Salada: R$ 75,80',
+    '2x Coca-Cola Lata 350 ml: R$ 16,00', '',
+    'Total dos itens: R$ 146,70', 'Forma de pagamento: Pix', 'É para entrega.',
+    'Endereço: Av. Protásio Alves, 100, bairro Petrópolis, Porto Alegre', 'Complemento: ap 3', 'CEP: 90410-006', 'Nome: Ana',
+  ].join('\n'));
+});
+
+test('mensagem do pedido para retirada com cartão online', () => {
+  const texto = L.textoPedido([itensTeste[1]], { modo: 'retirada', pagamento: 'credito', nome: 'Beto', endereco: {} }, PAGAMENTOS);
+  assert.match(texto, /Forma de pagamento: Cartão de crédito online\nVou retirar no local\.\nNome: Beto$/);
+  assert.doesNotMatch(texto, /Endereço|entrega/);
+});
+
+test('o pedido só segue com o que a casa precisa, e o pagamento é só online', () => {
+  assert.equal(L.faltaEntrega({}).campo, 'modo');
+  assert.equal(L.faltaEntrega({ modo: 'retirada', nome: ' ' }).campo, 'nome');
+  assert.equal(L.faltaEntrega({ modo: 'retirada', nome: 'Ana' }), null);
+  const end = { rua: 'Rua A', numero: '', bairro: 'Centro' };
+  assert.equal(L.faltaEntrega({ modo: 'entrega', nome: 'Ana', endereco: end }).campo, 'numero');
+  assert.equal(L.faltaEntrega({ modo: 'entrega', nome: 'Ana', endereco: { ...end, numero: '5' } }), null);
+  assert.equal(L.faltaPagamento({ pagamento: 'dinheiro' }, PAGAMENTOS).campo, 'pagamento');
+  assert.deepEqual(PAGAMENTOS.map((f) => f.id), ['pix', 'credito']);
+  assert.equal(L.lerCep('90410-006'), '90410006'); assert.equal(L.lerCep('9041'), null);
+});
+
+test('link do WhatsApp em E.164 só com dígitos e mensagem codificada', () => {
+  if (WHATSAPP !== null) assert.match(WHATSAPP, /^55\d{10,11}$/);
+  assert.equal(L.linkWhatsapp('5551999999999', 'Oi! 1x Xis'), 'https://wa.me/5551999999999?text=Oi!%201x%20Xis');
+});
+
+test('fechamentos de fim de ano informados pela Brendi', () => {
+  const em = (iso) => L.situacao(CASA, new Date(iso));
+  assert.equal(em('2026-12-24T22:00:00Z').texto, 'Fechado: Natal · volta 26/12');
+  assert.equal(em('2026-12-26T22:00:00Z').aberto, true);
+  assert.equal(em('2027-01-02T22:00:00Z').texto, 'Fechado: recesso de fim de ano · volta 04/01');
 });
 
 test('horário no fuso de Porto Alegre: terça a domingo, das 18h às 23h30', () => {

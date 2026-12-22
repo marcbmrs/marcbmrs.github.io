@@ -65,7 +65,7 @@
       </picture>
     </a>
     <p class="status" id="status" aria-live="polite"><span class="status-ponto"></span><span id="status-texto">Petrópolis, Porto Alegre</span></p>
-    <a class="topo-pedir" id="topo-pedir" href="https://pedido.brendi.com.br/recheadinhos-petropolis/" target="_blank" rel="noopener">Pedir na Brendi</a>
+    <button class="topo-pedir" id="topo-pedir" type="button" data-abre-pedido>Meu pedido <span class="contador" data-contador hidden></span></button>
   </header>
 
   <main>
@@ -78,15 +78,19 @@
 
       <div class="palco-area">
         <div class="palco" id="palco" role="group" aria-roledescription="foto do xis" aria-label="Xis aberto ao meio">
-          <picture class="palco-foto">
-            <source id="foto-avif" type="image/avif" sizes="(min-width: 960px) 600px, 94vw">
-            <source id="foto-webp" type="image/webp" sizes="(min-width: 960px) 600px, 94vw">
-            <img id="foto" width="1080" height="1080" alt="" decoding="async">
-          </picture>
+          <div class="carrossel" id="carrossel" tabindex="0" aria-label="Fotos dos sabores. Arraste para o lado para ver o próximo."></div>
           <canvas class="fx" id="fx" aria-hidden="true"></canvas>
           <svg class="setas" id="setas" aria-hidden="true"></svg>
           <ul class="etiquetas" id="etiquetas" aria-label="O que aparece no corte"></ul>
           <p class="onomato" id="onomato" aria-hidden="true"></p>
+        </div>
+        <div class="navegar">
+          <div class="navegar-linha">
+            <button class="palco-seta ant" id="foto-ant" type="button" aria-label="Sabor anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <ol class="bolinhas" id="bolinhas" aria-hidden="true"></ol>
+            <button class="palco-seta prox" id="foto-prox" type="button" aria-label="Próximo sabor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <p class="palco-dica" id="palco-dica" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0 0V4.5a1.5 1.5 0 013 0V10m0 0V6.5a1.5 1.5 0 013 0V14c0 3.9-2.6 7-6.5 7-2.4 0-4-1-5.3-2.8L3.6 14.4a1.5 1.5 0 012.4-1.8L9 15"/></svg>Arrasta o xis pro lado</p>
         </div>
         <div class="palco-acoes">
           <button class="botao-nomes" id="nomes" type="button" aria-pressed="true">Ver a foto limpa</button>
@@ -94,9 +98,7 @@
       </div>
 
       <nav class="trilho-area" aria-label="Sabores">
-        <button class="seta" id="anterior" type="button" aria-label="Sabor anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <ul class="trilho" id="trilho"></ul>
-        <button class="seta" id="proximo" type="button" aria-label="Próximo sabor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </nav>
       <div class="sabor" id="sabor" aria-live="polite">
         <p class="sabor-num" id="sabor-num">1 de 9</p>
@@ -106,7 +108,8 @@
         <ul class="ingredientes" id="ingredientes" aria-label="O que vai dentro"></ul>
         <p class="sabor-nota" id="nota" hidden></p>
         <div class="sabor-botoes">
-          <a class="botao-pedir" id="pedir" href="https://pedido.brendi.com.br/recheadinhos-petropolis/" target="_blank" rel="noopener">Pedir esse na Brendi</a>
+          <p class="sabor-preco"><span id="preco"></span> <small>no cardápio da casa</small></p>
+          <button class="botao-pedir" id="pedir" type="button">Quero esse</button>
           <button class="botao-campeao" type="button" data-abre-mata>Tá na dúvida? <strong>Escolhe teu campeão!</strong></button>
         </div>
       </div>
@@ -139,14 +142,14 @@
 
   <footer class="rodape">
     <p><strong>Conceito independente</strong> feito pela <a href="https://marcosdevweb.com.br/" target="_blank" rel="noopener">Marcos Dev</a>, inspirado no Recheadinhos. Não é o site oficial e não foi encomendado pela casa.</p>
-    <p>Fotos, sabores e horário vêm do cardápio público da casa na Brendi, consultado em 22/12/2026. O recheio aparece aberto só aqui: na entrega, o lanche não vem cortado. Preço e disponibilidade ficam na Brendi.</p>
+    <p>Fotos, sabores e horário vêm do cardápio público da casa na Brendi, consultado em 22/12/2026. O recheio aparece aberto só aqui: na entrega, o lanche não vem cortado. Preços de 22/12/2026: a casa confirma valor e disponibilidade na conversa. O pedido vai montado para o WhatsApp da casa, onde o atendimento automático da Brendi fecha a compra.</p>
   </footer>
 
   <nav class="abas" aria-label="Atalhos">
     <a class="aba" href="#corte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18M5 9c1-4 13-4 14 0M5 17h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Sabores</span></a>
     <button class="aba aba-centro" type="button" data-abre-mata><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.5 5 4 5M17 6h3c0 3-1.5 5-4 5M10 15h4v3h-4zM8 19h8v2H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Campeão</span></button>
     <a class="aba" href="#casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg><span>A casa</span></a>
-    <a class="aba" id="aba-pedir" href="https://pedido.brendi.com.br/recheadinhos-petropolis/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Pedir</span></a>
+    <button class="aba" id="aba-pedir" type="button" data-abre-pedido><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Pedido</span><span class="contador" data-contador hidden></span></button>
   </nav>
 
   <dialog class="mata" id="mata" aria-labelledby="mata-titulo">
@@ -190,7 +193,7 @@
       <h2 class="campeao-nome">Xis <span id="campeao-nome"></span></h2>
       <p class="campeao-caminho" id="campeao-caminho"></p>
       <div class="campeao-botoes">
-        <a class="botao-grande" id="campeao-pedir" href="#" target="_blank" rel="noopener">Pedir meu campeão</a>
+        <button class="botao-grande" id="campeao-pedir" type="button">Pedir meu campeão</button>
         <button class="botao-contorno" type="button" id="compartilhar">Compartilhar minha chave</button>
         <button class="botao-texto" type="button" id="de-novo">Jogar de novo</button>
       </div>
@@ -198,8 +201,75 @@
     </section>
   </dialog>
 
+  <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+    <header class="pedido-topo">
+      <button class="pedido-icone" id="pedido-voltar" type="button" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 id="pedido-titulo">Teu pedido</h2>
+      <button class="pedido-icone" id="pedido-fechar" type="button" aria-label="Fechar o pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <ol class="passos" id="passos" aria-label="Etapas">
+        <li>Sacola</li><li>Receber</li><li>Pagar</li><li>Enviar</li>
+      </ol>
+    </header>
+
+    <div class="pedido-corpo">
+      <p class="pedido-aviso" id="p-aviso" hidden></p>
+
+      <section class="etapa" id="p-sacola" aria-label="Sacola">
+        <ul class="p-itens" id="p-itens"></ul>
+        <p class="p-vazio" id="p-vazio">A sacola tá vazia. Escolhe um xis aqui embaixo.</p>
+        <p class="p-regra">Na casa o xis vai inteiro, sem cortar ao meio, e não acompanha porção de maionese.</p>
+        <h3 class="p-titulo">Mais um xis?</h3>
+        <ul class="p-mais" id="p-mais"></ul>
+        <h3 class="p-titulo">Bebida gelada?</h3>
+        <ul class="p-bebidas" id="p-bebidas"></ul>
+      </section>
+
+      <section class="etapa" id="p-receber" aria-label="Entrega ou retirada" hidden>
+        <div class="p-opcoes" role="radiogroup" aria-label="Como tu quer receber">
+          <button class="p-opcao" type="button" role="radio" aria-checked="false" data-modo="entrega"><strong>Entrega</strong><small>Taxa de R$ 10 a R$ 14, pela distância. A casa informa na conversa.</small></button>
+          <button class="p-opcao" type="button" role="radio" aria-checked="false" data-modo="retirada"><strong>Retirar no local</strong><small>Av. Protásio Alves, 2880, Petrópolis. Fica pronto em 15 a 20 min.</small></button>
+        </div>
+        <div class="p-form" id="p-endereco" hidden>
+          <label class="p-campo p-cep"><span>CEP</span><input id="f-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></label>
+          <p class="p-cep-status" id="p-cep-status" aria-live="polite"></p>
+          <label class="p-campo"><span>Rua</span><input id="f-rua" autocomplete="address-line1"></label>
+          <div class="p-dupla">
+            <label class="p-campo"><span>Número</span><input id="f-numero" inputmode="numeric"></label>
+            <label class="p-campo"><span>Complemento</span><input id="f-complemento" placeholder="Ap., bloco" autocomplete="address-line2"></label>
+          </div>
+          <label class="p-campo"><span>Bairro</span><input id="f-bairro"></label>
+          <label class="p-campo"><span>Ponto de referência <em>(opcional)</em></span><input id="f-referencia"></label>
+        </div>
+        <label class="p-campo" id="p-nome" hidden><span>Teu nome</span><input id="f-nome" autocomplete="given-name"></label>
+      </section>
+
+      <section class="etapa" id="p-pagar" aria-label="Pagamento" hidden>
+        <div class="p-opcoes" id="p-pagamentos" role="radiogroup" aria-label="Como tu vai pagar"></div>
+        <p class="p-nota">A casa recebe só pagamento online. Tu paga na própria conversa do WhatsApp, depois que o pedido for confirmado.</p>
+      </section>
+
+      <section class="etapa" id="p-enviar" aria-label="Enviar" hidden>
+        <p class="p-explica">Confere a mensagem. Quando tu tocar em enviar, o WhatsApp da casa abre com ela pronta. O atendimento automático da Brendi lê o pedido, confirma a taxa e manda o Pix ou o link do cartão.</p>
+        <pre class="p-mensagem" id="p-mensagem"></pre>
+      </section>
+    </div>
+
+    <footer class="pedido-rodape">
+      <p class="p-erro" id="p-erro" role="alert"></p>
+      <div class="p-linha">
+        <p class="p-total"><span id="p-qtd">0 itens</span><strong id="p-total">R$ 0,00</strong></p>
+        <button class="botao-grande p-seguir" id="p-seguir" type="button">Continuar</button>
+        <a class="botao-grande p-seguir p-whats" id="p-whats" href="#" target="_blank" rel="noopener" hidden>Enviar no WhatsApp</a>
+      </div>
+      <p class="p-alternativa">Prefere o cardápio online? <a href="https://pedido.brendi.com.br/recheadinhos-petropolis/" target="_blank" rel="noopener">Abrir na Brendi</a></p>
+    </footer>
+    <div class="avisinho" id="avisinho" role="status" aria-live="polite"></div>
+  </dialog>
+
+
   <script src="scripts/dados.js"></script>
   <script src="scripts/logica.js"></script>
+  <script src="scripts/pedido.js"></script>
   <script src="scripts/main.js"></script>
 </body>
 </html>

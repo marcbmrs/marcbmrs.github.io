@@ -30,23 +30,13 @@
   }
   new ResizeObserver(medir).observe(palco); medir();
 
-  let parts = []; let gotas = []; let rodando = false; let vaporAte = 0; let cfgAtual = null;
+  let parts = []; let rodando = false; let vaporAte = 0; let cfgAtual = null;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const chao = () => H - 4;
 
   function solta(cfg, ox, oy) {
-    cfgAtual = cfg; parts = []; gotas = [];
-    const y0 = H * cfg.y;
-    for (const tipo of cfg.tipo) {
-      if (tipo === 'calda' || tipo === 'mel' || tipo === 'queijo') {
-        const n = tipo === 'mel' ? 5 : 6; const [x0, x1] = cfg.x || [0.16, 0.84];
-        for (let i = 0; i < n; i++) {
-          const x = W * (x0 + ((x1 - x0) * (i + rnd(0.1, 0.9))) / n);
-          const grande = Math.random() < 0.4;
-          gotas.push({ x, y: y0 + rnd(-H * 0.03, H * 0.03), w: (tipo === 'mel' ? rnd(6, 11) : rnd(9, 17)) * (grande ? 1.35 : 1), len: 0, alvo: (grande ? rnd(0.3, 0.55) : rnd(0.06, 0.22)) * (H - y0), vel: rnd(0.2, 0.5), atraso: rnd(0, 40), cor: cfg.cor, brilho: cfg.brilho || cfg.cor, alfa: tipo === 'mel' ? 0.86 : 1, solta: 0 });
-        }
-      }
-      if (tipo === 'gotas') for (let i = 0; i < 16; i++) parts.push(nova('gota', ox + rnd(-W * 0.25, W * 0.25), y0, rnd(-1.5, 1.5), rnd(-3, 0), cfg.gota));
+    cfgAtual = cfg; parts = [];
+        for (const tipo of cfg.tipo) {
       if (tipo === 'fiapos') for (let i = 0; i < 34; i++) parts.push(nova('fiapo', ox + rnd(-W * 0.3, W * 0.3), oy + rnd(-10, 10), rnd(-5, 5), rnd(-9, -3), cfg.cor));
       if (tipo === 'farelos') for (let i = 0; i < 30; i++) parts.push(nova('farelo', ox + rnd(-W * 0.3, W * 0.3), oy, rnd(-6, 6), rnd(-11, -4), cfg.farelo));
       if (tipo === 'milho') for (let i = 0; i < 26; i++) parts.push(nova('milho', ox + rnd(-W * 0.25, W * 0.25), oy, rnd(-6, 6), rnd(-14, -6), '#ffc21a'));
@@ -60,31 +50,9 @@
     return { tipo, x, y, vx, vy, cor, r: rnd(0, Math.PI * 2), vr: rnd(-0.25, 0.25), vida: 0, max: tipo === 'faisca' ? rnd(30, 60) : 320, tam: rnd(0.75, 1.3), parado: 0 };
   }
 
-  function desenhaGota(g) {
-    const y1 = g.y + g.len;
-    const grad = fx.createLinearGradient(g.x - g.w, 0, g.x + g.w, 0);
-    grad.addColorStop(0, g.cor); grad.addColorStop(0.35, g.brilho); grad.addColorStop(1, g.cor);
-    fx.globalAlpha = g.alfa; fx.fillStyle = grad;
-    fx.beginPath();
-    const n = g.w * 0.42; const b = g.w * 0.62;
-    fx.moveTo(g.x - g.w, g.y - 3);
-    fx.bezierCurveTo(g.x - g.w * 0.6, g.y + 4, g.x - n, g.y + g.len * 0.3, g.x - n, y1 - b);
-    fx.arc(g.x, y1 - b * 0.4, b, Math.PI, 0, true);
-    fx.bezierCurveTo(g.x + n, g.y + g.len * 0.3, g.x + g.w * 0.6, g.y + 4, g.x + g.w, g.y - 3);
-    fx.closePath(); fx.fill();
-    fx.globalAlpha = 0.45 * g.alfa; fx.fillStyle = '#fff';
-    fx.beginPath(); fx.ellipse(g.x - b * 0.35, y1 - b * 0.7, b * 0.18, b * 0.34, -0.3, 0, Math.PI * 2); fx.fill();
-    fx.globalAlpha = 1;
-  }
   function quadro(t) {
     fx.clearRect(0, 0, W, H);
     let vivos = 0;
-    for (const g of gotas) {
-      if (g.atraso > 0) { g.atraso--; vivos++; continue; }
-      if (g.len < g.alvo) { g.len += g.vel * (1 - g.len / g.alvo) * 3 + 0.15; vivos++; }
-      else if (Math.random() < 0.004 && g.solta < 2) { g.solta++; parts.push(nova('gota', g.x, g.y + g.len, 0, 1, g.cor)); }
-      desenhaGota(g);
-    }
     if (performance.now() < vaporAte || (cfgAtual && cfgAtual.tipo.includes('vapor') && Math.random() < 0.03)) {
       if (Math.random() < 0.35) parts.push({ tipo: 'vapor', x: rnd(W * 0.25, W * 0.75), y: H * (cfgAtual ? cfgAtual.y : 0.5), vx: rnd(-0.3, 0.3), vy: rnd(-1.2, -0.6), r: rnd(18, 34), vida: 0, max: rnd(90, 150) });
       vivos++;
@@ -96,13 +64,12 @@
       if (p.tipo === 'folha') { p.x += p.vx + Math.sin(p.vida * 0.05) * 0.8; p.y += p.vy; p.r += 0.03; }
       else if (!p.parado) {
         p.vy += p.tipo === 'faisca' ? 0.12 : 0.42; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-        if (p.y > piso && p.tipo !== 'faisca') { p.y = piso; if (Math.abs(p.vy) > 2.2 && p.tipo !== 'gota') { p.vy *= -0.45; p.vx *= 0.7; } else { p.parado = 1; p.vy = 0; } }
+        if (p.y > piso && p.tipo !== 'faisca') { p.y = piso; if (Math.abs(p.vy) > 2.2) { p.vy *= -0.45; p.vx *= 0.7; } else { p.parado = 1; p.vy = 0; } }
       }
       const fim = p.max - p.vida; const a = Math.max(0, Math.min(1, fim / 40));
       fx.globalAlpha = a; fx.save(); fx.translate(p.x, p.y); fx.rotate(p.r);
       const s = p.tam;
-      if (p.tipo === 'gota') { fx.fillStyle = p.cor; fx.beginPath(); if (p.parado) fx.ellipse(0, 0, 7 * s, 2.5 * s, -p.r, 0, Math.PI * 2); else fx.ellipse(0, 0, 3.4 * s, 4.6 * s, 0, 0, Math.PI * 2); fx.fill(); }
-      else if (p.tipo === 'fiapo') { fx.strokeStyle = p.cor; fx.lineWidth = 2.6 * s; fx.lineCap = 'round'; fx.beginPath(); fx.moveTo(-9 * s, 0); fx.quadraticCurveTo(0, -5 * s, 10 * s, 2 * s); fx.stroke(); fx.strokeStyle = 'rgba(255,190,140,.5)'; fx.lineWidth = 1; fx.stroke(); }
+      if (p.tipo === 'fiapo') { fx.strokeStyle = p.cor; fx.lineWidth = 2.6 * s; fx.lineCap = 'round'; fx.beginPath(); fx.moveTo(-9 * s, 0); fx.quadraticCurveTo(0, -5 * s, 10 * s, 2 * s); fx.stroke(); fx.strokeStyle = 'rgba(255,190,140,.5)'; fx.lineWidth = 1; fx.stroke(); }
       else if (p.tipo === 'farelo') { fx.fillStyle = p.cor; fx.beginPath(); fx.moveTo(-6 * s, -2 * s); fx.lineTo(5 * s, -3 * s); fx.lineTo(7 * s, 2 * s); fx.lineTo(-4 * s, 3 * s); fx.closePath(); fx.fill(); fx.fillStyle = 'rgba(255,214,190,.75)'; fx.fillRect(-4 * s, -0.6 * s, 8 * s, 1.3 * s); }
       else if (p.tipo === 'milho') { const gr = fx.createRadialGradient(-1.5 * s, -2 * s, 0.5, 0, 0, 6 * s); gr.addColorStop(0, '#fff3a6'); gr.addColorStop(0.5, '#ffc21a'); gr.addColorStop(1, '#d98b00'); fx.fillStyle = gr; fx.beginPath(); fx.ellipse(0, 0, 4.4 * s, 5.4 * s, 0, 0, Math.PI * 2); fx.fill(); }
       else if (p.tipo === 'folha') { fx.fillStyle = p.cor; fx.beginPath(); fx.moveTo(-8 * s, 0); fx.quadraticCurveTo(0, -7 * s, 8 * s, 0); fx.quadraticCurveTo(0, 7 * s, -8 * s, 0); fx.fill(); fx.strokeStyle = 'rgba(255,255,255,.5)'; fx.lineWidth = 1; fx.beginPath(); fx.moveTo(-7 * s, 0); fx.lineTo(7 * s, 0); fx.stroke(); }
@@ -113,7 +80,7 @@
     parts = parts.filter((p) => p.vida < p.max);
     if (vivos || parts.length) requestAnimationFrame(quadro); else rodando = false;
   }
-  function limpaFx() { parts = []; gotas = []; vaporAte = 0; cfgAtual = null; fx.clearRect(0, 0, W, H); }
+  function limpaFx() { parts = []; vaporAte = 0; cfgAtual = null; fx.clearRect(0, 0, W, H); }
 
   /* ---------- Abertura (uma vez por visita) ---------- */
   const raiz = document.documentElement;
@@ -134,7 +101,35 @@
   });
 
   /* ---------- O xis aberto ---------- */
-  const foto = $('#foto'); const setas = $('#setas'); const etiq = $('#etiquetas');
+  const setas = $('#setas'); const etiq = $('#etiquetas');
+  const carrossel = $('#carrossel'); const bolinhas = $('#bolinhas');
+  const tam = '(min-width: 960px) 600px, 94vw';
+  carrossel.innerHTML = XIS.map((x, i) => `<figure class="slide" aria-label="${i + 1} de ${XIS.length}: Xis ${x.nome}"><picture><source type="image/avif" srcset="${img('corte', x.id, 640)}.avif 640w, ${img('corte', x.id, 1080)}.avif 1080w" sizes="${tam}"><img src="${img('corte', x.id, 1080)}.webp" srcset="${img('corte', x.id, 640)}.webp 640w, ${img('corte', x.id, 1080)}.webp 1080w" sizes="${tam}" width="1080" height="1080" alt="Xis ${x.nome} cortado ao meio, com o recheio à mostra." ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" draggable="false"></picture></figure>`).join('');
+  bolinhas.innerHTML = XIS.map(() => '<li></li>').join('');
+  const slides = [...carrossel.children];
+
+  /* Arrastar o xis: o carrossel rola com o dedo e encaixa em cada foto. Quando para, o sabor troca. */
+  const posicao = () => Math.round(carrossel.scrollLeft / Math.max(1, carrossel.clientWidth));
+  let rolando = false; let espera = 0; let quemEspera = [];
+  const assentar = () => {
+    clearTimeout(espera); if (!rolando) return; rolando = false;
+    palco.classList.remove('rolando');
+    const i = Math.min(XIS.length - 1, Math.max(0, posicao()));
+    const fila = quemEspera; quemEspera = []; fila.forEach((f) => f());
+    if (i !== atual) escolhe(i, false, true);
+  };
+  carrossel.addEventListener('scroll', () => {
+    if (!rolando) { rolando = true; palco.classList.add('rolando'); limpaFx(); $('#onomato').classList.remove('vai'); palco.classList.add('ja-arrastou'); }
+    const perto = Math.round(carrossel.scrollLeft / Math.max(1, carrossel.clientWidth));
+    bolinhas.querySelectorAll('li').forEach((b, k) => b.classList.toggle('ativa', k === perto));
+    clearTimeout(espera); espera = setTimeout(assentar, 160);
+  }, { passive: true });
+  carrossel.addEventListener('scrollend', assentar);
+  const parado = (i) => new Promise((ok) => { if (!rolando && posicao() === i) ok(); else quemEspera.push(ok); });
+  const irPara = (i) => carrossel.scrollTo({ left: i * carrossel.clientWidth, behavior: calmo ? 'auto' : 'smooth' });
+  new ResizeObserver(() => { if (!rolando) carrossel.scrollLeft = atual * carrossel.clientWidth; }).observe(carrossel);
+  $('#foto-ant').addEventListener('click', () => escolhe((atual + XIS.length - 1) % XIS.length, true));
+  $('#foto-prox').addEventListener('click', () => escolhe((atual + 1) % XIS.length, true));
   let atual = 0; let versao = 0; let ultimaLista = [];
 
   function sabores(x) {
@@ -188,33 +183,37 @@
   const trilho = $('#trilho');
   trilho.innerHTML = XIS.map((x, i) => `<li><button class="miniatura" type="button" data-i="${i}" aria-current="false"><picture><source type="image/avif" srcset="${img('mini', x.id, 240)}.avif"><img src="${img('mini', x.id, 240)}.webp" width="240" height="240" alt="" loading="lazy"></picture>${x.nome}</button></li>`).join('');
   trilho.addEventListener('click', (e) => { const b = e.target.closest('.miniatura'); if (b) escolhe(Number(b.dataset.i), true); });
-  $('#anterior').addEventListener('click', () => escolhe((atual + XIS.length - 1) % XIS.length, true));
-  $('#proximo').addEventListener('click', () => escolhe((atual + 1) % XIS.length, true));
 
-  function escolhe(i, entrar) {
+  function escolhe(i, entrar, doArraste) {
     atual = i; const x = XIS[i]; const v = ++versao;
     limpaFx(); palco.classList.remove('pronto'); setas.innerHTML = ''; etiq.innerHTML = '';
-    $('#foto-avif').srcset = `${img('corte', x.id, 640)}.avif 640w, ${img('corte', x.id, 1080)}.avif 1080w`;
-    $('#foto-webp').srcset = `${img('corte', x.id, 640)}.webp 640w, ${img('corte', x.id, 1080)}.webp 1080w`;
-    foto.src = `${img('corte', x.id, 1080)}.webp`; foto.alt = `Xis ${x.nome} cortado ao meio, com o recheio à mostra.`;
     palco.setAttribute('aria-label', `Xis ${x.nome} aberto ao meio`);
-    if (entrar && !calmo) { foto.classList.remove('troca'); void foto.offsetWidth; foto.classList.add('troca'); }
     $('#nome').textContent = x.nome; $('#sub').textContent = x.sub; $('#chamada').textContent = x.chamada;
     $('#sabor-num').textContent = `${i + 1} de ${XIS.length}`;
     $('#ingredientes').innerHTML = ingredientes(x.desc).map((s) => `<li>${s}</li>`).join('');
     const nota = $('#nota'); nota.hidden = !x.nota; nota.textContent = x.nota || '';
-    $('#pedir').href = x.brendi; $('#pedir').textContent = `Pedir o ${x.nome} na Brendi`;
+    $('#preco').textContent = L.preco(x.preco); $('#pedir').textContent = `Quero o ${x.nome}`;
     trilho.querySelectorAll('.miniatura').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    bolinhas.querySelectorAll('li').forEach((b, k) => b.classList.toggle('ativa', k === i));
     const ativo = trilho.children[i];
-    if (ativo && entrar) {
-      trilho.scrollTo({ left: ativo.offsetLeft - (trilho.clientWidth - ativo.offsetWidth) / 2, behavior: calmo ? 'auto' : 'smooth' });
+    if (ativo) trilho.scrollTo({ left: ativo.offsetLeft - (trilho.clientWidth - ativo.offsetWidth) / 2, behavior: calmo || !entrar ? 'auto' : 'smooth' });
+    if (entrar) {
       const r = palco.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 80) palco.scrollIntoView({ block: 'center', behavior: calmo ? 'auto' : 'smooth' });
     }
+    if (!doArraste) { if (entrar) irPara(i); else carrossel.scrollLeft = i * carrossel.clientWidth; }
+    const foto = slides[i].querySelector('img'); foto.loading = 'eager';
     const pronto = foto.complete && foto.naturalWidth ? Promise.resolve() : new Promise((ok) => { foto.addEventListener('load', ok, { once: true }); foto.addEventListener('error', ok, { once: true }); });
-    Promise.all([pronto, aberturaPronta]).then(() => apresenta(x, v));
-    const prox = XIS[(i + 1) % XIS.length]; const pre = new Image(); pre.src = `${img('corte', prox.id, 640)}.webp`;
+    Promise.all([pronto, aberturaPronta, parado(i)]).then(() => apresenta(x, v));
+    [i - 1, i + 1].forEach((k) => { if (slides[k]) slides[k].querySelector('img').loading = 'eager'; });
   }
   escolhe(0, false);
+
+  /* Um empurrãozinho no xis mostra que dá para arrastar (uma vez por visita). */
+  aberturaPronta.then(() => {
+    let visto = false; try { visto = !!sessionStorage.getItem('rech-arrasta'); sessionStorage.setItem('rech-arrasta', '1'); } catch (e) { /* sem memória */ }
+    if (calmo || visto || !carrossel.animate) return;
+    setTimeout(() => { if (!palco.classList.contains('ja-arrastou')) carrossel.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-46px)', offset: 0.45 }, { transform: 'translateX(0)' }], { duration: 1000, easing: 'cubic-bezier(.4,0,.2,1)' }); }, 1900);
+  });
 
   /* ---------- Mata-mata ---------- */
   const mata = $('#mata'); const porId = Object.fromEntries(XIS.map((x) => [x.id, x]));
@@ -276,7 +275,7 @@
     $('#campeao-nome').textContent = x.nome;
     const el = tor.caminho(id).map((i) => porId[i].nome);
     $('#campeao-caminho').textContent = `Pelo caminho ficaram ${el.length > 1 ? el.slice(0, -1).join(', ') + ' e ' + el[el.length - 1] : el[0]}.`;
-    $('#campeao-pedir').href = x.brendi; $('#campeao-pedir').textContent = `Pedir o ${x.nome}`;
+    $('#campeao-pedir').textContent = `Pedir o ${x.nome}`; $('#campeao-pedir').dataset.id = id;
     $('#compartilhar-aviso').textContent = '';
     vibra([20, 40, 20, 40, 60]);
     if (!calmo) confete();
@@ -336,6 +335,9 @@
       aviso.textContent = 'Imagem salva. É só postar no Story ou mandar no grupo.';
     } catch (e) { aviso.textContent = e && e.name === 'AbortError' ? '' : 'Não deu para montar a imagem agora.'; }
   });
+
+  $('#pedir').addEventListener('click', () => window.Pedido.adicionar(XIS[atual].id));
+  $('#campeao-pedir').addEventListener('click', (ev) => { const id = ev.currentTarget.dataset.id; mata.close(); window.Pedido.adicionar(id); });
 
   /* Atalhos por endereço */
   function rota() { if (location.hash === '#campeao') abreMata(); }
