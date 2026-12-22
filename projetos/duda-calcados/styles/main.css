@@ -991,3 +991,56 @@ dialog { color: var(--texto); }
   .original { right: calc(46% + 20px); }
   .ficha { width: 42%; margin: auto 0 auto auto; border-radius: 26px; padding-bottom: 18px; }
 }
+
+
+/* =====================================================================
+   Abertura (22/12/2026): a tampa da caixa levanta e revela a parede.
+   Dura 2,6 s, é toda em CSS (sem JavaScript ela some do mesmo jeito)
+   e não aparece para quem pede menos movimento.
+   ===================================================================== */
+.entrada {
+  position: fixed; inset: 0; z-index: 100; overflow: hidden;
+  perspective: 1200px; perspective-origin: 50% 0%;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  animation: entrada-some 0s 2.6s forwards;
+}
+@keyframes entrada-some { to { visibility: hidden; pointer-events: none; } }
+.sem-entrada .entrada { display: none; }
+/* O escuro de dentro da caixa, que clareia quando a tampa sobe. */
+.entrada__breu { position: absolute; inset: 0; background: #050404; animation: entrada-breu 1.1s 1.25s ease-out forwards; }
+@keyframes entrada-breu { to { opacity: 0; } }
+.entrada__tampa {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  transform-origin: 50% 0%;
+  background:
+    radial-gradient(90% 60% at 50% 38%, rgba(255, 236, 200, .13), transparent 70%),
+    linear-gradient(rgba(0, 0, 0, .34), rgba(0, 0, 0, .34)),
+    linear-gradient(#0c0c0e, #0c0c0e),
+    var(--tex-papelao) center / 420px;
+  background-blend-mode: normal, normal, overlay, normal;
+  /* A borda da tampa: um friso claro em cima, sombra embaixo. */
+  box-shadow: inset 0 0 0 10px rgba(255, 255, 255, .035), inset 0 0 0 11px rgba(0, 0, 0, .55), inset 0 2px 0 11px rgba(255, 255, 255, .05), inset 0 -40px 70px -30px #000;
+  animation: entrada-levanta 1.35s 1.2s cubic-bezier(.5, 0, .25, 1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes entrada-levanta {
+  0% { transform: rotateX(0deg); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotateX(96deg); opacity: 0; }
+}
+/* Um reflexo atravessa a tampa enquanto a marca aparece. */
+.entrada__tampa::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(108deg, transparent 38%, rgba(255, 240, 210, .13) 50%, transparent 62%) no-repeat 160% 0 / 260% 100%;
+  animation: entrada-reflexo 1.1s .25s ease-in-out forwards;
+}
+@keyframes entrada-reflexo { to { background-position: -60% 0; } }
+.entrada__marca { display: grid; justify-items: center; color: #f3efe6; text-align: center; transform: translateY(-4vh); animation: entrada-marca .8s var(--sai) backwards; }
+@keyframes entrada-marca { from { opacity: 0; transform: translateY(calc(-4vh + 14px)) scale(.96); } }
+.entrada__marca b { font: 400 clamp(76px, 25vw, 150px)/1 var(--fonte-marca); text-shadow: 0 2px 0 rgba(0, 0, 0, .6), 0 0 34px rgba(255, 226, 170, .16); }
+.entrada__marca i { margin-top: 6px; font-style: normal; font-weight: 700; font-size: clamp(13px, 3.6vw, 19px); letter-spacing: .5em; text-indent: .5em; text-transform: uppercase; }
+.entrada__marca span { margin-top: 22px; padding-top: 12px; border-top: 1px solid rgba(233, 189, 114, .55); color: var(--ouro); font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; animation: entrada-marca .7s .35s var(--sai) backwards; }
+.entrada__nota { position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom)); text-align: center; font-size: 11.5px; color: rgba(243, 239, 230, .6); letter-spacing: .04em; }
+/* Toque: pula a abertura. */
+.entrada.pulando { animation: none; transition: opacity .25s; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .entrada { display: none; } }

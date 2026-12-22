@@ -181,6 +181,14 @@ Marcos aprovou a terceira versão e pediu os três ajustes apontados pelo Codex 
 
 `node --test tests/logica.test.js tests/dados-estruturados.test.js tests/som.test.js`: 33 de 33. A publicação levou só esta pasta e uma linha em `projetos/README.md`. A conferência da versão online está registrada na ficha do cliente.
 
+## Depois da publicação: ajustes de 22/12/2026
+
+A caixa abrindo sozinha e a abertura da tampa foram publicadas em 22/12/2026, por ordem de Marcos. A galeria ainda não existe.
+
+- **A caixa abre sozinha.** Pedido de Marcos. Ela pousa no balcão e abre cerca de 1,1 s depois do toque na parede. Tocar ou arrastar antes abre na hora. `node --test tests/*.test.js`: 34 de 34. Conferido no navegador em 390×844: abriu sem nenhum toque na tampa e não reabriu depois de devolvida à parede.
+- **Galeria de quatro imagens por modelo.** Pedida ao Codex na ficha do cliente. Falta receber as imagens.
+- **Abertura da tampa.** Escolhida por Marcos. A tampa preta com a marca em texto levanta e mostra a estante em 2,6 s. Toda em CSS (`.entrada` no fim de `styles/main.css`): some sozinha mesmo sem JavaScript. Uma vez por visita (`sessionStorage`), um toque pula, não aparece com movimento reduzido nem em link direto com `#`. `node --test tests/*.test.js`: 35 de 35. Conferida em 390×844 e 1280×800 por quadros parados; falta ver o ritmo em aparelho real.
+
 ## Pendências e limites
 
 - **Não testado em iPhone nem em Android real.** A revisão foi feita com o celular emulado no Chromium. A caixa 3D e o arrasto merecem uma conferida no aparelho antes de gravar o vídeo.

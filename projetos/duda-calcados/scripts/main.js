@@ -190,6 +190,8 @@
     cena.style.setProperty('--fs', (r.width / (14 * em)).toFixed(4));
   }
 
+  var ABRE_SOZINHA_MS = 1150; // a caixa leva 0,9 s para chegar; sobra um instante para ver a tampa com a marca
+
   function abrirPalco(id) {
     var par = Logica.acharPar(PARES, id);
     if (!par || palco.open) return;
@@ -229,7 +231,12 @@
     history.replaceState(null, '', '#caixa-' + par.id);
     // Dois quadros: o primeiro fixa a caixa sobre a parede, o segundo solta a animação.
     requestAnimationFrame(function () {
-      requestAnimationFrame(function () { fase('fechada'); pega.focus({ preventScroll: true }); });
+      requestAnimationFrame(function () {
+        fase('fechada');
+        pega.focus({ preventScroll: true });
+        // A caixa pousa no balcão e abre sozinha. Quem tocar ou arrastar antes abre na hora.
+        depois(abrirTampa, t(ABRE_SOZINHA_MS));
+      });
     });
   }
 
@@ -276,6 +283,7 @@
   var arrasto = null, ignorarClique = false;
   pega.addEventListener('pointerdown', function (e) {
     if (palco.dataset.fase !== 'fechada') return;
+    pararRelogios();
     arrasto = { y: e.clientY, pct: 0, mexeu: false };
     try { pega.setPointerCapture(e.pointerId); } catch (err) { /* ignora */ }
   });
@@ -292,11 +300,11 @@
     if (!arrasto) return;
     var a = arrasto;
     arrasto = null;
-    if (!a.mexeu) return;
+    if (!a.mexeu) { abrirTampa(); ignorarClique = true; setTimeout(function () { ignorarClique = false; }, 60); return; }
     ignorarClique = true;
     setTimeout(function () { ignorarClique = false; }, 60);
     cena.classList.remove('arrastando');
-    if (a.pct > .38) abrirTampa(); else tampa(0);
+    if (a.pct > .38) abrirTampa(); else { tampa(0); depois(abrirTampa, t(700)); }
   }
   pega.addEventListener('pointerup', soltar);
   pega.addEventListener('pointercancel', soltar);
@@ -558,6 +566,16 @@
       abrirPalco(h.slice(7));
     }
   }
+  /* ---------- Abertura: uma vez por visita; um toque pula ---------- */
+  var entrada = $('entrada');
+  if (entrada) {
+    try { sessionStorage.setItem('duda-entrada', '1'); } catch (e) { /* ignora */ }
+    var tirarEntrada = function () { if (entrada.parentNode) entrada.parentNode.removeChild(entrada); };
+    entrada.addEventListener('click', function () { entrada.classList.add('pulando'); setTimeout(tirarEntrada, 260); });
+    entrada.addEventListener('animationend', function (e) { if (e.animationName === 'entrada-some') tirarEntrada(); });
+    if (calmo || getComputedStyle(entrada).display === 'none') tirarEntrada();
+  }
+
   window.addEventListener('hashchange', rota);
   if (location.hash) setTimeout(rota, 80);
 })();

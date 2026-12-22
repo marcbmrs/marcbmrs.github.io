@@ -26,8 +26,20 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ShoeStore","name":"Duda Calçados","address":{"@type":"PostalAddress","streetAddress":"Av. Liberdade, 1572","addressLocality":"Viamão","addressRegion":"RS","addressCountry":"BR"},"sameAs":["https://www.instagram.com/dudacalcadosrs/"]}
   </script>
+  <script>
+    /* A abertura aparece uma vez por visita. Link direto para uma caixa ou para o balcão pula a abertura. */
+    try { if (sessionStorage.getItem('duda-entrada') || location.hash.length > 1) document.documentElement.className += ' sem-entrada'; } catch (e) {}
+  </script>
 </head>
 <body>
+  <!-- Abertura: a tampa da caixa, vista de cima, levanta e mostra a parede. Some sozinha em menos de 3 s; um toque pula. -->
+  <div class="entrada" id="entrada" aria-hidden="true">
+    <div class="entrada__breu"></div>
+    <div class="entrada__tampa">
+      <div class="entrada__marca"><b>Duda</b><i>Calçados</i><span>Santa Isabel · Viamão</span></div>
+      <p class="entrada__nota">Conceito independente · não oficial</p>
+    </div>
+  </div>
   <a class="pular" href="#parede">Pular para a parede de caixas</a>
 
   <p class="aviso">Conceito independente da Marcos Dev · Site não oficial</p>
@@ -63,7 +75,7 @@
       <h2 id="passos-titulo">Como funciona</h2>
       <ol class="passos__lista">
         <li><span class="passos__n">1</span><div><strong>Puxa a caixa</strong><p>A etiqueta mostra o par, como na prateleira da loja.</p></div></li>
-        <li><span class="passos__n">2</span><div><strong>Abre e escolhe o número</strong><p>Arrasta a tampa pra cima. Dá pra guardar vários pares, cada um com o seu número.</p></div></li>
+        <li><span class="passos__n">2</span><div><strong>Escolhe o teu número</strong><p>A caixa abre sozinha e mostra o par. Dá pra guardar vários pares, cada um com o seu número.</p></div></li>
         <li><span class="passos__n">3</span><div><strong>Pergunta tudo de uma vez</strong><p>O balcão monta uma mensagem só, com os modelos e os números. Quem confirma se tem é a loja.</p></div></li>
       </ol>
     </section>
@@ -159,7 +171,7 @@
         </button>
         <p class="cena__dica" id="dica" aria-hidden="true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg>
-          Arrasta a tampa pra cima ou toca na caixa
+          Abrindo a caixa…
         </p>
       </div>
 

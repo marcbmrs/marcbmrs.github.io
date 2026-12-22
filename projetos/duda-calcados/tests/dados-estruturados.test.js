@@ -138,3 +138,23 @@ test('320 px: os filtros se ajustam à largura; desktop: as linhas do título n�
   assert.match(css, /@media \(max-width: 350px\)\s*\{[^@]*\.ocasiao\s*\{[^}]*flex:\s*1 1 auto/);
   assert.match(css, /@media \(min-width: 1000px\)\s*\{[^@]*\.abertura h1\s*\{[^}]*white-space:\s*nowrap/);
 });
+
+// ---------- Pedido de Marcos em 22/12/2026: a caixa abre sozinha ----------
+test('a caixa abre sozinha depois de pousar, sem exigir arrasto', () => {
+  assert.match(js, /fase\('fechada'\);[\s\S]{0,260}depois\(abrirTampa, t\(ABRE_SOZINHA_MS\)\)/);
+  const ms = Number(js.match(/ABRE_SOZINHA_MS = (\d+)/)[1]);
+  assert.ok(ms >= 900 && ms <= 1500, 'abre logo depois de a caixa chegar');
+  assert.doesNotMatch(html, /Arrasta a tampa/);
+});
+
+// ---------- Abertura com a tampa ----------
+test('abertura: dura no máximo 3 s, some sem JavaScript, respeita movimento reduzido e mantém o aviso', () => {
+  assert.match(html, /<div class="entrada" id="entrada" aria-hidden="true">/);
+  assert.match(html, /class="entrada__nota">Conceito independente · não oficial</);
+  const fim = css.match(/animation:\s*entrada-some 0s ([\d.]+)s forwards/);
+  assert.ok(fim && Number(fim[1]) <= 3 && Number(fim[1]) >= 2, 'entre 2 e 3 segundos');
+  assert.match(css, /@keyframes entrada-some\s*\{\s*to\s*\{[^}]*visibility:\s*hidden/);
+  assert.match(css, /prefers-reduced-motion: reduce\)\s*\{\s*\.entrada\s*\{\s*display:\s*none/);
+  assert.match(html, /sessionStorage\.getItem\('duda-entrada'\) \|\| location\.hash\.length > 1/);
+  assert.match(js, /entrada\.addEventListener\('click'/);
+});
