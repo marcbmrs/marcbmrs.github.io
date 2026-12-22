@@ -133,7 +133,7 @@
         { nome: 'Queijo derretido', det: 'escorrendo', x: 56, y: 55 },
         { nome: 'Iscas de frango', det: '200 g', x: 75, y: 50 },
         { nome: 'Milho', det: '', x: 86, y: 58 },
-        { nome: 'Pão de xis', det: '16 cm', x: 40, y: 28 },
+        { nome: 'Pão de xis', det: '16 cm', x: 40, y: 41 },
       ],
     },
   ];

@@ -93,27 +93,23 @@
     return `Meu campeão no mata-mata do Recheadinhos é o Xis ${nome}${lista ? `. Passou por ${lista}` : ''}. E o teu?`;
   }
 
-  // Corte: a linha do dedo precisa atravessar boa parte do pão.
-  function corteValido(pontos, caixa) {
-    const dentro = pontos.filter((p) => p.x >= caixa.x && p.x <= caixa.x + caixa.w && p.y >= caixa.y && p.y <= caixa.y + caixa.h);
-    if (dentro.length < 2) return null;
-    const a = dentro[0]; const b = dentro[dentro.length - 1];
-    const dx = b.x - a.x; const dy = b.y - a.y; const comp = Math.hypot(dx, dy);
-    if (comp < Math.min(caixa.w, caixa.h) * 0.5) return null;
-    return { a, b, angulo: Math.atan2(dy, dx) };
+  /* Etiquetas dos ingredientes: o nome vai para o lado oposto ao ponto da foto, sem uma cobrir a outra.
+     Devolve, na ordem original, { ...parte, lado: 'esq'|'dir', ly } com ly em % da altura. */
+  function etiquetas(partes, passo = 19, topo = 9, base = 91) {
+    const lados = { esq: [], dir: [] };
+    partes.forEach((p, i) => lados[p.x >= 50 ? 'esq' : 'dir'].push({ ...p, i }));
+    const lista = [];
+    for (const lado of ['esq', 'dir']) {
+      const g = lados[lado].sort((a, b) => a.y - b.y);
+      let y = topo; g.forEach((p) => { p.ly = Math.max(p.y, y); y = p.ly + passo; });
+      const excesso = g.length ? g[g.length - 1].ly - base : 0;
+      if (excesso > 0) g.forEach((p) => { p.ly -= excesso; });
+      g.forEach((p) => lista.push({ ...p, lado }));
+    }
+    return lista.sort((a, b) => a.i - b.i);
   }
 
-  // Polígonos (em %) das duas metades da tampa, cortadas pela reta a-b dentro de uma caixa w x h.
-  function metades(a, b, w, h) {
-    const dx = b.x - a.x; const dy = b.y - a.y; const c = Math.hypot(dx, dy) || 1;
-    const ux = dx / c; const uy = dy / c; const nx = -uy; const ny = ux; const L = 4 * Math.max(w, h);
-    const pt = (x, y) => `${((x / w) * 100).toFixed(2)}% ${((y / h) * 100).toFixed(2)}%`;
-    const p1 = [a.x - ux * L, a.y - uy * L]; const p2 = [a.x + ux * L, a.y + uy * L];
-    const lado = (s) => [p1, p2, [p2[0] + s * nx * L, p2[1] + s * ny * L], [p1[0] + s * nx * L, p1[1] + s * ny * L]].map((p) => pt(p[0], p[1])).join(', ');
-    return { a: `polygon(${lado(1)})`, b: `polygon(${lado(-1)})`, normal: { x: nx, y: ny } };
-  }
-
-  const L = { situacao, semana, embaralha, torneio, textoCampeao, corteValido, metades, sem, agoraNoFuso };
+  const L = { situacao, semana, embaralha, torneio, textoCampeao, etiquetas, sem, agoraNoFuso };
   if (typeof module === 'object' && module.exports) module.exports = { Logica: L };
   else raiz.Logica = L;
 })(typeof self !== 'undefined' ? self : this);

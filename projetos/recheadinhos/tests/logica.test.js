@@ -80,13 +80,18 @@ test('texto do campeão para compartilhar', () => {
   assert.equal(L.textoCampeao('Cura TPM', ['Salada', 'Coração', 'Frango']), 'Meu campeão no mata-mata do Recheadinhos é o Xis Cura TPM. Passou por Salada, Coração e Frango. E o teu?');
 });
 
-test('o corte só vale quando o dedo atravessa boa parte do pão', () => {
-  const caixa = { x: 0, y: 0, w: 300, h: 160 };
-  assert.equal(L.corteValido([{ x: 10, y: 80 }, { x: 40, y: 80 }], caixa), null);
-  assert.equal(L.corteValido([{ x: -50, y: 80 }, { x: -10, y: 80 }], caixa), null);
-  const c = L.corteValido([{ x: 5, y: 70 }, { x: 150, y: 80 }, { x: 290, y: 90 }], caixa);
-  assert.ok(c && Math.abs(c.angulo) < 0.2);
-  const m = L.metades(c.a, c.b, 300, 160);
-  assert.match(m.a, /^polygon\(/); assert.notEqual(m.a, m.b);
-  assert.ok(Math.abs(Math.hypot(m.normal.x, m.normal.y) - 1) < 1e-9);
+test('etiquetas: nome do lado oposto ao ponto, dentro da foto e sem uma cobrir a outra, nos nove xis', () => {
+  for (const x of XIS) {
+    const lista = L.etiquetas(x.partes);
+    assert.equal(lista.length, x.partes.length, x.id);
+    lista.forEach((p, k) => {
+      assert.equal(p.nome, x.partes[k].nome, `${x.id}: ordem`);
+      assert.equal(p.lado, p.x >= 50 ? 'esq' : 'dir', `${x.id}: lado`);
+      assert.ok(p.ly >= 9 && p.ly <= 91, `${x.id}: ${p.nome} fora da foto`);
+    });
+    for (const lado of ['esq', 'dir']) {
+      const ys = lista.filter((p) => p.lado === lado).map((p) => p.ly).sort((a, b) => a - b);
+      for (let k = 1; k < ys.length; k++) assert.ok(ys[k] - ys[k - 1] >= 18.99, `${x.id}: etiquetas encavaladas`);
+    }
+  }
 });

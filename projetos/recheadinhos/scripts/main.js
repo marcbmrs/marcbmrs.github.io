@@ -5,7 +5,7 @@
   const L = window.Logica;
   const $ = (s, r = document) => r.querySelector(s);
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const vibra = (ms) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* sem vibração */ } };
+  const vibra = (ms) => { try { const ua = navigator.userActivation; if (navigator.vibrate && (!ua || ua.hasBeenActive)) navigator.vibrate(ms); } catch (e) { /* sem vibração */ } };
   const img = (pasta, id, w) => `assets/images/${pasta}/${id}-${w}w`;
   const SONS = { calda: 'SLURP!', mel: 'SLURP!', fiapos: 'HUMMM!', vapor: 'HUMMM!', milho: 'PLOFT!', queijo: 'ESTICA!', chiado: 'TSSSS!', farelos: 'CRAC!' };
 
@@ -22,16 +22,15 @@
 
   /* ---------- Efeitos (canvas) ---------- */
   const fxC = $('#fx'); const fx = fxC.getContext('2d');
-  const rastroC = $('#rastro'); const rx = rastroC.getContext('2d');
   const palco = $('#palco');
   let W = 0; let H = 0; let dpr = 1;
   function medir() {
     const r = palco.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height;
-    for (const c of [fxC, rastroC]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); }
+    for (const c of [fxC]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); }
   }
   new ResizeObserver(medir).observe(palco); medir();
 
-  let parts = []; let gotas = []; let fios = null; let rodando = false; let vaporAte = 0; let cfgAtual = null;
+  let parts = []; let gotas = []; let rodando = false; let vaporAte = 0; let cfgAtual = null;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const chao = () => H - 4;
 
@@ -39,7 +38,7 @@
     cfgAtual = cfg; parts = []; gotas = [];
     const y0 = H * cfg.y;
     for (const tipo of cfg.tipo) {
-      if (tipo === 'calda' || tipo === 'mel') {
+      if (tipo === 'calda' || tipo === 'mel' || tipo === 'queijo') {
         const n = tipo === 'mel' ? 5 : 6; const [x0, x1] = cfg.x || [0.16, 0.84];
         for (let i = 0; i < n; i++) {
           const x = W * (x0 + ((x1 - x0) * (i + rnd(0.1, 0.9))) / n);
@@ -80,7 +79,6 @@
   function quadro(t) {
     fx.clearRect(0, 0, W, H);
     let vivos = 0;
-    if (fios) { desenhaFios(); vivos++; }
     for (const g of gotas) {
       if (g.atraso > 0) { g.atraso--; vivos++; continue; }
       if (g.len < g.alvo) { g.len += g.vel * (1 - g.len / g.alvo) * 3 + 0.15; vivos++; }
@@ -115,124 +113,72 @@
     parts = parts.filter((p) => p.vida < p.max);
     if (vivos || parts.length) requestAnimationFrame(quadro); else rodando = false;
   }
-  function limpaFx() { parts = []; gotas = []; fios = null; vaporAte = 0; cfgAtual = null; fx.clearRect(0, 0, W, H); }
+  function limpaFx() { parts = []; gotas = []; vaporAte = 0; cfgAtual = null; fx.clearRect(0, 0, W, H); }
 
-  /* ---------- O corte ---------- */
-  const tampa = $('#tampa'); const faca = $('#faca');
-  let atual = 0; let estado = 'fechado'; let traco = []; let jaCortou = false;
-
-  function caixaTampa() { const p = palco.getBoundingClientRect(); const t = tampa.getBoundingClientRect(); return { x: t.left - p.left, y: t.top - p.top, w: t.width, h: t.height }; }
-
-  palco.addEventListener('pointerdown', (e) => {
-    if (estado !== 'fechado' || e.target.closest('.pino')) return;
-    try { palco.setPointerCapture(e.pointerId); } catch (erro) { /* ponteiro sintético */ }
-    traco = []; estado = 'cortando'; palco.classList.add('cortando'); ponto(e);
+  /* ---------- Abertura (uma vez por visita) ---------- */
+  const raiz = document.documentElement;
+  const abertura = $('#abertura');
+  const aberturaPronta = new Promise((ok) => {
+    if (!raiz.classList.contains('com-abertura')) { abertura.remove(); ok(); return; }
+    try { sessionStorage.setItem('rech-abertura', '1'); } catch (e) { /* sem memória */ }
+    let feito = false;
+    const termina = (rapido) => {
+      if (feito) return; feito = true;
+      abertura.classList.add('sai');
+      setTimeout(() => { raiz.classList.remove('com-abertura'); abertura.remove(); ok(); }, rapido ? 260 : 650);
+    };
+    setTimeout(() => termina(false), 2700);
+    abertura.addEventListener('click', () => termina(true));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') termina(true); }, { once: true });
+    $('#ab-pular').focus({ preventScroll: true });
   });
-  palco.addEventListener('pointermove', (e) => { if (estado === 'cortando') ponto(e); });
-  const solta1 = () => {
-    if (estado !== 'cortando') return;
-    palco.classList.remove('cortando');
-    const c = L.corteValido(traco, caixaTampa());
-    if (c) corta(c); else { estado = 'fechado'; apagaRastro(); }
-  };
-  palco.addEventListener('pointerup', solta1); palco.addEventListener('pointercancel', solta1);
 
-  function ponto(e) {
-    const r = palco.getBoundingClientRect(); const p = { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() };
-    traco.push(p); faca.style.left = p.x + 'px'; faca.style.top = p.y + 'px';
-    if (traco.length > 1) { const a = traco[traco.length - 2]; faca.style.transform = `translate(-14%, -50%) rotate(${Math.atan2(p.y - a.y, p.x - a.x)}rad)`; }
-    desenhaRastro();
-    const c = L.corteValido(traco, caixaTampa());
-    if (c && Math.hypot(c.b.x - c.a.x, c.b.y - c.a.y) > caixaTampa().w * 0.82) solta1();
-  }
-  function desenhaRastro() {
-    rx.clearRect(0, 0, W, H); if (traco.length < 2) return;
-    rx.lineCap = 'round'; rx.lineJoin = 'round';
-    for (const [lw, cor] of [[14, 'rgba(255,255,255,.25)'], [5, 'rgba(255,255,255,.95)']]) {
-      rx.lineWidth = lw; rx.strokeStyle = cor; rx.beginPath(); rx.moveTo(traco[0].x, traco[0].y); for (const p of traco) rx.lineTo(p.x, p.y); rx.stroke();
-    }
-  }
-  function apagaRastro() {
-    if (calmo) { rx.clearRect(0, 0, W, H); return; }
-    let a = 1; (function f() { a -= 0.1; rx.globalCompositeOperation = 'destination-out'; rx.fillStyle = 'rgba(0,0,0,.25)'; rx.fillRect(0, 0, W, H); rx.globalCompositeOperation = 'source-over'; if (a > 0) requestAnimationFrame(f); else rx.clearRect(0, 0, W, H); })();
+  /* ---------- O xis aberto ---------- */
+  const foto = $('#foto'); const setas = $('#setas'); const etiq = $('#etiquetas');
+  let atual = 0; let versao = 0; let ultimaLista = [];
+
+  function sabores(x) {
+    const ono = $('#onomato'); ono.textContent = SONS[x.efeito.tipo[0]] || 'HUMMM!';
+    ono.classList.remove('vai'); void ono.offsetWidth;
+    if (!calmo) { ono.classList.add('vai'); solta(x.efeito, W / 2, H * x.efeito.y); }
   }
 
-  function corta(c) {
-    estado = 'aberto'; jaCortou = true; palco.classList.add('ja-cortou');
-    const x = XIS[atual]; const cx_ = caixaTampa();
-    const local = (p) => ({ x: p.x - cx_.x, y: p.y - cx_.y });
-    const m = L.metades(local(c.a), local(c.b), cx_.w, cx_.h);
-    const meio = { x: (c.a.x + c.b.x) / 2, y: (c.a.y + c.b.y) / 2 };
-    palco.style.setProperty('--cx', `${(meio.x / W) * 100}%`); palco.style.setProperty('--cy', `${(meio.y / H) * 100}%`);
-    vibra([12, 30, 18]); apagaRastro();
-    if (calmo) { tampa.classList.add('cortada'); abre(x); return; }
-    const pao = tampa.querySelector('img');
-    const meias = [m.a, m.b].map((poly) => { const d = document.createElement('div'); d.className = 'meia'; d.style.clipPath = poly; d.innerHTML = `<img src="${pao.currentSrc || pao.src}" alt="">`; tampa.appendChild(d); return d; });
-    tampa.classList.add('cortada');
-    const n = m.normal; const dist = Math.max(W, H) * 0.75; const t0 = performance.now(); const dur = 950;
-    const cheese = x.efeito.tipo.includes('queijo');
-    if (cheese) fios = { a: c.a, b: c.b, n, p: 0, cor: x.efeito.cor };
-    setTimeout(() => abre(x), 120);
-    (function anima(t) {
-      const p = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - p, 3);
-      const d = dist * (cheese ? Math.max(0, e * 1.1 - 0.1) : e);
-      meias[0].style.transform = `translate(${n.x * d}px, ${n.y * d}px) rotate(${-10 * e}deg)`;
-      meias[1].style.transform = `translate(${-n.x * d}px, ${-n.y * d}px) rotate(${10 * e}deg)`;
-      meias.forEach((mm) => { mm.style.opacity = String(1 - Math.max(0, (p - 0.55) / 0.45)); });
-      if (fios) fios.p = e;
-      if (p < 1) requestAnimationFrame(anima); else { meias.forEach((mm) => mm.remove()); fios = null; }
-    })(t0);
+  /* Etiquetas: cada ingrediente ganha um nome escrito à mão do lado oposto, com seta e círculo desenhados até o ponto da foto. */
+  function etiquetas(x) {
+    const lista = L.etiquetas(x.partes); ultimaLista = lista;
+    etiq.innerHTML = lista.map((p, k) => `<li class="etiqueta ${p.lado}" style="top:${p.ly}%;--k:${k}"><strong>${p.nome}</strong>${p.det ? `<small>${p.det}</small>` : ''}</li>`).join('');
+    requestAnimationFrame(() => desenhaSetas(lista));
   }
-  function desenhaFios() {
-    const f = fios; if (f.p > 0.62) return;
-    const k = f.p / 0.62; const d = Math.max(W, H) * 0.75 * Math.max(0, f.p * 1.1 - 0.1);
-    fx.strokeStyle = f.cor; fx.lineCap = 'round';
-    for (let i = 1; i <= 7; i++) {
-      const s = i / 8; const bx = f.a.x + (f.b.x - f.a.x) * s; const by = f.a.y + (f.b.y - f.a.y) * s;
-      const ax = bx + f.n.x * d * 0.3; const ay = by + f.n.y * d * 0.3; const cx2 = bx - f.n.x * d * 0.3; const cy2 = by - f.n.y * d * 0.3;
-      fx.lineWidth = Math.max(1, (7 - k * 6) * (0.6 + 0.4 * Math.sin(i * 1.7)));
-      fx.beginPath(); fx.moveTo(ax, ay); fx.quadraticCurveTo(bx, by + 26 * k, cx2, cy2); fx.stroke();
-    }
-    if (!rodando) { rodando = true; requestAnimationFrame(quadro); }
+  function desenhaSetas(lista) {
+    const r = palco.getBoundingClientRect(); const w = r.width; const h = r.height;
+    setas.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const els = etiq.querySelectorAll('.etiqueta');
+    setas.innerHTML = lista.map((p, k) => {
+      const e = els[k].getBoundingClientRect();
+      const sx = p.lado === 'esq' ? e.right - r.left - 4 : e.left - r.left + 4; const sy = e.top - r.top + e.height / 2;
+      const px = (p.x / 100) * w; const py = (p.y / 100) * h;
+      const ang = Math.atan2(py - sy, px - sx); const ex = px - Math.cos(ang) * 17; const ey = py - Math.sin(ang) * 17;
+      const cx = (sx + ex) / 2; const cy = Math.min(sy, ey) - 18 - Math.abs(ex - sx) * 0.12;
+      const a1 = ang + Math.PI - 0.5; const a2 = ang + Math.PI + 0.5;
+      const ponta = `M${ex + Math.cos(a1) * 10},${ey + Math.sin(a1) * 10} L${ex},${ey} L${ex + Math.cos(a2) * 10},${ey + Math.sin(a2) * 10}`;
+      const roda = `M${px + 15},${py - 2} C${px + 16},${py - 15} ${px - 14},${py - 16} ${px - 15},${py} C${px - 15},${py + 14} ${px + 13},${py + 15} ${px + 16},${py + 1} L${px + 12},${py - 9}`;
+      return `<g style="--k:${k}"><path class="traco sombra" d="M${sx},${sy} Q${cx},${cy} ${ex},${ey}" pathLength="1"/><path class="traco" d="M${sx},${sy} Q${cx},${cy} ${ex},${ey}" pathLength="1"/><path class="traco ponta" d="${ponta}" pathLength="1"/><path class="traco roda" d="${roda}" pathLength="1"/></g>`;
+    }).join('');
+  }
+  new ResizeObserver(() => { if (palco.classList.contains('pronto')) desenhaSetas(ultimaLista); }).observe(palco);
+
+  function apresenta(x, v) {
+    if (v !== versao) return;
+    palco.classList.remove('pronto'); void palco.offsetWidth;
+    etiquetas(x);
+    palco.classList.add('pronto');
+    setTimeout(() => { if (v === versao) sabores(x); }, calmo ? 0 : 250);
   }
 
-  function abre(x) {
-    palco.classList.add('aberto');
-    palco.setAttribute('aria-label', `Xis ${x.nome} cortado. Toque nos pontos para ver cada ingrediente.`);
-    $('#cortar').hidden = true; $('#fechar').hidden = false;
-    const ono = $('#onomato'); ono.textContent = SONS[x.efeito.tipo[0]] || 'HUMMM!'; ono.classList.remove('vai'); void ono.offsetWidth; if (!calmo) ono.classList.add('vai');
-    if (!calmo) solta(x.efeito, W / 2, H * x.efeito.y);
-  }
-
-  function fecha(entrar = true) {
-    estado = 'fechado'; palco.classList.remove('aberto', 'cortando'); tampa.classList.remove('cortada');
-    tampa.querySelectorAll('.meia').forEach((m) => m.remove());
-    limpaFx(); rx.clearRect(0, 0, W, H); escondeParte();
-    $('#cortar').hidden = false; $('#fechar').hidden = true;
-    palco.setAttribute('aria-label', 'Xis fechado. Passe o dedo de um lado ao outro do pão, ou use o botão Cortar.');
-    if (entrar && !calmo) { tampa.classList.remove('entra'); void tampa.offsetWidth; tampa.classList.add('entra'); }
-  }
-
-  $('#cortar').addEventListener('click', () => {
-    if (estado !== 'fechado') return;
-    const b = caixaTampa(); const y = b.y + b.h * 0.5;
-    corta({ a: { x: b.x + b.w * 0.04, y: y - 6 }, b: { x: b.x + b.w * 0.96, y: y + 6 } });
-    $('#fechar').focus({ preventScroll: true });
-  });
-  $('#fechar').addEventListener('click', () => { fecha(); $('#cortar').focus({ preventScroll: true }); });
-
-  /* Ingredientes */
-  const parte = $('#parte');
-  function escondeParte() { parte.classList.remove('mostra'); parte.innerHTML = ''; $('#pinos').querySelectorAll('.pino').forEach((p) => p.setAttribute('aria-pressed', 'false')); }
-  function pinos(x) {
-    $('#pinos').innerHTML = x.partes.map((p, i) => `<button class="pino" type="button" style="left:${p.x}%;top:${p.y}%;transition-delay:${0.5 + i * 0.12}s" aria-pressed="false" aria-label="${p.nome}" data-i="${i}"></button>`).join('');
-  }
-  $('#pinos').addEventListener('click', (e) => {
-    const b = e.target.closest('.pino'); if (!b) return;
-    const p = XIS[atual].partes[b.dataset.i]; const ja = b.getAttribute('aria-pressed') === 'true';
-    escondeParte(); if (ja) return;
-    b.setAttribute('aria-pressed', 'true'); vibra(8);
-    parte.innerHTML = `<strong>${p.nome}</strong>${p.det || 'no recheio'}`; parte.classList.add('mostra');
+  $('#nomes').addEventListener('click', (e) => {
+    const b = e.currentTarget; const ver = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(ver)); b.textContent = ver ? 'Ver a foto limpa' : 'Mostrar o que tem dentro';
+    palco.classList.toggle('limpa', !ver);
   });
 
   /* Sabores */
@@ -246,23 +192,26 @@
   $('#proximo').addEventListener('click', () => escolhe((atual + 1) % XIS.length, true));
 
   function escolhe(i, entrar) {
-    atual = i; const x = XIS[i];
-    fecha(entrar);
+    atual = i; const x = XIS[i]; const v = ++versao;
+    limpaFx(); palco.classList.remove('pronto'); setas.innerHTML = ''; etiq.innerHTML = '';
     $('#foto-avif').srcset = `${img('corte', x.id, 640)}.avif 640w, ${img('corte', x.id, 1080)}.avif 1080w`;
     $('#foto-webp').srcset = `${img('corte', x.id, 640)}.webp 640w, ${img('corte', x.id, 1080)}.webp 1080w`;
-    const f = $('#foto'); f.src = `${img('corte', x.id, 1080)}.webp`; f.alt = `Xis ${x.nome} cortado ao meio, com o recheio à mostra.`;
+    foto.src = `${img('corte', x.id, 1080)}.webp`; foto.alt = `Xis ${x.nome} cortado ao meio, com o recheio à mostra.`;
+    palco.setAttribute('aria-label', `Xis ${x.nome} aberto ao meio`);
+    if (entrar && !calmo) { foto.classList.remove('troca'); void foto.offsetWidth; foto.classList.add('troca'); }
     $('#nome').textContent = x.nome; $('#sub').textContent = x.sub; $('#chamada').textContent = x.chamada;
     $('#sabor-num').textContent = `${i + 1} de ${XIS.length}`;
     $('#ingredientes').innerHTML = ingredientes(x.desc).map((s) => `<li>${s}</li>`).join('');
     const nota = $('#nota'); nota.hidden = !x.nota; nota.textContent = x.nota || '';
     $('#pedir').href = x.brendi; $('#pedir').textContent = `Pedir o ${x.nome} na Brendi`;
-    pinos(x);
     trilho.querySelectorAll('.miniatura').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
     const ativo = trilho.children[i];
     if (ativo && entrar) {
       trilho.scrollTo({ left: ativo.offsetLeft - (trilho.clientWidth - ativo.offsetWidth) / 2, behavior: calmo ? 'auto' : 'smooth' });
       const r = palco.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 80) palco.scrollIntoView({ block: 'center', behavior: calmo ? 'auto' : 'smooth' });
     }
+    const pronto = foto.complete && foto.naturalWidth ? Promise.resolve() : new Promise((ok) => { foto.addEventListener('load', ok, { once: true }); foto.addEventListener('error', ok, { once: true }); });
+    Promise.all([pronto, aberturaPronta]).then(() => apresenta(x, v));
     const prox = XIS[(i + 1) % XIS.length]; const pre = new Image(); pre.src = `${img('corte', prox.id, 640)}.webp`;
   }
   escolhe(0, false);
