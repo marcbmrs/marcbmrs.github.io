@@ -66,6 +66,7 @@ console.log('\nCelular 390×844 (toque)');
   await b.espera(2900);
   ok(await b.js(`return document.querySelector('#cena').classList.contains('pronta');`), 'abertura termina e libera a cena');
   ok(await b.js(`return !!document.querySelector('meta[name=robots][content*=noindex]');`), 'página marcada como noindex');
+  ok(await b.js(`const m = (k) => document.querySelector('meta[property="' + k + '"], meta[name="' + k + '"]')?.content || ''; const r = await fetch(new URL(m('og:image')).pathname.replace(/^.*\\/projetos\\//, '/projetos/')); return m('og:image').endsWith('compartilhar-magenta.jpg') && m('og:image:width') === '1200' && m('og:image:alt').length > 20 && m('twitter:card') === 'summary_large_image' && /não é o site oficial/.test(m('og:description')) && r.ok && r.headers.get('content-type').includes('image/jpeg');`), 'compartilhamento com imagem magenta, descrição e aviso de prévia');
   ok(await b.js(`return document.body.innerText.includes('Esta prévia não é o site oficial');`), 'aviso de prévia no rodapé');
   await b.js(`await window.__junior.pronta;`);
   await b.tira('01-cena-original.jpg');
