@@ -15,7 +15,27 @@ test('a prévia é identificada e fica fora dos buscadores', () => {
   assert.match(html, /Prévia conceitual independente · Marcos Dev/);
   assert.match(html, /Ilustração conceitual/);
   assert.match(html, /As oficinas e os horários por turno precisam ser confirmados com a equipe\./);
-  assert.doesNotMatch(html, /marcosdevweb\.com\.br\/projetos\/espaco-kids-viamao/, 'sem link para publicação presumida');
+  assert.doesNotMatch(html.split('</head>')[1], /marcosdevweb\.com\.br\/projetos\/espaco-kids-viamao/, 'URL pública apenas nos metadados');
+});
+
+test('Open Graph e Twitter usam a mesma capa local e identificam o conceito', () => {
+  const base = 'https://marcosdevweb.com.br/projetos/espaco-kids-viamao/';
+  const capa = 'assets/images/og-espaco-kids-viamao.jpg';
+  const head = html.split('</head>')[0];
+  const meta = Object.fromEntries(Array.from(head.matchAll(/<meta (?:name="(twitter:[^"]+)"|property="(og:[^"]+)") content="([^"]+)"/g),
+    ([, twitter, og, valor]) => [twitter || og, valor]));
+  assert.equal(meta['og:url'], base);
+  assert.equal(meta['og:image'], base + capa);
+  assert.equal(meta['og:image:type'], 'image/jpeg');
+  assert.equal(meta['og:image:width'], '1200');
+  assert.equal(meta['og:image:height'], '630');
+  assert.equal(meta['twitter:card'], 'summary_large_image');
+  assert.match(meta['og:description'], /prévia conceitual independente/i);
+  for (const campo of ['title', 'description', 'image', 'image:alt']) {
+    assert.ok(meta['og:' + campo]);
+    assert.equal(meta['twitter:' + campo], meta['og:' + campo]);
+  }
+  assert.equal(fs.readFileSync(path.join(raiz, capa)).readUInt16BE(0), 0xffd8);
 });
 
 test('a lista sem JavaScript traz os mesmos planetas, textos e opções dos dados', () => {
