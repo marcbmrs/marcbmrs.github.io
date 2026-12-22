@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Recheadinhos | Corta o xis e vê o recheio (conceito)</title>
+  <meta name="description" content="Passa o dedo no xis e vê o recheio de cada sabor do Recheadinhos, de Petrópolis, Porto Alegre. Conceito de site da Marcos Dev. Não é o site oficial.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://marcosdevweb.com.br/projetos/recheadinhos/">
+  <meta property="og:title" content="Corta o xis e vê o recheio (conceito)">
+  <meta property="og:description" content="Conceito de site da Marcos Dev para o Recheadinhos, de Porto Alegre. Não é o site oficial.">
+  <meta property="og:image" content="https://marcosdevweb.com.br/projetos/recheadinhos/assets/images/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Xis Cura TPM cortado, com Nutella escorrendo, e o logo do Recheadinhos. Conceito da Marcos Dev.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffd21d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffd21d'/%3E%3Ccircle cx='16' cy='18' r='10' fill='%23e9422f'/%3E%3Cpath d='M10 11c2-5 10-6 12 0' fill='%23e9422f' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/marca/tampa-1000w.webp" type="image/webp">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Recheadinhos",
+    "servesCuisine": "Xis",
+    "address": { "@type": "PostalAddress", "streetAddress": "Av. Protásio Alves, 2880", "addressLocality": "Porto Alegre", "addressRegion": "RS", "addressCountry": "BR" },
+    "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "18:00", "closes": "23:30" }],
+    "hasMenu": "https://pedido.brendi.com.br/recheadinhos-petropolis/",
+    "sameAs": ["https://instagram.com/recheadinhos"]
+  }
+  </script>
+</head>
+<body>
+  <a class="pular" href="#palco">Ir para o xis</a>
+  <p class="faixa">Conceito da Marcos Dev · <strong>não é o site oficial</strong> do Recheadinhos</p>
+
+  <header class="topo">
+    <a class="topo-logo" href="#corte" aria-label="Recheadinhos, início">
+      <picture>
+        <source type="image/avif" srcset="assets/images/marca/logo-460w.avif">
+        <img src="assets/images/marca/logo-460w.webp" width="460" height="445" alt="Recheadinhos">
+      </picture>
+    </a>
+    <p class="status" id="status" aria-live="polite"><span class="status-ponto"></span><span id="status-texto">Petrópolis, Porto Alegre</span></p>
+    <a class="topo-pedir" id="topo-pedir" href="https://pedido.brendi.com.br/recheadinhos-petropolis/" target="_blank" rel="noopener">Pedir na Brendi</a>
+  </header>
+
+  <main>
+    <section class="corte" id="corte" aria-labelledby="titulo">
+      <div class="corte-chamada">
+        <p class="selo">Recheado de verdade</p>
+        <h1 id="titulo">Corta o xis e <em>vê o recheio.</em></h1>
+        <p class="corte-sub">Passa o dedo no pão. Cada sabor abre do seu jeito.</p>
+      </div>
+
+      <div class="palco-area">
+        <div class="palco" id="palco" role="group" aria-roledescription="xis para cortar" aria-label="Xis fechado. Passe o dedo de um lado ao outro do pão, ou use o botão Cortar.">
+          <div class="palco-fundo" aria-hidden="true">
+            <svg class="carimbo" viewBox="0 0 400 400"><defs><filter id="gasto" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 9.7"/><feComposite in="SourceGraphic" operator="in"/></filter></defs><circle cx="200" cy="200" r="190" fill="#e9422f" filter="url(#gasto)"/></svg>
+            <span class="vapor v1"></span><span class="vapor v2"></span><span class="vapor v3"></span>
+          </div>
+          <picture class="palco-foto">
+            <source id="foto-avif" type="image/avif" sizes="(min-width: 960px) 600px, 94vw">
+            <source id="foto-webp" type="image/webp" sizes="(min-width: 960px) 600px, 94vw">
+            <img id="foto" width="1080" height="1080" alt="" decoding="async">
+          </picture>
+          <div class="tampa" id="tampa">
+            <picture class="tampa-pao">
+              <source type="image/avif" srcset="assets/images/marca/tampa-480w.avif 480w, assets/images/marca/tampa-1000w.avif 1000w" sizes="(min-width: 960px) 520px, 82vw">
+              <img src="assets/images/marca/tampa-1000w.webp" srcset="assets/images/marca/tampa-480w.webp 480w, assets/images/marca/tampa-1000w.webp 1000w" sizes="(min-width: 960px) 520px, 82vw" width="1000" height="516" alt="" draggable="false">
+            </picture>
+          </div>
+          <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+          <canvas class="faca-rastro" id="rastro" aria-hidden="true"></canvas>
+          <svg class="faca" id="faca" viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12 L40 4 C46 3 50 6 50 12 C50 18 46 21 40 20 Z" fill="#f4f1ea"/><path d="M2 12 L40 4 C44 3.4 47 4.6 48.6 7 L4 12Z" fill="#fff" opacity=".7"/><rect x="48" y="8.5" width="15" height="7" rx="3.5" fill="#3a1d10"/></svg>
+          <p class="onomato" id="onomato" aria-hidden="true"></p>
+          <div class="pinos" id="pinos"></div>
+          <p class="dica" id="dica" aria-hidden="true"><span>Passa o dedo pra cortar</span></p>
+          <p class="parte" id="parte" aria-live="polite"></p>
+        </div>
+        <div class="palco-acoes">
+          <button class="botao-cortar" id="cortar" type="button"><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12 L40 4 C46 3 50 6 50 12 C50 18 46 21 40 20 Z" fill="currentColor"/><rect x="48" y="8.5" width="15" height="7" rx="3.5" fill="currentColor"/></svg><span>Cortar</span></button>
+          <button class="botao-fechar" id="fechar" type="button" hidden>Fechar de novo</button>
+        </div>
+      </div>
+
+      <nav class="trilho-area" aria-label="Sabores">
+        <button class="seta" id="anterior" type="button" aria-label="Sabor anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="trilho" id="trilho"></ul>
+        <button class="seta" id="proximo" type="button" aria-label="Próximo sabor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </nav>
+      <div class="sabor" id="sabor" aria-live="polite">
+        <p class="sabor-num" id="sabor-num">1 de 9</p>
+        <h2 class="sabor-nome"><span>Xis</span> <span id="nome">Cura TPM</span></h2>
+        <p class="sabor-sub" id="sub"></p>
+        <p class="sabor-chamada" id="chamada"></p>
+        <ul class="ingredientes" id="ingredientes" aria-label="O que vai dentro"></ul>
+        <p class="sabor-nota" id="nota" hidden></p>
+        <div class="sabor-botoes">
+          <a class="botao-pedir" id="pedir" href="https://pedido.brendi.com.br/recheadinhos-petropolis/" target="_blank" rel="noopener">Pedir esse na Brendi</a>
+          <button class="botao-campeao" type="button" data-abre-mata>Tá na dúvida? <strong>Escolhe teu campeão!</strong></button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="casa" id="casa" aria-labelledby="casa-titulo">
+      <div class="trofeu-card">
+        <svg class="trofeu" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 18h52v20c0 18-11 32-26 32S34 56 34 38z" fill="#ffd21d" stroke="#2b140b" stroke-width="4"/><path d="M34 26H18c0 16 8 24 18 25M86 26h16c0 16-8 24-18 25" fill="none" stroke="#2b140b" stroke-width="4"/><path d="M52 70h16v14H52zM38 86h44v14H38z" fill="#e9422f" stroke="#2b140b" stroke-width="4"/><path d="M50 30l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff" stroke="#2b140b" stroke-width="2"/></svg>
+        <div>
+          <p class="selo selo-escuro">FeXISval</p>
+          <h2 id="casa-titulo">O público escolheu a casa.</h2>
+          <p>O Recheadinhos venceu o voto popular do FeXISval. <a id="link-fexisval" href="#" target="_blank" rel="noopener">Ver a reportagem da GZH</a>.</p>
+          <button class="botao-campeao botao-campeao-claro" type="button" data-abre-mata>Agora quem vota é tu: <strong>monta o teu mata-mata</strong></button>
+        </div>
+      </div>
+      <div class="casa-info">
+        <div class="casa-bloco">
+          <h3>Onde fica</h3>
+          <p><strong>Av. Protásio Alves, 2880</strong><br>Petrópolis, Porto Alegre</p>
+          <p class="casa-links"><a href="https://instagram.com/recheadinhos" target="_blank" rel="noopener">@recheadinhos</a> <a href="https://pedido.brendi.com.br/recheadinhos-petropolis/" target="_blank" rel="noopener">Cardápio na Brendi</a></p>
+        </div>
+        <div class="casa-bloco">
+          <h3>Quando abre</h3>
+          <ul class="semana" id="semana"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Conceito independente</strong> feito pela <a href="https://marcosdevweb.com.br/" target="_blank" rel="noopener">Marcos Dev</a>, inspirado no Recheadinhos. Não é o site oficial e não foi encomendado pela casa.</p>
+    <p>Fotos, sabores e horário vêm do cardápio público da casa na Brendi, consultado em 22/12/2026. O recheio aparece aberto só aqui: na entrega, o lanche não vem cortado. Preço e disponibilidade ficam na Brendi.</p>
+  </footer>
+
+  <nav class="abas" aria-label="Atalhos">
+    <a class="aba" href="#corte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18M5 9c1-4 13-4 14 0M5 17h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Sabores</span></a>
+    <button class="aba aba-centro" type="button" data-abre-mata><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.5 5 4 5M17 6h3c0 3-1.5 5-4 5M10 15h4v3h-4zM8 19h8v2H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Campeão</span></button>
+    <a class="aba" href="#casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg><span>A casa</span></a>
+    <a class="aba" id="aba-pedir" href="https://pedido.brendi.com.br/recheadinhos-petropolis/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Pedir</span></a>
+  </nav>
+
+  <dialog class="mata" id="mata" aria-labelledby="mata-titulo">
+    <div class="mata-topo">
+      <p class="mata-marca" id="mata-titulo">Mata-mata do xis</p>
+      <button class="mata-fechar" type="button" id="mata-fechar" aria-label="Fechar o mata-mata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <section class="tela tela-inicio" id="tela-inicio">
+      <svg class="trofeu trofeu-grande" viewBox="0 0 120 120" aria-hidden="true"><path d="M34 18h52v20c0 18-11 32-26 32S34 56 34 38z" fill="#ffd21d" stroke="#2b140b" stroke-width="4"/><path d="M34 26H18c0 16 8 24 18 25M86 26h16c0 16-8 24-18 25" fill="none" stroke="#2b140b" stroke-width="4"/><path d="M52 70h16v14H52zM38 86h44v14H38z" fill="#e9422f" stroke="#2b140b" stroke-width="4"/><path d="M50 30l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff" stroke="#2b140b" stroke-width="2"/></svg>
+      <h2>No FeXISval, o público escolheu a casa. <em>Agora o voto é teu.</em></h2>
+      <p>Nove xis, oito duelos, um campeão. Em cada duelo, toca no que tu pediria.</p>
+      <button class="botao-grande" type="button" id="comecar">Sortear a chave</button>
+    </section>
+
+    <section class="tela tela-duelo" id="tela-duelo" hidden>
+      <div class="placar">
+        <p class="fase" id="fase">Repescagem</p>
+        <p class="progresso-texto" id="progresso-texto">Duelo 1 de 8</p>
+        <div class="progresso"><span id="progresso"></span></div>
+      </div>
+      <div class="duelo" id="duelo">
+        <button class="lutador" type="button" data-lado="0"></button>
+        <span class="vs" aria-hidden="true">VS</span>
+        <button class="lutador" type="button" data-lado="1"></button>
+      </div>
+      <p class="duelo-dica">Toca no que tu pediria</p>
+    </section>
+
+    <section class="tela tela-classificados" id="tela-classificados" hidden>
+      <p class="fase" id="classif-fase">Repescagem encerrada</p>
+      <h2 id="classif-titulo">Classificados para as quartas</h2>
+      <ul class="classificados" id="classificados"></ul>
+      <button class="botao-grande" type="button" id="seguir">Bora</button>
+    </section>
+
+    <section class="tela tela-campeao" id="tela-campeao" hidden>
+      <canvas class="confete" id="confete" aria-hidden="true"></canvas>
+      <p class="fase">Teu campeão</p>
+      <div class="campeao-foto"><img id="campeao-img" alt="" width="240" height="240"></div>
+      <h2 class="campeao-nome">Xis <span id="campeao-nome"></span></h2>
+      <p class="campeao-caminho" id="campeao-caminho"></p>
+      <div class="campeao-botoes">
+        <a class="botao-grande" id="campeao-pedir" href="#" target="_blank" rel="noopener">Pedir meu campeão</a>
+        <button class="botao-contorno" type="button" id="compartilhar">Compartilhar minha chave</button>
+        <button class="botao-texto" type="button" id="de-novo">Jogar de novo</button>
+      </div>
+      <p class="mata-aviso" id="compartilhar-aviso" aria-live="polite"></p>
+    </section>
+  </dialog>
+
+  <script src="scripts/dados.js"></script>
+  <script src="scripts/logica.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>

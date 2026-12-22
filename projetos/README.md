@@ -29,6 +29,7 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 - [Classe Veículos](classe-veiculos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/classe-veiculos/
 - [D'Kar Veículos](dkar-veiculos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/dkar-veiculos/
 - [Duda Calçados](duda-calcados/README.md) — conceito de site "A parede de caixas" (noindex) em https://marcosdevweb.com.br/projetos/duda-calcados/
+- [Recheadinhos](recheadinhos/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/recheadinhos/
 - [Zé Lemos Automóveis](ze-lemos-automoveis/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/ze-lemos-automoveis/
 - [O Junior Que Fez Meu Cabelo](o-junior-que-fez-meu-cabelo/README.md) — prévia conceitual do J de cabelo (noindex) em https://marcosdevweb.com.br/projetos/o-junior-que-fez-meu-cabelo/
 - [Espaço Kids Viamão](espaco-kids-viamao/README.md) — prévia conceitual "Missão Contraturno" (noindex) em https://marcosdevweb.com.br/projetos/espaco-kids-viamao/
