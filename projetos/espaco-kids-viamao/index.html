@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Missão Contraturno · Espaço Kids Viamão (prévia conceitual)</title>
+    <meta name="description" content="Prévia conceitual independente: conheça o contraturno do Espaço Kids Viamão, para crianças de 4 a 12 anos, escolha o que interessa e prepare uma mensagem para combinar uma visita.">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#101A55">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles/main.css">
+    <script>document.documentElement.classList.add('js');</script>
+  </head>
+  <body data-ceu="noite">
+    <a class="pular" href="#planetas">Pular para os planetas</a>
+
+    <div class="ceu" aria-hidden="true">
+      <span class="ceu-camada ceu-noite"></span>
+      <span class="ceu-camada ceu-dourado"></span>
+      <span class="ceu-camada ceu-claro"></span>
+      <span class="ceu-estrelas"></span>
+      <span class="ceu-nuvem n1"></span><span class="ceu-nuvem n2"></span><span class="ceu-nuvem n3"></span>
+      <span class="ceu-sol"></span>
+    </div>
+
+    <p class="faixa-previa">Prévia conceitual independente · Marcos Dev</p>
+
+    <header class="topo">
+      <p class="marca"><span class="marca-nome">Espaço Kids Viamão</span> <span class="marca-cidade">Viamão · RS</span></p>
+    </header>
+
+    <main>
+      <section id="inicio" class="decolagem" aria-labelledby="titulo-missao">
+        <div class="cena-moldura">
+          <div class="cena" aria-hidden="true">
+            <span class="cena-nebulosa"></span>
+            <span class="cena-orbita"><span class="cena-satelite"></span></span>
+            <span class="cena-base"><span class="cena-base-luzes"></span></span>
+            <picture class="cena-foguete">
+              <source srcset="assets/images/foguete.avif" type="image/avif">
+              <img src="assets/images/foguete.webp" alt="" width="640" height="640" fetchpriority="high">
+            </picture>
+            <picture class="cena-astronauta">
+              <source srcset="assets/images/astronauta-acena.avif" type="image/avif">
+              <img src="assets/images/astronauta-acena.webp" alt="" width="640" height="640" fetchpriority="high">
+            </picture>
+            <span class="cena-brilho b1"></span><span class="cena-brilho b2"></span><span class="cena-brilho b3"></span><span class="cena-brilho b4"></span>
+          </div>
+          <p class="selo-ilustracao">Ilustração conceitual</p>
+        </div>
+
+        <div class="decolagem-texto">
+          <h1 id="titulo-missao">Missão Contraturno</h1>
+          <p class="emocao">Enquanto você trabalha, seu filho descobre um universo de possibilidades.</p>
+          <p class="servico">Contraturno escolar em Viamão para crianças de 4 a 12 anos. <span class="servico-horario">Segunda a sexta, das 7h às 19h.</span></p>
+          <h2 class="pergunta" id="pergunta-turno">Em que turno a criança estuda?</h2>
+          <div class="turnos" role="group" aria-labelledby="pergunta-turno">
+            <button type="button" class="botao-turno" data-turno="manha">
+              <span class="botao-turno-icone" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="6" fill="currentColor"/><path d="M16 4v4M5.5 8.5l2.8 2.8M26.5 8.5l-2.8 2.8M3 22h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></span>
+              De manhã
+            </button>
+            <button type="button" class="botao-turno" data-turno="tarde">
+              <span class="botao-turno-icone" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="14" r="6.5" fill="currentColor"/><path d="M16 2.5v3M16 22.5v3M4.5 14h3M24.5 14h3M7.8 5.8l2.1 2.1M24.2 5.8l-2.1 2.1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></span>
+              À tarde
+            </button>
+          </div>
+          <button type="button" class="link-livre" data-turno="livre">Explorar sem escolher</button>
+        </div>
+      </section>
+
+      <section id="planetas" class="mapa" aria-labelledby="titulo-mapa">
+        <div class="painel">
+          <p class="sobretitulo">Mapa da missão</p>
+          <h2 id="titulo-mapa">Explore o contraturno</h2>
+          <p class="resumo-turno"><span id="resumo-turno">Turno da escola ainda não escolhido</span></p>
+          <div class="acoes-turno">
+            <button type="button" class="botao-pequeno" id="trocar-turno" aria-expanded="false" aria-controls="escolha-turno">Trocar turno</button>
+          </div>
+          <div class="escolha-turno" id="escolha-turno" role="group" aria-label="A criança estuda" hidden>
+            <button type="button" class="opcao-turno" data-turno="manha" aria-pressed="false">Escola de manhã</button>
+            <button type="button" class="opcao-turno" data-turno="tarde" aria-pressed="false">Escola à tarde</button>
+            <button type="button" class="opcao-turno" data-turno="livre" aria-pressed="false">Ainda não sei</button>
+          </div>
+          <p class="dica-mapa">Oficinas, brincadeiras e ajuda com os temas. Toque em um planeta para conhecer e marque só o que quiser perguntar.</p>
+          <div class="vistas" role="group" aria-label="Como ver os planetas">
+            <button type="button" class="vista" data-vista="mapa" aria-pressed="true">Mapa</button>
+            <button type="button" class="vista" data-vista="lista" aria-pressed="false">Ver em lista</button>
+          </div>
+          <a class="botao-missao" href="#missao"><span>Ver minha missão</span> <span class="contador" data-contador>0</span></a>
+        </div>
+
+        <div class="orbita" id="orbita" hidden>
+          <svg class="trilha" id="trilha" aria-hidden="true" focusable="false"></svg>
+          <div class="foguete-mapa" id="foguete-mapa" aria-hidden="true">
+            <img src="assets/images/foguete.webp" alt="" width="640" height="640">
+          </div>
+        </div>
+
+        <!-- Lista: funciona sem JavaScript. Com JavaScript é gerada a partir de scripts/logica.js. -->
+        <ol class="lista-planetas" id="lista-planetas">
+          <li class="item-planeta" id="lista-movimento">
+            <h3>Movimento</h3>
+            <p>Dançar, acompanhar o ritmo ou entrar na roda? Conheça as oficinas de movimento.</p>
+            <p class="opcoes-texto">Balé, Ritmos, Capoeira</p>
+          </li>
+          <li class="item-planeta" id="lista-sabores">
+            <h3>Sabores</h3>
+            <p>Na oficina de culinária, a cozinha vira lugar de descoberta. O Espaço também divulga alimentação completa e acompanhamento nutricional.</p>
+            <p class="opcoes-texto">Oficina de culinária, Refeições, Nutricionista</p>
+          </li>
+          <li class="item-planeta" id="lista-conhecimento">
+            <h3>Conhecimento</h3>
+            <p>Tem tema de casa? A equipe oferece ajuda com as tarefas escolares.</p>
+            <p class="opcoes-texto">Ajuda com os temas</p>
+          </li>
+          <li class="item-planeta" id="lista-diversao">
+            <h3>Diversão</h3>
+            <p>Brincar com outras crianças também faz parte do contraturno.</p>
+            <p class="opcoes-texto">Recreação</p>
+          </li>
+          <li class="item-planeta" id="lista-acolhimento">
+            <h3>Acolhimento</h3>
+            <p>O Espaço Kids se apresenta como inclusivo. Converse com a equipe sobre a chegada e a adaptação à rotina.</p>
+            <p class="opcoes-texto">Como funciona o acolhimento</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="missao" class="missao" aria-labelledby="titulo-revisao">
+        <div class="missao-cabeca">
+          <span class="missao-astronauta" id="missao-astronauta" aria-hidden="true">
+            <picture>
+              <source srcset="assets/images/astronauta-lista.avif" type="image/avif">
+              <img src="assets/images/astronauta-lista.webp" alt="" width="640" height="640" loading="lazy">
+            </picture>
+            <span class="missao-estrelas"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+          <div>
+            <p class="sobretitulo">Revisão</p>
+            <h2 id="titulo-revisao" tabindex="-1">Minha missão</h2>
+            <p class="missao-status" id="missao-status">Quer só conhecer o espaço? Tudo bem: a mensagem já pede uma visita.</p>
+            <p class="missao-intro">Confira o que você marcou. Dá para mudar tudo antes de abrir o WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="cartao">
+          <h3 class="cartao-titulo">Turno</h3>
+          <p class="missao-turno"><span id="missao-turno">Turno da escola ainda não escolhido</span>
+            <button type="button" class="botao-pequeno" data-ir-turno>Trocar turno</button></p>
+        </div>
+
+        <div class="cartao">
+          <h3 class="cartao-titulo">Interesses <span class="contador contador-claro" data-contador>0</span></h3>
+          <ul class="escolhas" id="escolhas"></ul>
+          <p class="escolhas-vazio" id="escolhas-vazio">Nenhum interesse marcado ainda. Você pode combinar uma visita mesmo assim.</p>
+          <div class="missao-acoes">
+            <a class="botao-pequeno" href="#planetas">Voltar ao mapa</a>
+            <button type="button" class="botao-pequeno botao-discreto" id="recomecar">Recomeçar</button>
+          </div>
+        </div>
+
+        <div class="cartao cartao-mensagem">
+          <h3 class="cartao-titulo"><label for="mensagem">Mensagem para combinar uma visita</label></h3>
+          <div class="aviso-atualizar" id="aviso-atualizar" hidden>
+            <p>Suas escolhas mudaram depois que você editou o texto.</p>
+            <button type="button" class="botao-pequeno" id="atualizar-mensagem">Atualizar com minhas escolhas</button>
+          </div>
+          <textarea id="mensagem" rows="5" spellcheck="true">Oi! Gostaria de conhecer o Espaço Kids Viamão. Podemos combinar uma visita?</textarea>
+          <p class="mensagem-erro" id="mensagem-erro" hidden>Escreva uma mensagem antes de abrir o WhatsApp.</p>
+          <div class="mensagem-acoes">
+            <a class="botao-whats" id="abrir-whats" href="https://wa.me/?text=Oi!%20Gostaria%20de%20conhecer%20o%20Espa%C3%A7o%20Kids%20Viam%C3%A3o.%20Podemos%20combinar%20uma%20visita%3F" target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.1a8.9 8.9 0 0 0-7.7 13.3L3 21l4.7-1.2A8.9 8.9 0 1 0 12 3.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path transform="translate(12 12.1) scale(.6) translate(-12.1 -13.2)" d="M9.1 7.6c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2.4-1.2c-.3-.1-.6-.2-.8.2l-1.1 1.4c-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2-1.9-2.4-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6L9.1 7.6z" fill="currentColor"/></svg>
+              Abrir no WhatsApp
+            </a>
+            <button type="button" class="botao-pequeno" id="copiar">Copiar mensagem</button>
+          </div>
+          <p class="nota">Você escolhe o contato no WhatsApp. Nada é enviado sem você tocar em enviar lá.</p>
+          <p class="nota" id="copiar-status" role="status"></p>
+        </div>
+      </section>
+
+      <section id="espaco" class="espaco" aria-labelledby="titulo-espaco">
+        <p class="sobretitulo">O Espaço</p>
+        <h2 id="titulo-espaco">Contraturno é o outro turno do dia</h2>
+        <div class="espaco-grade">
+          <div class="espaco-bloco">
+            <h3>Para quem</h3>
+            <p>Crianças de 4 a 12 anos. Enquanto a escola ocupa um turno, o Espaço Kids recebe a criança no turno inverso.</p>
+          </div>
+          <div class="espaco-bloco">
+            <h3>O que acontece</h3>
+            <p>Recreação, lazer, oficinas e atividades planejadas, além de ajuda com os temas. O Espaço se apresenta como contraturno, diferente de uma escola de educação infantil.</p>
+          </div>
+          <div class="espaco-bloco">
+            <h3>Horário divulgado</h3>
+            <p>Segunda a sexta, das 7h às 19h.</p>
+          </div>
+          <div class="espaco-bloco">
+            <h3>Inclusivo</h3>
+            <p>O Espaço Kids se apresenta como inclusivo. A chegada e a adaptação são conversadas com a equipe.</p>
+          </div>
+        </div>
+        <p class="aviso-confirmar">As oficinas e os horários por turno precisam ser confirmados com a equipe.</p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p><strong>Prévia conceitual independente</strong> criada pela Marcos Dev, inspirada no perfil público do Espaço Kids Viamão. Não é o site oficial nem foi feita a pedido da instituição. Ilustrações conceituais; a viagem é só uma forma de apresentar as atividades.</p>
+      <p>Informações lidas no perfil público em 22/12/2026: <a href="https://www.instagram.com/espaco_kidsviamao/" rel="noopener">@espaco_kidsviamao</a>.</p>
+    </footer>
+
+    <nav class="barra" aria-label="Navegação da prévia">
+      <a class="barra-item" href="#inicio" data-secao="inicio">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.4H9.2V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span>Início</span>
+      </a>
+      <a class="barra-item" href="#planetas" data-secao="planetas">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.6 15.4C2.9 17.6 2.1 19.6 3 20.3c1.6 1.2 7.4-1.6 12.4-6.2s7.8-9.2 6.2-10.4c-.8-.6-2.6 0-4.8 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Planetas</span>
+      </a>
+      <a class="barra-item barra-central" href="#missao" data-secao="missao">
+        <span class="barra-central-bola">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3h6v3H9zM8.5 11.5l1.6 1.6 3-3M8.5 16.5h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="contador contador-barra" data-contador>0</span>
+        </span>
+        <span>Minha missão</span>
+      </a>
+      <a class="barra-item" href="#espaco" data-secao="espaco">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5l2.4 5 5.4.6-4 3.7 1.1 5.4L12 15.5l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span>Espaço</span>
+      </a>
+      <a class="barra-item" href="#missao" data-secao="whats" data-ir-mensagem>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.1a8.9 8.9 0 0 0-7.7 13.3L3 21l4.7-1.2A8.9 8.9 0 1 0 12 3.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path transform="translate(12 12.1) scale(.6) translate(-12.1 -13.2)" d="M9.1 7.6c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2.4-1.2c-.3-.1-.6-.2-.8.2l-1.1 1.4c-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2-1.9-2.4-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6L9.1 7.6z" fill="currentColor"/></svg>
+        <span>WhatsApp</span>
+      </a>
+    </nav>
+
+    <dialog class="folha" id="folha" aria-labelledby="folha-titulo">
+      <div class="folha-corpo" id="folha-corpo">
+        <div class="folha-pega" id="folha-pega" aria-hidden="true"><span></span></div>
+        <div class="folha-cabeca">
+          <span class="folha-arte" aria-hidden="true">
+            <img id="folha-img" src="" alt="" width="640" height="640">
+            <img class="folha-foguete" id="folha-foguete" src="assets/images/foguete.webp" alt="" width="640" height="640">
+            <span class="folha-poeira" id="folha-poeira"></span>
+          </span>
+          <div>
+            <p class="sobretitulo" id="folha-sobre">Planeta</p>
+            <h2 id="folha-titulo">Planeta</h2>
+          </div>
+          <button type="button" class="folha-fechar" id="folha-fechar">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <span class="sr-only">Fechar</span>
+          </button>
+        </div>
+        <p class="folha-pouso" id="folha-pouso">O foguete pousou.</p>
+        <p class="folha-texto" id="folha-texto"></p>
+        <fieldset class="folha-opcoes">
+          <legend>Marque o que quer perguntar</legend>
+          <div id="folha-opcoes"></div>
+        </fieldset>
+        <p class="folha-conta" id="folha-conta" aria-live="polite"></p>
+        <div class="folha-acoes">
+          <button type="button" class="botao-pequeno" id="folha-continuar">Continuar explorando</button>
+          <button type="button" class="botao-primario" id="folha-missao">Ver minha missão</button>
+        </div>
+        <button type="button" class="folha-proximo" id="folha-proximo">Próximo planeta</button>
+      </div>
+    </dialog>
+
+    <dialog class="confirmar" id="confirmar" aria-labelledby="confirmar-titulo">
+      <form method="dialog">
+        <h2 id="confirmar-titulo">Trocar o texto que você escreveu?</h2>
+        <p id="confirmar-texto">A mensagem nova vai usar suas escolhas atuais. O que você escreveu à mão será substituído.</p>
+        <div class="confirmar-acoes">
+          <button class="botao-pequeno" value="nao" autofocus>Manter meu texto</button>
+          <button class="botao-primario" value="sim">Trocar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <p class="sr-only" id="aviso" aria-live="polite"></p>
+
+    <script src="scripts/logica.js"></script>
+    <script src="scripts/main.js"></script>
+  </body>
+</html>

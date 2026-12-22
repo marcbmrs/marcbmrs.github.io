@@ -31,5 +31,6 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 - [Duda Calçados](duda-calcados/README.md) — conceito de site "A parede de caixas" (noindex) em https://marcosdevweb.com.br/projetos/duda-calcados/
 - [Zé Lemos Automóveis](ze-lemos-automoveis/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/ze-lemos-automoveis/
 - [O Junior Que Fez Meu Cabelo](o-junior-que-fez-meu-cabelo/README.md) — prévia conceitual do J de cabelo (noindex) em https://marcosdevweb.com.br/projetos/o-junior-que-fez-meu-cabelo/
+- [Espaço Kids Viamão](espaco-kids-viamao/README.md) — prévia conceitual "Missão Contraturno" (noindex) em https://marcosdevweb.com.br/projetos/espaco-kids-viamao/
 - [Casa Tradição Goulart](casa-tradicao-goulart/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/casa-tradicao-goulart/
 - [AKVA Solutions](akva-solutions/README.md) — conceito de loja sob encomenda (noindex) em https://marcosdevweb.com.br/projetos/akva-solutions/
