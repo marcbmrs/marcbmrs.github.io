@@ -57,3 +57,23 @@ test('toda foto citada no estoque existe nas duas larguras e dois formatos', () 
   }
   assert.deepEqual(faltando, []);
 });
+
+test('ambiente: toda imagem citada existe, a abertura não espera e nenhum PNG privado entrou', () => {
+  const js = fs.readFileSync(path.join(raiz, 'scripts', 'main.js'), 'utf8');
+  const citadas = new Set([...(html + js).matchAll(/ambiente\/([a-z-]+-\d+w\.(?:avif|webp))/g)].map((m) => m[1]));
+  // As chaves vêm de um prefixo montado no script: confere as duas larguras de cada uma.
+  for (const nome of ['chave-couro', 'chave-moto']) for (const w of ['240w', '480w']) for (const ext of ['avif', 'webp']) citadas.add(`${nome}-${w}.${ext}`);
+  const pasta = path.join(raiz, 'assets', 'images', 'ambiente');
+  const faltando = [...citadas].filter((n) => !fs.existsSync(path.join(pasta, n)));
+  assert.deepEqual(faltando, []);
+  assert.deepEqual(fs.readdirSync(pasta).filter((n) => /\.png$/i.test(n)), [], 'sem PNG original no repositório');
+
+  const fundo = /<picture class="balcao__fundo"[\s\S]*?<\/picture>/.exec(html)[0];
+  assert.match(fundo, /media="\(min-width: 960px\)"[^>]*salao-balcao/, 'tela larga baixa só o salão largo');
+  assert.match(fundo, /salao-celular/, 'celular baixa o salão em retrato');
+  assert.ok(!/loading="lazy"/.test(fundo), 'o fundo da abertura não espera');
+  assert.match(fundo, /fetchpriority="high"/);
+  const xicara = /<picture class="bancada__xicara"[\s\S]*?<\/picture>/.exec(html)[0];
+  assert.ok(!/loading="lazy"/.test(xicara));
+  assert.match(html, /ilustrações geradas por IA/, 'o rodapé avisa que o ambiente é ilustração');
+});

@@ -47,10 +47,23 @@ test('cada sugestão explica por que aparece', () => {
   }
 });
 
-test('o limite fica entre o mínimo e o máximo, em passos de mil', () => {
+test('o limite fica entre o mínimo e o máximo e guarda o preço exato', () => {
   assert.equal(L.limitarTeto(5), L.TETO_MIN);
   assert.equal(L.limitarTeto(999999), L.TETO_MAX);
-  assert.equal(L.limitarTeto(66900), 67000);
+  assert.equal(L.limitarTeto(66900), 66900);
+});
+
+// Regressão (Codex, 21/12): "Ampliar até R$ 68.900" aplicava R$ 69 mil.
+test('ampliar aplica exatamente o limite prometido', () => {
+  const r = L.sugerir(ESTOQUE, 'familia', 67000);
+  const prometido = r.proximoTeto;
+  assert.equal(prometido, 68900);
+  const aplicado = L.limitarTeto(prometido);
+  assert.equal(aplicado, prometido);
+  assert.equal(L.precoCurto(aplicado), 'R$ 68.900');
+  const arm = memoria(); const e = L.estadoVazio(); e.tetos.familia = aplicado; L.salvar(arm, e);
+  assert.equal(L.carregar(arm, ESTOQUE).tetos.familia, 68900);
+  for (const v of ESTOQUE) if (v.preco >= L.TETO_MIN && v.preco <= L.TETO_MAX) assert.equal(L.limitarTeto(v.preco), v.preco, v.cod);
 });
 
 test('filtro do estoque por tipo e ordem de preço', () => {
@@ -116,7 +129,7 @@ test('o chaveiro persiste e descarta códigos que saíram da amostra', () => {
   const lido = L.carregar(arm, ESTOQUE);
   assert.deepEqual(lido.chaves, ['00878', '00853']);
   assert.deepEqual(lido.duelo, ['00853']);
-  assert.equal(lido.tetos.familia, 69000);
+  assert.equal(lido.tetos.familia, 68900);
   arm.setItem(L.CHAVE_ARMAZENAMENTO, JSON.stringify({ chaves: ['00878', '12345', '00878'], duelo: ['12345'], tetos: { nada: 1 } }));
   const limpo = L.carregar(arm, ESTOQUE);
   assert.deepEqual(limpo.chaves, ['00878']);
@@ -132,4 +145,50 @@ test('campos duvidosos da ficha ficam de fora', () => {
   assert.equal(d.marca, null);
   assert.equal(d.combustivel, null);
   assert.equal(L.existe(ESTOQUE, '00936').km, 34000);
+});
+
+// Regressão (Codex, 21/12): tirar o Fit da mensagem apagava o que a pessoa tinha escrito.
+test('o recado livre sobrevive à remoção de um veículo da mensagem', () => {
+  const recado = 'Posso ir sábado?';
+  const duas = L.montarMensagem(ESTOQUE, ['00878', '00853'], recado);
+  assert.match(duas, /Posso ir sábado\?/);
+  const umaSo = L.montarMensagem(ESTOQUE, ['00878'], recado);
+  assert.match(umaSo, /Toyota Corolla GLi Flex 2013\/2014 \(cód\. 00878\)/);
+  assert.match(umaSo, /Posso ir sábado\?/);
+  assert.doesNotMatch(umaSo, /Fit|00853/);
+  assert.match(umaSo, /tomar um café\?$/);
+  assert.equal(L.montarMensagem(ESTOQUE, ['00878'], '   '), L.montarMensagem(ESTOQUE, ['00878']));
+});
+
+test('duelo Corolla × Fit: diferenças factuais e mesmo preço em destaque', () => {
+  const a = L.existe(ESTOQUE, '00878'), b = L.existe(ESTOQUE, '00853');
+  const d = L.detalharDuelo(a, b);
+  assert.equal(d.mesmoPreco, true);
+  const campo = (n) => d.linhas.find((x) => x.campo === n);
+  assert.deepEqual([campo('Ano').a, campo('Ano').b], ['2013/2014', '2015/2016']);
+  assert.deepEqual([campo('Carroceria').a, campo('Carroceria').b], ['Sedã', 'Hatch']);
+  assert.equal(campo('Preço').igual, true);
+  assert.equal(d.maisNovo, '00853');
+  assert.ok(d.emComum.includes('Air bag'));
+  assert.ok(d.soNoB.includes('Câmera de ré'));
+  assert.ok(!d.soNoA.includes('Air bag'));
+  assert.ok(d.fotos.dentro.every((i) => i >= 0), 'os dois têm foto de dentro');
+  assert.ok(d.fotos.fora.every((i) => i >= 0));
+  const r = L.resumoDuelo(a, b);
+  assert.match(r, /Mesmo preço: R\$ 66\.900 cada/);
+  assert.match(r, /não é o site oficial/);
+});
+
+test('foto por lado: moto sem foto de dentro devolve -1', () => {
+  assert.equal(L.fotoPorLado(L.existe(ESTOQUE, '00892'), 'dentro'), -1);
+  assert.equal(L.fotoPorLado(L.existe(ESTOQUE, '00936'), 'dentro'), 2);
+});
+
+test('a preferência de som começa desligada e só liga se salva assim', () => {
+  const arm = memoria();
+  assert.equal(L.carregar(arm, ESTOQUE).som, false);
+  const e = L.estadoVazio(); e.som = true; L.salvar(arm, e);
+  assert.equal(L.carregar(arm, ESTOQUE).som, true);
+  arm.setItem(L.CHAVE_ARMAZENAMENTO, JSON.stringify({ som: 'sim' }));
+  assert.equal(L.carregar(arm, ESTOQUE).som, false);
 });

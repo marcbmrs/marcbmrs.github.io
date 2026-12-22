@@ -38,7 +38,8 @@
     }
   ];
 
-  var TETO_MIN = 20000, TETO_MAX = 180000, TETO_PASSO = 1000;
+  // Passo de R$ 100: os preços da loja terminam em 900, e o limite prometido ("Ampliar até R$ 68.900") tem de ser exatamente o aplicado.
+  var TETO_MIN = 20000, TETO_MAX = 180000, TETO_PASSO = 100;
 
   function motorLitros(v) {
     var n = parseFloat(String(v.motor || '').replace(',', '.'));
@@ -129,21 +130,71 @@
   }
 
   /* Mensagem para o WhatsApp: só com chaves que ainda existem e estão guardadas ou escolhidas. */
-  function montarMensagem(lista, cods) {
+  function montarMensagem(lista, cods, recado) {
     var vs = [];
     (cods || []).forEach(function (c) {
       var v = existe(lista, c);
       if (v && vs.indexOf(v) < 0) vs.push(v);
     });
-    var fim = 'Quando posso passar aí pra conhecer e tomar um café?';
-    if (!vs.length) return 'Oi, Zé Lemos! Tô procurando a minha próxima chave e queria conversar. ' + fim;
-    if (vs.length === 1) return 'Oi, Zé Lemos! Vi o ' + linhaVeiculo(vs[0]) + ' e fiquei de olho. ' + fim;
+    // O recado livre fica separado da lista gerada: tirar um veículo não apaga o que a pessoa escreveu.
+    var extra = String(recado || '').trim();
+    var fim = (extra ? extra + '\n' : '') + 'Quando posso passar aí pra conhecer e tomar um café?';
+    if (!vs.length) return 'Oi, Zé Lemos! Tô procurando a minha próxima chave e queria conversar.' + (extra ? '\n' : ' ') + fim;
+    if (vs.length === 1) return 'Oi, Zé Lemos! Vi o ' + linhaVeiculo(vs[0]) + ' e fiquei de olho.' + (extra ? '\n' : ' ') + fim;
     return 'Oi, Zé Lemos! Separei ' + (vs.length === 2 ? 'duas chaves' : vs.length + ' chaves') + ' pra ver de perto:\n' +
       vs.map(function (v) { return '• ' + linhaVeiculo(v); }).join('\n') + '\n' + fim;
   }
 
+  /* Fotos por lado, a partir do rótulo de cada foto escolhida. */
+  var ROTULOS_DENTRO = ['Cabine', 'Painel', 'Multimídia', 'Volante'];
+  function fotoPorLado(v, lado) {
+    for (var i = 0; i < v.fotos.length; i++) {
+      var dentro = ROTULOS_DENTRO.indexOf(v.fotos[i].rotulo) >= 0;
+      if (lado === 'dentro' ? dentro : !dentro) return i;
+    }
+    return -1;
+  }
+
+  function tipoCarroceria(v) { return v.categoria; }
+
+  /* Duelo detalhado: só fatos dos anúncios. Item que não aparece num anúncio não prova que o veículo não tem. */
+  function detalharDuelo(a, b) {
+    var norm = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); };
+    var ja = a.acessorios.map(norm), jb = b.acessorios.map(norm);
+    var linhas = [
+      { campo: 'Ano', a: ano(a), b: ano(b), igual: ano(a) === ano(b) },
+      { campo: 'Carroceria', a: tipoCarroceria(a), b: tipoCarroceria(b), igual: a.categoria === b.categoria },
+      { campo: 'Câmbio', a: a.cambio, b: b.cambio, igual: a.cambio === b.cambio },
+      { campo: 'Preço', a: precoBR(a.preco), b: precoBR(b.preco), igual: a.preco === b.preco }
+    ];
+    return {
+      linhas: linhas,
+      mesmoPreco: a.preco === b.preco,
+      maisNovo: a.anoMod === b.anoMod ? null : (a.anoMod > b.anoMod ? a.cod : b.cod),
+      emComum: a.acessorios.filter(function (x, i) { return jb.indexOf(ja[i]) >= 0; }),
+      soNoA: a.acessorios.filter(function (x, i) { return jb.indexOf(ja[i]) < 0; }),
+      soNoB: b.acessorios.filter(function (x, i) { return ja.indexOf(jb[i]) < 0; }),
+      fotos: {
+        fora: [fotoPorLado(a, 'fora'), fotoPorLado(b, 'fora')],
+        dentro: [fotoPorLado(a, 'dentro'), fotoPorLado(b, 'dentro')]
+      }
+    };
+  }
+
+  /* Resumo do duelo para copiar ou compartilhar, só por ação explícita do visitante. */
+  function resumoDuelo(a, b) {
+    var d = detalharDuelo(a, b), c = comparar(a, b);
+    var l = ['Duelo de chaves · Zé Lemos Automóveis (conceito, não é o site oficial)',
+      '1) ' + linhaVeiculo(a) + ' · ' + precoBR(a.preco),
+      '2) ' + linhaVeiculo(b) + ' · ' + precoBR(b.preco)];
+    d.linhas.forEach(function (x) { if (x.campo !== 'Preço') l.push(x.campo + ': ' + x.a + ' × ' + x.b); });
+    l.push(d.mesmoPreco ? 'Mesmo preço: ' + precoBR(a.preco) + ' cada.' : c.texto);
+    l.push('Itens que aparecem nos dois anúncios: ' + d.emComum.length + '.');
+    return l.join('\n');
+  }
+
   /* Estado guardado no aparelho. Códigos que saíram da amostra são descartados ao carregar. */
-  function estadoVazio() { return { chaves: [], duelo: [], tetos: {} }; }
+  function estadoVazio() { return { chaves: [], duelo: [], tetos: {}, som: false }; }
 
   function carregar(armazenamento, lista) {
     var e = estadoVazio();
@@ -154,6 +205,7 @@
         e.chaves = (bruto.chaves || []).filter(valido).filter(function (c, i, a) { return a.indexOf(c) === i; });
         e.duelo = (bruto.duelo || []).filter(function (c) { return e.chaves.indexOf(c) >= 0; }).slice(0, 2);
         Object.keys(bruto.tetos || {}).forEach(function (k) { if (intencao(k)) e.tetos[k] = limitarTeto(bruto.tetos[k]); });
+        e.som = bruto.som === true;
       }
     } catch (err) { /* armazenamento indisponível ou corrompido: começa vazio */ }
     return e;
@@ -161,7 +213,7 @@
 
   function salvar(armazenamento, estado) {
     try {
-      armazenamento.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify({ chaves: estado.chaves, duelo: estado.duelo, tetos: estado.tetos }));
+      armazenamento.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify({ chaves: estado.chaves, duelo: estado.duelo, tetos: estado.tetos, som: !!estado.som }));
       return true;
     } catch (err) { return false; }
   }
@@ -171,7 +223,8 @@
     intencao: intencao, precoBR: precoBR, precoCurto: precoCurto, nome: nome, nomeCompleto: nomeCompleto, ano: ano,
     limitarTeto: limitarTeto, sugerir: sugerir, filtrarEstoque: filtrarEstoque, existe: existe,
     alternarChave: alternarChave, removerChave: removerChave, comparar: comparar, parDoDuelo: parDoDuelo,
-    montarMensagem: montarMensagem, carregar: carregar, salvar: salvar, estadoVazio: estadoVazio
+    montarMensagem: montarMensagem, carregar: carregar, salvar: salvar, estadoVazio: estadoVazio,
+    fotoPorLado: fotoPorLado, detalharDuelo: detalharDuelo, resumoDuelo: resumoDuelo
   };
   if (typeof module !== 'undefined') module.exports = Logica; else g.Logica = Logica;
 })(this);

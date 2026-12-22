@@ -55,14 +55,20 @@
 
   <main id="inicio">
     <section class="balcao" aria-labelledby="titulo">
+      <!-- Ilustração gerada por IA para o conceito: não é foto da loja. Uma composição para retrato e outra para tela larga. -->
+      <picture class="balcao__fundo" aria-hidden="true">
+        <source media="(min-width: 960px)" type="image/avif" srcset="assets/images/ambiente/salao-balcao-960w.avif 960w, assets/images/ambiente/salao-balcao-1600w.avif 1600w" sizes="100vw">
+        <source media="(min-width: 960px)" type="image/webp" srcset="assets/images/ambiente/salao-balcao-960w.webp 960w, assets/images/ambiente/salao-balcao-1600w.webp 1600w" sizes="100vw">
+        <source type="image/avif" srcset="assets/images/ambiente/salao-celular-480w.avif 480w, assets/images/ambiente/salao-celular-940w.avif 940w" sizes="100vw">
+        <source type="image/webp" srcset="assets/images/ambiente/salao-celular-480w.webp 480w, assets/images/ambiente/salao-celular-940w.webp 940w" sizes="100vw">
+        <img src="assets/images/ambiente/salao-celular-480w.webp" width="940" height="1670" alt="" fetchpriority="high" decoding="async">
+      </picture>
+
       <div class="balcao__texto">
-        <p class="balcao__onde">Pelotas · Rua Doutor Amarante, 780</p>
+        <p class="balcao__onde">Pelotas · carros e motos</p>
         <h1 id="titulo">Qual vai ser a tua <span>próxima chave?</span></h1>
         <div class="cafe">
-          <button type="button" class="cafe__botao" id="cafe" aria-expanded="false" aria-controls="cafe-convite">
-            <svg class="cafe__xicara" viewBox="0 0 48 40" aria-hidden="true"><use href="#i-xicara"/></svg>
-            <span>Chega mais, aceita um café?</span>
-          </button>
+          <button type="button" class="cafe__botao" id="cafe" aria-expanded="false" aria-controls="cafe-convite">Chega mais, aceita um café?</button>
           <div class="cafe__convite" id="cafe-convite" role="dialog" aria-modal="false" aria-labelledby="cafe-titulo" hidden>
             <p id="cafe-titulo"><strong>O café é lá na loja.</strong> Aqui tu já separa as chaves que te interessam e marca a visita pra conhecer de perto.</p>
             <div class="cafe__acoes">
@@ -77,19 +83,28 @@
         </div>
       </div>
 
-      <div class="vitrine">
-        <svg class="vitrine__arco" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><use href="#i-arco"/></svg>
-        <span class="pilar pilar--e" aria-hidden="true"></span>
-        <span class="pilar pilar--d" aria-hidden="true"></span>
+      <div class="quadro">
         <div class="painel" id="painel" tabindex="-1">
-          <p class="painel__placa" id="painel-titulo">Painel de chaves <span>· toca numa</span></p>
+          <div class="painel__topo">
+            <p class="painel__placa" id="painel-titulo">Painel de chaves</p>
+            <button type="button" class="som" data-som aria-pressed="false" title="Som das chaves">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="som__onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="som__mudo" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="sr">Som das chaves</span>
+            </button>
+          </div>
           <ul class="painel__ganchos" aria-labelledby="painel-titulo" data-ganchos>
             <!-- Preenchido por scripts/main.js. -->
           </ul>
         </div>
-        <div class="bancada" aria-hidden="true">
-          <svg class="bancada__xicara" viewBox="0 0 120 80"><use href="#i-xicara-grande"/></svg>
-        </div>
+      </div>
+
+      <div class="bancada" aria-hidden="true">
+        <span class="bancada__vapor"><i></i><i></i><i></i></span>
+        <picture class="bancada__xicara">
+          <source type="image/avif" srcset="assets/images/ambiente/xicara-ze-lemos-240w.avif 240w, assets/images/ambiente/xicara-ze-lemos-480w.avif 480w" sizes="(min-width: 960px) 170px, 120px">
+          <source type="image/webp" srcset="assets/images/ambiente/xicara-ze-lemos-240w.webp 240w, assets/images/ambiente/xicara-ze-lemos-480w.webp 480w" sizes="(min-width: 960px) 170px, 120px">
+          <img src="assets/images/ambiente/xicara-ze-lemos-240w.webp" width="1416" height="984" alt="" decoding="async">
+        </picture>
       </div>
     </section>
 
@@ -142,7 +157,7 @@
   </main>
 
   <footer class="rodape">
-    <p><strong>Conceito independente da Marcos Dev.</strong> Não é o site oficial da Zé Lemos Automóveis e não foi encomendado pela loja. Fotos e dados de uma amostra do site da loja, lida em 21/12/2026. A marca ao topo foi redesenhada para este conceito. Nada é enviado: a mensagem é só uma prévia.</p>
+    <p><strong>Conceito independente da Marcos Dev.</strong> Não é o site oficial da Zé Lemos Automóveis e não foi encomendado pela loja. Fotos e dados de uma amostra do site da loja, lida em 21/12/2026. A marca ao topo foi redesenhada para este conceito. O salão, as chaves e a xícara da primeira tela são ilustrações geradas por IA para o conceito, não fotos da loja; a marca na xícara é uma interpretação. Nada é enviado: a mensagem é só uma prévia.</p>
     <p>Feito por <a href="https://marcosdevweb.com.br/" target="_blank" rel="noopener">Marcos Dev</a> · Marca que Ganha Vida: sites interativos sob medida.</p>
   </footer>
 
@@ -185,63 +200,16 @@
     <div class="folha__corpo" data-mensagem></div>
   </dialog>
 
+  <dialog class="zoom" id="folha-zoom" aria-labelledby="zoom-titulo">
+    <button type="button" class="folha__fechar zoom__fechar" data-fechar aria-label="Fechar fotos ampliadas">×</button>
+    <div class="zoom__corpo" data-zoom-corpo></div>
+  </dialog>
+
   <p class="sr" aria-live="polite" data-anuncio></p>
 
   <!-- Desenhos reaproveitados -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#fbfcfd"/><stop offset=".3" stop-color="#b5bbc2"/><stop offset=".5" stop-color="#f1f3f5"/><stop offset=".78" stop-color="#868d95"/><stop offset="1" stop-color="#d9dde1"/>
-      </linearGradient>
-      <linearGradient id="g-lamina" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#9aa1a8"/><stop offset=".35" stop-color="#eef1f3"/><stop offset=".55" stop-color="#c4c9ce"/><stop offset="1" stop-color="#7d848b"/>
-      </linearGradient>
-      <linearGradient id="g-couro" x1="0" y1="0" x2=".35" y2="1">
-        <stop offset="0" stop-color="#e93a45"/><stop offset=".45" stop-color="#c3172a"/><stop offset="1" stop-color="#8b0c19"/>
-      </linearGradient>
-      <linearGradient id="g-fob" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#4a4e55"/><stop offset=".4" stop-color="#25282d"/><stop offset="1" stop-color="#0f1113"/>
-      </linearGradient>
-      <radialGradient id="g-latao" cx=".35" cy=".3" r=".8">
-        <stop offset="0" stop-color="#fbeab0"/><stop offset=".45" stop-color="#c49a3a"/><stop offset="1" stop-color="#6f5214"/>
-      </radialGradient>
-      <linearGradient id="g-porcelana" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#d9d3ca"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1ece5"/><stop offset="1" stop-color="#bdb5aa"/>
-      </linearGradient>
-      <filter id="f-sombra" x="-30%" y="-20%" width="160%" height="150%">
-        <feDropShadow dx="3" dy="6" stdDeviation="3.5" flood-color="#000" flood-opacity=".5"/>
-      </filter>
-
-      <symbol id="i-arco" viewBox="0 0 400 120">
-        <path d="M0 120 C60 20 340 20 400 120" fill="none" stroke="#c3172a" stroke-width="10"/>
-        <path d="M14 120 C70 36 330 36 386 120" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
-        <g stroke="rgba(255,255,255,.12)" stroke-width="1.5">
-          <path d="M40 120 L70 50"/><path d="M80 120 L100 42"/><path d="M120 120 L132 37"/><path d="M160 120 L166 34"/><path d="M200 120 V33"/><path d="M240 120 L234 34"/><path d="M280 120 L268 37"/><path d="M320 120 L300 42"/><path d="M360 120 L330 50"/>
-        </g>
-      </symbol>
-
-      <symbol id="i-xicara" viewBox="0 0 48 40">
-        <path class="vapor" d="M17 10c-3-3 3-5 0-9M24 10c-3-3 3-5 0-9M31 10c-3-3 3-5 0-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-        <path d="M8 15h28v8c0 7-6 12-14 12S8 30 8 23z" fill="currentColor"/>
-        <path d="M36 17h3a5 5 0 0 1 0 10h-4" fill="none" stroke="currentColor" stroke-width="3"/>
-        <path d="M4 37h36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-      </symbol>
-
-      <symbol id="i-xicara-grande" viewBox="0 0 120 80">
-        <ellipse cx="58" cy="72" rx="50" ry="7" fill="rgba(0,0,0,.22)"/>
-        <ellipse cx="58" cy="68" rx="46" ry="8" fill="url(#g-porcelana)"/>
-        <ellipse cx="58" cy="66" rx="30" ry="4" fill="rgba(0,0,0,.08)"/>
-        <path d="M32 30h52v14c0 14-11 22-26 22S32 58 32 44z" fill="url(#g-porcelana)"/>
-        <path d="M84 34h6a9 9 0 0 1 0 18h-8" fill="none" stroke="url(#g-porcelana)" stroke-width="5"/>
-        <ellipse cx="58" cy="30" rx="26" ry="5" fill="#f4efe8"/>
-        <ellipse cx="58" cy="30.5" rx="22" ry="3.6" fill="#5b3318"/>
-        <ellipse cx="54" cy="29.8" rx="9" ry="1.2" fill="#8a5a33" opacity=".7"/>
-        <path d="M34 40h48" stroke="#c3172a" stroke-width="3"/>
-        <g class="vapor" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.4" stroke-linecap="round">
-          <path d="M48 22c-5-5 5-8 0-14"/><path d="M58 20c-5-5 5-8 0-14"/><path d="M68 22c-5-5 5-8 0-14"/>
-        </g>
-      </symbol>
-
       <symbol id="i-argola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 4.5v4" stroke="currentColor" stroke-width="2.6"/></symbol>
       <symbol id="i-gancho" viewBox="0 0 24 24"><path d="M12 3v7a4 4 0 1 1-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="3.5" r="1.8" fill="currentColor"/></symbol>
       <symbol id="i-carro" viewBox="0 0 24 24"><path d="M4 15l1.6-5A2 2 0 0 1 7.5 8.6h9a2 2 0 0 1 1.9 1.4L20 15v3a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1h-9v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="14.5" r="1.2" fill="currentColor"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/></symbol>
