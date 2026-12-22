@@ -412,3 +412,107 @@ textarea:focus { border-color: var(--champagne); outline: none; }
   .amostras .amostra { flex: 0 0 76px; }
 }
 .ferramenta[data-ferramenta="cadeira"] .botao { white-space: nowrap; }
+
+/* ---------- seções abaixo do J ---------- */
+.mais { position: relative; z-index: 1; background:
+  radial-gradient(ellipse 70% 40% at 50% 0%, rgba(73, 48, 39, .35), transparent 70%), var(--ameixa); }
+.secao { max-width: 1120px; margin: 0 auto; padding: 88px 22px 24px; }
+.secao-rotulo { margin: 0 0 10px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--champagne); }
+.secao h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 8.5vw, 64px); line-height: 1.02; letter-spacing: -.01em; }
+.secao h2 em { font-style: normal; color: #D9B77A; }
+.secao-intro { margin: 16px 0 0; max-width: 34em; font-size: 16px; color: var(--marfim-2); }
+.secao-nota { margin: 18px 0 0; font-size: 12px; color: var(--marfim-3, rgba(245,239,232,.5)); }
+
+.passos-visita { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; counter-reset: p; }
+.passos-visita li { position: relative; display: grid; grid-template-columns: 64px 1fr; column-gap: 14px; padding: 22px 0; border-top: 1px solid rgba(217, 183, 122, .22); }
+.passos-visita li:last-child { border-bottom: 1px solid rgba(217, 183, 122, .22); }
+.passo-num { grid-row: span 2; font-family: var(--serif); font-size: 40px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(217, 183, 122, .8); }
+.passos-visita h3 { margin: 2px 0 6px; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; }
+.passos-visita p { margin: 0; color: var(--marfim-2); font-size: 15px; }
+
+.molduras { list-style: none; margin: 36px -22px 0; padding: 0 22px 8px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.molduras::-webkit-scrollbar { display: none; }
+.moldura { position: relative; flex: 0 0 78%; max-width: 340px; aspect-ratio: 4 / 5; scroll-snap-align: center; display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba(217, 183, 122, .35); background: linear-gradient(160deg, rgba(73, 48, 39, .45), rgba(16, 13, 18, .9)); }
+.moldura::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(transparent, rgba(217, 183, 122, .7), transparent); }
+.moldura-lado { align-self: start; padding: 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--marfim-2); }
+.moldura-lado + .moldura-lado { text-align: right; }
+.moldura-nota { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; white-space: nowrap; font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px dashed rgba(217, 183, 122, .5); color: #D9B77A; background: rgba(16, 13, 18, .6); }
+
+.lista-duvidas { margin-top: 34px; border-top: 1px solid rgba(245, 239, 232, .12); }
+.duvida { border-bottom: 1px solid rgba(245, 239, 232, .12); }
+.duvida summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 2px; min-height: 44px; font-family: var(--serif); font-size: 21px; line-height: 1.25; }
+.duvida summary::-webkit-details-marker { display: none; }
+.duvida summary::after { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(217, 183, 122, .5);
+  background: linear-gradient(#D9B77A, #D9B77A) center / 11px 1px no-repeat, linear-gradient(#D9B77A, #D9B77A) center / 1px 11px no-repeat; transition: transform .3s var(--sai); }
+.duvida[open] summary::after { transform: rotate(45deg); border-color: var(--magenta); }
+.duvida summary:focus-visible { outline: 2px solid #D9B77A; outline-offset: 2px; border-radius: 6px; }
+.duvida p { margin: 0 0 22px; max-width: 40em; color: var(--marfim-2); font-size: 15px; }
+
+.trilho-videos { list-style: none; margin: 34px -22px 0; padding: 0 22px 10px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.trilho-videos::-webkit-scrollbar { display: none; }
+.trilho-videos li { flex: 0 0 66%; max-width: 260px; scroll-snap-align: start; }
+.video { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; aspect-ratio: 9 / 14; padding: 16px; border-radius: 20px; overflow: hidden; text-decoration: none; color: var(--marfim);
+  background: linear-gradient(180deg, rgba(16, 13, 18, .15) 30%, rgba(16, 13, 18, .92) 85%), var(--fundo) center / cover, var(--chocolate); border: 1px solid rgba(245, 239, 232, .1); transition: transform .4s var(--sai), border-color .3s; }
+.video:hover, .video:focus-visible { transform: translateY(-4px); border-color: rgba(217, 183, 122, .6); }
+.video:focus-visible { outline: 2px solid #D9B77A; outline-offset: 3px; }
+.video-tema { position: absolute; top: 14px; left: 14px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(16, 13, 18, .65); color: #D9B77A; }
+.video-play { position: absolute; top: 38%; left: 50%; translate: -50% -50%; width: 56px; height: 56px; border-radius: 50%; background: rgba(245, 239, 232, .14); backdrop-filter: blur(6px); border: 1px solid rgba(245, 239, 232, .4); }
+.video-play::after { content: ""; position: absolute; left: 22px; top: 18px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent var(--marfim); }
+.video-titulo { font-family: var(--serif); font-size: 21px; line-height: 1.15; }
+.video-ver { font-size: 13px; color: #D9B77A; }
+
+.fecho { text-align: center; padding-bottom: 96px; }
+.fecho .secao-intro { margin-inline: auto; }
+.fecho .botao { margin-top: 26px; min-height: 52px; padding: 0 28px; font-size: 16px; }
+
+/* entrada suave ao rolar */
+.js .revela-rolar { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--sai), transform .8s var(--sai); }
+.js .revela-rolar.visivel { opacity: 1; transform: none; }
+
+@media (min-width: 900px) {
+  .secao { padding: 128px 40px 32px; }
+  .passos-visita { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .passos-visita li { grid-template-columns: 1fr; border-bottom: 1px solid rgba(217, 183, 122, .22); }
+  .passo-num { grid-row: auto; font-size: 56px; margin-bottom: 18px; }
+  .molduras, .trilho-videos { margin-inline: 0; padding-inline: 0; overflow: visible; display: grid; }
+  .molduras { grid-template-columns: repeat(3, 1fr); }
+  .moldura { max-width: none; }
+  .trilho-videos { grid-template-columns: repeat(4, 1fr); }
+  .trilho-videos li { max-width: none; }
+  .duvidas { display: grid; grid-template-columns: 1fr 1.4fr; grid-template-rows: auto auto 1fr; column-gap: 64px; align-items: start; }
+  .video { aspect-ratio: 4 / 5; }
+  .duvidas .secao-rotulo, .duvidas h2 { grid-column: 1; }
+  .duvidas .lista-duvidas { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  .duvidas .secao-nota { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .revela-rolar { opacity: 1; transform: none; transition: none; }
+  .video, .duvida summary::after { transition: none; }
+}
+
+/* seções abertas: tudo à mostra, sem acordeão nem rolagem lateral */
+.duvida { padding: 22px 0; }
+.duvida h3 { margin: 0 0 8px; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; }
+.duvida h3::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 12px 3px 0; border-radius: 50%; background: var(--magenta); }
+.duvida p { margin: 0; }
+.molduras, .trilho-videos { overflow: visible; margin-inline: 0; padding-inline: 0; display: grid; scroll-snap-type: none; }
+.molduras { grid-template-columns: 1fr; }
+.moldura { max-width: none; aspect-ratio: 16 / 10; }
+.trilho-videos { grid-template-columns: 1fr 1fr; gap: 12px; }
+.trilho-videos li { max-width: none; }
+.video { aspect-ratio: 3 / 4; padding: 12px; }
+.video-titulo { font-size: 17px; }
+.video-tema { top: 10px; left: 10px; font-size: 10px; }
+.video-play { width: 46px; height: 46px; }
+.video-play::after { left: 18px; top: 14px; border-width: 9px 0 9px 14px; }
+@media (min-width: 640px) { .molduras { grid-template-columns: repeat(3, 1fr); } .moldura { aspect-ratio: 4 / 5; } }
+@media (min-width: 900px) {
+  .trilho-videos { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .video { aspect-ratio: 4 / 5; padding: 16px; }
+  .video-titulo { font-size: 21px; }
+  .duvidas .lista-duvidas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; border-top: 0; }
+  .duvidas { grid-template-columns: 1fr; }
+  .duvidas .lista-duvidas { grid-column: 1; grid-row: auto; margin-top: 34px; }
+  .duvida { border-top: 1px solid rgba(245, 239, 232, .12); border-bottom: 0; }
+}

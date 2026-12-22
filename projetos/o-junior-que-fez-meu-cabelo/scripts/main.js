@@ -414,6 +414,15 @@ $('[data-acao="limpar"]').addEventListener('click', () => {
 });
 $('[data-acao="voltar-cena"]').addEventListener('click', fechar);
 
+// ---------- seções abaixo do J: entram ao rolar ----------
+(() => {
+  const itens = $$('.mais .secao > *');
+  if (reduzido || !('IntersectionObserver' in window)) return;
+  itens.forEach((el) => el.classList.add('revela-rolar'));
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('visivel'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  itens.forEach((el) => io.observe(el));
+})();
+
 // ---------- início ----------
 desenhaContador();
 abertura();

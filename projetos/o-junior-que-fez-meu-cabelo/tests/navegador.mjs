@@ -169,6 +169,19 @@ console.log('\nCelular 390×844 (toque)');
   ok(await b.js(`return document.querySelector('[data-livro-pos]').textContent === '3 de 3';`), 'livro vira as páginas');
   await b.tecla('Escape', 'Escape', 27);
 
+  // seções abaixo do J
+  ok(await b.js(`return ['atendimento', 'transformacoes', 'duvidas', 'videos'].every((id) => document.getElementById(id));`), 'seções de atendimento, transformações, dúvidas e vídeos existem');
+  const videos = await b.js(`return [...document.querySelectorAll('.trilho-videos a')].map((a) => a.href);`);
+  ok(videos.length === 8 && videos.every((h) => /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(h)), 'oito vídeos apontam para o YouTube');
+  ok(await b.js(`return document.querySelectorAll('.duvida').length === 6 && [...document.querySelectorAll('.duvida p')].every((p) => p.offsetHeight > 0);`), 'seis dúvidas com a resposta à mostra');
+  ok(await b.js(`const l = document.querySelector('.trilho-videos'); return l.scrollWidth <= l.clientWidth + 1;`), 'vídeos em grade, sem rolagem lateral');
+  ok(await b.js(`return document.querySelectorAll('.moldura-nota').length === 3 && !document.querySelector('.transformacoes img');`), 'transformações sem fotos inventadas');
+  await b.tocaEm('.fecho [data-abre="cadeira"]'); await b.espera(400);
+  f = await b.js(folha);
+  ok(f.aberta && f.ferramenta === 'cadeira', 'botão do fim da página abre a cadeira');
+  await b.tecla('Escape', 'Escape', 27); await b.espera(300);
+  await b.js(`window.scrollTo(0, 0); return 1;`);
+
   // cadeira
   await b.tocaEm('.barra [data-abre="cadeira"]'); await b.espera(400);
   await b.tira('07a-cadeira-resumo.jpg');
