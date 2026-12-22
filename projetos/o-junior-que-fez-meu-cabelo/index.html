@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>O Junior Que Fez Meu Cabelo · prévia conceitual</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Prévia conceitual da Marcos Dev inspirada no trabalho do Júnior, cabeleireiro em Viamão: experimenta uma cor no J de cabelo, entende o fio e monta a conversa para a cadeira.">
+  <meta name="theme-color" content="#100D12">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="O Junior Que Fez Meu Cabelo · prévia conceitual">
+  <meta property="og:description" content="Leva a gota até o J e experimenta uma cor. Demonstração independente da Marcos Dev, não é o site oficial.">
+  <meta property="og:url" content="https://marcosdevweb.com.br/projetos/o-junior-que-fez-meu-cabelo/">
+  <meta property="og:image" content="https://marcosdevweb.com.br/projetos/o-junior-que-fez-meu-cabelo/assets/images/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/j/j-cabelo-560w.avif 560w, assets/images/j/j-cabelo-957w.avif 957w" imagesizes="(max-width: 700px) 60vw, 34vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles/main.css">
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('junior-abertura'))document.documentElement.classList.add('abertura-vista')}catch(e){}</script>
+</head>
+<body>
+  <a class="pular" href="#opcoes-lista">Pular para as opções</a>
+
+  <header class="topo">
+    <p class="selo">Prévia conceitual · Marcos Dev</p>
+    <p class="marca" translate="no">O Junior <span>Que Fez Meu Cabelo</span></p>
+    <div class="topo-acoes">
+      <a class="topo-link" href="#opcoes" data-abre="opcoes">Ver opções</a>
+      <button class="pausa" type="button" aria-pressed="false" data-pausa>
+        <span class="pausa-icone" aria-hidden="true"></span><span class="pausa-texto">Pausar movimento</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="cena" id="cena">
+    <div class="titulo">
+      <p class="pergunta" aria-hidden="true"><span>Que cabelo lindo…</span> <span>Quem fez teu cabelo?</span></p>
+      <h1 class="resposta"><span class="r1" translate="no">O Junior</span> <span class="r2" translate="no">Que Fez Meu Cabelo</span></h1>
+      <p class="assinatura">A arte de transformar. A ciência de cuidar.</p>
+    </div>
+
+    <div class="palco" id="palco">
+      <div class="luz" aria-hidden="true"></div>
+
+      <div class="j" id="j">
+        <div class="j-arte">
+          <picture>
+            <source type="image/avif" srcset="assets/images/j/j-cabelo-560w.avif 560w, assets/images/j/j-cabelo-957w.avif 957w" sizes="(max-width: 700px) 60vw, 34vw">
+            <source type="image/webp" srcset="assets/images/j/j-cabelo-560w.webp 560w, assets/images/j/j-cabelo-957w.webp 957w" sizes="(max-width: 700px) 60vw, 34vw">
+            <img id="j-img" src="assets/images/j/j-cabelo-957w.webp" width="958" height="1431" alt="Letra J esculpida numa mecha de cabelo castanho-chocolate, com fios soltos nas pontas" fetchpriority="high" decoding="async">
+          </picture>
+          <canvas id="j-cor" aria-hidden="true"></canvas>
+          <div class="reflexo" aria-hidden="true"></div>
+          <div class="lente" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <nav class="objetos" id="opcoes-lista" aria-label="O que tem ao redor do J">
+        <button class="obj" type="button" data-abre="cortes" style="--p:0">
+          <span class="obj-arte"><picture><source type="image/avif" srcset="assets/images/objetos/tesoura-240w.avif 240w, assets/images/objetos/tesoura-480w.avif 480w" sizes="18vh"><img src="assets/images/objetos/tesoura-480w.webp" srcset="assets/images/objetos/tesoura-240w.webp 240w, assets/images/objetos/tesoura-480w.webp 480w" sizes="18vh" width="480" height="480" alt=""></picture></span>
+          <span class="obj-rotulo">Cortes</span>
+        </button>
+        <button class="obj" type="button" data-abre="cores" style="--p:1">
+          <span class="obj-arte"><picture><source type="image/avif" srcset="assets/images/objetos/pipeta-240w.avif 240w, assets/images/objetos/pipeta-480w.avif 480w" sizes="18vh"><img src="assets/images/objetos/pipeta-480w.webp" srcset="assets/images/objetos/pipeta-240w.webp 240w, assets/images/objetos/pipeta-480w.webp 480w" sizes="18vh" width="480" height="480" alt=""></picture></span>
+          <span class="obj-rotulo">Cores</span>
+        </button>
+        <button class="obj" type="button" data-abre="fio" style="--p:2">
+          <span class="obj-arte"><picture><source type="image/avif" srcset="assets/images/objetos/microscopio-240w.avif 240w, assets/images/objetos/microscopio-480w.avif 480w" sizes="18vh"><img src="assets/images/objetos/microscopio-480w.webp" srcset="assets/images/objetos/microscopio-240w.webp 240w, assets/images/objetos/microscopio-480w.webp 480w" sizes="18vh" width="480" height="480" alt=""></picture></span>
+          <span class="obj-rotulo">Ver o fio</span>
+        </button>
+        <button class="obj" type="button" data-abre="cuidados" style="--p:3">
+          <span class="obj-arte"><picture><source type="image/avif" srcset="assets/images/objetos/frasco-240w.avif 240w, assets/images/objetos/frasco-480w.avif 480w" sizes="18vh"><img src="assets/images/objetos/frasco-480w.webp" srcset="assets/images/objetos/frasco-240w.webp 240w, assets/images/objetos/frasco-480w.webp 480w" sizes="18vh" width="480" height="480" alt=""></picture></span>
+          <span class="obj-rotulo">Cuidados</span>
+        </button>
+        <button class="obj" type="button" data-abre="junior" style="--p:4">
+          <span class="obj-arte"><picture><source type="image/avif" srcset="assets/images/objetos/livro-240w.avif 240w, assets/images/objetos/livro-480w.avif 480w" sizes="18vh"><img src="assets/images/objetos/livro-480w.webp" srcset="assets/images/objetos/livro-240w.webp 240w, assets/images/objetos/livro-480w.webp 480w" sizes="18vh" width="480" height="480" alt=""></picture></span>
+          <span class="obj-rotulo">O Júnior</span>
+        </button>
+        <button class="obj" type="button" data-abre="inspiracoes" style="--p:5">
+          <span class="obj-arte"><picture><source type="image/avif" srcset="assets/images/objetos/espelho-240w.avif 240w, assets/images/objetos/espelho-480w.avif 480w" sizes="18vh"><img src="assets/images/objetos/espelho-480w.webp" srcset="assets/images/objetos/espelho-240w.webp 240w, assets/images/objetos/espelho-480w.webp 480w" sizes="18vh" width="480" height="480" alt=""></picture></span>
+          <span class="obj-rotulo">Inspirações</span>
+        </button>
+        <button class="obj" type="button" data-abre="cadeira" style="--p:6">
+          <span class="obj-arte"><picture><source type="image/avif" srcset="assets/images/objetos/cadeira-240w.avif 240w, assets/images/objetos/cadeira-480w.avif 480w" sizes="18vh"><img src="assets/images/objetos/cadeira-480w.webp" srcset="assets/images/objetos/cadeira-240w.webp 240w, assets/images/objetos/cadeira-480w.webp 480w" sizes="18vh" width="480" height="480" alt=""></picture></span>
+          <span class="obj-rotulo">Sentar na cadeira</span>
+        </button>
+      </nav>
+
+      <div class="gota-casa">
+        <button class="gota" id="gota" type="button" aria-describedby="dica">
+          <img src="assets/images/objetos/gota-240w.webp" width="240" height="240" alt="">
+          <span class="sr">Pintar o J com a gota magenta e abrir as cores</span>
+        </button>
+      </div>
+      <p class="dica" id="dica">Leva a gota até o J ou toca nela</p>
+      <button class="outras-cores" type="button" data-abre="cores" hidden>Experimentar outras cores</button>
+    </div>
+
+    <div class="barra">
+      <button class="barra-escolhas" type="button" data-abre="escolhas">Minhas escolhas <span class="contador" data-contador hidden>0</span></button>
+      <button class="barra-cadeira" type="button" data-abre="cadeira">Sentar na cadeira</button>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>Demonstração independente inspirada no trabalho do Júnior. Esta prévia não é o site oficial.</p>
+    <p>Imagens de cabelo, objetos e cortes são ilustrações geradas para esta prévia. Conceito e site: Marcos Dev.</p>
+  </footer>
+
+  <dialog class="folha" id="folha" aria-labelledby="folha-titulo">
+    <div class="folha-caixa">
+      <div class="folha-pega" aria-hidden="true"><span></span></div>
+      <header class="folha-topo">
+        <h2 id="folha-titulo">Opções</h2>
+        <button class="fechar" type="button" data-fechar><span class="sr">Fechar</span><span aria-hidden="true" class="x"></span></button>
+      </header>
+      <div class="folha-corpo">
+
+        <!-- CORES -->
+        <section class="ferramenta" data-ferramenta="cores" data-titulo="Experimenta uma cor" hidden>
+          <p class="nota-topo">Toca numa cor e olha o J mudar.</p>
+          <div class="amostras" role="group" aria-label="Cores" data-amostras></div>
+          <p class="estado-cor" data-estado-cor></p>
+          <div class="comparar" data-comparar hidden>
+            <p class="rotulo-campo">Comparar com</p>
+            <div class="amostras pequenas" role="group" aria-label="Cor para comparar" data-amostras-comparar></div>
+            <label class="divisor"><span>Divisor</span><input type="range" min="5" max="95" value="50" data-divisor aria-label="Posição do divisor entre as duas cores"></label>
+          </div>
+          <div class="acoes">
+            <button type="button" class="botao" data-acao="comparar" aria-pressed="false">Comparar</button>
+            <button type="button" class="botao principal" data-acao="guardar-cor">Guardar cor</button>
+            <button type="button" class="botao" data-acao="original">Voltar ao original</button>
+          </div>
+          <p class="aviso">As cores são referências. O resultado depende da base do teu cabelo.</p>
+        </section>
+
+        <!-- CORTES (tesoura) e INSPIRAÇÕES (espelho) -->
+        <section class="ferramenta" data-ferramenta="cortes" data-titulo="Que corte combina com o que tu quer?" hidden>
+          <div class="chips" role="group" aria-label="O que tu quer" data-desejos></div>
+          <div class="inspiracoes" data-lista-cortes></div>
+        </section>
+        <section class="ferramenta" data-ferramenta="inspiracoes" data-titulo="Inspirações de transformação" hidden>
+          <p class="nota-topo">Toca na foto para ver o detalhe de perto.</p>
+          <div class="inspiracoes trilho" data-lista-inspiracoes></div>
+        </section>
+
+        <!-- MICROSCÓPIO -->
+        <section class="ferramenta" data-ferramenta="fio" data-titulo="O fio de perto" hidden>
+          <div class="abas" role="tablist" aria-label="Vistas do fio">
+            <button type="button" role="tab" id="aba-cuticula" aria-controls="vista-fio" data-vista="cuticula" aria-selected="true">Superfície</button>
+            <button type="button" role="tab" id="aba-cortex" aria-controls="vista-fio" data-vista="cortex" aria-selected="false" tabindex="-1">Por dentro</button>
+            <button type="button" role="tab" id="aba-ponta" aria-controls="vista-fio" data-vista="ponta" aria-selected="false" tabindex="-1">Ponta dupla</button>
+          </div>
+          <div class="vista" id="vista-fio" role="tabpanel" aria-labelledby="aba-cuticula">
+            <figure class="macro">
+              <picture data-macro><img alt="" width="800" height="800" loading="lazy" decoding="async"></picture>
+              <button type="button" class="ponto" data-ponto aria-expanded="false" aria-controls="explica"><span class="sr">Abrir explicação</span></button>
+              <figcaption>Representação ampliada e ilustrativa</figcaption>
+            </figure>
+            <div class="explica" id="explica" hidden>
+              <p data-explica-texto></p>
+              <button type="button" class="botao" data-acao="perguntar" aria-pressed="false">Quero perguntar sobre isso</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FRASCO -->
+        <section class="ferramenta" data-ferramenta="cuidados" data-titulo="O que tu quer cuidar hoje?" hidden>
+          <div class="frasco-cena">
+            <div class="frasco-vidro">
+              <picture><source type="image/avif" srcset="assets/images/objetos/frasco-480w.avif"><img src="assets/images/objetos/frasco-480w.webp" width="480" height="480" alt="" loading="lazy"></picture>
+              <span class="frasco-liquido" data-liquido aria-hidden="true"></span>
+              <span class="frasco-gota" data-gota-frasco aria-hidden="true"></span>
+            </div>
+          </div>
+          <p class="nota-topo">Escolhe até três.</p>
+          <div class="chips" role="group" aria-label="Objetivos de cuidado" data-cuidados></div>
+          <div class="resultado-cuidado" data-resultado-cuidado hidden>
+            <h3>Meus objetivos de cuidado</h3>
+            <p data-resumo-cuidado></p>
+          </div>
+          <div class="acoes">
+            <button type="button" class="botao principal" data-acao="guardar-cuidados">Guardar objetivos</button>
+          </div>
+          <p class="aviso">Aqui tu só conta o que quer cuidar. Produto e tratamento, o Júnior indica depois de ver o teu cabelo.</p>
+        </section>
+
+        <!-- LIVRO -->
+        <section class="ferramenta" data-ferramenta="junior" data-titulo="O Júnior" hidden>
+          <div class="livro" data-livro data-pagina="0">
+            <article class="pagina">
+              <p class="pagina-rotulo">Viamão</p>
+              <h3>23 anos de tesoura, cor e estudo</h3>
+              <p>O Júnior é cabeleireiro em Viamão. Na bio do perfil, em dezembro de 2026, ele conta 23 anos de profissão e cita os estudos de tricologia, cosmetologia capilar e Estética e Cosmética.</p>
+              <p>Nas publicações, ele mostra a mudança e também o que vem antes e depois dela: o preparo do fio e a manutenção em casa.</p>
+            </article>
+            <article class="pagina">
+              <p class="pagina-rotulo">Uma pergunta</p>
+              <h3>Por que o mesmo vermelho fica diferente em cada cabelo?</h3>
+              <p>Porque a cor nova encontra o que já existe em cada fio: o pigmento natural, as químicas de antes e o estado da fibra por dentro. Entender isso antes de escolher é o que deixa a mudança mais segura.</p>
+              <p>É esse lado de explicar as escolhas que aparece nos vídeos dele.</p>
+            </article>
+            <article class="pagina">
+              <p class="pagina-rotulo">Para conhecer mais</p>
+              <h3>Onde ele fala de cabelo</h3>
+              <ul class="links">
+                <li><a href="https://www.instagram.com/ojuniorquefezmeucabelo/" target="_blank" rel="noopener">Instagram @ojuniorquefezmeucabelo</a></li>
+                <li><a href="https://www.youtube.com/@juniorquefezmeucabelo" target="_blank" rel="noopener">Canal no YouTube</a></li>
+                <li><a href="https://www.amazon.com.br/dp/B0FCD91DJ1" target="_blank" rel="noopener">Conhecer o eBook</a></li>
+              </ul>
+              <p class="aviso">Links públicos do perfil, consultados em 22/12/2026.</p>
+            </article>
+          </div>
+          <div class="livro-nav">
+            <button type="button" class="botao" data-acao="pagina-anterior">Página anterior</button>
+            <span class="livro-pos" data-livro-pos aria-live="polite">1 de 3</span>
+            <button type="button" class="botao" data-acao="pagina-seguinte">Próxima página</button>
+          </div>
+        </section>
+
+        <!-- CADEIRA -->
+        <section class="ferramenta" data-ferramenta="cadeira" data-titulo="Senta na cadeira" hidden>
+          <div class="cadeira-topo">
+            <picture class="cadeira-giro"><source type="image/avif" srcset="assets/images/objetos/cadeira-240w.avif"><img src="assets/images/objetos/cadeira-240w.webp" width="240" height="240" alt="" loading="lazy"></picture>
+            <div class="progresso"><span class="progresso-barra" data-progresso></span></div>
+            <p class="progresso-texto" data-passo-texto></p>
+          </div>
+          <div class="passo" data-passo="resumo">
+            <h3>O que tu já guardou</h3>
+            <ul class="lista-escolhas" data-lista-escolhas-cadeira></ul>
+            <p class="vazio" data-vazio-cadeira hidden>Nada guardado ainda. Responde três perguntas rápidas ou pula direto para a mensagem.</p>
+          </div>
+          <div class="passo" data-passo="mudar" hidden>
+            <h3>O que tu tem vontade de mudar?</h3>
+            <div class="chips" role="group" aria-label="O que mudar" data-mudar></div>
+          </div>
+          <div class="passo" data-passo="preservar" hidden>
+            <h3>O que tu quer preservar?</h3>
+            <div class="chips" role="group" aria-label="O que preservar" data-preservar></div>
+          </div>
+          <div class="passo" data-passo="contar" hidden>
+            <h3><label for="texto-livre">Tem algo que tu quer contar pro Júnior?</label></h3>
+            <textarea id="texto-livre" rows="3" maxlength="240" data-texto placeholder="Opcional. Ex.: meu cabelo é fino e já foi descolorido."></textarea>
+            <p class="contagem" data-contagem aria-live="polite">0 de 240</p>
+          </div>
+          <div class="passo" data-passo="mensagem" hidden>
+            <h3><label for="mensagem">Tua mensagem para o Júnior</label></h3>
+            <textarea id="mensagem" rows="6" data-mensagem></textarea>
+            <p class="aviso" data-aviso-edicao hidden>Tu editou o texto. <button type="button" class="link" data-acao="refazer">Refazer com minhas escolhas</button></p>
+            <div class="acoes">
+              <a class="botao principal" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+              <button type="button" class="botao" data-acao="copiar">Copiar texto</button>
+            </div>
+            <p class="aviso">O WhatsApp abre com o texto pronto e tu escolhe o contato do Júnior. Nada é enviado sozinho.</p>
+            <div class="acoes discretas">
+              <button type="button" class="link" data-acao="limpar">Limpar escolhas</button>
+              <button type="button" class="link" data-acao="voltar-cena">Voltar à cena</button>
+            </div>
+          </div>
+          <div class="passo-nav">
+            <button type="button" class="botao" data-acao="passo-voltar">Voltar</button>
+            <button type="button" class="botao principal" data-acao="passo-seguir">Continuar</button>
+          </div>
+        </section>
+
+        <!-- MINHAS ESCOLHAS -->
+        <section class="ferramenta" data-ferramenta="escolhas" data-titulo="Minhas escolhas" hidden>
+          <ul class="lista-escolhas" data-lista-escolhas></ul>
+          <p class="vazio" data-vazio-escolhas>Ainda nada guardado. Experimenta uma cor no J, guarda um corte ou conta o que tu quer cuidar.</p>
+          <div class="acoes">
+            <button type="button" class="botao principal" data-abre="cadeira">Sentar na cadeira</button>
+          </div>
+        </section>
+
+        <!-- LISTA COMPLETA -->
+        <section class="ferramenta" data-ferramenta="opcoes" data-titulo="Tudo o que tem aqui" hidden>
+          <ul class="lista-opcoes">
+            <li><button type="button" data-abre="cores">Cores <span>experimenta uma cor no J</span></button></li>
+            <li><button type="button" data-abre="cortes">Cortes <span>pelo que tu quer manter ou mudar</span></button></li>
+            <li><button type="button" data-abre="inspiracoes">Inspirações <span>transformações para ver de perto</span></button></li>
+            <li><button type="button" data-abre="fio">Ver o fio <span>o cabelo no microscópio</span></button></li>
+            <li><button type="button" data-abre="cuidados">Cuidados <span>o que tu quer cuidar hoje</span></button></li>
+            <li><button type="button" data-abre="junior">O Júnior <span>quem é e onde ele fala de cabelo</span></button></li>
+            <li><button type="button" data-abre="cadeira">Sentar na cadeira <span>monta a conversa</span></button></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <p class="sr" id="anuncio" aria-live="polite"></p>
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>
