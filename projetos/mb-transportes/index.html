@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MB Transportes | Fretes e mudanças em Porto Alegre</title>
+<meta name="description" content="Prepare seu pedido de orçamento para pequenos fretes e mudanças em Porto Alegre e Região Metropolitana.">
+<link rel="stylesheet" href="styles/main.css">
+<script defer src="scripts/main.js"></script>
+</head>
+<body>
+<div class="intro" aria-hidden="true">
+  <div class="brand">MB<small>TRANSPORTES</small></div>
+  <img src="assets/images/frete.svg" width="760" height="380" alt="">
+</div>
+<header><div class="wrap">
+<div class="brand">MB<small>TRANSPORTES</small></div>
+<a href="#orcamento">Pedir orçamento <span aria-hidden="true">↘</span></a>
+</div></header>
+<main>
+<section class="hero wrap">
+<div>
+<p class="area"><svg width="19" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1116 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Porto Alegre e Região Metropolitana</p>
+<h1>Fretes e<br><em>mudanças.</em></h1>
+<p>De um móvel só à mudança de casa.<br>Conte o que precisa levar e peça um orçamento.</p>
+</div>
+<img src="assets/images/frete.svg" width="760" height="380" alt="Ilustração de caminhão da MB Transportes em Porto Alegre">
+</section>
+<form class="wrap" id="orcamento">
+<div class="row"><h2>O que você precisa?</h2>
+<fieldset><legend>Tipo de serviço</legend>
+<label><input type="radio" name="servico" value="Pequeno frete" checked><span><svg viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>Pequeno frete</span></label>
+<label><input type="radio" name="servico" value="Mudança"><span><svg viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>Mudança</span></label>
+</fieldset></div>
+<div class="fields">
+<label>Retirada<input required pattern=".*\S.*" maxlength="90" name="origem" placeholder="Bairro e cidade"></label>
+<label>Entrega<input required pattern=".*\S.*" maxlength="90" name="destino" placeholder="Bairro e cidade"></label>
+<label>O que vai levar?<input required pattern=".*\S.*" maxlength="180" name="carga" placeholder="Ex. sofá e duas caixas"></label>
+<button>Revisar pedido <span aria-hidden="true">→</span></button>
+</div>
+<p class="hint">Você confere a mensagem antes de abrir o WhatsApp.</p>
+</form>
+<p class="pay"><span>Formas de pagamento</span> <b>Pix</b> <i>VISA</i> <b>Mastercard</b> <b>Elo</b></p>
+</main>
+<footer>Conceito independente da Marcos Dev · Veículo ilustrativo · Site não oficial</footer>
+<dialog aria-labelledby="titulo">
+<button type="button" aria-label="Fechar">×</button>
+<h2 id="titulo">Confira sua mensagem</h2>
+<p id="texto"></p>
+<p>Esta prévia abre uma conversa real com a MB Transportes. O envio é manual.</p>
+<a target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>
+</dialog>
+</body>
+</html>
