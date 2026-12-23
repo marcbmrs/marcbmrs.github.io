@@ -21,7 +21,7 @@ function money(cents){return (cents/100).toLocaleString('pt-BR',{style:'currency
 function priceLabel(p){return money(exampleCents[p.id])}
 function total(ids){return money(selection(ids).reduce((sum,p)=>sum+exampleCents[p.id],0))}
 const sheets={
- 201:['Duna',{'Formato':'Dois lugares com braços arredondados','Cor':'Terracota','Largura':'190 cm','Profundidade':'94 cm'},'Vista lateral','Vista traseira','Outra lateral'],
+ 201:['Duna',{'Formato':'3 lugares · retrátil','Cores':'Terracota, creme, oliva e grafite','Largura':'220 cm','Altura':'90 cm','Profundidade':'95 cm fechado · 150 cm aberto'},'Creme','Oliva','Grafite'],
  202:['Aurora',{'Conjunto':'Mesa redonda e quatro cadeiras','Base':'Central com detalhe canelado','Diâmetro':'110 cm'},'Vista em perspectiva','Vista de cima','Cadeira em detalhe'],
  203:['Oliva',{'Frente':'Verde oliva com puxadores dourados','Organização':'Seis portas e nicho central','Largura × altura':'150 × 200 cm'},'Lateral direita','Lateral esquerda','Portas abertas'],
  204:['Serra',{'Frente':'Portas de correr e detalhe ripado','Interior':'Cabideiro, prateleiras e gavetas','Largura × altura':'210 × 220 cm'},'Lateral direita','Lateral esquerda','Interior'],

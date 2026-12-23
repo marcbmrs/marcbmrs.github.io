@@ -1,0 +1,148 @@
+/* As quatro fotos de cada série dividem uma imagem quadrada. */
+.staged{display:block;position:relative;aspect-ratio:1;overflow:hidden;width:100%;border-radius:12px}
+.staged picture,.row .staged picture{position:absolute;width:201%;inset:-.45% auto auto -.45%}
+.staged:is(.tile1,.tile3) picture{left:-100.55%}
+.staged:is(.tile2,.tile3) picture{top:-100.55%}
+.row .staged{width:60px;flex:none}
+article .staged img,.row .staged img{border-radius:0}
+.catalogNote{font-size:14px;color:#6e5747}
+.samples .staged{position:absolute;top:50%;transform:translateY(-50%);border-radius:0}
+.samples button{position:relative}
+.samples:not(:empty):before,.colors:not(:empty):before{
+ content:attr(data-label);position:absolute;top:0;left:0;color:#725847;font-weight:600;font-size:12px
+}
+.console .samples,.console .colors{position:relative;padding-top:21px;margin-top:6px}
+#living .stage{background:#e8d3bb}
+#living .furniture,.baseScene{position:absolute;inset:0;translate:none;width:100%;height:100%;aspect-ratio:auto}
+.baseScene img,.baseScene picture{height:100%;object-fit:cover;object-position:50% 56%}
+.model .staged{position:absolute;top:56%;left:50%;width:max(100cqw,100cqh);transform:translate(-50%,-56%);border-radius:0}
+#living .model{animation:settle .65s cubic-bezier(.2,.7,.2,1) both}
+#living .model.leave{animation:fadeRoom .4s both;z-index:-1}
+@keyframes settle{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:none}}
+@keyframes fadeRoom{to{opacity:0}}
+.stage.empty .furniture{visibility:hidden}
+.stage .peek{position:absolute;z-index:2;left:12px;bottom:9px;font-size:12px;min-height:36px;padding:0 12px;border-radius:22px;background:#351806b8;color:white;backdrop-filter:blur(8px)}
+.stage .peek[aria-pressed=true]{background:var(--red)}
+.stage .dots{bottom:5px}
+.stage[data-place=jantar]{--backdrop:url(../assets/images/base-jantar-480w.webp)}
+.stage[data-place=cozinha]{--backdrop:url(../assets/images/base-cozinha-480w.webp)}
+.stage[data-place=quarto]{--backdrop:url(../assets/images/base-quarto-480w.webp)}
+#living .stage>button:is(.prev,.next){top:auto;bottom:5px;transform:none;width:40px;height:40px}
+#living .prev{left:auto;right:58px}
+#living .next{right:10px}
+.dots button{width:26px}
+#living .stage .openPlan{top:10px;right:10px}
+#living .stage .roomName{top:16px;font-size:clamp(23px,5vw,34px)}
+.stage:not([data-place=sala]) .roomName{background:#fff8ecdb;border-radius:24px;padding:6px 12px;left:10px;top:10px!important}
+.stage:not([data-place=sala]) .model .staged{top:75%;transform:translate(-50%,-75%)}
+#living .stage:not([data-place=sala]) .baseScene img{object-position:50% 75%}
+@media(max-width:700px) and (orientation:portrait){
+ #living .stage{height:min(100vw,100svh - 460px - env(safe-area-inset-bottom))}
+ #living .stage:not(.duna){height:min(100vw,100svh - 472px - env(safe-area-inset-bottom))}
+ .console.wrap{padding-top:8px}
+}
+@media(max-width:700px) and (orientation:portrait) and (max-height:765px){
+ #living .stage{height:min(100vw,100svh - 394px - env(safe-area-inset-bottom))}
+ #living .stage:not(.duna){height:min(100vw,100svh - 422px - env(safe-area-inset-bottom))}
+ .console.wrap{padding-top:0}
+ .console .samples,.console .colors{padding-top:17px;margin:0 0 4px}
+ .sofaInfo .summary{font-size:13px}
+ .stage .peek{min-height:32px;bottom:4px}
+ .stage .dots{bottom:0}
+ #living .stage>button:is(.prev,.next){bottom:1px}
+}
+/* Uma camada por cômodo, com cortes no eixo das paredes. */
+.map .layer{position:absolute;inset:0;pointer-events:none;z-index:0}
+.layer.area0{clip-path:polygon(0 41.2%,48.5% 41.2%,52% 100%,0 100%);transform-origin:26% 78%}
+.layer.area1{clip-path:polygon(49% 41.2%,100% 41.2%,100% 100%,52% 100%);transform-origin:75% 78%}
+.layer.area2{clip-path:polygon(0 0,48.5% 0,48.5% 41.2%,0 41.2%);transform-origin:25% 33%}
+.layer.area3{clip-path:polygon(48.5% 0,100% 0,100% 41.2%,48.5% 41.2%);transform-origin:75% 33%}
+.map button{position:relative;z-index:1}
+.layer.pending{opacity:0}
+.layer.arriving{animation:install .68s cubic-bezier(.2,.75,.32,1) both}
+@keyframes install{0%{opacity:0;transform:translateY(-4%) scale(.94)}65%{opacity:1;transform:scale(1.012)}100%{transform:none}}
+#plan .map button.furnished span{background:#fffbf0f5}
+#plan .map button:nth-of-type(-n+2){padding-bottom:9%}
+#plan .map button:nth-of-type(n+3){padding-bottom:2%}
+#plan.complete .map{animation:sunbeam 1.6s ease-out}
+@keyframes sunbeam{40%{filter:brightness(1.12) saturate(1.14)}}
+#plan .sum strong{font-variant-numeric:tabular-nums}
+#finish{grid-column:1/-1;text-align:center}
+#finish button{min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:0 7px}
+#shareStatus{color:#65361e;font-size:14px}
+#shareHouse{color:var(--red);font-weight:bold}
+#finish[hidden],.fit [hidden]{display:none}
+/* A escala é relativa à maior das duas larguras. */
+.studio:not(.ready) span{visibility:hidden}
+.ruler{position:relative;margin:0 0 7px;height:41px;background:#f0e6d6;border-radius:9px;padding:0;isolation:isolate}
+.partition{height:100%;width:var(--wall);border:solid #604633;border-width:4px 3px 0;border-radius:6px 6px 0 0;margin:auto}
+.scaleSofa{display:flex;gap:2px;position:absolute;left:50%;top:6px;transform:translateX(-50%);width:var(--sofa);height:31px;padding:8px 9px 2px;background:#95451f;border-radius:8px;box-shadow:0 3px 4px #33150430}
+.scaleSofa i{background:#cd7747;border-radius:4px;flex:1;box-shadow:inset 0 1px 2px #fff6}
+.blocked .scaleSofa{background:#9d0d18;animation:bump .3s ease}
+.blocked .scaleSofa i{background:#e0564b}
+.blocked .partition{position:relative;z-index:1;border-color:#460f0f}
+@keyframes bump{50%{translate:3px}}
+.fit .place:disabled{background:#756252;cursor:default}
+.fit .alternatives{width:100%;border-radius:14px}
+.fit .result{padding:7px 12px}
+.fit .studio.ready .photoPair{animation:settle .28s both}
+.fit h3{margin:10px 0}
+.fit .photoPair{overflow:hidden}
+@media(max-height:765px) and (orientation:portrait){
+ .fit h3{margin:4px 0;font-size:20px}
+ .fit .studio{width:min(100%,43svh);margin:auto}
+ .fit .modes{margin:20px auto 3px}
+ .fit .modes button{min-height:36px;padding:3px 12px}
+ .fit .result{font-size:14px;padding:4px 8px}
+ .fit .ruler{height:30px;margin-bottom:4px}
+ .scaleSofa{height:21px;padding:5px 8px 1px}
+ .fit .place,.fit .alternatives{margin:0;min-height:41px;font-size:15px}
+ .fit small{font-size:11px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .fit .ruler{height:32px}
+ .fit .scaleSofa{height:24px}
+ .fit .studio{grid-row:1/9}
+ .console .colors,.console .samples{margin:0 0 3px;padding-top:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ #living .model.leave{display:none}
+}
+@media(min-width:960px){:root{scroll-padding-top:82px}}
+@media(max-height:620px) and (orientation:portrait){
+ .fit .studio{width:min(100%,38svh)}
+ .fit .modes{margin-top:17px}
+ .fit .modes button{padding:2px 10px}
+ .fit h3{margin:2px 0}
+ .fit input{height:28px}
+ .fit small{margin:0}
+ .fit .studio span{font-size:11px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .fit .studio{width:min(100%,max(220px,100svh - 107px))}
+ .fit h3,.fit small{margin:0}
+ .fit input{height:30px}
+ .fit .result{padding:4px}
+ .fit .modes{margin:19px auto 2px}
+ .fit .alternatives{min-height:40px;margin:0}
+ .fit .ruler{margin-bottom:3px}
+}
+/* Em telas baixas, a peça alta precisa caber inteira entre o título e os controles. */
+@container (min-aspect-ratio: 11/10){
+ .stage:not([data-place=sala]) .model .staged,.stage:not([data-place=sala]) .baseScene picture{
+  position:absolute;top:50%;left:50%;width:100cqh;height:100cqh;transform:translate(-50%,-50%);border-radius:0
+ }
+ .stage:not([data-place=sala]) .baseScene:before{content:'';position:absolute;inset:-12%;background:var(--backdrop) center/cover;filter:blur(13px) brightness(.92)}
+ .stage:not([data-place=sala]) .model .staged,.stage:not([data-place=sala]) .baseScene picture{mask-image:linear-gradient(90deg,transparent,black 9%,black 91%,transparent)}
+ .stage:not([data-place=sala]) .roomName{font-size:17px!important;padding:5px 8px}
+ .stage:not([data-place=sala]) .dots{background:#27150680;border-radius:16px;height:20px;bottom:2px;align-items:center}
+ .stage:not([data-place=sala]) .dots button:before{height:7px;width:7px}
+ .stage:not([data-place=sala]) .openPlan{padding:0 9px;min-height:36px;font-size:12px}
+}
+#living:focus{outline:none}
+.stage[data-place=sala]+.console .samples{grid-template-columns:repeat(5,minmax(0,1fr))}
+.stage[data-place=sala] .dots button{width:22px}
+@media(max-width:365px){
+ .stage[data-place=sala] .dots{left:47%}
+ .stage[data-place=sala] .dots button{width:20px}
+}

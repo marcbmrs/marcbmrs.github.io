@@ -14,6 +14,7 @@ let filter=-1,ids=[],draft=null
 try{ids=selection(JSON.parse(localStorage.getItem('tesa-v1')||'[]')).map(p=>p.id)}catch{}
 const dialog=$('#details')
 function image(p,size='small'){
+ if(p.id===201)return `<span class="dunaPhoto angle-${p.angle??fabric}">${sofaPhoto(p.angle??fabric,size==='small')}</span>`
  const file='assets/images/'+p.file
  const sizes=size==='small'?'(max-width:700px) 46vw, 320px':size==='hero'?'(max-width:700px) 94vw, 670px':'660px'
  const set=ext=>file+'-480w.'+ext+' 480w, '+file+'-1200w.'+ext+' 1200w'
@@ -28,32 +29,32 @@ function catalog(){
  const group=products.filter(p=>filter===-1||filter===p.room)
  $('#total').textContent=group.length+' produtos'
  $('#filters').innerHTML=['Todos',...rooms].map((name,i)=>`<button data-room="${i-1}" aria-pressed="${filter===i-1}">${name}</button>`).join('')
- $('#grid').innerHTML=group.map(p=>`<article><a href="#produto-${p.id}">${image(p)}<small>${rooms[p.room]}${p.demo?' · Modelo IA':''}</small><strong>${p.name}</strong><span class="card-price">${priceLabel(p)} <span>· simulado</span></span></a>${heart(p)}</article>`).join('')
+ $('#grid').innerHTML=group.map(p=>`<article><a href="#produto-${p.id}">${staged(p,true)}<small>${rooms[p.room]}${p.demo?' · Modelo IA':''}</small><strong>${p.name}</strong><span class="card-price">${priceLabel(p)} <span>· simulado</span></span></a>${heart(p)}</article>`).join('')
 }
 function refresh(){
- document.querySelectorAll('.count').forEach(el=>el.textContent=ids.length)
+ document.querySelectorAll('.count').forEach(el=>el.textContent=ids.length||'')
  document.querySelectorAll('[data-save]').forEach(el=>{
   const saved=ids.includes(+el.dataset.save)
   el.setAttribute('aria-pressed',saved)
-  if(el.classList.contains('pill'))el.innerHTML=icon('heart')+(saved?'Remover da seleção':'Salvar na seleção')
+  if(el.classList.contains('pill'))el.innerHTML=icon('heart')+(saved?'Remover dos favoritos':'Salvar nos favoritos')
  })
 }
 const heading=t=>`<h2 id="heading">${t}</h2>`
 function productSheet(p){
  const [model,specs,...views]=sheets[p.id]
  const rows=Object.entries(specs).map(([term,value])=>`<div><dt>${term}</dt><dd>${value}</dd></div>`).join('')
- const labels=['Foto principal',...views]
+ const labels=[p.id===201?'Terracota':'Foto principal',...views]
  const pictures=labels.map((label,i)=>({
   ...p,angle:i,name:p.name+' · '+label,
   file:p.demo||i===0||p.id===126?p.file:'movel-'+p.id+'-'+i,
   crop:p.id===126?['','upper','lower'][i]:''
  }))
- return heading(p.name)+`<div class="pricing"><strong>${priceLabel(p)} <span>· preço simulado</span></strong><button class="quote" data-quote="${p.id}">Consultar loja</button></div>
+ return heading(p.name)+(p.id===201?measurements():'')+`<div class="pricing"><strong>${priceLabel(p)} <span>· preço simulado</span></strong><button class="quote" data-quote="${p.id}">Consultar loja</button></div>
  ${p.demo?'<div class="fiction">Modelo ilustrativo · Imagens geradas por IA</div>':''}
  <div class="gallery" aria-label="Galeria do produto">
  <button class="zoom" aria-label="Ampliar foto" aria-pressed="false">${pictures.map((item,i)=>`<span class="frame ${item.crop}" ${i?'hidden':''}>${image(item,'big')}</span>`).join('')}${icon('expand')}</button>
  <div class="thumbnails">${pictures.map((item,i)=>`<button class="thumb ${item.crop}" aria-label="${labels[i]}" aria-pressed="${!i}" data-slide="${i}">${image(item)}</button>`).join('')}<span aria-live="polite" class="caption"></span></div></div>
- <div class="actions"><button class="pill" data-save="${p.id}"></button><a href="#selecao">Ver seleção</a></div>
+ ${p.id!==201?placeButton(p):''}<div class="actions"><button class="pill" data-save="${p.id}"></button><a href="#selecao">Ver favoritos</a></div>
  <h3>Especificações</h3><dl class="specs">${model?'<div><dt>Modelo</dt><dd>'+model+'</dd></div>':''}${rows}</dl>
  <p>${tips[p.room]}</p><small>${p.demo?'Produto e medidas fictícios para demonstração.':'Referência da Tesa de dezembro de 2023. Confirme medidas, disponibilidade e itens inclusos com a loja.'} Os valores são exemplos, sem validade comercial.</small>`
 }
@@ -74,7 +75,7 @@ function galleryControls(){
   gallery.querySelector('.caption').textContent=(slide+1)+' / '+thumbs.length+' · '+thumbs[slide].getAttribute('aria-label')
   enlarge(false)
  }
- select(0)
+ select($('#wall')?fabric:0)
  thumbs.forEach((t,i)=>t.onclick=()=>select(i))
  zoom.onclick=()=>enlarge(!zoom.classList.contains('enlarged'))
  gallery.onkeydown=e=>{
@@ -90,7 +91,7 @@ function galleryControls(){
  }
 }
 function compareTile(item){
- return image(item,'big')+'<b>'+priceLabel(item)+'</b><br>Preço simulado'+(item.demo?' · Modelo IA':'')
+ return staged(item)+'<b>'+priceLabel(item)+'</b><br>Preço simulado'+(item.demo?' · Modelo IA':'')
 }
 function route(){
  const query=products.find(item=>location.hash==='#consulta-'+item.id)
@@ -98,8 +99,8 @@ function route(){
  const p=products.find(item=>key==='produto-'+item.id)
  let html=''
  if(p)html=productSheet(p)
- else if(key==='selecao')html=heading('Minha seleção')+(ids.length?selection(ids).map(item=>`<div class="row"><a href="#produto-${item.id}">${image(item)}<span>${item.name}${item.demo?' · Modelo IA':''}<br>${priceLabel(item)} · simulado</span></a><button data-save="${item.id}" aria-label="Remover ${item.name}">×</button></div>`).join('')+'<p class="sum">Total simulado <strong>'+total(ids)+'</strong></p><a class="pill" href="#mensagem">Preparar consulta '+icon('chat')+'</a>':'<p>Toque no coração dos móveis que você quer guardar.</p>')+'<a class="back" href="#catalogo">Explorar o catálogo</a>'
- else if(query||key==='mensagem')html=heading('Consulta pelo WhatsApp')+'<p>Prévia sem envio. Revise a mensagem e ajuste o que quiser.</p><textarea aria-label="Mensagem"></textarea><button class="pill" id="copy">Copiar mensagem</button><span role="status" id="feedback"></span>'
+ else if(key==='selecao')html=heading('Meus favoritos')+(ids.length?selection(ids).map(item=>`<div class="row"><a href="#produto-${item.id}">${staged(item,true)}<span>${item.name}${item.demo?' · Modelo IA':''}<br>${priceLabel(item)} · simulado</span></a><button data-save="${item.id}" aria-label="Remover ${item.name}">×</button></div>`).join('')+'<a class="pill" href="#favoritos">Preparar consulta '+icon('chat')+'</a>':'<p>Toque no coração dos móveis que você quer guardar.</p>')+'<a class="back" href="#catalogo">Explorar o catálogo</a>'
+ else if(query||key==='mensagem'||key==='favoritos')html=heading('Consulta pelo WhatsApp')+'<p>Prévia sem envio. Revise a mensagem e ajuste o que quiser.</p><textarea aria-label="Mensagem"></textarea><button class="pill" id="copy">Copiar mensagem</button><span role="status" id="feedback"></span>'
  else if(key==='loja')html=heading('Tesa da Protásio')+'<p>Protásio Alves · Porto Alegre, RS</p><p>Segunda a sexta, das 9h às 18h<br>Sábado, das 9h às 17h30<br>Domingo, fechada</p><small>Horários habituais. Consulte a loja em feriados.</small><a class="pill" href="#mensagem">Preparar consulta</a>'
  else {if(dialog.open)dialog.close();return}
  if(key==='selecao' && ids.length>1){
@@ -120,8 +121,11 @@ function route(){
  }
  compare()
  if(p)galleryControls()
+ if(p?.id===201)wireFit()
+ dialog.classList.toggle('sizing',p?.id===201)
+ if(key==='favoritos')$('textarea').value=message(ids)
  if(query)$('textarea').value=message([query.id])
- if(key==='mensagem'){$('textarea').value=draft??message(ids);$('textarea').oninput=e=>draft=e.target.value}
+ if(key==='mensagem'){$('textarea').value=draft??(homeItems.some(Boolean)?houseMessage():message(ids));$('textarea').oninput=e=>draft=e.target.value}
  dialog.showModal()
  dialog.querySelector('.sheet').scrollTop=0
  dialog.querySelector('.close').focus({preventScroll:true})

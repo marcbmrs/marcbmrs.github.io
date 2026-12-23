@@ -7,12 +7,15 @@
 <title>Tesa Móveis · Vitrine da Protásio Alves</title>
 <meta name="description" content="Explore móveis para sala, jantar, cozinha e quarto e monte sua seleção. Prévia independente da Marcos Dev.">
 <link rel="icon" href="assets/icons/tesa.svg">
-<link rel="stylesheet" href="styles/main.css?v=demo17">
+<link rel="stylesheet" href="styles/main.css?v=casa5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","name":"Tesa Móveis Protásio Alves","address":{"@type":"PostalAddress","addressLocality":"Porto Alegre","addressRegion":"RS","addressCountry":"BR"}}</script>
-<script defer src="scripts/logica.js?v=demo17"></script>
-<script defer src="scripts/main.js?v=demo17"></script>
-<script defer src="scripts/casa.js?v=demo17"></script>
-<link rel="stylesheet" href="styles/casa.css?v=demo17">
+<script defer src="scripts/logica.js?v=casa5"></script>
+<script defer src="scripts/montagem.js?v=casa5"></script>
+<script defer src="scripts/main.js?v=casa5"></script>
+<script defer src="scripts/casa.js?v=casa5"></script>
+<link rel="stylesheet" href="styles/casa.css?v=casa5">
+<link rel="stylesheet" href="styles/montagem.css?v=casa5">
+<link rel="stylesheet" href="styles/ambientes.css?v=casa5">
 </head>
 <body>
 <dialog id="arrival" aria-label="Entrada da Casa Tesa">
@@ -38,19 +41,22 @@
 <span id="status"></span>
 <a class="pill secondary" href="#selecao"><i data-icon="heart"></i>Minha seleção <b class="count">0</b></a>
 <a href="#mensagem" class="desktop" aria-label="WhatsApp"><i data-icon="chat"></i></a>
+<a class="savedLink" aria-label="Salvos" href="#selecao"><i data-icon="heart"></i></a>
+<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></summary><div><a href="#catalogo">Catálogo</a><a href="#loja">A loja</a><button class="again">Rever a entrada</button></div></details>
 </div></header>
 <main id="inicio">
-<section id="living" aria-label="Sala interativa">
+<section id="living" tabindex="-1" aria-label="Sala interativa">
 <div class="stage">
-  <button class="again" aria-label="Rever a entrada"><i data-icon="home"></i> Casa Tesa</button>
-  <button class="openPlan" aria-haspopup="dialog" aria-controls="plan"><i data-icon="grid"></i>Planta da casa</button>
+  <h2 class="roomName"></h2><div class="dots"></div>
+  <button class="openPlan" aria-haspopup="dialog" aria-controls="plan"><i data-icon="grid"></i>Planta</button>
+  <button class="peek" aria-pressed="false">Ver vazio</button>
   <div class="furniture" id="furniture"></div>
   <button class="prev" aria-label="Sofá anterior" data-move="-1"><i data-icon="left"></i></button>
   <button class="next" aria-label="Próximo sofá" data-move="1"><i data-icon="right"></i></button>
-  <small>Ambiente ilustrativo · Sem escala</small>
+
 </div>
 <div class="console wrap">
-  <div class="intro"><div class="label">Sala de estar</div><h2>Quem vai sentar aqui?</h2></div>
+  <div class="colors"></div>
   <div class="samples" aria-label="Escolher sofá"></div>
   <div class="sofaInfo" aria-live="polite"></div>
 </div>
@@ -58,21 +64,26 @@
 <div class="wrap">
 <section id="catalogo">
 <div class="line"><h2>Explore os móveis</h2><span id="total"></span></div>
-<div id="filters"></div>
+<p class="catalogNote">Cenas ilustrativas de IA. Abra a ficha para ver as fotos disponíveis.</p><div id="filters"></div>
 <div id="grid"></div>
 </section>
 <footer><h2>Tesa Móveis</h2><p>Protásio Alves · Porto Alegre, RS</p><a href="#loja">Conhecer a loja ↗</a><p>Conceito independente da Marcos Dev. Fotos do acervo da Tesa. Planta e ambientes ilustrativos gerados com IA. Consulte a loja sobre modelos, valores e disponibilidade.</p></footer>
 </div></main>
 <nav class="bottom" aria-label="Atalhos">
-<a href="#inicio"><i data-icon="home"></i>Vitrine</a><a href="#catalogo"><i data-icon="grid"></i>Catálogo</a>
-<a href="#selecao"><i data-icon="heart"></i>Seleção <b class="count">0</b></a>
-<a href="#loja"><i data-icon="shop"></i>Loja</a><a href="#mensagem"><i data-icon="chat"></i>WhatsApp</a>
+<a href="#inicio"><i data-icon="home"></i>Casa</a><button data-plan><i data-icon="grid"></i>Planta</button>
+<a href="#selecao"><i data-icon="heart"></i>Salvos <b class="count">0</b></a>
+<a href="#mensagem"><i data-icon="chat"></i>WhatsApp</a>
 </nav>
 <dialog id="plan" aria-labelledby="plan-title"><div class="sheet">
 <button class="close" aria-label="Fechar planta">×</button>
-<div class="label">Casa Tesa</div><h2 id="plan-title">Por onde vamos?</h2>
-<div class="map"></div>
-<p>Toque em um cômodo para entrar. Os corações mostram quantos móveis você salvou em cada ambiente.</p>
+<h2 id="plan-title">Minha Casa Tesa</h2>
+<div id="progressText"></div><progress max="4" value="0" aria-label="Ambientes montados"></progress>
+<div class="planArt"><div class="map"></div></div><div class="sum">Total ilustrativo<strong id="houseTotal"></strong></div>
+<button id="continue" class="pill"></button>
+<div id="finish" hidden>
+<button id="shareHouse">Compartilhar minha casa</button><button id="editHouse">Alterar escolhas</button>
+<div id="shareStatus" role="status"></div></div>
+<div id="chosen"></div>
 </div></dialog>
 <dialog id="details" aria-labelledby="heading"><div class="sheet"><div class="handle"></div><button class="close" aria-label="Fechar" autofocus>×</button><div id="content"></div></div></dialog>
 </body></html>
