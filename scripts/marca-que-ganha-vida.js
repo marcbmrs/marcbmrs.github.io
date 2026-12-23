@@ -11,45 +11,107 @@ const projects=[
  ['classe-veiculos','Classe Veículos']
 ]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let active=0,paused=reduced.matches
+const gallery=$('#phones')
+let active=0,paused=reduced.matches||navigator.connection?.saveData===true
+let visible=false
 const cycle=i=>(i+projects.length)%projects.length
-const timers=[]
-function show(i){
- timers.splice(0).forEach(clearTimeout)
- active=cycle(i)
- $('#phones').replaceChildren()
- for(const offset of [-1,1,0]){
- const [slug,title]=projects[cycle(active+offset)]
+const previews=projects.map(([slug,title],index)=>{
  const link=document.createElement('a')
- link.className='phone '+(offset<0?'left':offset?'right':'center')
+ link.className='phone'
  link.href='https://marcosdevweb.com.br/projetos/'+slug+'/'
  link.target='_blank'
  link.rel='noopener'
+ link.draggable=false
  link.setAttribute('aria-label','Abrir '+title+' em nova aba')
- const img=new Image(293,589)
- img.alt=''
- const base='assets/images/marca-que-ganha-vida/'+slug
- const delay=offset<0?850:offset>0?1700:0
- img.src=base+(paused||delay?'-capa':'')+'.webp'
- if(!paused&&delay) timers.push(setTimeout(()=>{img.src=base+'.webp'},delay))
- link.append(img)
- $('#phones').append(link)
- if(!offset){
- $('#open').href=link.href
- $('#open span').textContent=title
- }
+ const clip=document.createElement('video')
+ clip.muted=true
+ clip.defaultMuted=true
+ clip.loop=true
+ clip.playsInline=true
+ clip.preload='none'
+ clip.poster='assets/images/marca-que-ganha-vida/'+slug+'-inicio.webp'
+ clip.setAttribute('aria-hidden','true')
+ clip.disablePictureInPicture=true
+ link.append(clip)
+ gallery.append(link)
+ return {link,clip,index,url:'assets/media/marca-que-ganha-vida/'+slug+'.mp4',timer:null}
+})
+function playback(){
+ const run=visible&&!document.hidden&&!paused
+ for(const entry of previews){
+  const {link,clip}=entry
+  if(!run||link.inert){
+   clearTimeout(entry.timer)
+   entry.timer=null
+   clip.pause()
+   continue
+  }
+  if(!clip.paused||entry.timer!==null)continue
+  const delay=clip.src||link.classList.contains('center')?0:link.classList.contains('left')?650:1300
+  const start=()=>{
+   entry.timer=null
+   if(!clip.src)clip.src=entry.url
+   clip.play().catch(error=>{
+    if(error.name==='NotAllowedError'&&!paused){paused=true;playback()}
+   })
+  }
+  if(delay)entry.timer=setTimeout(start,delay)
+  else start()
  }
  $('#pause').textContent=paused?'▷ Reproduzir':'Ⅱ Pausar'
 }
-$('#pause').onclick=()=>{paused=!paused;show(active)}
-reduced.onchange=ev=>{paused=ev.matches;show(active)}
+function show(i){
+ active=cycle(i)
+ for(const {index,link} of previews){
+  const slot=cycle(index-active)
+  link.className='phone '+['center','right','rear','left'][slot]
+  link.inert=slot===2
+ }
+ $('#open').href=previews[active].link.href
+ $('#open span').textContent=projects[active][1]
+ playback()
+}
 show(0)
+const galleryObserver=new IntersectionObserver(([entry])=>{
+ visible=entry.isIntersecting
+ playback()
+})
+galleryObserver.observe(gallery)
+document.addEventListener('visibilitychange',playback)
+$('#pause').onclick=()=>{paused=!paused;playback()}
+reduced.addEventListener('change',()=>{paused=reduced.matches;playback()})
 $('#open').previousElementSibling.onclick=()=>show(active-1)
 $('#open').nextElementSibling.onclick=()=>show(active+1)
-let start,swiped=false
-$('#phones').ontouchstart=ev=>{swiped=false;start=ev.touches[0].clientX}
-$('#phones').ontouchend=ev=>{const dx=ev.changedTouches[0].clientX-start;if(Math.abs(dx)>50){swiped=true;show(active-Math.sign(dx))}}
-$('#phones').onclick=ev=>{if(swiped&&ev.detail)ev.preventDefault()}
+gallery.onkeydown=e=>{
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
+ e.preventDefault()
+ show(active+(e.key==='ArrowLeft'?-1:1))
+ previews[active].link.focus({preventScroll:true})
+}
+let swipe,swiped=false
+gallery.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ swiped=false
+ swipe={id:e.pointerId,x:e.clientX,y:e.clientY}
+}
+gallery.onpointermove=e=>{
+ if(!swipe||swipe.id!==e.pointerId||swiped)return
+ const dx=Math.abs(e.clientX-swipe.x),dy=Math.abs(e.clientY-swipe.y)
+ if(dy>dx&&dy>8){swipe=null;return}
+ if(dx>10){
+  swiped=true
+  gallery.setPointerCapture(e.pointerId)
+ }
+}
+gallery.onpointerup=e=>{
+ if(!swipe||swipe.id!==e.pointerId)return
+ const dx=e.clientX-swipe.x
+ if(swiped&&Math.abs(dx)>38)show(active-Math.sign(dx))
+ swipe=null
+}
+gallery.onpointercancel=()=>{swipe=null}
+gallery.onclick=e=>{if(swiped&&e.detail)e.preventDefault()}
+
 for(const selector of ['.wheel','.petals']){
  Array.from('♈♉♊♋♌♍♎♏♐♑♒♓').forEach((symbol,i)=>{
   const part=document.createElement('span')
@@ -193,7 +255,16 @@ function dock(){
  const area=$('#criar').getBoundingClientRect()
  $('.dock').classList.toggle('visible',area.top>innerHeight-90&&$('.intro .cta').getBoundingClientRect().bottom<0&&$('footer').getBoundingClientRect().top>innerHeight-80)
 }
-addEventListener('scroll',dock,{passive:true})
+let scrollFrame=0
+function scheduleScroll(){
+ if(scrollFrame)return
+ scrollFrame=requestAnimationFrame(()=>{
+  scrollFrame=0
+  dock()
+  if(closing.classList.contains('in-view')&&!reduced.matches)spreadPhones()
+ })
+}
+addEventListener('scroll',scheduleScroll,{passive:true})
 dock()
 
 
@@ -249,9 +320,12 @@ for(let i=0;i<28;i++){
  point.style.setProperty('--delay',(i%6)*.1+'s')
  $('.glints').append(point)
 }
+let lastProgress
 function spreadPhones(){
  const rect=closing.getBoundingClientRect()
  const progress=reduced.matches?1:Math.min(1,Math.max(0,(innerHeight-rect.top)/Math.min(rect.height*.75,innerHeight*.72)))
+ if(progress===lastProgress)return
+ lastProgress=progress
  endArt.style.setProperty('--spread',(28+70*progress)+'%')
  endArt.style.setProperty('--tilt',(5+12*progress)+'deg')
  endArt.style.setProperty('--lift',(14-14*progress)+'%')
@@ -261,12 +335,19 @@ function spreadPhones(){
 const endObserver=new IntersectionObserver(entries=>{
  const visible=entries[0].isIntersecting
  closing.classList.toggle('in-view',visible)
- if(visible){
-  spreadPhones()
-  addEventListener('scroll',spreadPhones,{passive:true})
- }else removeEventListener('scroll',spreadPhones)
+ if(visible)spreadPhones()
 })
 endObserver.observe(closing)
 reduced.addEventListener('change',spreadPhones)
 addEventListener('resize',spreadPhones)
 spreadPhones()
+
+// The page stays readable without JS and on direct anchor landings.
+const entrances=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue
+  entrances.unobserve(target)
+  if(!reduced.matches)target.classList.add('enter-section')
+ }
+},{rootMargin:'0px 0px -6% 0px'})
+document.querySelectorAll('main > section, footer').forEach(el=>entrances.observe(el))
