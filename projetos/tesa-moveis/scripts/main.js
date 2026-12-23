@@ -17,7 +17,9 @@ function image(p,size='small'){
  const file='assets/images/'+p.file
  const sizes=size==='small'?'(max-width:700px) 46vw, 320px':size==='hero'?'(max-width:700px) 94vw, 670px':'660px'
  const set=ext=>file+'-480w.'+ext+' 480w, '+file+'-1200w.'+ext+' 1200w'
- return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img width="1200" height="1200" src="${file}-1200w.webp" srcset="${set('webp')}" sizes="${sizes}" alt="${p.name}" ${size==='small'?'loading="lazy"':'fetchpriority="high"'}></picture>`
+ const picture=`<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img width="1200" height="1200" src="${file}-1200w.webp" srcset="${set('webp')}" sizes="${sizes}" alt="${p.name}" ${size==='small'?'loading="lazy"':'fetchpriority="high"'}></picture>`
+ if(!p.demo)return picture
+ return `<span class="atlas angle-${p.angle||0}">${picture}</span>`
 }
 function heart(p){
  return `<button class="heart" data-save="${p.id}" aria-pressed="${ids.includes(p.id)}" aria-label="Salvar ${p.name}">${icon('heart')}</button>`
@@ -26,7 +28,7 @@ function catalog(){
  const group=products.filter(p=>filter===-1||filter===p.room)
  $('#total').textContent=group.length+' produtos'
  $('#filters').innerHTML=['Todos',...rooms].map((name,i)=>`<button data-room="${i-1}" aria-pressed="${filter===i-1}">${name}</button>`).join('')
- $('#grid').innerHTML=group.map(p=>`<article><a href="#produto-${p.id}">${image(p)}<small>${rooms[p.room]}</small><strong>${p.name}</strong></a>${heart(p)}</article>`).join('')
+ $('#grid').innerHTML=group.map(p=>`<article><a href="#produto-${p.id}">${image(p)}<small>${rooms[p.room]}${p.demo?' · Modelo IA':''}</small><strong>${p.name}</strong><span class="card-price">${priceLabel(p)} <span>· simulado</span></span></a>${heart(p)}</article>`).join('')
 }
 function refresh(){
  document.querySelectorAll('.count').forEach(el=>el.textContent=ids.length)
@@ -37,18 +39,72 @@ function refresh(){
  })
 }
 const heading=t=>`<h2 id="heading">${t}</h2>`
+function productSheet(p){
+ const [model,specs,...views]=sheets[p.id]
+ const rows=Object.entries(specs).map(([term,value])=>`<div><dt>${term}</dt><dd>${value}</dd></div>`).join('')
+ const labels=['Foto principal',...views]
+ const pictures=labels.map((label,i)=>({
+  ...p,angle:i,name:p.name+' · '+label,
+  file:p.demo||i===0||p.id===126?p.file:'movel-'+p.id+'-'+i,
+  crop:p.id===126?['','upper','lower'][i]:''
+ }))
+ return heading(p.name)+`<div class="pricing"><strong>${priceLabel(p)} <span>· preço simulado</span></strong><button class="quote" data-quote="${p.id}">Consultar loja</button></div>
+ ${p.demo?'<div class="fiction">Modelo ilustrativo · Imagens geradas por IA</div>':''}
+ <div class="gallery" aria-label="Galeria do produto">
+ <button class="zoom" aria-label="Ampliar foto" aria-pressed="false">${pictures.map((item,i)=>`<span class="frame ${item.crop}" ${i?'hidden':''}>${image(item,'big')}</span>`).join('')}${icon('expand')}</button>
+ <div class="thumbnails">${pictures.map((item,i)=>`<button class="thumb ${item.crop}" aria-label="${labels[i]}" aria-pressed="${!i}" data-slide="${i}">${image(item)}</button>`).join('')}<span aria-live="polite" class="caption"></span></div></div>
+ <div class="actions"><button class="pill" data-save="${p.id}"></button><a href="#selecao">Ver seleção</a></div>
+ <h3>Especificações</h3><dl class="specs">${model?'<div><dt>Modelo</dt><dd>'+model+'</dd></div>':''}${rows}</dl>
+ <p>${tips[p.room]}</p><small>${p.demo?'Produto e medidas fictícios para demonstração.':'Referência da Tesa de dezembro de 2023. Confirme medidas, disponibilidade e itens inclusos com a loja.'} Os valores são exemplos, sem validade comercial.</small>`
+}
+function galleryControls(){
+ const gallery=$('.gallery')
+ const thumbs=[...gallery.querySelectorAll('.thumb')]
+ const zoom=gallery.querySelector('.zoom')
+ let slide=0,startX,startY
+ function enlarge(on){
+  zoom.classList.toggle('enlarged',on)
+  zoom.setAttribute('aria-pressed',on)
+  zoom.setAttribute('aria-label',on?'Reduzir foto':'Ampliar foto')
+ }
+ function select(i){
+  slide=(i+thumbs.length)%thumbs.length
+  thumbs.forEach((t,j)=>t.setAttribute('aria-pressed',j===slide))
+  gallery.querySelectorAll('.frame').forEach((el,j)=>el.hidden=j!==slide)
+  gallery.querySelector('.caption').textContent=(slide+1)+' / '+thumbs.length+' · '+thumbs[slide].getAttribute('aria-label')
+  enlarge(false)
+ }
+ select(0)
+ thumbs.forEach((t,i)=>t.onclick=()=>select(i))
+ zoom.onclick=()=>enlarge(!zoom.classList.contains('enlarged'))
+ gallery.onkeydown=e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
+  e.preventDefault()
+  select(slide+(e.key==='ArrowLeft'?-1:1))
+  if(e.target!==zoom)thumbs[slide].focus({preventScroll:true})
+ }
+ zoom.ontouchstart=e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY}
+ zoom.ontouchend=e=>{
+  const dx=e.changedTouches[0].clientX-startX
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-startY))select(slide+(dx<0?1:-1))
+ }
+}
+function compareTile(item){
+ return image(item,'big')+'<b>'+priceLabel(item)+'</b><br>Preço simulado'+(item.demo?' · Modelo IA':'')
+}
 function route(){
+ const query=products.find(item=>location.hash==='#consulta-'+item.id)
  const key=location.hash.slice(1)
  const p=products.find(item=>key==='produto-'+item.id)
  let html=''
- if(p)html=heading(p.name)+`<button class="zoom" aria-label="Alternar ampliação">${image(p,'big')}${icon('expand')}</button><p>${tips[p.room]}</p><div class="actions"><button class="pill" data-save="${p.id}"></button><a href="#selecao">Ver seleção</a></div><small>Foto de referência · Modelo, medidas e preço sob consulta.</small>`
- else if(key==='selecao')html=heading('Minha seleção')+(ids.length?selection(ids).map(item=>`<div class="row"><a href="#produto-${item.id}">${image(item)}${item.name}</a><button data-save="${item.id}" aria-label="Remover ${item.name}">×</button></div>`).join('')+'<a class="pill" href="#mensagem">Preparar consulta '+icon('chat')+'</a>':'<p>Toque no coração dos móveis que você quer guardar.</p>')+'<a class="back" href="#catalogo">Explorar o catálogo</a>'
- else if(key==='mensagem')html=heading('Consulta pelo WhatsApp')+'<p>Prévia sem envio. Revise a mensagem e ajuste o que quiser.</p><textarea aria-label="Mensagem"></textarea><button class="pill" id="copy">Copiar mensagem</button><span role="status" id="feedback"></span>'
+ if(p)html=productSheet(p)
+ else if(key==='selecao')html=heading('Minha seleção')+(ids.length?selection(ids).map(item=>`<div class="row"><a href="#produto-${item.id}">${image(item)}<span>${item.name}${item.demo?' · Modelo IA':''}<br>${priceLabel(item)} · simulado</span></a><button data-save="${item.id}" aria-label="Remover ${item.name}">×</button></div>`).join('')+'<p class="sum">Total simulado <strong>'+total(ids)+'</strong></p><a class="pill" href="#mensagem">Preparar consulta '+icon('chat')+'</a>':'<p>Toque no coração dos móveis que você quer guardar.</p>')+'<a class="back" href="#catalogo">Explorar o catálogo</a>'
+ else if(query||key==='mensagem')html=heading('Consulta pelo WhatsApp')+'<p>Prévia sem envio. Revise a mensagem e ajuste o que quiser.</p><textarea aria-label="Mensagem"></textarea><button class="pill" id="copy">Copiar mensagem</button><span role="status" id="feedback"></span>'
  else if(key==='loja')html=heading('Tesa da Protásio')+'<p>Protásio Alves · Porto Alegre, RS</p><p>Segunda a sexta, das 9h às 18h<br>Sábado, das 9h às 17h30<br>Domingo, fechada</p><small>Horários habituais. Consulte a loja em feriados.</small><a class="pill" href="#mensagem">Preparar consulta</a>'
  else {if(dialog.open)dialog.close();return}
  if(key==='selecao' && ids.length>1){
   const choices=selection(ids)
-  const side=index=>`<div><select aria-label="Móvel ${index+1}">${choices.map((item,i)=>`<option value="${item.id}" ${i===index?'selected':''}>${item.name}</option>`).join('')}</select><div>${image(choices[index],'big')}</div></div>`
+  const side=index=>`<div><select aria-label="Móvel ${index+1}">${choices.map((item,i)=>`<option value="${item.id}" ${i===index?'selected':''}>${item.name}</option>`).join('')}</select><div>${compareTile(choices[index])}</div></div>`
   html+=`<details><summary>Comparar dois móveis</summary><div class="compare">${side(0)}${side(1)}</div><small>Fotos em escalas diferentes. Confira as medidas com a loja.</small></details>`
  }
  $('#content').innerHTML=html
@@ -57,16 +113,18 @@ function route(){
   selects.forEach((select,i)=>{
    for(const option of select.options)option.disabled=option.value===selects[1-i].value
    select.onchange=()=>{
-    select.nextElementSibling.innerHTML=image(products.find(item=>item.id===+select.value),'big')
+    select.nextElementSibling.innerHTML=compareTile(products.find(item=>item.id===+select.value))
     compare()
    }
   })
  }
  compare()
+ if(p)galleryControls()
+ if(query)$('textarea').value=message([query.id])
  if(key==='mensagem'){$('textarea').value=draft??message(ids);$('textarea').oninput=e=>draft=e.target.value}
  dialog.showModal()
- dialog.scrollTop=0
- $('.close').focus({preventScroll:true})
+ dialog.querySelector('.sheet').scrollTop=0
+ dialog.querySelector('.close').focus({preventScroll:true})
  refresh()
 }
 function closeSheet(){
@@ -75,7 +133,7 @@ function closeSheet(){
 }
 dialog.oncancel=e=>{e.preventDefault();closeSheet()}
 dialog.onclick=e=>{if(e.target===dialog)closeSheet()}
-$('.close').onclick=closeSheet
+dialog.querySelector('.close').onclick=closeSheet
 let start
 $('.handle').onpointerdown=e=>{start=e.clientY;e.target.setPointerCapture(e.pointerId)}
 $('.handle').onpointerup=e=>{if(e.clientY-start>50)closeSheet()}
@@ -91,7 +149,7 @@ document.addEventListener('click',async e=>{
   refresh()
   if(location.hash==='#selecao')route()
  }
- if(b.classList.contains('zoom'))b.classList.toggle('enlarged')
+ if(b.dataset.quote)location.hash='consulta-'+b.dataset.quote
  if(b.id==='copy'){
   const field=$('textarea')
   try{await navigator.clipboard.writeText(field.value);$('#feedback').textContent=' Mensagem copiada.'}

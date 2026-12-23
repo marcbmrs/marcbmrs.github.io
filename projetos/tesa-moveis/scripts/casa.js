@@ -28,10 +28,10 @@ function contour(id){
  return 'evenodd,'+outer.concat(...holes.map(h=>h.concat(outer[0]))).join(',')
 }
 const scenes=[
- {slug:'sala',name:'Sala de estar',title:'Quem vai sentar aqui?',noun:'sofá',ids:[122,120,121]},
- {slug:'jantar',name:'Sala de jantar',title:'Cabe mais um à mesa?',noun:'mesa',ids:[114,115,116]},
- {slug:'cozinha',name:'Cozinha',title:'Quem prepara o café?',noun:'cozinha',ids:[109,108,110]},
- {slug:'quarto',name:'Quarto',title:'Tudo no seu lugar?',noun:'roupeiro',ids:[102,103,104]}
+ {slug:'sala',name:'Sala de estar',title:'Quem vai sentar aqui?',noun:'sofá',ids:[122,120,121,201]},
+ {slug:'jantar',name:'Sala de jantar',title:'Cabe mais um à mesa?',noun:'mesa',ids:[114,115,116,202]},
+ {slug:'cozinha',name:'Cozinha',title:'Quem prepara o café?',noun:'cozinha',ids:[109,108,110,203]},
+ {slug:'quarto',name:'Quarto',title:'Tudo no seu lugar?',noun:'roupeiro',ids:[102,103,104,204]}
 ]
 const arrival=$('#arrival')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -44,6 +44,7 @@ try{
  choices=Array.isArray(saved)?saved:[legacy?.id]
 }catch{}
 function cutout(p,thumb=false){
+ if(p.demo)return `<div class="cutout">${image(p,thumb?'small':'big')}</div>`
  return `<div class="cutout" style="clip-path:polygon(${contour(p.id)})">${image(p,thumb?'small':'big')}</div>`
 }
 function setRoom(index){
@@ -86,7 +87,7 @@ function switchItem(index,dir=1){
   if(i!==current)el.hideTimer=setTimeout(()=>el.hidden=true,430)
  })
  document.querySelectorAll('[data-item]').forEach((el,i)=>el.setAttribute('aria-pressed',i===current))
- $('.sofaInfo').innerHTML=`<div><small>0${current+1} / 03</small><strong>${p.name}</strong></div>${heart(p)}<a class="pill" href="#produto-${p.id}">Ver ${scene.noun} ${icon('right')}</a>`
+ $('.sofaInfo').innerHTML=`<div><small>0${current+1} / 0${models.length}${p.demo?' · Modelo IA':''}</small><strong>${p.name}</strong><span class="scene-price">${priceLabel(p)} · simulado</span></div>${heart(p)}<a class="pill" href="#produto-${p.id}">Ver ficha ${icon('right')}</a>`
  refresh()
  choices[room]=p.id
  try{localStorage.setItem('tesa-casa-v2',JSON.stringify(choices))}catch{}
