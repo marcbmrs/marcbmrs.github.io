@@ -9,3 +9,7 @@ Abrir index.html. O formulário único permite escolher pequeno frete ou mudanç
 Com Playwright disponível e Chrome instalado, rodar `node --test tests/site.test.js` nesta pasta. Teste aprovado e capturas revisadas em 320, 390, 900 e 1440 px. Capturas na pasta privada do projeto. Sem teste físico ou envio. Confirmar contato, pagamentos e aprovação do responsável antes de uso oficial.
 
 A abertura com a marca e o caminhão dura 1,45 s, uma vez por sessão na aba. Respeita movimento reduzido e links diretos. Apenas o indicador da abertura fica em sessionStorage.
+
+## Compartilhamento
+
+Capa Open Graph e Twitter Card em assets/images/og-fretes.jpg (1200 × 630). A composição reutiliza a arte do site. Fontes privadas em C:\MarcosDev-Originais\mb-transportes\images\capa.html e render.cjs.
