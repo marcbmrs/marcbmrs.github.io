@@ -1,0 +1,113 @@
+/* A porta e o vão compartilham as coordenadas da fachada 3:2. */
+#arrival{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-height:none;border-radius:0;overflow:hidden;background:#1f150b;color:white;isolation:isolate}
+.hall,.arrivalBar,.welcome,.surround,.door,.lock,.facade{position:absolute}
+.hall{inset:0;overflow:hidden;background:center/cover image-set(url(../assets/images/sala-1500w.avif) type("image/avif"),url(../assets/images/sala-1500w.webp) type("image/webp"))}
+.facade{left:50%;top:50%;width:max(100vw,150dvh);aspect-ratio:1.5;transform:translate(-50%,-50%);perspective:1200px}
+.surround,.door{background-image:image-set(url(../assets/images/entrada-1500w.avif) type("image/avif"),url(../assets/images/entrada-1500w.webp) type("image/webp"))}
+.surround{inset:0;background-size:100% 100%;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,37.1% 6.3%,37.1% 76.7%,62.85% 76.7%,62.85% 6.3%,37.1% 6.3%)}
+.door{top:6%;left:36.95%;width:26%;height:71%;background-size:384.615% 140.845%;background-position:49.93% 20.69%;transform-origin:left center;cursor:pointer;backface-visibility:hidden}
+.engraved{position:absolute;top:24%;width:100%;text-align:center;color:#f4d19b;font:bold clamp(28px,5.6dvh,68px)/1 Arial;letter-spacing:-.07em;text-shadow:0 2px 2px #160b01}
+.engraved small{display:block;font:600 .25em Arial;letter-spacing:.38em;margin-top:.4em}
+.lock{left:61.24%;top:47.65%;width:7%;transform:translateY(-50%);opacity:0;transform-origin:left center;pointer-events:none}
+.lock svg{display:block;width:100%;height:auto;stroke:none;filter:drop-shadow(1px 3px 3px #251308)}
+.welcome{bottom:0;width:100%;text-align:center;padding:22dvh 12px 7dvh;background:linear-gradient(transparent,#140c07b3 48%,#100905f2);pointer-events:none}
+.welcome h1{font-size:clamp(43px,min(6vw,8.5dvh),92px);line-height:.97;margin:2dvh auto 3.5dvh;text-shadow:0 2px 20px #1c0f09}
+.welcome em{display:block;color:#ffdda7}
+.label{text-transform:uppercase;font:bold 11px Arial;letter-spacing:.26em;color:var(--red)}
+.welcome .label{color:#ffdda7}
+.welcome .label:before,.welcome .label:after{content:'';display:inline-block;vertical-align:middle;width:38px;height:1px;background:#ffe5ac88;margin:0 15px}
+#enter,.again,#skip{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;border-radius:40px}
+#enter{pointer-events:auto;background:#f8e6c3;color:#301a0a;padding:0 32px;height:58px;font-size:16px;font-weight:bold;box-shadow:0 0 0 5px #f5d49626,0 5px 26px #26120666;transition:transform .25s}
+#enter:hover{transform:translateY(-3px)}
+.arrivalBar{top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 4% 54px;font-size:12px;background:linear-gradient(#160e09ba,transparent)}
+#skip{font-weight:bold;font-size:14px}
+#arrival.opening .arrivalBar,#arrival.opening .welcome{opacity:0;transition:opacity .28s}
+.opening .lock{animation:keyTurn 1s both}
+.opening .door{animation:hinge 1.2s .86s cubic-bezier(.5,.05,.2,1) both}
+.opening .facade{animation:cross 1.15s 1.12s cubic-bezier(.65,0,.34,1) both}
+.opening .hall{animation:enter 2.3s both}
+@keyframes keyTurn{0%{opacity:0;transform:translate(90%,-50%) rotate(-24deg)}42%{opacity:1;transform:translateY(-50%)}78%{opacity:1;transform:translateY(-50%) rotateX(165deg)}100%{opacity:0;transform:translateY(-50%) rotateX(180deg)}}
+@keyframes hinge{to{transform:rotateY(105deg)}}
+@keyframes cross{to{transform:translate(-50%,-50%) scale(4.3)}}
+@keyframes enter{0%,86%{opacity:1}100%{opacity:0}}
+#arrival.opening{background:transparent;animation:exit 2.3s forwards}
+#arrival.opening::backdrop{background:transparent}
+@keyframes exit{0%,89%{opacity:1}100%{opacity:0}}
+/* Sala */
+.stage{position:relative;overflow:hidden;isolation:isolate;height:clamp(400px, min(54vw,65svh),850px);background:#cb9969 center 52%/cover image-set(url(../assets/images/sala-1500w.avif) type("image/avif"),url(../assets/images/sala-1500w.webp) type("image/webp"));container-type:size;touch-action:pan-y}
+.again,.stage>small,.stage>button:not(.again){position:absolute;z-index:1;background:#251c16b8;color:white;backdrop-filter:blur(10px)}
+.again{left:4%;top:22px;font-size:14px;padding:0 20px}
+.stage>small{bottom:12px;right:16px;font-size:11px;padding:4px 9px;border-radius:8px}
+.stage>button:not(.again){top:53%;width:50px;height:50px;border-radius:50%;display:grid;place-items:center}
+.prev{left:4%}.next{right:4%}
+.furniture{position:absolute;left:0;right:0;top:56%;margin:auto;width:min(61cqw,127cqh);aspect-ratio:1.76;pointer-events:none}
+.model{display:block;position:absolute;inset:0;animation:arrive .66s cubic-bezier(.18,.8,.23,1) both;pointer-events:auto}
+.model.leave{animation:depart .4s ease-in both;pointer-events:none}
+.model:before,.model:after{content:'';position:absolute;bottom:3%;left:3%;width:99%;height:24%;background:#30190e9e;transform:rotate(-4deg);border-radius:36%;filter:blur(15px)}
+.model:after{bottom:6%;height:8%;background:#180f08;left:7%;width:90%;filter:blur(6px)}
+.cutout{position:absolute;width:100%;top:50%;transform:translateY(-48%);z-index:1}
+.model .cutout{filter:sepia(.15) saturate(.9) brightness(1.06)}
+@keyframes arrive{from{transform:translateX(calc(115% * var(--dir)));opacity:0}to{opacity:1;transform:none}}
+@keyframes depart{to{transform:translateX(calc(-105% * var(--dir)));opacity:0}}
+.console,.samples,.sofaInfo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.console{padding:26px 0 34px;border-bottom:1px solid var(--border);margin-bottom:46px}
+.console h2{font-size:clamp(25px,2.5vw,38px);margin:8px 0}
+.samples button{background:#eee8df;position:relative;width:clamp(74px,7.5vw,112px);aspect-ratio:1.44;overflow:hidden;border:2px solid transparent;border-radius:14px}
+.samples .cutout{width:90%;left:5%}
+.samples [aria-pressed=true]{border-color:var(--red);background:#fffcf5}
+.sofaInfo .heart{position:static;border:1px solid var(--border)}
+.sofaInfo small{font-size:11px;color:#695e52;letter-spacing:.12em}
+.sofaInfo strong{display:block;max-width:15ch;line-height:1.2}
+.sofaInfo .pill{padding:0 18px}
+@media(min-aspect-ratio:19/10){.facade{top:55%}.welcome h1{font-size:7dvh}}
+@media(max-width:1100px){
+ .console{display:grid;grid-template-columns:1fr auto;gap:18px}
+ .intro{grid-column:1/-1;text-align:center}
+ .intro h2{font-size:34px;margin-bottom:0}
+}
+@media(max-width:700px){
+ .arrivalBar{font-size:10px;padding-top:8px}
+ #skip{font-size:12px;gap:5px}
+ #skip svg{width:16px}
+ .welcome h1{font-size:min(11.4vw,6.7dvh)}
+ .welcome{padding-bottom:9dvh}
+ .stage{height:clamp(270px,47svh,106vw)}
+ .furniture{width:95cqw;top:58%}
+ .again{top:12px;left:12px;padding:0 14px;font-size:12px}
+ .stage>button:not(.again){top:auto;bottom:8px;width:46px;height:46px}
+ .prev{left:12px}.next{right:12px}
+ .stage>small{bottom:18px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;font-size:10px}
+ .console{display:flex;flex-direction:column;gap:14px;padding:20px 0;margin-bottom:32px}
+ .intro h2{font-size:clamp(26px,8.4vw,37px)}
+ .samples{gap:9px}
+ .samples button{width:min(28vw,125px)}
+ .sofaInfo{width:100%;justify-content:center;gap:8px}
+ .sofaInfo div{margin-right:auto}
+ .sofaInfo strong{font-size:14px}
+ .sofaInfo .pill{font-size:14px;gap:6px;padding:0 14px}
+}
+@media(max-height:640px) and (max-width:700px){.console{padding:10px 0;gap:8px}.intro .label{display:none}.intro h2{margin:0}.stage{height:43svh}.samples button{width:24vw}}
+@media(prefers-reduced-motion:reduce){.model.leave{display:none}}
+.furniture{translate:0 -50%}
+.model[hidden]{display:none}
+.engraved small{color:#ffe0a9}
+#arrival :focus-visible{outline:2px solid #ffdf98;outline-offset:5px}
+.samples :focus-visible{outline:2px solid #874625}
+@media(max-width:700px) and (min-height:700px){
+ .facade{width:max(100vw,104dvh);top:37%}
+ .hall{background:#130b05}
+ .opening .hall{background:center/cover url(../assets/images/sala-960w.webp)}
+ .welcome{padding-top:30dvh;background:linear-gradient(transparent,#110a05b5 32%,#110a05 65%)}
+ .engraved{font-size:4.2dvh}
+ .opening .facade{animation-name:crossMobile}
+}
+@keyframes crossMobile{to{transform:translate(-50%,-28%) scale(4.4)}}
+.stage>button.light{display:flex;gap:8px;align-items:center;justify-content:center;top:22px;right:4%;width:auto;height:48px;padding:0 18px;border-radius:28px;font-size:14px}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 81% 22%,#ffd17b26 3%,#4827154d 28%,#090f2b9e 78%),linear-gradient(100deg,#00133480,transparent 66%);transition:opacity .8s}
+.night:after{opacity:1}
+.stage.night .light{background:#ffe3ac;color:#312115}
+#arrival .lock svg path,#arrival .lock svg circle{stroke-width:6}
+.facade:before,.facade:after{position:absolute;content:"";width:100%;height:100%;background:#130b05;left:0;top:99.95%}
+.facade:before{top:-99.95%}
+@media(max-width:700px){.stage>button.light{top:12px;right:12px;font-size:12px;padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.stage:after{transition:none}}
