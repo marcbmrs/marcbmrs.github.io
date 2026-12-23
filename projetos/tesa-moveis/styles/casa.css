@@ -3,7 +3,7 @@
 .hall,.arrivalBar,.welcome,.surround,.door,.lock,.facade{position:absolute}
 .hall{inset:0;overflow:hidden;background:center/cover image-set(url(../assets/images/sala-1500w.avif) type("image/avif"),url(../assets/images/sala-1500w.webp) type("image/webp"))}
 .facade{left:50%;top:50%;width:max(100vw,150dvh);aspect-ratio:1.5;transform:translate(-50%,-50%);perspective:1200px}
-.surround,.door{background-image:image-set(url(../assets/images/entrada-1500w.avif) type("image/avif"),url(../assets/images/entrada-1500w.webp) type("image/webp"))}
+.surround,.door{background-image:image-set(url(../assets/images/fachada-1500w.avif) type("image/avif"),url(../assets/images/fachada-1500w.webp) type("image/webp"))}
 .surround{inset:0;background-size:100% 100%;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,37.1% 6.3%,37.1% 76.7%,62.85% 76.7%,62.85% 6.3%,37.1% 6.3%)}
 .door{top:6%;left:36.95%;width:26%;height:71%;background-size:384.615% 140.845%;background-position:49.93% 20.69%;transform-origin:left center;cursor:pointer;backface-visibility:hidden}
 .engraved{position:absolute;top:24%;width:100%;text-align:center;color:#f4d19b;font:bold clamp(28px,5.6dvh,68px)/1 Arial;letter-spacing:-.07em;text-shadow:0 2px 2px #160b01}
@@ -35,10 +35,10 @@
 @keyframes exit{0%,89%{opacity:1}100%{opacity:0}}
 /* Sala */
 .stage{position:relative;overflow:hidden;isolation:isolate;height:clamp(400px, min(54vw,65svh),850px);background:#cb9969 center 52%/cover image-set(url(../assets/images/sala-1500w.avif) type("image/avif"),url(../assets/images/sala-1500w.webp) type("image/webp"));container-type:size;touch-action:pan-y}
-.again,.stage>small,.stage>button:not(.again){position:absolute;z-index:1;background:#251c16b8;color:white;backdrop-filter:blur(10px)}
+.again,.stage>small,.stage>button:is(.prev,.next){position:absolute;z-index:1;background:#251c16b8;color:white;backdrop-filter:blur(10px)}
 .again{left:4%;top:22px;font-size:14px;padding:0 20px}
 .stage>small{bottom:12px;right:16px;font-size:11px;padding:4px 9px;border-radius:8px}
-.stage>button:not(.again){top:53%;width:50px;height:50px;border-radius:50%;display:grid;place-items:center}
+.stage>button:is(.prev,.next){top:53%;width:50px;height:50px;border-radius:50%;display:grid;place-items:center}
 .prev{left:4%}.next{right:4%}
 .furniture{position:absolute;left:0;right:0;top:56%;margin:auto;width:min(61cqw,127cqh);aspect-ratio:1.76;pointer-events:none}
 .model{display:block;position:absolute;inset:0;animation:arrive .66s cubic-bezier(.18,.8,.23,1) both;pointer-events:auto}
@@ -74,7 +74,7 @@
  .stage{height:clamp(270px,47svh,106vw)}
  .furniture{width:95cqw;top:58%}
  .again{top:12px;left:12px;padding:0 14px;font-size:12px}
- .stage>button:not(.again){top:auto;bottom:8px;width:46px;height:46px}
+ .stage>button:is(.prev,.next){top:auto;bottom:8px;width:46px;height:46px}
  .prev{left:12px}.next{right:12px}
  .stage>small{bottom:18px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;font-size:10px}
  .console{display:flex;flex-direction:column;gap:14px;padding:20px 0;margin-bottom:32px}
@@ -102,12 +102,74 @@
  .opening .facade{animation-name:crossMobile}
 }
 @keyframes crossMobile{to{transform:translate(-50%,-28%) scale(4.4)}}
-.stage>button.light{display:flex;gap:8px;align-items:center;justify-content:center;top:22px;right:4%;width:auto;height:48px;padding:0 18px;border-radius:28px;font-size:14px}
-.stage:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 81% 22%,#ffd17b26 3%,#4827154d 28%,#090f2b9e 78%),linear-gradient(100deg,#00133480,transparent 66%);transition:opacity .8s}
-.night:after{opacity:1}
-.stage.night .light{background:#ffe3ac;color:#312115}
+
+
+
+
 #arrival .lock svg path,#arrival .lock svg circle{stroke-width:6}
 .facade:before,.facade:after{position:absolute;content:"";width:100%;height:100%;background:#130b05;left:0;top:99.95%}
 .facade:before{top:-99.95%}
-@media(max-width:700px){.stage>button.light{top:12px;right:12px;font-size:12px;padding:0 14px}}
-@media(prefers-reduced-motion:reduce){.stage:after{transition:none}}
+
+
+.openPlan{position:absolute;right:4%;top:22px;z-index:2;display:flex;gap:10px;align-items:center;padding:0 18px;min-height:48px;border-radius:32px;color:#302012;background:#fffaf0;box-shadow:0 3px 18px #36231430;font-weight:bold;font-size:14px}
+#plan .label{padding-top:12px}
+#plan p{font-size:14px;margin:14px 0 0;max-width:none}
+.map{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:1;max-width:min(100%,60dvh);margin:auto;background:center/cover image-set(url(../assets/images/planta-960w.avif) type("image/avif"),url(../assets/images/planta-960w.webp) type("image/webp"));border-radius:16px;overflow:hidden}
+.map button{display:grid;place-items:end center;padding-bottom:12%;background:#35231035;transition:background .2s}
+.map button:hover,.map button.furnished,.map [aria-current=true]{background:transparent}
+.map button:focus-visible{outline-offset:-6px}
+.map span{display:flex;align-items:center;gap:5px;color:#211711;font-size:14px;font-weight:bold;box-shadow:0 3px 14px #29170933;border-radius:30px;padding:8px 14px;background:#fff9ec}
+.map svg{width:15px;fill:currentColor}
+.map [aria-current=true]{box-shadow:inset 0 0 0 4px var(--red)}
+.map [aria-current=true] span{background:var(--red);color:white}
+.stage[data-place=quarto]{background-image:image-set(url(../assets/images/quarto-1500w.avif) type("image/avif"),url(../assets/images/quarto-1500w.webp) type("image/webp"))}
+.stage[data-place=cozinha]{background-image:image-set(url(../assets/images/cozinha-1500w.avif) type("image/avif"),url(../assets/images/cozinha-1500w.webp) type("image/webp"))}
+.stage[data-place=jantar]{background-image:image-set(url(../assets/images/jantar-1500w.avif) type("image/avif"),url(../assets/images/jantar-1500w.webp) type("image/webp"))}
+.stage:not([data-place=sala]){background-size:100% 100%}
+.stage:not([data-place=sala]) .furniture{aspect-ratio:1;top:47%;width:min(55cqw,87cqh)}
+.stage:not([data-place=sala]) .model:before,.stage:not([data-place=sala]) .model:after{height:6%;bottom:7%;width:85%;left:8%;transform:none}
+.stage:not([data-place=sala]) .model:after{bottom:8%;height:3%;background:#422109ab}
+.stage:not([data-place=sala]) .cutout{transform:translateY(-50%)}
+.stage:not([data-place=sala]) .model .cutout{filter:sepia(.13) brightness(.96)}
+.stage:not([data-place=sala])+.console .samples .cutout{width:69%;left:15.5%;transform:translateY(-50%)}
+.stage[data-place=jantar] .furniture{top:54%;width:min(64cqw,80cqh)}
+.stage[data-place=jantar] .model:after{display:none}
+.stage[data-place=jantar] .model:before{height:20%;bottom:11%;opacity:.68}
+.stage .model[data-product="114"]{transform-origin:center bottom;scale:1.19;translate:0 -1%}
+.stage .model[data-product="108"]{translate:0 2%}
+.stage .model[data-product="104"]{translate:0 -4%}
+.stage .model[data-product="103"]{translate:0 -2%}
+@media(max-width:700px){
+ .openPlan{top:12px;right:12px;font-size:12px;padding:0 14px}
+ #plan .sheet{padding-top:16px}
+ .stage:not([data-place=sala]){background-size:120% 100%}
+ .stage:not([data-place=sala]) .furniture{width:min(76cqw,73cqh);top:51%}
+ .stage[data-place=jantar] .furniture{width:min(89cqw,70cqh);top:52%}
+ .stage:not([data-place=sala]) .model:before{bottom:6%}
+ .stage:not([data-place=sala]) .model:after{bottom:7%}
+}
+@media(max-width:360px){.sofaInfo .pill{padding:0 10px;font-size:13px}.sofaInfo .pill svg{display:none}.sofaInfo strong{font-size:13px}.stage>small{font-size:9px}}
+
+.stage[data-place=cozinha] .furniture{top:51%}
+.stage[data-place=cozinha] .model[data-product="110"]{translate:0 2%}
+.stage[data-place=quarto] .model[data-product="104"]:before{bottom:5%;left:20%;width:68%;height:10%;background:linear-gradient(#d6d3c9,#f1eee7);filter:none;transform:none;border-radius:0}
+.stage[data-place=quarto] .model[data-product="104"]:after{bottom:2%;opacity:.45}
+.stage[data-place=cozinha] .model:before{background:#564537;border-radius:0;filter:none;opacity:.88;right:10%;left:auto;width:1.6%;height:8%;bottom:8%}
+.stage[data-place=cozinha] .model[data-product="108"]:before{right:21%}
+.stage[data-place=cozinha] .model[data-product="110"]:before{right:6%;bottom:10%}
+.stage[data-place=cozinha] .model:after{opacity:.5}
+.stage[data-place=jantar] .model[data-product="114"]{translate:0 7%}
+.stage[data-place=jantar] .model:before{height:24%;bottom:8%;filter:blur(8px);background:#32150288}
+.stage:not([data-place=sala]) .model{filter:drop-shadow(3px 4px 3px #35180a42)}
+@media(min-width:1000px){.stage:not([data-place=sala]){background-size:100% max(100%,52vw);background-position:center 79%}}
+@media(max-width:700px){
+ .stage[data-place=cozinha] .furniture{top:53%}
+ .stage[data-place=jantar] .model[data-product="114"]{translate:0 5%}
+ .stage:not([data-place=sala]){height:clamp(340px,48svh,112vw)}
+ .stage:not([data-place=sala]) .model[data-product="104"]{translate:0 -2%}
+}
+@media(max-width:700px) and (max-height:640px){
+ .stage:not([data-place=sala]){height:300px}
+ .stage:not([data-place=sala]) .furniture{width:64cqh}
+ .stage[data-place=jantar] .furniture{width:68cqh}
+}

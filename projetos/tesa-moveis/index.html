@@ -11,8 +11,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","name":"Tesa Móveis Protásio Alves","address":{"@type":"PostalAddress","addressLocality":"Porto Alegre","addressRegion":"RS","addressCountry":"BR"}}</script>
 <script defer src="scripts/logica.js"></script>
 <script defer src="scripts/main.js"></script>
-<script defer src="scripts/casa.js"></script>
-<link rel="stylesheet" href="styles/casa.css">
+<script defer src="scripts/casa.js?v=planta1"></script>
+<link rel="stylesheet" href="styles/casa.css?v=planta1">
 </head>
 <body>
 <dialog id="arrival" aria-label="Entrada da Casa Tesa">
@@ -43,7 +43,7 @@
 <section id="living" aria-label="Sala interativa">
 <div class="stage">
   <button class="again" aria-label="Rever a entrada"><i data-icon="home"></i> Casa Tesa</button>
-  <button class="light" aria-pressed="false" aria-label="Luz de noite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg><span>Noite</span></button>
+  <button class="openPlan" aria-haspopup="dialog" aria-controls="plan"><i data-icon="grid"></i>Planta da casa</button>
   <div class="furniture" id="furniture"></div>
   <button class="prev" aria-label="Sofá anterior" data-move="-1"><i data-icon="left"></i></button>
   <button class="next" aria-label="Próximo sofá" data-move="1"><i data-icon="right"></i></button>
@@ -61,12 +61,18 @@
 <div id="filters"></div>
 <div id="grid"></div>
 </section>
-<footer><h2>Tesa Móveis</h2><p>Protásio Alves · Porto Alegre, RS</p><a href="#loja">Conhecer a loja ↗</a><p>Conceito independente da Marcos Dev. Fotos do acervo da Tesa. Entrada e sala ilustrativas geradas com IA. Consulte a loja sobre modelos, valores e disponibilidade.</p></footer>
+<footer><h2>Tesa Móveis</h2><p>Protásio Alves · Porto Alegre, RS</p><a href="#loja">Conhecer a loja ↗</a><p>Conceito independente da Marcos Dev. Fotos do acervo da Tesa. Planta e ambientes ilustrativos gerados com IA. Consulte a loja sobre modelos, valores e disponibilidade.</p></footer>
 </div></main>
 <nav class="bottom" aria-label="Atalhos">
 <a href="#inicio"><i data-icon="home"></i>Vitrine</a><a href="#catalogo"><i data-icon="grid"></i>Catálogo</a>
 <a href="#selecao"><i data-icon="heart"></i>Seleção <b class="count">0</b></a>
 <a href="#loja"><i data-icon="shop"></i>Loja</a><a href="#mensagem"><i data-icon="chat"></i>WhatsApp</a>
 </nav>
+<dialog id="plan" aria-labelledby="plan-title"><div class="sheet">
+<button class="close" aria-label="Fechar planta">×</button>
+<div class="label">Casa Tesa</div><h2 id="plan-title">Por onde vamos?</h2>
+<div class="map"></div>
+<p>Toque em um cômodo para entrar. Os corações mostram quantos móveis você salvou em cada ambiente.</p>
+</div></dialog>
 <dialog id="details" aria-labelledby="heading"><div class="sheet"><div class="handle"></div><button class="close" aria-label="Fechar" autofocus>×</button><div id="content"></div></div></dialog>
 </body></html>
