@@ -2,57 +2,28 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050d19">
-  <meta name="description" content="Criação de sites para negócios locais. Entre na locadora, pegue uma fita, veja sites prontos e coloque o nome do seu negócio na capa.">
-  <title>Marcos Dev | Sites para negócios locais</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060f21">
+  <title>Marcos Dev | Sites interativos em Viamão e região</title>
+  <meta name="description" content="Crio sites sob medida para negócios de Viamão e região. Conheça as demonstrações e peça uma prévia gratuita pelo WhatsApp, sem compromisso.">
   <link rel="canonical" href="https://marcosdevweb.com.br/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Marcos Dev | Sites para negócios locais">
-  <meta property="og:description" content="Entre na locadora, veja sites prontos e coloque o nome do seu negócio na capa.">
+  <meta property="og:title" content="Marcos Dev | Sites interativos em Viamão e região">
+  <meta property="og:description" content="Crio sites sob medida para negócios de Viamão e região. Conheça as demonstrações e peça uma prévia gratuita pelo WhatsApp, sem compromisso.">
   <meta property="og:url" content="https://marcosdevweb.com.br/">
-  <meta property="og:image" content="https://marcosdevweb.com.br/assets/images/locadora-fachada-compartilhamento.jpg">
+  <meta property="og:image" content="https://marcosdevweb.com.br/assets/images/marca-que-ganha-vida/compartilhamento.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Fachada à noite da locadora de sites Marcos Dev, com letreiro de neon aceso.">
+  <meta property="og:image:alt" content="Marca que Ganha Vida — três exemplos de sites interativos da Marcos Dev.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Marcos Dev | Sites para negócios locais">
-  <meta name="twitter:description" content="Entre na locadora, veja sites prontos e coloque o nome do seu negócio na capa.">
-  <meta name="twitter:image" content="https://marcosdevweb.com.br/assets/images/locadora-fachada-compartilhamento.jpg">
+  <meta name="twitter:title" content="Marcos Dev | Sites interativos em Viamão e região">
+  <meta name="twitter:description" content="Crio sites sob medida para negócios de Viamão e região. Conheça as demonstrações e peça uma prévia gratuita pelo WhatsApp, sem compromisso.">
+  <meta name="twitter:image" content="https://marcosdevweb.com.br/assets/images/marca-que-ganha-vida/compartilhamento.jpg">
   <link rel="icon" href="assets/brand/marcos-dev-mark.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles/locadora.css?v=20261214c">
-  <link rel="stylesheet" href="styles/locadora-secoes.css?v=20261214c">
-  <link id="fontes" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Anton&amp;family=DM+Serif+Display:ital@1&amp;family=Exo+2:ital,wght@1,900&amp;family=Inter:wght@400..700&amp;family=Italiana&amp;family=Manrope:wght@600..800&amp;family=Marcellus&amp;family=Oleo+Script:wght@700&amp;family=Tilt+Neon&amp;family=Ultra&amp;display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Anton&amp;family=DM+Serif+Display:ital@1&amp;family=Exo+2:ital,wght@1,900&amp;family=Inter:wght@400..700&amp;family=Italiana&amp;family=Manrope:wght@600..800&amp;family=Marcellus&amp;family=Oleo+Script:wght@700&amp;family=Tilt+Neon&amp;family=Ultra&amp;display=swap"></noscript>
-  <script>
-    /* Só liga o modo 3D quando o aparelho aguenta. Sem isso, a página é uma lista normal. */
-    (function (r) {
-      try { var c = document.createElement("canvas"); if (!c.getContext("webgl2")) return; } catch (e) { return; }
-      var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches, vista = false;
-      try { vista = sessionStorage.getItem("locadora-aberta") === "1"; } catch (e) {}
-      /* Quem chega por um link direto para uma seção não passa pela abertura. */
-      if (/^#(?!inicio$)./.test(location.hash)) vista = true;
-      r.classList.add("tresd");
-      if (!calmo && !vista) r.classList.add("abrindo");
-    })(document.documentElement);
-  </script>
-  <!-- Ao publicar mudança em styles/locadora* ou scripts/locadora/, trocar o ?v= em todas as linhas: evita misturar arquivos novos com antigos guardados no navegador. -->
-  <script type="importmap">
-    { "imports": {
-      "./scripts/locadora/capas.js": "./scripts/locadora/capas.js?v=20261214c",
-      "./scripts/locadora/cena.js": "./scripts/locadora/cena.js?v=20261214c",
-      "./scripts/locadora/paleta.js": "./scripts/locadora/paleta.js?v=20261214c",
-      "three": "./scripts/vendor/three-0.170.0/three.module.min.js",
-      "three/addons/": "./scripts/vendor/three-0.170.0/"
-    } }
-  </script>
-  <script type="module" src="scripts/locadora/main.js?v=20261214c"></script>
-  <script src="scripts/home-logic.js" defer></script>
-  <script src="scripts/locadora/secoes.js?v=20261214c" defer></script>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/marca-que-ganha-vida.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -64,239 +35,228 @@
       "description": "Ajuda negócios locais a tornar sua presença digital mais clara e facilitar o primeiro contato."
     }
   </script>
-  <script src="scripts/analytics.js" defer></script>
+  <script defer src="scripts/marca-que-ganha-vida.js"></script>
+  <script defer src="scripts/analytics.js"></script>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.7-.6 2.9.5 1.5 1.7 3 3.4 4.2 2.5 1.5 3.6 1.6 4.7 1.4.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
-    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-virar" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </svg>
-
-  <a class="pular" href="#inicio">Ir para o conteúdo</a>
-
-  <div class="abertura" id="abertura" aria-hidden="true">
-    <svg viewBox="22 36 116 100"><path pathLength="1" d="M43 112V56c0-5.5 6.7-8.2 10.5-4.3L82 80l28.5-28.3C114.3 47.8 121 50.5 121 56v38c0 2.7-1.1 5.2-3 7.1l-25.5 24.9"/><circle cx="43" cy="117" r="9"/></svg>
+<svg style="display:none" aria-hidden="true">    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.8 6.8 0 0 1-3.4-3c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.7-.6 2.9.5 1.5 1.7 3 3.4 4.2 2.5 1.5 3.6 1.6 4.7 1.4.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+<a class="skip" href="#inicio">Ir para o conteúdo</a>
+<header><strong><span>〈/〉</span> Marcos<span>Dev</span></strong><a href="#marcos"><img src="assets/images/marcos-dev.jpg" alt="" width="32" height="32">Quem sou ↘</a></header>
+<main id="inicio" tabindex="-1">
+<div class="hero">
+<div class="intro"><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg> Viamão e região</small>
+<h1>Imagina o teu<br>negócio<br><em>ganhando vida.</em></h1>
+<p>Eu crio sites interativos sob medida. Tu vê uma prévia grátis antes de decidir.</p>
+<a class="cta" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos%21%20Quero%20uma%20pr%C3%A9via%20gratuita%20para%20o%20meu%20neg%C3%B3cio.">Quero minha prévia gratuita</a><a class="try" href="#criar">Descobrir as histórias dos sites ↓</a></div>
+<div class="stage" id="loja"><div id="phones"></div><div class="controls"><button aria-label="Exemplo anterior">←</button><a id="open" target="_blank" rel="noopener"><span aria-live="polite"></span> ↗</a><button aria-label="Próximo exemplo">→</button></div><p class="note">Toca na tela pra abrir o projeto completo.</p><div class="meta">Prévias independentes · <button id="pause"></button></div></div>
+</div>
+<section id="criar" aria-labelledby="story-title">
+<div class="story-heading"><small>Por trás de cada site</small>
+<h2 id="story-title">Toda marca tem uma história.<br><em>Qual é a tua?</em></h2>
+<p>Desliza pro lado e vê como cada ideia virou um site.</p></div>
+<div id="orbit" role="region" aria-roledescription="carrossel" aria-label="Histórias dos projetos"><div id="stories">
+<article class="story astro">
+<div class="copy"><small>01 <i></i> Astro Burger</small>
+<h3>Qual é o sabor do teu signo?</h3>
+<p>Os lanches têm nomes de signos. Transformei o cardápio numa roda pra tu descobrir o hambúrguer do teu signo.</p>
+<a href="https://marcosdevweb.com.br/projetos/astro-burger/" target="_blank" rel="noopener">Explorar o cardápio ↗</a></div>
+<div class="scene">
+<div class="art" aria-hidden="true"><div class="wheel"></div>
+<img src="assets/images/marca-que-ganha-vida/astro-burger-ariano-montado.webp" width="820" height="792" alt="" loading="lazy">
+<img src="assets/images/marca-que-ganha-vida/astro-burger-aquariano-montado.webp" width="820" height="792" alt="" loading="lazy"></div>
+<output>Áries · Ariano</output><button>Girar a roda ↻</button></div></article>
+<article class="story garage">
+<div class="copy"><small>02 <i></i> Classe Veículos</small>
+<h3>O que tem atrás desse portão?</h3>
+<p>Na loja, tu passeia entre os carros. No site, criei uma garagem onde cada portão revela uma categoria de veículos.</p>
+<a href="https://marcosdevweb.com.br/projetos/classe-veiculos/" target="_blank" rel="noopener">Entrar na garagem ↗</a></div>
+<div class="scene"><div class="art" aria-hidden="true">
+<img src="assets/images/marca-que-ganha-vida/classe-veiculos-carros-kwid-quarto.webp" width="635" height="406" alt="" loading="lazy">
+<div class="shutter">HATCH</div></div>
+<output>Garagem · Portão 01</output><button>Abrir o portão ↑</button></div></article>
+<article class="story flowers">
+<div class="copy"><small>03 <i></i> Floricultura Lumertz</small>
+<h3>“Quero dar flores. Mas quais?”</h3>
+<p>Às vezes tu sabe o que quer dizer, mas não conhece as flores. Por isso, o site faz três perguntas e te ajuda a escolher um presente.</p>
+<a href="https://marcosdevweb.com.br/projetos/floricultura-lumertz/" target="_blank" rel="noopener">Conhecer a floricultura ↗</a></div>
+<div class="scene"><div class="art" aria-hidden="true"><div class="petals"></div></div>
+<output>Pra dizer “eu te amo”</output><button>Descobrir uma sugestão ↓</button></div></article>
+<article class="story gym">
+<div class="copy"><small>04 <i></i> CT Império</small>
+<h3>O que te trouxe pra academia?</h3>
+<p>Ganhar massa ou emagrecer? Em vez de começar pelos planos, abri a conversa com o objetivo de quem vai treinar. A resposta guia o próximo passo.</p>
+<a href="https://marcosdevweb.com.br/projetos/ct-imperio-arena/" target="_blank" rel="noopener">Conhecer a arena ↗</a></div>
+<div class="scene"><div class="art" aria-hidden="true"><img width="640" height="420" loading="lazy" alt="" src="assets/images/marca-que-ganha-vida/ct-imperio-arena-salao-640w.webp"><div class="progress"></div><b>Qual é teu objetivo?</b></div>
+<output>Escolhe uma opção</output><div class="goals"><button>Ganhar massa</button><button>Emagrecer</button></div></div></article>
+</div>
+<div class="orbit-nav"><button aria-label="História anterior">←</button><span id="story-status" aria-live="polite"></span><button aria-label="Próxima história">→</button></div></div><div class="invite" id="balcao"><small>Agora é contigo</small><h2>Eu ainda não sei como vai ser <em>o teu site.</em></h2>
+<p>Primeiro, preciso conhecer a tua história.</p>
+<a class="cta" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos%21%20Quero%20te%20contar%20a%20hist%C3%B3ria%20do%20meu%20neg%C3%B3cio.">Quero te contar sobre meu negócio</a>
+<p class="note">Ideias ilustradas a partir de prévias independentes.</p></div>
+</section>
+<section id="como-funciona" aria-labelledby="steps-title">
+ <div class="steps-head">
+  <small>Como funciona</small>
+  <h2 id="steps-title">Primeiro tu vê.<br><em>Depois tu decide.</em></h2>
+ </div>
+ <ol class="steps">
+  <li>
+   <h3>Tu me conta a tua história.</h3>
+   <p>Me manda teu Instagram ou uma mensagem pelo WhatsApp.</p>
+   <div class="talk" aria-label="Exemplo de conversa">
+    <div class="customer">Oi, Marcos! Eu faço buquês pra cada ocasião. <span aria-hidden="true">✓✓</span></div>
+    <div class="answer"><img src="assets/images/marca-que-ganha-vida/marcos-perfil.jpg" width="32" height="32" alt="Marcos"><span>E se a pessoa pudesse escolher as flores pelo que quer dizer?</span></div>
+   </div>
+  </li>
+  <li class="build">
+   <div><h3>Eu dou vida à tua marca.</h3>
+   <p>Crio uma prévia pensando em como teu cliente vai explorar o que tu oferece.</p>
+   <span class="hint">Toca na carta →</span></div>
+   <button type="button" class="bouquet" aria-label="Trocar o recado e as flores da carta">
+    <span class="florist">Flor de Viamão</span>
+<span class="sentiment" aria-live="polite">Eu te amo</span>
+<svg class="letter" viewBox="0 0 160 242" aria-hidden="true">
+<defs>
+ <linearGradient id="velvet" x2=".3" y2="1"><stop stop-color="#ffdfce"/><stop offset=".27" stop-color="#ff697b"/><stop offset=".72" stop-color="#ce1345"/><stop offset="1" stop-color="#7d0b34"/></linearGradient>
+ <linearGradient id="honey" x2="0" y2="1"><stop stop-color="#ffef79"/><stop offset=".5" stop-color="#ffb319"/><stop offset="1" stop-color="#b74112"/></linearGradient>
+ <linearGradient id="leaf" x2=".9" y2=".3"><stop stop-color="#0a3b3d"/><stop offset="1" stop-color="#80cdaa"/></linearGradient>
+ <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fff8e5"/><stop offset="1" stop-color="#ecbfae"/></linearGradient>
+ <radialGradient id="wax"><stop stop-color="#a93746"/><stop offset=".78" stop-color="#8f1c2e"/><stop offset="1" stop-color="#de7656"/></radialGradient>
+ <g id="sprig"><path d="M0 3Q-6 -43 0 -70" fill="none" stroke="#bfd69c" stroke-width="1.4"/><path fill="url(#leaf)" d="M-3 -25Q-28 -33 -23 -53Q-3 -46 -3 -25M-3 -42Q17 -45 14 -66Q-5 -59 -3 -42M-1 -60Q-19 -72 -9 -88Q3 -73 -1 -60"/></g>
+ <g id="bloom"><g class="roses"><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(0) scale(1.000)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(137) scale(0.930)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(274) scale(0.865)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(411) scale(0.804)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(548) scale(0.748)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(685) scale(0.696)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(822) scale(0.647)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(959) scale(0.602)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(1096) scale(0.560)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(1233) scale(0.520)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(1370) scale(0.484)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(1507) scale(0.450)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(1644) scale(0.419)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(1781) scale(0.389)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(1918) scale(0.362)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(2055) scale(0.337)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(2192) scale(0.313)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(2329) scale(0.291)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(2466) scale(0.271)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(2603) scale(0.252)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(2740) scale(0.234)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(2877) scale(0.218)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(3014) scale(0.203)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(3151) scale(0.188)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(3288) scale(0.175)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(3425) scale(0.163)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(3562) scale(0.152)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(3699) scale(0.141)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(3836) scale(0.131)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(3973) scale(0.122)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/><path d="M-14 4 Q-28 -20 0 -22 Q17 -23 18 -7 Q-4 -17 -14 4" transform="rotate(4110) scale(0.113)" fill="url(#velvet)" stroke="#ffb2ac" stroke-width=".6"/></g><g class="suns"><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(0)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(20)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(40)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(60)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(80)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(100)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(120)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(140)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(160)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(180)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(200)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(220)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(240)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(260)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(280)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(300)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(320)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><path d="M0 1 Q-9 -14 0 -24 Q9 -14 0 1" transform="rotate(340)" fill="url(#honey)" stroke="#feb130" stroke-width=".5"/><circle r="10" fill="#542011" stroke="#ad6021" stroke-dasharray="1 2" stroke-width="3"/></g></g>
+</defs>
+<g stroke="#e7c181" fill="none" opacity=".64"><ellipse cx="80" cy="142" rx="73" ry="84"/><ellipse cx="80" cy="142" rx="68" ry="81" stroke-dasharray="1 5"/></g>
+<path fill="#bf867d" d="M15 150H145V228H15Z"/>
+<path class="flap" fill="#efa994" d="M15 150L80 98L145 150Z"/>
+<g class="posy"><use href="#sprig" transform="translate(78 153) rotate(-49) scale(1.07)"/><use href="#sprig" transform="translate(79 149) rotate(53) scale(1)"/><use href="#sprig" transform="translate(84 150) rotate(-18) scale(1.3)"/><use href="#sprig" transform="translate(74 157) rotate(28) scale(1.4)"/><use href="#sprig" transform="translate(64 158) rotate(-65) scale(0.78)"/><use href="#sprig" transform="translate(96 150) rotate(66) scale(0.68)"/> <use href="#bloom" transform="translate(41 130) scale(0.82) rotate(22)"/><use href="#bloom" transform="translate(111 124) scale(0.9) rotate(10)"/><use href="#bloom" transform="translate(76 107) scale(1) rotate(63)"/><use href="#bloom" transform="translate(118 153) scale(0.75) rotate(145)"/><use href="#bloom" transform="translate(49 153) scale(1.08) rotate(33)"/><use href="#bloom" transform="translate(90 146) scale(1.23) rotate(0)"/></g>
+<path fill="url(#paper)" d="M15 150L80 191L145 150V228H15Z"/>
+<path fill="#fff3dc" stroke="#efc3a2" d="M15 228L80 180L145 228Z"/>
+<g class="seal"><circle cx="80" cy="191" r="14" fill="url(#wax)" stroke="#d29b67"/><path fill="#ffdb9b" d="M80 197Q67 187 76 186Q79 186 80 189Q84 183 87 188Q89 191 80 197"/></g>
+<g fill="#ffe9a6" class="shine"><path d="M23 57l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM137 76l2 6 5 1-5 2-2 6-2-6-5-2 5-1ZM8 117l2 5 4 2-4 1-2 6-2-6-5-1 5-2Z"/></g>
+</svg>
+<span class="mini-next">Trocar recado ↻</span></button>
+  </li>
+  <li><h3>Tu experimenta e decide.</h3>
+   <p>Tu testa no celular. Gostou? A gente combina o valor e o prazo do site completo.</p>
+   <ul class="assurances"><li>Prévia gratuita</li><li>Sem compromisso</li><li>Tu só contrata se gostar</li></ul>
+  </li>
+ </ol>
+ <div class="steps-end"><a class="cta" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos%21%20Quero%20uma%20pr%C3%A9via%20gratuita%20para%20o%20meu%20neg%C3%B3cio.">Quero minha prévia gratuita</a>
+ <button type="button" class="again">↻ Ver a animação de novo</button></div>
+</section>
+<section id="marcos" aria-labelledby="about-title">
+ <div class="profile">
+  <small>Quem dá vida às marcas</small>
+  <h2 id="about-title">Criatividade na ideia.<br><em>Engenharia na execução.</em></h2>
+  <div class="identity">
+   <div class="portrait">
+    <img src="assets/images/marcos-dev.jpg" alt="Marcos" loading="lazy" width="150" height="150">
+    <span aria-hidden="true">&lt;/&gt;</span>
+   </div>
+   <div><h3>Opa, eu sou o Marcos!</h3>
+    <div class="credential"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v8"/></svg><span>Cursando <strong>Engenharia de Software</strong></span></div>
+    <div class="credential"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Viamão, RS</div>
+   </div>
   </div>
-  <button class="pular-abertura" id="pular-abertura" type="button">Pular abertura</button>
-
-  <header class="topo">
-    <div class="topo-in">
-      <a class="logo" href="#inicio" aria-label="Marcos Dev, início">
-        <svg viewBox="22 36 116 100" aria-hidden="true"><path d="M43 112V56c0-5.5 6.7-8.2 10.5-4.3L82 80l28.5-28.3C114.3 47.8 121 50.5 121 56v38c0 2.7-1.1 5.2-3 7.1l-25.5 24.9"/><circle cx="43" cy="117" r="9"/></svg>
-        <span>Marcos Dev</span>
-      </a>
-      <nav aria-label="Navegação principal">
-        <a href="#antes-e-depois">Antes e depois</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#analise">Teste rápido</a>
-        <a href="servicos/criacao-de-sites-para-negocios-locais/">Serviços</a>
-      </nav>
-      <a class="topo-cta" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos!%20Quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Conversar</a>
+  <p>Eu programo soluções pro dia a dia do teu negócio. Neste cardápio, o cliente escolhe a quantidade e o pedido já sai escrito pro WhatsApp.</p>
+ </div>
+ <div class="workbench">
+  <div class="demo-intro"><h3>Por dentro do código</h3><p>Muda a quantidade e depois toca em “Código”.</p></div>
+  <div class="code-demo">
+   <div class="switch-view" role="group" aria-label="Ver demonstração ou código">
+    <button type="button" aria-pressed="true" aria-controls="demo-result">Resultado</button>
+    <button type="button" aria-pressed="false" aria-controls="demo-source"><span aria-hidden="true">&lt;/&gt;</span> Código</button>
+   </div>
+   <div id="demo-result">
+    <div class="order-line">
+     <img width="820" height="792" loading="lazy" src="assets/images/marca-que-ganha-vida/astro-burger-ariano-montado.webp" alt="">
+     <div><span>Hambúrguer</span><strong>Ariano</strong></div>
+     <div class="counter">
+      <button type="button" aria-label="Diminuir quantidade" disabled>−</button><b>1</b><button type="button" aria-label="Aumentar quantidade">+</button>
+     </div>
     </div>
-  </header>
-
-  <main id="inicio" tabindex="-1">
-    <section class="loja" id="loja">
-      <canvas id="cena" aria-hidden="true"></canvas>
-
-      <div class="loja-in">
-        <div class="chamada">
-          <h1>Sites para o seu negócio entrar em cartaz.</h1>
-          <p class="apoio">Cada fita é um site que eu fiz. <span class="so-3d">Pegue uma e vire para ver o site.</span></p>
-        </div>
-
-        <form class="sua" id="sua" autocomplete="off">
-          <label for="nome">Falta a sua na prateleira</label>
-          <div class="campo">
-            <input id="nome" type="text" maxlength="26" placeholder="Nome do seu negócio" autocapitalize="words" spellcheck="false" enterkeyhint="done">
-            <button type="submit">Fazer a capa</button>
-          </div>
-        </form>
-
-        <div class="palco" id="palco"><span id="trabalhos"></span>
-          <button class="pegar" id="pegar" type="button" aria-label="Virar a fita"></button>
-          <button class="passar ant" id="ant" type="button" aria-label="Fita anterior"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
-          <button class="passar prox" id="prox" type="button" aria-label="Próxima fita"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
-        </div>
-
-        <div class="fichas" id="fichas" aria-live="polite">
-          <article class="fita" data-id="ct-imperio" data-real data-codigo="001" data-endereco="marcosdevweb.com.br">
-            <h2>CT Império Fitness</h2>
-            <p class="genero">Academia</p>
-            <p class="sinopse">O site mostra os aparelhos, o espaço e o caminho para marcar a aula experimental.</p>
-            <a href="projetos/ct-imperio/">Abrir o site</a>
-          </article>
-          <article class="fita" data-id="despachante-vicente" data-real data-codigo="002" data-endereco="despachantevicente.com.br">
-            <h2>Despachante Vicente</h2>
-            <p class="genero">Documentação veicular</p>
-            <p class="sinopse">Licenciamento, transferência e emplacamento explicados sem complicar.</p>
-            <a href="https://despachantevicente.com.br/" target="_blank" rel="noopener">Abrir o site</a>
-          </article>
-          <article class="fita" data-id="dmb-psicologia" data-real data-codigo="003" data-endereco="dmbpsicologia.com.br">
-            <h2>DMB Psicologia</h2>
-            <p class="genero">Psicologia</p>
-            <p class="sinopse">Um site calmo, que explica o atendimento e facilita o primeiro contato.</p>
-            <a href="https://dmbpsicologia.com.br/" target="_blank" rel="noopener">Abrir o site</a>
-          </article>
-          <article class="fita" data-id="renan-reformas" data-real data-codigo="004" data-endereco="renanreformas.com.br">
-            <h2>Renan Reformas</h2>
-            <p class="genero">Construção e reformas</p>
-            <p class="sinopse">Da fundação ao telhado. Cada serviço no seu lugar e o orçamento pelo WhatsApp.</p>
-            <a href="projetos/renan-reformas/" target="_blank" rel="noopener">Abrir o site</a>
-          </article>
-          <article class="fita" data-id="astro-burger" data-conceito data-codigo="C01" data-endereco="marcosdevweb.com.br">
-            <h2>Astro Burger</h2>
-            <p class="genero">Hamburgueria</p>
-            <p class="sinopse">Você gira a roda, acha o seu signo e o lanche dele se abre em camadas.</p>
-            <a href="projetos/astro-burger/" target="_blank" rel="noopener">Abrir o conceito</a>
-          </article>
-          <article class="fita" data-id="sabor-da-vila" data-codigo="D01">
-            <h2>Sabor da Vila</h2>
-            <p class="genero">Restaurante</p>
-            <p class="sinopse">Cardápio, reserva e horário na primeira tela, do jeito que a fome pede.</p>
-            <a href="projetos/modelos-de-sites/restaurante/">Abrir o site</a>
-          </article>
-          <article class="fita" data-id="barbearia-norte" data-codigo="D02">
-            <h2>Barbearia Norte</h2>
-            <p class="genero">Barbearia</p>
-            <p class="sinopse">O cliente escolhe o barbeiro e a hora sem precisar perguntar.</p>
-            <a href="projetos/modelos-de-sites/barbearia/">Abrir o site</a>
-          </article>
-          <article class="fita" data-id="marcenaria-vale" data-codigo="D03">
-            <h2>Marcenaria Vale</h2>
-            <p class="genero">Móveis planejados</p>
-            <p class="sinopse">Os ambientes aparecem primeiro. O orçamento sai em três toques.</p>
-            <a href="projetos/modelos-de-sites/marcenaria/">Abrir o site</a>
-          </article>
-          <article class="fita" data-id="sua" data-codigo="006">
-            <h2 id="sua-nome">Seu negócio</h2>
-            <p class="genero">Próximo lançamento</p>
-            <p class="sinopse">Você conta como o negócio funciona. O site e a parte técnica ficam comigo.</p>
-            <a id="sua-link" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos!%20Quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero este site</a>
-          </article>
-          <button class="virar" id="virar" type="button"><svg aria-hidden="true"><use href="#i-virar"/></svg><span>Ver o verso</span></button>
-        </div>
-      </div>
-      <button class="rever" id="rever" type="button">Rever a abertura</button>
-    </section>
-
-    <section class="rebobine" id="antes-e-depois" aria-labelledby="t-reb">
-      <div class="caixa reb-in">
-        <div class="reb-tx">
-          <h2 id="t-reb">Rebobine e veja o site de antes.</h2>
-          <p class="sub">O mesmo negócio, duas primeiras impressões. Escolha uma pergunta que todo cliente faz.</p>
-          <div class="perguntas" id="perguntas" role="group" aria-label="Perguntas de quem chega">
-            <button type="button" aria-pressed="true"><b>O que eles fazem?</b><span data-antes="Móveis em geral…" data-depois="Móveis planejados.">Móveis planejados.</span></button>
-            <button type="button" aria-pressed="false"><b>Posso confiar?</b><span data-antes="Parece abandonado." data-depois="Vejo o trabalho.">Vejo o trabalho.</span></button>
-            <button type="button" aria-pressed="false"><b>Como eu chamo?</b><span data-antes="Fax? Vou em outro." data-depois="Três toques e pronto.">Três toques e pronto.</span></button>
-          </div>
-        </div>
-        <div class="tv" id="tv">
-          <div class="tv-caixa">
-            <div class="tela" data-aba="0">
-              <picture class="img-antes"><source media="(min-width: 700px)" type="image/avif" srcset="assets/images/comparar-antes-1280w.avif" width="1280" height="2400"><source type="image/avif" srcset="assets/images/comparar-antes-780w.avif"><img src="assets/images/comparar-antes-780w.webp" width="780" height="3720" loading="lazy" decoding="async" alt="Site antigo de uma marcenaria: texto miúdo, fotos quebradas e formulário longo"></picture>
-              <picture class="img-depois"><source media="(min-width: 700px)" type="image/avif" srcset="assets/images/comparar-depois-1280w.avif" width="1280" height="2400"><source type="image/avif" srcset="assets/images/comparar-depois-780w.avif"><img src="assets/images/comparar-depois-780w.webp" width="780" height="3720" loading="lazy" decoding="async" alt="Site novo da mesma marcenaria: título claro, ambientes em fotos grandes e contato em três toques"></picture>
-              <span class="chiado" aria-hidden="true"></span>
-            </div>
-          </div>
-          <div class="video">
-            <output class="visor" id="visor" for="fita-pos">Site novo</output>
-            <input id="fita-pos" type="range" min="0" max="100" step="any" value="100" aria-label="Posição da fita, do site antigo ao novo">
-            <button type="button" id="rebobinar"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M11.5 5v14L3 12zM21 5v14l-8.5-7z"/></svg><span>Rebobinar</span></button>
-          </div>
-          <p class="nota">Exemplo ilustrativo, com empresa fictícia.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="gravacao" id="como-funciona" aria-labelledby="t-grav">
-      <div class="caixa grav-in">
-        <div class="grav-tx">
-          <h2 id="t-grav">Como a sua fita é gravada.</h2>
-          <p class="sub">Você fala do seu negócio. A parte técnica fica comigo.</p>
-        </div>
-        <div class="cassete" aria-hidden="true">
-          <svg viewBox="0 0 560 330">
-            <rect x="3" y="3" width="554" height="324" rx="18" fill="#1b2027" stroke="#39424e" stroke-width="3"/>
-            <path d="M3 282h554M150 282l14 45M410 282l-14 45" stroke="#39424e" stroke-width="3" fill="none"/>
-            <rect x="30" y="26" width="500" height="78" rx="6" fill="#ffe9c9"/>
-            <path d="M30 88h500" stroke="#14B8A6" stroke-width="6"/><path d="M30 96h500" stroke="#e0a35c" stroke-width="6"/>
-            <text id="cas-nome" x="50" y="71" font-size="38" fill="#0B1F3A">Seu negócio</text>
-            <clipPath id="janela"><rect x="62" y="124" width="436" height="138" rx="12"/></clipPath>
-            <rect x="62" y="124" width="436" height="138" rx="12" fill="#0a0d11"/>
-            <g clip-path="url(#janela)">
-              <circle id="rolo-e" cx="168" cy="193" r="92" fill="#6b4029"/><circle id="rolo-d" cx="392" cy="193" r="40" fill="#6b4029"/>
-              <g id="eixo-e"><circle cx="168" cy="193" r="36" fill="#f4efe6"/><path d="M168 165v14M168 207v14M144 179l12 7M180 200l12 7M144 207l12-7M180 186l12-7" stroke="#1b2027" stroke-width="7" stroke-linecap="round"/></g>
-              <g id="eixo-d"><circle cx="392" cy="193" r="36" fill="#f4efe6"/><path d="M392 165v14M392 207v14M368 179l12 7M404 200l12 7M368 207l12-7M404 186l12-7" stroke="#1b2027" stroke-width="7" stroke-linecap="round"/></g>
-            </g>
-            <rect x="62" y="124" width="436" height="138" rx="12" fill="none" stroke="#39424e" stroke-width="4"/>
-          </svg>
-        </div>
-        <ol class="passos" id="passos">
-          <li><h3>Primeira conversa</h3><p>Você conta como o negócio funciona hoje e o que precisa melhorar.</p></li>
-          <li><h3>Planejamento</h3><p>Definimos a mensagem, as páginas e o caminho até o contato.</p></li>
-          <li><h3>Desenvolvimento</h3><p>O planejamento vira um site rápido, pensado primeiro para o celular.</p></li>
-          <li><h3>Entrega e acompanhamento</h3><p>Entrego tudo organizado e acompanho os próximos passos da evolução.</p></li>
-        </ol>
-      </div>
-      <nav class="caixa corredores" aria-label="Serviços">
-        <a href="servicos/criacao-de-sites-para-negocios-locais/"><b>Sites para negócios locais</b><span>Serviços, trabalhos e contato no mesmo lugar</span></a>
-        <a href="servicos/sites-para-moveis-planejados/"><b>Sites para móveis planejados</b><span>Uma estrutura pensada para o setor</span></a>
-        <a href="presenca-local-google/"><b>Presença local no Google</b><span>Para quem procura perto de você</span></a>
-      </nav>
-    </section>
-
-    <section class="socio" id="analise" aria-labelledby="t-soc">
-      <div class="caixa soc-in">
-        <div class="soc-tx">
-          <h2 id="t-soc">O que seu cliente encontra quando procura você?</h2>
-          <p class="sub">Responda cinco perguntas e carimbe a carteirinha. No fim, peça a <b>Primeira Impressão Digital</b>: eu olho seu site ou Instagram e aponto as três melhorias prioritárias. Sem custo e sem compromisso.</p>
-          <div class="teste" id="teste" aria-live="polite">
-            <a class="bt bt-noite" href="https://wa.me/5551980109047?text=Quero%20minha%20Primeira%20Impress%C3%A3o%20Digital.%0A%0AMeu%20site%20ou%20Instagram%3A%20_____%0AMeu%20neg%C3%B3cio%20%C3%A9%3A%20_____" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero minha Primeira Impressão Digital</a>
-          </div>
-        </div>
-        <div class="carteira" id="carteira" aria-hidden="true">
-          <div class="cart-topo"><svg viewBox="22 36 116 100"><path d="M43 112V56c0-5.5 6.7-8.2 10.5-4.3L82 80l28.5-28.3C114.3 47.8 121 50.5 121 56v38c0 2.7-1.1 5.2-3 7.1l-25.5 24.9"/><circle cx="43" cy="117" r="9"/></svg><span>Locadora Marcos Dev</span></div>
-          <p class="cart-rot">Carteirinha de sócio</p>
-          <p class="cart-nome" id="cart-nome">Seu negócio</p>
-          <div class="carimbos" id="carimbos"><i><em>Clareza</em></i><i><em>Trabalhos</em></i><i><em>Contato</em></i><i><em>Endereço</em></i><i><em>Google</em></i></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="balcao" id="balcao" aria-labelledby="t-bal">
-      <div class="caixa bal-in">
-        <h2 id="t-bal">Pode perguntar no balcão.</h2>
-        <div class="duvidas">
-          <details name="faq"><summary>Já tenho Instagram. Preciso de site?<i aria-hidden="true"></i></summary><p>Nem sempre. O Instagram mostra o dia a dia, e o site organiza o que a pessoa precisa saber para decidir. Se o seu perfil já resolve, eu digo isso na primeira conversa.</p></details>
-          <details name="faq"><summary>Vai funcionar bem no celular?<i aria-hidden="true"></i></summary><p>Sim. O projeto começa pela tela do celular, como esta página que você está vendo, e depois se adapta ao computador.</p></details>
-          <details name="faq"><summary>Com tanta animação, não fica lento?<i aria-hidden="true"></i></summary><p>Depende de como é feito. Uso animações leves e imagens otimizadas. Quem prefere menos movimento no aparelho também é respeitado.</p></details>
-          <details name="faq"><summary>Meu site vai aparecer em primeiro no Google?<i aria-hidden="true"></i></summary><p>Ninguém pode garantir posição. Eu entrego uma base técnica organizada e textos claros, que ajudam o Google a entender o seu negócio.</p></details>
-          <details name="faq"><summary>Quanto custa?<i aria-hidden="true"></i></summary><p>Depende do que o seu negócio precisa. Primeiro entendo o caso, depois envio uma proposta com o que está incluído, para você decidir com calma.</p></details>
-          <details name="faq"><summary>Preciso ter textos e fotos prontos?<i aria-hidden="true"></i></summary><p>Não para começar. Na conversa vemos o que você já tem e o que precisa ser preparado. Se preferir, adiante as informações pelo <a href="briefing/">briefing</a>.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="fim" id="fim" aria-labelledby="t-fim">
-      <div class="caixa">
-        <h2 id="t-fim"><span class="neon" id="fim-nome">Seu negócio</span> <span class="fim-l">pode ser o próximo lançamento.</span></h2>
-        <a class="bt bt-agua" id="fim-cta" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos!%20Quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Conversar com o Marcos</a>
-        <p>Você fala direto comigo, do começo ao fim.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="rodape">
-    <div class="caixa rod-in">
-      <div class="rod-eu"><img src="assets/images/marcos-dev.jpg" alt="Marcos, desenvolvedor web" width="150" height="150" loading="lazy"><p><b>Marcos Dev</b><br>Desenvolvedor Web</p></div>
-      <p class="rod-frase">“Meu trabalho não é criar sites. É ajudar empresas a fazerem a primeira conversa acontecer.”</p>
-      <small>© 2026 Marcos Dev. Todos os direitos reservados.</small>
-      <p class="rod-links"><a href="https://wa.me/5551980109047" target="_blank" rel="noopener">WhatsApp: (51) 98010-9047</a><a href="briefing/">Briefing</a><a href="privacidade/">Política de privacidade</a></p>
+    <div class="message-preview">
+     <span><svg width="17" height="17" aria-hidden="true"><use href="#i-wa"/></svg>Prévia da mensagem</span>
+     <output aria-live="polite"></output>
     </div>
-  </footer>
+   </div>
+   <div id="demo-source" hidden><pre><code></code></pre><span>JavaScript · Trecho que monta o pedido</span></div>
+  </div>
+ </div>
+ <div class="about-end">
+  <p>Testo o site no celular e planejo as integrações com os sistemas que tu usa.</p>
+  <strong>Do primeiro oi até o site no ar, tu fala direto comigo.</strong>
+ </div>
+</section>
+<section id="duvidas" aria-labelledby="faq-title">
+ <div class="faq-head">
+  <small>Perguntas frequentes</small>
+  <h2 id="faq-title">Ficou com alguma <em>dúvida?</em></h2>
+ </div>
+ <div class="faq-list">
+  <details name="faq" open>
+   <summary>A prévia é mesmo gratuita?</summary>
+   <p>Sim. Eu te mando um link pra testar a ideia no celular, sem pagar nada. O site completo só é cobrado se tu aprovar o orçamento e decidir contratar.</p>
+  </details>
+  <details name="faq">
+   <summary>Quanto custa um site?</summary>
+   <p>Depende do que tu quer oferecer. Um cardápio com pedidos pelo WhatsApp e uma loja com pagamento online exigem funções diferentes. Antes de contratar, tu recebe o valor e a lista do que está incluído.</p>
+  </details>
+  <details name="faq">
+   <summary>E se eu não gostar da prévia?</summary>
+   <p>Tu pode me contar o que não combinou com a tua marca ou parar por ali. Não precisa contratar nem pagar pela prévia.</p>
+  </details>
+  <details name="faq">
+   <summary>Preciso ter domínio e hospedagem?</summary>
+   <p>Pra ver a prévia, não. Pra publicar, a gente define o endereço do site e onde ele vai ficar hospedado. Se tu já tem esses serviços, eu verifico se dá pra aproveitar. Também te explico os custos de renovação.</p>
+  </details>
+  <details name="faq">
+   <summary>Já tenho Instagram. Preciso de um site?</summary>
+   <p>Nem sempre. Se teus clientes precisam procurar preços, serviços ou o cardápio em vários posts, um link na bio pode reunir tudo num só lugar. Se o Instagram já resolve, eu te digo.</p>
+  </details>
+  <details name="faq">
+   <summary>Quem cuida do site depois de pronto?</summary>
+   <p>A gente combina isso na proposta. Se tu quiser que eu cuide das atualizações, definimos quais mudanças estão incluídas, como pedir e quanto custa.</p>
+  </details>
+ </div>
+ <div class="faq-contact">
+  <p>Tem outra pergunta?</p>
+  <a class="cta" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20site%20do%20meu%20neg%C3%B3cio.">Tirar uma dúvida com o Marcos</a>
+ </div>
+</section>
+<footer id="contato" aria-labelledby="closing-title">
+ <div class="final-art" aria-hidden="true">
+  <div class="light-trail"></div>
+  <div class="glints"></div>
+  <div class="device motor">
+   <img class="display" src="assets/images/marca-que-ganha-vida/classe-veiculos-capa.webp" width="293" height="589" alt="" loading="lazy">
 
-  <a class="bt bt-agua doca" id="doca" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos!%20Quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero um site assim</a>
-</body>
-</html>
+  </div>
+  <div class="device garden">
+   <img class="display" src="assets/images/marca-que-ganha-vida/floricultura-lumertz-capa.webp" width="293" height="589" alt="" loading="lazy">
+   <svg class="pop" viewBox="0 0 110 100"><use href="#sprig" transform="translate(62 93) rotate(30)"/><use href="#sprig" transform="translate(52 97) rotate(-32)"/><use href="#bloom" transform="translate(35 41) scale(1.1)"/><use href="#bloom" transform="translate(77 49)"/><use href="#bloom" transform="translate(53 68) scale(1.3)"/></svg>
+  </div>
+  <div class="device astro-end">
+   <img class="display" src="assets/images/marca-que-ganha-vida/astro-burger-capa.webp" width="293" height="589" alt="" loading="lazy">
+   <img class="pop" src="assets/images/marca-que-ganha-vida/astro-burger-ariano-montado.webp" width="820" height="792" alt="" loading="lazy">
+  </div>
+  <div class="device motor foreground"><img class="pop" src="assets/images/marca-que-ganha-vida/classe-veiculos-carros-kwid-quarto.webp" width="635" height="406" alt="" loading="lazy"></div>
+ </div>
+ <div class="final-copy" id="fim">
+  <small>Marca que Ganha Vida</small>
+  <h2 id="closing-title">Agora é a vez da<br>tua marca <em>ganhar vida.</em></h2>
+  <p>Já imaginou o que eu poderia criar pro teu negócio? Me manda teu Instagram e vamos descobrir juntos.</p>
+  <a class="cta" href="https://wa.me/5551980109047?text=Oi%2C%20Marcos%21%20Vi%20teus%20projetos%20e%20fiquei%20curioso%20pra%20saber%20como%20ficaria%20um%20site%20para%20o%20meu%20neg%C3%B3cio.%20Quero%20uma%20pr%C3%A9via%20gratuita%21">Quero minha prévia gratuita</a>
+  <div class="final-proof"><span>Sem compromisso</span><span>Direto comigo</span></div>
+  <p class="region"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg> Viamão e região</p>
+ </div>
+ <div class="signoff">
+  <strong>Marcos<span>Dev</span></strong>
+  <a href="https://www.instagram.com/marcosdevrs/" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg>Instagram</a>
+  <a href="https://wa.me/5551980109047"><svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+ </div>
+ <nav class="service-links" aria-label="Links úteis"><a href="briefing/">Briefing</a><a href="privacidade/">Política de privacidade</a></nav>
+</footer>
+</main><a class="cta dock">Pedir prévia grátis</a>
+</body></html>
