@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script>
+// O Chrome bloqueia o preload CORS em file://. A folha de estilos também carrega a fonte.
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  const font = document.createElement('link');
+  Object.assign(font, {rel:'preload', href:'assets/fonts/barlow-latin.woff2',
+    as:'font', type:'font/woff2', crossOrigin:'anonymous'});
+  document.head.append(font);
+}
+</script>
+<title>Mecânica Wolff • Atendimento e revisão de viagem | Prévia</title>
+<link rel="stylesheet" href="styles/main.css"><script defer src="scripts/main.js"></script>
+<link rel="stylesheet" href="styles/cenas.css">
+<script defer src="scripts/cenas.js"></script>
+<link rel="stylesheet" href="styles/viagem.css">
+<script defer src="scripts/viagem.js"></script>
+<meta name="description" content="Prévia interativa da Mecânica Wolff em Viamão. Prepare uma mensagem sobre o seu carro.">
+<meta name="theme-color" content="#101113">
+<link rel="icon" href="assets/images/wolff.svg">
+<meta property="og:title" content="Mecânica Wolff • Painel de partida">
+<meta property="og:description" content="Prévia independente da Marcos Dev. Conte o que mudou no carro ou prepare sua revisão de viagem.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marcosdevweb.com.br/projetos/oficina-wolff/assets/images/og-sintomas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mecânica Wolff, Painel de partida. Prévia independente.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://marcosdevweb.com.br/projetos/oficina-wolff/">
+<meta property="og:locale" content="pt_BR">
+<meta name="referrer" content="no-referrer">
+<meta name="twitter:image" content="https://marcosdevweb.com.br/projetos/oficina-wolff/assets/images/og-sintomas.jpg">
+</head>
+<body class="sintomas">
+<div class="preview">Prévia independente · Marcos Dev <button class="replay">↻ Ver animação</button></div>
+<header><a class="logo" href="#inicio" title="Início"><span>MECÂNICA</span> WOLFF</a>
+<button class="hours" data-info>Horários</button><button class="desktop cta" data-start>Preparar WhatsApp ↗</button></header>
+<main id="inicio">
+<section class="hero"><div class="copy"><small>Mecânica automotiva &nbsp; / &nbsp; Viamão</small>
+<h1>O que mudou<br>no teu <em>carro?</em></h1>
+<p>Conta o que mudou ou prepara o carro pra viajar.</p>
+<button class="cta" data-start>Descrever sintoma <i>↗</i></button>
+<button class="more" data-trip>Vou viajar →</button></div></section>
+<section class="travel" id="viagem">
+<div class="road" aria-hidden="true"></div>
+<div><small>Guia de viagem</small>
+<h2>O que revisar <br>antes de <em>viajar?</em></h2>
+<p>Escolhe o trajeto e descobre o que pedir à oficina, mesmo sem entender de mecânica.</p>
+<button class="cta" data-trip>Montar minha revisão <i>→</i></button></div>
+</section>
+<section class="panel"><small>Atalhos de atendimento</small><h2>Qual foi o sinal?</h2><div class="choices"></div></section>
+<section class="services"><div><small>Na oficina</small><h2>Serviços da Wolff</h2>
+<button data-service="Mecânica">Mecânica <i>↗</i></button>
+<button data-service="Injeção eletrônica">Injeção eletrônica <i>↗</i></button>
+<button data-service="Manutenção preventiva">Manutenção preventiva <i>↗</i></button></div>
+<div class="engine"><template><picture><source type="image/avif" srcset="assets/images/motor-720w.avif 720w, assets/images/motor-1600w.avif 1600w" sizes="(min-width:901px) 41vw, 88vw"><img decoding="async" alt="Detalhe ilustrativo de um motor" src="assets/images/motor-720w.webp" width="720" height="405"></picture></template></div></section>
+<footer><button data-info>Horários e como chegar ↗</button><br>Prévia independente • Marcos Dev<br>Fotos ilustrativas · Sem envio automático ou reserva</footer>
+</main>
+<nav aria-label="Atalhos"><a href="#inicio">Início</a><button data-info>Oficina</button><button class="cta" data-start data-direct-contact>Preparar texto</button></nav>
+<dialog aria-labelledby="titulo"><button class="close" aria-label="Fechar">×</button><div id="sheet"></div></dialog>
+</body></html>

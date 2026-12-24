@@ -1,0 +1,117 @@
+.sintomas .hero .more{border:1px solid var(--gold);padding:12px 19px;color:var(--gold);border-radius:5px;margin-left:10px;min-height:48px}
+.travel{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;background:#102b29;overflow:hidden}
+.travel>div+div{padding:38px var(--pad) 38px 4vw}
+.travel h2{margin:12px 0}
+.travel p{margin:12px 0 20px}
+.road{height:100%;position:relative;min-height:260px}
+.road .vista{width:100%;height:100%;max-height:none;mask-image:none;position:absolute;inset:0}
+.journey .track{height:52px;margin:0 0 12px;position:relative;border-bottom:3px solid #2f413d}
+.journey .land{width:100%;border-radius:10px 10px 0 0}
+.traveller{position:absolute;bottom:-3px;width:64px}
+.leg1{left:2%}
+.leg2{left:calc(50% - 32px);animation:halfway .8s ease-out}
+.leg3{left:calc(100% - 65px);animation:destination .8s ease-out}
+@keyframes halfway{from{left:2%}}
+@keyframes destination{from{left:calc(50% - 32px)}}
+.journey p{font-size:15px;margin:10px 0;line-height:1.45}
+.journey h3{margin:16px 0 6px;font-size:17px}
+.journey .option{padding:10px 0}
+.journey .hint,.journey label span{display:block;font-weight:500;font-size:13px;color:#494f54}
+.journey label span{display:inline}
+.journey summary{cursor:pointer;font-weight:800;min-height:46px;padding:11px 0;list-style:none}
+.journey summary:after{content:'+';float:right}
+.journey details[open] summary:after{content:'−'}
+.journey details{border-bottom:1px solid #ddd}
+.journey details p{margin:0 0 10px;color:#383d42}
+.journey details[open]{background:#fff6d7;padding:0 10px;border-radius:8px}
+.journey .dock{position:sticky;bottom:-1px;background:white;padding:8px 0;box-shadow:0 -6px 12px #ffffffed}
+.journey .dock .cta{margin:0}
+.journey #copy,.journey #back{font-size:14px;margin-right:16px}
+.journey input,.journey summary{scroll-margin-bottom:90px}
+#whatsapp{background:#075e44;color:white}
+#whatsapp[aria-disabled=true]{opacity:.55;cursor:default}
+@media(max-width:900px){
+ .sintomas .hero .more{padding:10px 13px;margin-left:4px;min-height:46px}
+ .travel{display:flex;flex-direction:column;align-items:stretch}
+ .road{height:clamp(120px,42vw,260px);min-height:0}
+ .travel>div+div{padding:20px var(--pad) 24px}
+ .travel h2 br{display:none}
+ .travel h2 br:after{content:' '}
+ .travel p{margin:10px 0 14px}
+}
+@media(max-width:370px){.sintomas .hero .more{padding:8px 9px;margin-left:2px}}
+@media(prefers-reduced-motion:reduce){.leg2,.leg3{animation:none}}
+.journey .dock{bottom:-32px;padding:10px 0 18px;border-top:1px solid #ccc}
+.journey .dock .hint{text-align:center;margin:0 0 5px;font-size:12px}
+.journey input,.journey summary,.journey #switch{scroll-margin-bottom:110px}
+@media(max-width:900px){.journey .dock{bottom:-28px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+/* Partida e estrada têm momentos de entrada diferentes. */
+.signature{opacity:0;transform-origin:180px 142px;animation:wolff-start 1.05s ease-out both}
+.beam-left{animation:headlamp-left .38s .18s ease-out both}
+.beam-right{animation:headlamp-right .38s .18s ease-out both}
+.instruments{animation:panel-on .33s .82s ease-out both}
+.sintomas .needle{animation-delay:.95s;animation-duration:1.45s}
+.power path{animation:light-up .24s ease-out calc(.86s + var(--delay)) both}
+@keyframes wolff-start{
+  0%,75%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(.72)}
+}
+@keyframes headlamp-left{from{transform:translateX(-72px)}}
+@keyframes headlamp-right{from{transform:translateX(72px)}}
+@keyframes panel-on{from{opacity:0}to{opacity:1}}
+@keyframes light-up{from{opacity:.05}65%{opacity:1}to{opacity:.9}}
+.road:not(.running) .vista *{animation:none}
+.road.running .vista *{animation-delay:.56s;animation-duration:2.38s}
+.road{contain:paint}
+.sintomas .hero:before{filter:none}
+.sintomas .choices button{animation:none}
+
+/* O cabeçalho de fechamento não rola com o conteúdo. */
+.sintomas dialog{padding:0;overflow:hidden;--side:28px}
+.sintomas dialog[open]{display:flex;flex-direction:column}
+.sintomas #sheet{margin-top:46px;overflow-y:auto;overscroll-behavior:contain;padding:0 var(--side) 16px;scroll-padding-block:60px 86px}
+.sintomas .close{top:1px}
+.sintomas .journey .dock{bottom:-16px;padding:8px 0 max(8px,env(safe-area-inset-bottom))}
+.sintomas .journey .track[data-seen]{position:sticky;top:0;z-index:1;background:white}
+.track[data-seen] .traveller{left:0;width:100%;padding-right:calc(100% - 62px);box-sizing:border-box;animation:none;transform:translateX(var(--distance));transition:transform .48s ease-out}
+.track[data-seen]{margin-right:62px}
+.track[data-seen] .land{width:calc(100% + 62px)}
+.visited{position:absolute;right:-60px;top:0;font-size:12px;font-weight:800;color:#152f29;background:#ffffffef;padding:1px 6px;border-radius:5px}
+.journey summary{scroll-margin-block:6px}
+.journey #switch,.journey input{scroll-margin-bottom:8px}
+.journey .dock{z-index:2}
+@media(max-width:900px){
+ .sintomas dialog{--side:18px}
+ .sintomas .grip{height:42px}
+}
+@media(max-height:660px) and (max-width:900px) and (orientation:portrait){
+ .sintomas .hero{padding:92px 5vw 10px}
+ .sintomas .hero small{display:none}
+ .sintomas .dial{width:142px}
+ .sintomas .hero h1{font-size:clamp(40px,13vw,48px);margin:4px 0}
+ .sintomas .hero p{font-size:14px;margin:6px 0 10px;line-height:1.35}
+ .road{height:clamp(110px,20svh,130px)}
+}
+@media(max-height:500px) and (orientation:landscape) and (max-width:900px){
+ .sintomas header{height:46px}
+ .sintomas .hero{padding:12px 4vw;align-items:center}
+ .sintomas .hero small{display:none}
+ .sintomas .copy{width:60%}
+ .sintomas .hero h1{font-size:clamp(30px,11svh,48px);margin:0}
+ .sintomas .hero p{font-size:14px;line-height:1.3;margin:6px 0 9px}
+ .sintomas .dial{width:36%;top:50%;right:3%;transform:translateY(-50%)}
+ .sintomas .hero .cta,.sintomas .hero .more{padding:8px;font-size:13px;margin-left:0}
+ .sintomas .road{height:clamp(162px,24vw,205px)}
+ .sintomas dialog{max-height:98dvh}
+ .sintomas .journey .track[data-seen]{height:36px}
+ .sintomas .journey .track[data-seen] .land{height:36px}
+ .sintomas .journey .dock .hint{display:none}
+ .sintomas .journey .dock{padding:4px 0}
+ .sintomas #sheet{scroll-padding-block:40px 56px}
+}
+@media(prefers-reduced-motion:reduce){
+ .power path,.signature,.beam-left,.beam-right,.instruments{animation:none}
+ .track[data-seen] .traveller{transition:none}
+}
+
+.services .engine{display:block;aspect-ratio:16/9;width:100%;background:#17191c;border-radius:10px}

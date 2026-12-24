@@ -1,0 +1,104 @@
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope.woff2);font-display:swap}
+@font-face{font-family:Barlow;src:url(../assets/fonts/barlow-latin.woff2);font-display:swap;font-weight:800}
+*{box-sizing:border-box}
+:root{--gold:#ffca0b;--pad:6vw}
+body{margin:0;background:#111214;color:#fafafa;font:16px/1.5 Manrope,Arial,sans-serif;--line:#ffffff30;--accent:var(--gold)}
+button,input,textarea{font:inherit;color:inherit}
+button,a{background:none;color:inherit;border:none;cursor:pointer;text-decoration:none;font-weight:800;padding:0}
+button{min-height:44px}button:hover,a:hover{opacity:.8}
+:focus-visible{outline:3px solid #369bff;outline-offset:2px}
+header,nav{display:flex;align-items:center;gap:3vw;padding:0 var(--pad);background:#101113;color:white;height:78px;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff22}
+.logo{font:800 38px/.85 Barlow;transform:skew(-12deg);color:var(--gold);letter-spacing:-1px;margin-right:auto}
+.logo span{display:block;font:800 9px/1 Manrope;letter-spacing:3px;color:white;text-align:center}
+.hours{font-size:13px}.hours:before,small:before{content:"";display:inline-block;width:8px;height:8px;background:var(--gold);margin-right:9px;border-radius:50%}
+.hours.open:before{background:#4ad88a}
+nav{display:none}main{scroll-margin-top:80px}
+.hero{position:relative;isolation:isolate;padding:6vw var(--pad);display:grid;align-items:center;min-height:clamp(530px,70vh,850px);background:#101113}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#090a0c 5%,#090a0ced 25%,transparent 80%),image-set(url(../assets/images/roda-1600w.avif) type("image/avif"),url(../assets/images/roda-1600w.webp) type("image/webp")) right 40%/75% auto no-repeat}
+small{font-size:12px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase;color:var(--accent)}
+small:before{border-radius:0;width:24px;height:3px;vertical-align:middle}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(50px,6.3vw,110px);line-height:1;letter-spacing:-.06em;margin:20px 0}
+.sintomas h1,.sintomas main h2{font:800 clamp(72px,8.3vw,156px)/.9 Barlow;transform:skew(-6deg);letter-spacing:-.025em;text-transform:uppercase}
+.sintomas main h2{font-size:clamp(36px,4vw,74px)}
+em{color:var(--gold);font-style:normal}
+p{max-width:415px;font-size:18px;margin:18px 0 28px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:22px;background:var(--gold);color:#101113;border-radius:5px;padding:15px 22px;font-size:15px}
+header .cta{padding:10px 16px}.more{margin-left:24px;font-size:14px}
+i{font-style:normal;font-size:20px;line-height:1}
+.panel,.services,footer{padding:56px var(--pad);border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,3vw,54px);letter-spacing:-.04em;line-height:1.1;margin:12px 0 24px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.choices button,.services button,.option{display:flex;align-items:center;text-align:left;gap:15px;border:1px solid var(--line);padding:20px;border-radius:8px}
+.choices button:hover,.option:hover{border-color:var(--accent)}
+.choices b{color:var(--accent);font:800 20px Barlow}
+.services{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.services button,.option{width:100%;justify-content:space-between;border-width:0 0 1px;border-radius:0;padding:16px 0}
+img{width:100%;height:auto;display:block;border-radius:10px}
+footer{text-align:center;font-size:13px;opacity:.8}
+.mapa{background:#faf9f4;color:#171d21;--line:#0002;--accent:#805600}
+.mapa .hero{background:#faf9f4;grid-template-columns:42% 58%;padding-block:5vw;align-content:center}
+.mapa .hero:before{display:none}
+.mapa h1{font-size:5.2vw}
+figure{position:relative;aspect-ratio:16/9;grid-area:1/2/3/3}
+figure:before{content:"";position:absolute;inset:0;background:image-set(url(../assets/images/hatch-1600w.avif) type("image/avif"),url(../assets/images/hatch-1600w.webp) type("image/webp")) center/cover;filter:grayscale(1);mix-blend-mode:multiply;border-radius:24px}
+figure button{position:absolute;transform:translate(-50%,-50%);width:44px;border:3px solid white;border-radius:50%;background:var(--gold);box-shadow:0 0 0 7px #ffcc0044,0 4px 12px #0004}
+.mapa .choices{grid-template-columns:1fr 1fr;max-width:395px;margin-bottom:14px}
+.mapa .choices button{padding:10px;background:white;border-radius:12px}
+.mapa .choices b{width:26px;border-radius:50%;text-align:center;background:var(--gold);color:black}
+.mapa .cta,.revisao .cta{border-radius:40px}
+.revisao{background:#f3eee3;color:#292520;--accent:#75530c;--line:#28211830}
+.revisao .hero{color:white;min-height:78vh;align-items:end}
+.revisao .hero:before{background:linear-gradient(30deg,#100c08 3%,#0d0906ab 42%,#100a0422 90%),image-set(url(../assets/images/garagem-1600w.avif) type("image/avif"),url(../assets/images/garagem-1600w.webp) type("image/webp")) center 47%/cover}
+.revisao .hero small{color:white}
+.revisao h1,.revisao main h2{font-family:Georgia,serif;font-weight:400}
+.revisao h1{font-size:clamp(61px,8vw,150px);line-height:.92}
+.revisao em{font-style:italic}
+dialog{padding:32px;border:0;border-radius:22px;background:#fff;color:#14171c;width:min(490px,100%);max-width:100%;max-height:90dvh;--line:#0003;--accent:#815a00}
+dialog::backdrop{background:#000b}body:has(dialog[open]){overflow:hidden}
+.close{position:absolute;right:10px;top:6px;font-size:27px;width:44px}
+dialog h2{font-size:28px}dialog p{font-size:16px}
+label{display:block;margin:12px 0;font-size:15px;font-weight:bold}
+input:not([type=checkbox]),textarea{display:block;width:100%;border:1px solid #aaa;border-radius:8px;padding:12px;margin-top:6px;font-weight:400}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#202020}
+dialog .cta{width:100%;margin-top:14px}
+@media(max-width:900px){
+header{height:62px}.logo{font-size:32px}.logo span{font-size:8px}.desktop{display:none}
+nav{display:flex;position:fixed;inset:auto 0 0;height:auto;justify-content:space-between;padding-block:9px calc(9px + env(safe-area-inset-bottom));font-size:14px}
+nav .cta{padding:10px 16px;font-size:14px}
+footer{padding-bottom:100px}small{font-size:10px;letter-spacing:1px}
+.hero,.revisao .hero{min-height:clamp(440px,67svh,650px);padding-block:32px;align-items:end}
+.hero:before{background:linear-gradient(0deg,#0c0d10 1%,#090a0cba 50%,transparent 96%),image-set(url(../assets/images/roda-720w.avif) type("image/avif"),url(../assets/images/roda-720w.webp) type("image/webp")) center top/cover}
+.revisao .hero:before{background:linear-gradient(0deg,#160e08 1%,#160e0899 58%,transparent),image-set(url(../assets/images/garagem-720w.avif) type("image/avif"),url(../assets/images/garagem-720w.webp) type("image/webp")) 59% center/cover}
+.sintomas h1{font-size:min(14.7vw,90px)}.revisao h1{font-size:min(12vw,84px)}
+h1{margin:12px 0}p{font-size:15px;margin:14px 0 20px}
+.cta,.more{font-size:13px;gap:8px;padding:12px}.more{margin:0;padding-inline:6px}
+.panel,.services{padding-block:32px}.services{grid-template-columns:1fr}
+.choices{grid-template-columns:1fr 1fr;gap:8px}.choices button{padding:12px 9px;gap:8px;font-size:14px}
+.mapa .hero{display:block;padding-block:30px}.mapa h1{font-size:min(10vw,58px)}
+figure{max-width:520px;margin:auto;grid-area:auto}figure:before{background-image:image-set(url(../assets/images/hatch-720w.avif) type("image/avif"),url(../assets/images/hatch-720w.webp) type("image/webp"))}
+.mapa .choices{max-width:none;margin-top:18px}.controls .cta{width:100%}
+dialog{margin:auto auto 0;border-radius:20px 20px 0 0;padding:28px 20px}
+}
+@media(max-width:360px){.hero,.revisao .hero{min-height:410px}.more{display:block}.mapa .hero{padding-top:14px}.mapa p{margin:8px 0}.mapa .choices{margin:8px 0}.mapa .choices button{padding:5px}.hours{font-size:11px}}
+@media(max-width:900px){
+  header{height:56px}
+  nav a,.logo{display:grid;align-content:center;min-width:44px;min-height:44px}
+  nav{padding-block:6px calc(6px + env(safe-area-inset-bottom))}
+  .hero,.revisao .hero{min-height:clamp(354px,55svh,510px);padding-block:22px}
+  .panel,.services{padding-block:22px}
+  h2{margin:6px 0 16px}
+  .mapa .hero{padding-block:18px}
+  .mapa .choices{margin:12px 0 8px}
+  .mapa p{margin:8px 0 12px}
+  .mapa .choices button{padding-block:6px}
+  .mapa figure{max-width:min(520px,62svh)}
+  .choices button{overflow-wrap:anywhere}
+  .hero .cta{min-height:46px}
+}
+@media(max-height:650px) and (max-width:900px){
+  .mapa .hero{padding-block:8px}
+  .mapa h1{margin:5px 0;font-size:min(9vw,34px)}
+  .mapa .copy p{font-size:14px;margin:4px 0 6px}
+  .mapa figure{max-width:265px}
+  .mapa .choices{margin:6px 0;gap:5px}
+}

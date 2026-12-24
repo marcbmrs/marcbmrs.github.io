@@ -1,0 +1,145 @@
+/* Uma ação de partida por visita. Nada bloqueia a interação. */
+.preview{background:#202329;color:#fbfbfa;font-size:12px;display:flex;align-items:center;justify-content:center;gap:18px;padding:0 8px}
+.replay{font-size:13px;color:#ffdb50}
+.dial{position:absolute;right:10%;width:min(33vw,510px);bottom:12%;pointer-events:none}
+.needle{transform-origin:180px 196px;transform:rotate(-68deg);animation:ignition 1.8s .18s cubic-bezier(.35,0,.25,1) both}
+.sintomas .hero:before{filter:brightness(.84)}
+.sintomas .copy{z-index:1}
+.sintomas .choices b{display:grid;place-items:center;filter:drop-shadow(0 0 5px #ffc30040)}
+.sintomas .choices button{animation:bulbs .45s ease-out both}
+.sintomas .choices button:nth-child(2){animation-delay:.15s}
+.sintomas .choices button:nth-child(3){animation-delay:.3s}
+.sintomas .choices button:nth-child(4){animation-delay:.45s}
+.sintomas .choices button:hover,.sintomas .choices button:focus-visible{background:#342a0f}
+@keyframes ignition{0%{transform:rotate(-90deg)}42%{transform:rotate(65deg)}80%{transform:rotate(-74deg)}}
+@keyframes bulbs{from{background:#ffc00038}to{background:transparent}}
+.mapa .hero{background-image:radial-gradient(#49412722 .85px,transparent .85px);background-size:18px 18px}
+.mapa figure{isolation:isolate;overflow:hidden;border-radius:24px;background:#faf9f4}
+.mapa figure:before{animation:arrive 1s cubic-bezier(.2,.75,.25,1) both}
+figure button{z-index:2;animation:locate 1.45s ease-out both}
+figure button:nth-child(2){animation-duration:1.65s}
+figure button:nth-child(3){animation-duration:1.85s}
+figure button:nth-child(4){animation-duration:2s}
+figure button.selected{background:white;border-color:#ffbf00;color:#111;opacity:1}
+.beam,.focus-ring{position:absolute;pointer-events:none}
+.beam{top:45%;left:83%;width:25%;height:20%;background:linear-gradient(90deg,#fff,#ffdc6133);clip-path:polygon(0 20%,100% 0,100% 100%,0 44%);opacity:0;animation:headlight 2s ease-out both}
+.focus-ring{top:var(--y,50%);left:var(--x,50%);transform:translate(-50%,-50%);width:24%;aspect-ratio:1;border-radius:50%;opacity:0;box-shadow:0 0 0 900px #08101158;transition:opacity .18s,top .25s,left .25s}
+.active .focus-ring{opacity:1}
+@keyframes arrive{from{transform:translateX(-40%);opacity:.3}}
+@keyframes locate{0%,52%{opacity:.6}75%{opacity:1;box-shadow:0 0 0 15px #ffcc0055}100%{opacity:1}}
+@keyframes headlight{0%,48%,69%,100%{opacity:0}58%,77%{opacity:1}}
+.revisao .hero{display:grid;grid-template-columns:44% 56%;background:#113d39;min-height:0;align-items:center;padding:0;overflow:hidden}
+.revisao .hero:before{display:none}
+.revisao .copy{padding:4.5vw 0 4.5vw var(--pad);position:relative;z-index:1}
+.revisao .copy h1{font-size:min(6.1vw,104px)}
+.revisao .copy em{color:#ffcd66}
+.revisao .hero small{color:#ffdf96}
+.revisao .cta{background:#ffd16d}
+.vista{width:100%;height:100%;position:absolute;right:0;inset-block:0;width:56%;mask-image:linear-gradient(90deg,transparent,#000 19%)}
+.sun{animation:sunrise 2.3s ease-out both}
+.cloud{animation:breeze 4s ease-out both}
+.wagon{animation:drive 2.6s cubic-bezier(.18,.55,.16,1) both}
+.forest{animation:wind 2.5s ease-out both}
+.dashes{animation:lane 2.6s ease-out both}
+.hub{transform-box:fill-box;transform-origin:center;animation:wheels 2.6s ease-out both}
+@keyframes sunrise{from{transform:translateY(110px)}}
+@keyframes breeze{from{transform:translateX(53px)}}
+@keyframes wind{from{transform:translateX(95px)}}
+@keyframes drive{0%{transform:translateX(-380px)}86%{transform:translateX(6px)}}
+@keyframes lane{to{transform:translateX(-324px)}}
+@keyframes wheels{from{transform:rotate(-960deg)}}
+.trip{position:relative;margin:42px 5px 30px 0;border-bottom:2px dashed #9f833e;width:calc(100% - 62px)}
+.trip span{position:absolute;width:61px;bottom:-7px;transition:left .55s cubic-bezier(.25,.7,.3,1)}
+.trip output{position:absolute;top:4px;font-size:13px;color:#675027}
+.meter{height:4px;background:#eee;margin-bottom:20px}
+.meter div{height:100%;background:#e7ad00;transform-origin:left;animation:fill .42s ease-out}
+@keyframes fill{from{transform:scaleX(.2)}}
+dialog h2:focus{outline:0}
+dialog[open]{animation:slide .24s ease-out}
+@keyframes slide{from{transform:translateY(22px);opacity:.65}}
+dialog fieldset{border:1px solid #d7d7d7;border-radius:12px;margin:0;padding:0 10px}
+dialog fieldset label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer;margin:0}
+dialog fieldset label:has(:checked){color:#245742}
+.dialog-tip{font-size:14px;margin:6px 0 16px}
+form label,textarea,input{font-size:16px}
+footer{line-height:1.75}
+.info-link{display:block;padding:12px 0}
+@media(max-width:900px){
+  .preview{gap:10px;font-size:11px}
+  .preview .replay{font-size:12px}
+  .hero,.revisao .hero{min-height:0}
+  .sintomas .hero{padding-top:clamp(129px,19svh,182px)}
+  .dial{width:clamp(168px,27svh,257px);top:0;right:5%}
+  .sintomas .hero:before{background-position:50% 36%}
+  .mapa .hero{padding-block:14px}
+  .mapa h1{font-size:min(9vw,48px)}
+  .mapa .copy p{margin:6px 0 8px}
+  .mapa figure{max-width:min(485px,54svh)}
+  .mapa .choices{margin:9px 0}
+  .revisao .hero{display:flex;flex-direction:column-reverse;align-items:stretch}
+  .vista{position:static;width:100%;height:clamp(142px,50vw,29svh);mask-image:none}
+  .revisao .copy{padding:16px var(--pad) 20px}
+  .revisao .copy h1{font-size:min(11vw,62px);margin:10px 0}
+  .revisao .copy p{margin:10px 0 14px}
+  .revisao .hero small,.sintomas .hero small{display:block}
+  .choices button{font-size:14px;line-height:1.3}
+  .sintomas .choices b svg{width:23px}
+  .more{margin:0}
+  .revisao .more,.sintomas .more{display:inline-flex;align-items:center;justify-content:center}
+}
+@media(max-width:370px),(max-height:650px) and (max-width:900px){
+  .preview{font-size:10px;gap:6px}
+  .mapa .hero{padding-block:5px}
+  .mapa .copy small{display:none}
+  .mapa .copy p{font-size:13px;margin:3px 0}
+  .mapa figure{max-width:255px}
+  .mapa .choices{margin:5px 0}
+  .mapa .controls .cta{padding:8px}
+  .sintomas .hero{padding-top:108px;padding-bottom:12px}
+  .dial{width:160px}
+  .sintomas h1{margin:7px 0;font-size:min(14vw,56px)}
+  .sintomas p{margin:8px 0}
+  .revisao .copy{padding:10px var(--pad)}
+  .revisao .copy h1{font-size:min(10vw,40px)}
+  .revisao .copy p{font-size:14px;margin:8px 0}
+  .vista{height:136px}
+  .hero .more,.hero .cta{font-size:12px;padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .replay{display:none}.preview{min-height:30px}
+}
+
+.part{width:115px;aspect-ratio:16/9;position:relative;float:right;background:url(../assets/images/hatch-720w.webp) center/cover;border-radius:9px;margin:0 0 8px 4px}
+.part span{display:block;position:absolute;width:16px;aspect-ratio:1;border-radius:50%;background:#ffc600;border:2px solid #171717;transform:translate(-50%,-50%);animation:ring 1.3s both}
+@keyframes ring{from{box-shadow:0 0 0 16px #fff6}}
+.meter{clear:both;margin-bottom:12px}
+.trip{margin-top:63px}
+.land{position:absolute;bottom:0;left:0;width:calc(100% + 61px);height:52px;background:#ebf3f4;border-radius:8px 8px 0 0}
+dialog{overscroll-behavior:contain}
+.grip{display:none}
+@media(max-width:900px){
+.grip{display:block;position:absolute;top:0;left:20%;width:60%;height:30px;touch-action:none;cursor:grab}
+.grip:after{display:block;content:"";width:44px;height:5px;border-radius:5px;margin:10px auto;background:#bbb}
+}
+@media(max-width:380px){.part{width:85px}dialog h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.part span{animation:none}}
+.close{z-index:2}
+.part{margin-right:40px;width:96px}
+@media(max-width:370px){.part{width:70px;margin-right:40px}}
+button:focus-visible,a:focus-visible{outline-offset:-3px}
+.sintomas .choices button:hover,.sintomas .choices button:focus-visible{border-color:var(--gold)}
+@media(max-width:900px) and (min-aspect-ratio: 2/1){
+  .vista{height:auto;aspect-ratio:3.3}
+}
+@media(max-width:900px){
+  .vista{max-height:290px}
+}
+@media(min-width:901px) and (max-width:1130px){
+  .revisao .more{margin-left:6px}
+  .revisao .hero .cta{padding:13px 14px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sintomas .choices button,.part span{animation:none}
+}
+
