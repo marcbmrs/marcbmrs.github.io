@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Marmitas da Ruiva • Cardápio demonstrativo</title>
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marmitas da Ruiva • Cardápio interativo">
+<meta property="og:description" content="Escolhe tua marmita, combina com uma bebida e uma sobremesa e testa o pedido pelo WhatsApp. Prévia independente da Marcos Dev.">
+<meta property="og:url" content="https://marcosdevweb.com.br/projetos/marmitas-da-ruiva/">
+<meta property="og:image" content="https://marcosdevweb.com.br/projetos/marmitas-da-ruiva/assets/images/capa-cardapio-ruiva.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Ruiva apresenta uma marmita caseira. Marmitas da Ruiva, prévia independente.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marmitas da Ruiva • Cardápio interativo">
+<meta name="twitter:description" content="Monta teu pedido de teste nesta prévia independente da Marcos Dev.">
+<meta name="twitter:image" content="https://marcosdevweb.com.br/projetos/marmitas-da-ruiva/assets/images/capa-cardapio-ruiva.jpg">
+<meta name="description" content="Prévia independente do cardápio da Marmitas da Ruiva, em Viamão. Monte um pedido de teste e confira a mensagem no WhatsApp.">
+<link rel="stylesheet" href="styles/main.css">
+<script defer src="scripts/main.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+  <g id="smile" stroke="#481c10" stroke-width="2.6" stroke-linecap="round" fill="none">
+    <path d="M24 37v3m16-3v3m-12 2q4 6 8 0"/>
+    <path d="M18 42h3m22 0h3" stroke="#f57855" stroke-width="4"/>
+  </g>
+  <symbol id="rice" viewBox="0 0 64 64">
+    <path d="M10 30q-3-10 6-11 1-7 9-6 6-9 14-1 11-2 11 9 7 1 5 10" fill="white"/>
+    <path d="M18 24l3-2m20-4 3 2m-16-3 2 2" stroke="#e4bb73"/>
+    <circle cx="33" cy="26" r="7" fill="#ffb21b" stroke="none"/>
+    <path d="M8 30q3 26 24 26t24-26" fill="#ffd38b"/>
+    <path d="M8 27h48a3 3 0 0 1 0 6H8a3 3 0 0 1 0-6Z" fill="#f64d2d"/>
+    <use href="#smile"/>
+  </symbol>
+  <symbol id="drink" viewBox="0 0 64 64">
+    <path d="M17 10h30l4 8v33l-4 6H17l-4-6V18Z" fill="#8edac9"/>
+    <ellipse cx="32" cy="10" rx="16" ry="4" fill="white"/>
+    <path d="M28 10h8M17 54q15 3 30 0" fill="none"/>
+    <path d="M19 20v9m11-6 4-4m4 9 4-4" stroke="white"/>
+    <use href="#smile"/>
+  </symbol>
+  <symbol id="flan" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="51" rx="29" ry="7" fill="#fff9ec"/>
+    <path d="M15 22h34l7 25q-23 11-48 0Z" fill="#ffda70"/>
+    <path d="M14 22c0-10 36-10 36 0l2 10q-5 4-7-5-8 3-19 1-6 13-9-1l-4 1Z" fill="#df6627"/>
+    <path d="M32 13q0-8 9-10" fill="none"/>
+    <circle cx="31" cy="13" r="6" fill="#fb4631"/>
+    <use href="#smile"/>
+  </symbol>
+  <symbol id="bag" viewBox="0 0 64 64">
+    <path d="M10 18h44l4 38H6Z" fill="#ffce87"/>
+    <path d="M21 23C19-2 45-2 43 23" fill="none" stroke-width="4"/>
+    <use href="#smile"/>
+  </symbol>
+</defs></svg>
+<header><div><strong>Marmitas <i>da Ruiva</i></strong><span>Prévia independente</span></div></header>
+<main>
+<section class="hero">
+<div><small>ALMOÇO &amp; JANTA</small>
+<h1>Hoje quem<br>cozinha é <i>a Ruiva!</i></h1>
+<p>Parque Índio Jari · Viamão</p>
+<a href="#cardapio">Montar pedido ↓</a></div>
+<picture><source type="image/avif" srcset="assets/images/ruiva-640w.avif"><img width="640" height="640" src="assets/images/ruiva-640w.webp" alt="Ilustração da Ruiva servindo uma marmita"></picture>
+</section>
+<nav id="cardapio" aria-label="Cardápio">
+<button aria-pressed="true"><svg aria-hidden="true"><use href="#rice"/></svg>Marmitas</button>
+<button aria-pressed="false"><svg aria-hidden="true"><use href="#drink"/></svg>Bebidas</button>
+<button aria-pressed="false"><svg aria-hidden="true"><use href="#flan"/></svg>Sobremesas</button>
+</nav>
+<p id="intro"></p>
+<div id="list"></div>
+<p class="note">Imagens com selo IA são ilustrativas. Embalagens podem variar.<br> Cardápio e preços sujeitos a confirmação.<br>Conceito independente da Marcos Dev. Pedidos de demonstração.</p>
+</main>
+<footer><button id="cart" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#bag"/></svg><span id="count">0</span> Meu pedido <b id="sum"></b> ↑</button></footer>
+<dialog aria-labelledby="title">
+<div class="handle"></div>
+<div class="row"><h2 id="title"><svg aria-hidden="true"><use href="#bag"/></svg>Meu pedido</h2><button id="close" aria-label="Fechar">×</button></div>
+<div id="items"></div>
+<p id="total"></p>
+<div id="extras"><button>Bebidas +</button><button>Sobremesas +</button></div>
+<div id="checkout" hidden>
+<a id="whatsapp" target="_blank" rel="noopener noreferrer" aria-describedby="hint">Continuar no WhatsApp ↗</a>
+<p id="hint" class="note">Abre a conversa da Marmitas da Ruiva com um pedido de teste. Tu decides se queres enviar.</p>
+</div>
+<button id="more">Voltar ao cardápio</button>
+</dialog>
+<div role="status" class="sr"></div>
+</body></html>
+
