@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow">
+<title>ATOMTECH | Acenda seu projeto · conceito interativo</title>
+<meta name="description" content="Demonstração independente criada pela Marcos Dev: escolha um ambiente, toque no que quer mudar e prepare um pedido de avaliação elétrica. Site não oficial.">
+<meta name="theme-color" content="#050b18">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="ATOMTECH | Acenda seu projeto · conceito interativo">
+<meta property="og:description" content="Toque na maquete, veja a mudança e monte um pedido de avaliação elétrica. Demonstração independente da Marcos Dev, site não oficial.">
+<meta property="og:url" content="https://marcosdevweb.com.br/projetos/atomtech/">
+<meta property="og:image" content="https://marcosdevweb.com.br/projetos/atomtech/assets/images/og-atomtech-conceito.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maquete de uma casa em corte com a sala iluminada e painéis solares no telhado. Conceito interativo, site não oficial.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-marca" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 4.5c-6 0-10.6 4.6-10.6 10.4 0 3.6 1.8 6.3 4.2 8.2 1 .8 1.6 1.8 1.6 3v.6h9.6v-.6c0-1.2.6-2.2 1.6-3 2.4-1.9 4.2-4.6 4.2-8.2C34.6 9.1 30 4.500 24 4.5z"/>
+    <path d="M21 16.500l3 3 3-3M24 19.500v7"/>
+    <path d="M20 30.500h8M24 30.500v9M20 33.500h-7l-3-3H6.500M28 33.500h7l3-3h3.500M21 37.500h-6l-3 3H8M27 37.500h6l3 3h4"/>
+    <circle cx="4.700" cy="30.500" r="1.700"/><circle cx="43.300" cy="30.500" r="1.700"/><circle cx="6.200" cy="40.500" r="1.700"/><circle cx="41.800" cy="40.500" r="1.700"/><circle cx="24" cy="41.300" r="1.700"/>
+  </symbol>
+  <g fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-lampada" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.600 10.800c.700.600 1.100 1.300 1.100 2.200h5c0-.900.400-1.600 1.100-2.200A6 6 0 0 0 12 3zM9.800 19h4.400M10.600 21.500h2.800"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.500 8.500l11-3 1.800 6-11 3zM16.300 9.200l3.700-.700.800 2.600-3.500 1.400M7 14.500V19h4M4 19h3"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/></symbol>
+    <symbol id="i-automacao" viewBox="0 0 24 24"><path d="M4 11.500l8-7 8 7M6 10v9.500h12V10M9.200 14.300a4 4 0 0 1 5.600 0M12 17.300v.100"/></symbol>
+    <symbol id="i-quadro" viewBox="0 0 24 24"><rect x="5" y="3.500" width="14" height="17" rx="1.500"/><path d="M13 7.500l-3 4.500h4l-3 4.500"/></symbol>
+    <symbol id="i-gerador" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="1.500"/><path d="M7 18v2M17 18v2M7 12h4M7 15h4M15.500 11l-1.500 2.500h3L15.500 16M8 8V5h3"/></symbol>
+    <symbol id="i-maquina" viewBox="0 0 24 24"><path d="M3 20h18M5 20v-9h9v9M14 14h5v6M8 11V6.500h3V11M9.500 6.500V4M7.500 14.500h4M16.500 17h.100"/></symbol>
+    <symbol id="i-outro" viewBox="0 0 24 24"><path d="M4 5.500h16v10H9l-5 4z"/><path d="M8 9.500h8M8 12.500h5"/></symbol>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M4 11.500l8-7 8 7M6 10v9.500h4.500V15h3v4.500H18V10"/></symbol>
+    <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.100M4.500 12h.100M4.500 17.500h.100"/></symbol>
+    <symbol id="i-pedido" viewBox="0 0 24 24"><rect x="5" y="4.500" width="14" height="16" rx="2"/><path d="M9 4.500V3h6v1.500M9 10h6M9 13.500h6M9 17h3.500"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-desfazer" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></symbol>
+    <symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M5 7h14M9.500 7V4.500h5V7M7 7l.800 12.500h8.400L17 7M10.500 10.500v6M13.500 10.500v6"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4L2.500 20h19zM12 10v4.500M12 17.300v.100"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11" height="12" rx="2"/><path d="M15.500 8.500V5.500a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  </g>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.300-4.200A8 8 0 1 1 8.300 19z"/><path d="M9.200 8.800c0 3.200 2.800 6 6 6l1.200-1.600-2-1-.900.900c-.900-.300-2.300-1.700-2.600-2.600l.900-.900-1-2z"/></symbol>
+</svg>
+
+<a class="pular" href="#experiencia">Pular para a maquete</a>
+<p class="faixa">Prévia de proposta · Marcos Dev</p>
+
+<header class="topo" id="inicio">
+  <a class="marca" href="#inicio" aria-label="ATOMTECH, instalações elétricas em geral. Voltar ao início">
+    <svg class="marca-simbolo" aria-hidden="true" focusable="false"><use href="#i-marca"/></svg>
+    <span class="marca-texto">
+      <svg class="marca-nome" viewBox="-1.500 -1.500 111 17" aria-hidden="true" focusable="false" fill="none" stroke-width="2.700" stroke-linejoin="round" stroke-linecap="round">
+        <g stroke="#f2f6fd"><path d="M0 14L5 0l5 14M2.300 9.300h5.400"/><path d="M14 0h10M19 0v14"/><rect x="28" y="0" width="10" height="14" rx="4.600"/><path d="M42 14V0l5 7.500L52 0v14"/></g>
+        <g stroke="#6fb6ff"><path d="M56 0h10M61 0v14"/><path d="M80 0H70v14h10M70 7h7.500"/><path d="M94 0h-5.400A4.600 4.600 0 0 0 84 4.600v4.800a4.600 4.600 0 0 0 4.600 4.600H94"/><path d="M98 0v14M108 0v14M98 7h10"/></g>
+      </svg>
+      <span class="marca-linha">Instalações elétricas em geral</span>
+    </span>
+  </a>
+  <p class="selo">Demonstração independente<span aria-hidden="true"> · </span><br>site não oficial</p>
+</header>
+
+<main>
+  <section class="exp" id="experiencia" aria-labelledby="titulo">
+    <div class="exp-titulo">
+      <h1 id="titulo">Onde você precisa de energia?</h1>
+      <p>Escolha um ambiente e toque no que quer mudar.</p>
+    </div>
+
+    <div class="abas" role="tablist" aria-label="Ambiente">
+      <button type="button" role="tab" id="aba-casa" data-ambiente="casa" aria-controls="palco" aria-selected="true">Casa</button>
+      <button type="button" role="tab" id="aba-comercio" data-ambiente="comercio" aria-controls="palco" aria-selected="false" tabindex="-1">Comércio</button>
+      <button type="button" role="tab" id="aba-industria" data-ambiente="industria" aria-controls="palco" aria-selected="false" tabindex="-1">Indústria</button>
+    </div>
+
+    <div class="palco" id="palco" role="tabpanel" aria-labelledby="aba-casa">
+      <div class="palco-cenas" id="cenas"></div>
+      <svg class="trilhas" id="trilhas" viewBox="0 0 720 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"></svg>
+      <div class="palco-pontos" id="pontos"></div>
+      <p class="palco-nota">Cena ilustrativa</p>
+      <div class="antes-depois" role="group" aria-label="Comparar com o estado inicial">
+        <button type="button" id="ver-antes" aria-pressed="false">Antes</button>
+        <button type="button" id="ver-projeto" aria-pressed="true">Projeto</button>
+      </div>
+      <noscript><p class="sem-js">Esta demonstração precisa de JavaScript para mostrar a maquete. A lista de serviços continua logo abaixo.</p></noscript>
+    </div>
+
+    <div class="exp-acoes">
+      <a class="botao principal" href="#pedido">Montar meu pedido <span class="contador" data-contador hidden>0</span></a>
+      <a class="botao solar" href="#solar"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sol"/></svg>Tenho interesse em solar</a>
+    </div>
+
+    <div class="exp-lista">
+      <div class="lista-topo">
+      <div class="toast" id="toast" hidden>
+        <p id="toast-texto" role="status" aria-live="polite"></p>
+        <button type="button" id="toast-acao" hidden></button>
+      </div>
+
+        <h2 id="lista-titulo">O que mudar na casa</h2>
+        <p class="lista-conta" id="lista-conta" aria-live="polite">Nada escolhido ainda</p>
+      </div>
+      <ul class="lista-pontos" id="lista-pontos" aria-labelledby="lista-titulo"></ul>
+      <div class="lista-rodape">
+        <button type="button" class="leve" id="desfazer" disabled><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-desfazer"/></svg>Desfazer</button>
+        <button type="button" class="leve" id="limpar" disabled><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lixeira"/></svg>Limpar tudo</button>
+        <a class="leve destaque" href="#servicos"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lista"/></svg>Já sei o que preciso</a>
+      </div>
+      <div class="resumo" id="resumo" hidden>
+        <h3>Seu pedido até agora</h3>
+        <dl id="resumo-grupos"></dl>
+        <a class="botao principal" href="#pedido">Revisar e copiar a mensagem<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="o-que-faz" aria-labelledby="t-faz">
+    <h2 id="t-faz">O que dá para pedir</h2>
+    <p class="bloco-sub">Serviços listados no cartão público da empresa. Toque em “Já sei o que preciso” para marcar direto, sem usar a maquete.</p>
+    <ul class="catalogo">
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lampada"/></svg><div><strong>Projetos de iluminação</strong><span>Luz planejada para cada ambiente.</span></div></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg><div><strong>Segurança eletrônica</strong><span>Fechadura digital, CFTV e porteiro eletrônico.</span></div></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-automacao"/></svg><div><strong>Automação</strong><span>Integração com Alexa e Zigbee.</span></div></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-quadro"/></svg><div><strong>Manutenção elétrica</strong><span>Preventiva e corretiva.</span></div></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gerador"/></svg><div><strong>Grupos geradores</strong><span>Instalação e manutenção.</span></div></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-maquina"/></svg><div><strong>Máquinas industriais</strong><span>Instalação, manutenção e assistência técnica.</span></div></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sol"/></svg><div><strong>Energia fotovoltaica</strong><span>Instalação e manutenção.</span></div></li>
+    </ul>
+    <a class="botao contorno" href="#servicos">Já sei o que preciso</a>
+  </section>
+
+  <section class="bloco" id="antes-e-depois" aria-labelledby="t-comp">
+    <h2 id="t-comp">Antes e com iluminação</h2>
+    <p class="bloco-sub">Simulação na mesma maquete. Arraste a linha para comparar. Não é foto de obra.</p>
+    <div class="comparador" id="comparador" style="--corte:50%">
+      <div class="comp-camada" id="comp-antes"></div>
+      <div class="comp-camada comp-depois" id="comp-depois"></div>
+      <span class="comp-rotulo esq" aria-hidden="true">Antes</span>
+      <span class="comp-rotulo dir" aria-hidden="true">Com iluminação</span>
+      <span class="comp-linha" aria-hidden="true"></span>
+      <input type="range" id="comp-range" min="0" max="100" value="50" aria-label="Posição da comparação entre antes e com iluminação">
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p class="rodape-assina">Conceito interativo criado pela <a href="https://marcosdevweb.com.br/" rel="noopener">Marcos Dev</a></p>
+  <p>Esta página é uma demonstração independente de como um site da ATOMTECH poderia funcionar. Não é o site oficial e não foi encomendada pela empresa. As maquetes são ilustrativas, a marca e o símbolo foram redesenhados como interpretação e nenhuma mensagem é enviada por aqui.</p>
+  <p>Serviços conforme o cartão público da empresa, lido em 24/12/2026.</p>
+</footer>
+
+<nav class="barra" aria-label="Atalhos">
+  <a href="#inicio"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-inicio"/></svg><span>Início</span></a>
+  <a href="#servicos"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lista"/></svg><span>Serviços</span></a>
+  <a class="barra-central" href="#pedido"><span class="barra-bola"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pedido"/></svg><span class="contador" data-contador hidden>0</span></span><span>Meu pedido</span></a>
+  <a href="#solar"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sol"/></svg><span>Solar</span></a>
+  <a href="#whatsapp"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
+</nav>
+
+<!-- Folha: Já sei o que preciso -->
+<dialog class="folha" id="folha-servicos" aria-labelledby="t-servicos">
+  <div class="folha-caixa">
+    <button type="button" class="folha-alca" data-fechar aria-label="Fechar. Arraste para baixo ou toque"></button>
+    <header class="folha-topo">
+      <h2 id="t-servicos" tabindex="-1" autofocus>Já sei o que preciso</h2>
+      <button type="button" class="folha-fechar" data-fechar aria-label="Fechar"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-fechar"/></svg></button>
+    </header>
+    <div class="folha-corpo">
+      <fieldset class="campo">
+        <legend>Para qual ambiente?</legend>
+        <div class="chips" id="servicos-ambiente"></div>
+      </fieldset>
+      <ul class="lista-pontos" id="servicos-lista" aria-label="Serviços"></ul>
+      <div class="outro" id="outro-bloco">
+        <label for="outro-texto">Conte em poucas palavras o que você precisa</label>
+        <input type="text" id="outro-texto" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="Ex.: trocar a fiação de um cômodo">
+      </div>
+      <div id="servicos-manutencao"></div>
+    </div>
+    <footer class="folha-rodape">
+      <button type="button" class="botao contorno" data-fechar>Voltar à maquete</button>
+      <a class="botao principal" href="#pedido">Ver meu pedido <span class="contador" data-contador hidden>0</span></a>
+    </footer>
+  </div>
+</dialog>
+
+<!-- Folha: Solar -->
+<dialog class="folha" id="folha-solar" aria-labelledby="t-solar">
+  <div class="folha-caixa">
+    <button type="button" class="folha-alca" data-fechar aria-label="Fechar. Arraste para baixo ou toque"></button>
+    <header class="folha-topo">
+      <h2 id="t-solar" tabindex="-1" autofocus>Energia solar</h2>
+      <button type="button" class="folha-fechar" data-fechar aria-label="Fechar"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-fechar"/></svg></button>
+    </header>
+    <div class="folha-corpo">
+      <div class="solar-vista" id="solar-vista" aria-hidden="true"></div>
+      <button type="button" class="alternador" id="solar-quero" aria-pressed="false">
+        <span class="alternador-marca"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+        <span><strong>Quero avaliar energia solar</strong><small id="solar-quero-nota">Toque para colocar os painéis na maquete e no pedido.</small></span>
+      </button>
+      <p class="nota">A cena é ilustrativa. O número de painéis desenhados não é uma recomendação: a avaliação é feita pela empresa.</p>
+
+      <div id="solar-perguntas" hidden>
+        <fieldset class="campo">
+          <legend>O que você precisa?</legend>
+          <div class="chips coluna" id="solar-modo"></div>
+        </fieldset>
+        <fieldset class="campo">
+          <legend>Tipo de imóvel</legend>
+          <div class="chips" id="solar-imovel"></div>
+        </fieldset>
+        <fieldset class="campo" id="solar-faixa-campo" hidden>
+          <legend>Quanto vem na conta de luz por mês? <span class="opcional">opcional</span></legend>
+          <div class="chips" id="solar-faixa"></div>
+        </fieldset>
+        <div class="campo" id="solar-necessidade-campo" hidden>
+          <label for="solar-necessidade">O que o sistema precisa? <span class="opcional">opcional</span></label>
+          <textarea id="solar-necessidade" rows="2" maxlength="200" placeholder="Ex.: limpeza dos painéis, revisão depois de uma queda de energia"></textarea>
+        </div>
+        <div class="campo">
+          <label for="solar-local">Cidade ou bairro <span class="opcional">opcional</span></label>
+          <input type="text" id="solar-local" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Ex.: Viamão">
+        </div>
+        <p class="nota">Não precisa de foto da conta, endereço completo nem documentos.</p>
+      </div>
+    </div>
+    <footer class="folha-rodape">
+      <button type="button" class="botao contorno" data-fechar>Continuar na maquete</button>
+      <a class="botao principal" href="#pedido">Ir para meu pedido <span class="contador" data-contador hidden>0</span></a>
+    </footer>
+  </div>
+</dialog>
+
+<!-- Folha: Meu pedido -->
+<dialog class="folha" id="folha-pedido" aria-labelledby="t-pedido">
+  <div class="folha-caixa">
+    <button type="button" class="folha-alca" data-fechar aria-label="Fechar. Arraste para baixo ou toque"></button>
+    <header class="folha-topo">
+      <div>
+        <h2 id="t-pedido" tabindex="-1" autofocus>Meu pedido</h2>
+        <p class="passos-texto" id="passos-texto">Passo 1 de 3 · Conferir</p>
+      </div>
+      <button type="button" class="folha-fechar" data-fechar aria-label="Fechar"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-fechar"/></svg></button>
+    </header>
+    <div class="passos-barra" aria-hidden="true"><span id="passos-barra"></span></div>
+    <div class="folha-corpo" id="pedido-corpo">
+      <div class="emergencia" id="pedido-emergencia" role="alert" hidden></div>
+
+      <section class="passo" data-passo="1" aria-labelledby="p1">
+        <h3 id="p1" tabindex="-1">Confira suas escolhas</h3>
+        <div id="pedido-itens"></div>
+      </section>
+
+      <section class="passo" data-passo="2" aria-labelledby="p2" hidden>
+        <h3 id="p2" tabindex="-1">Quer contar mais alguma coisa?</h3>
+        <p class="nota">Tudo aqui é opcional e ajuda a começar a conversa.</p>
+        <div class="campo">
+          <label for="ctx-local">Cidade ou bairro</label>
+          <input type="text" id="ctx-local" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="Ex.: Viamão">
+        </div>
+        <fieldset class="campo">
+          <legend>Em que momento você está?</legend>
+          <div class="chips" id="ctx-momento"></div>
+        </fieldset>
+        <div class="campo">
+          <label for="ctx-prazo">Prazo desejado</label>
+          <input type="text" id="ctx-prazo" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="Ex.: até o fim de janeiro">
+        </div>
+        <div class="campo">
+          <label for="ctx-observacao">Observação</label>
+          <textarea id="ctx-observacao" rows="3" maxlength="300" placeholder="Algo que ajude a entender o pedido"></textarea>
+          <p class="campo-conta" id="ctx-observacao-conta" aria-hidden="true">0/300</p>
+        </div>
+      </section>
+
+      <section class="passo" data-passo="3" aria-labelledby="p3" hidden>
+        <h3 id="p3" tabindex="-1">Revise e copie a mensagem</h3>
+        <p class="demo-aviso"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>Demonstração: nenhuma mensagem será enviada.</p>
+        <label class="sr" for="mensagem">Mensagem pronta</label>
+        <textarea id="mensagem" class="mensagem" rows="7" readonly></textarea>
+        <p class="copia-status" id="copia-status" role="status" aria-live="polite"></p>
+        <a class="botao whatsapp" id="link-whatsapp" hidden target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a>
+      </section>
+    </div>
+    <footer class="folha-rodape">
+      <button type="button" class="botao contorno" id="pedido-voltar">Voltar</button>
+      <button type="button" class="botao principal" id="pedido-avancar">Continuar</button>
+    </footer>
+  </div>
+</dialog>
+
+<script src="scripts/logica.js"></script>
+<script src="scripts/cenas.js"></script>
+<script src="scripts/main.js"></script>
+</body>
+</html>
