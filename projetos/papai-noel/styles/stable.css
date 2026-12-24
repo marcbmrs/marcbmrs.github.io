@@ -1,0 +1,137 @@
+/* Estábulo das renas: baias de madeira, medidores entalhados e cuidados com resposta imediata */
+.stb{--w:min(80vw,330px);color:#FFF4DC}
+.stb-top{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+
+/* Cocho */
+.stb-trough{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;margin:0 auto;padding:4px 18px 4px 12px;border-radius:10px 10px 16px 16px;
+  background:linear-gradient(180deg,#2a150a,#4a2812);box-shadow:inset 0 3px 6px #000a,inset 0 0 0 1.5px #c6924066,0 2px 0 #0006;font:800 .95rem/1.2 var(--texto);color:#FFF4DC}
+.stb-trough b{font:400 1.25rem/1 var(--titulo);color:var(--ouro);font-variant-numeric:tabular-nums}
+.stb-carrot{display:block;width:26px;height:26px;flex:none}
+.stb-trough.is-empty .stb-carrot{opacity:.35;filter:grayscale(1)}
+
+/* Navegação do carrossel */
+.stb-nav{display:flex;align-items:center;gap:8px}
+.stb-nav-mid{flex:1;min-width:0;text-align:center}
+.stb-where{font:800 .86rem/1.2 var(--texto);letter-spacing:.02em;color:#FFF4DC}
+.stb-dots{display:flex;justify-content:center;gap:5px;margin-top:6px}
+.stb-dots i{width:7px;height:7px;border-radius:4px;background:#ffffff40;transition:transform .25s var(--ease-out),background .2s;transform-origin:50% 50%}
+.stb-dots i.is-on{background:var(--ouro);transform:scaleX(2.2)}
+.stb-nav-b{flex:none;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;color:#FFF4DC;
+  background:linear-gradient(180deg,#8a5632,#5b3620);box-shadow:inset 0 0 0 1.5px #c6924099,inset 0 2px 0 #ffffff26,0 3px 0 #0006;transition:transform .15s var(--ease-out),opacity .2s}
+.stb-nav-b:active{transform:translateY(2px)}
+.stb-nav-b[disabled]{opacity:.35;cursor:default}
+
+/* Trilho */
+.stb-track{display:flex;gap:12px;list-style:none;margin:0 -16px;padding:18px calc((100% + 32px - var(--w))/2) 12px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.stb-track::-webkit-scrollbar{display:none}
+
+/* Baia */
+.stb-stall{position:relative;flex:0 0 var(--w);scroll-snap-align:center;padding:26px 12px 14px;border-radius:18px;
+  background:repeating-linear-gradient(90deg,#0000 0 54px,#00000026 54px 56px),linear-gradient(180deg,#6e4023,#4b2913);
+  box-shadow:inset 0 0 0 1.5px #c6924080,inset 0 2px 0 #ffffff1f,0 4px 0 #0000004d,0 16px 22px -12px #000c}
+.stb-name{position:absolute;left:50%;top:-14px;z-index:3;min-width:132px;margin:0;padding:6px 26px 7px;transform:translateX(-50%) rotate(-1.5deg);border-radius:7px;text-align:center;white-space:nowrap;
+  font:400 1.32rem/1.1 var(--titulo);color:var(--ouro);
+  background:radial-gradient(circle at 10px 50%,#e9c98a 0 2.500px,#0000 3px),radial-gradient(circle at calc(100% - 10px) 50%,#e9c98a 0 2.500px,#0000 3px),linear-gradient(180deg,#9a6238,#6b3f1f);
+  box-shadow:inset 0 0 0 1.5px #3b2114,inset 0 2px 0 #ffffff33,0 3px 0 #2a150a,0 8px 10px -4px #000a;text-shadow:0 1.5px 0 #2a150a}
+.stb-stall:nth-child(even) .stb-name{transform:translateX(-50%) rotate(1.2deg)}
+.stb-bay{position:relative;height:262px;overflow:hidden;border:5px solid #8a5632;border-radius:92px 92px 10px 10px/62px 62px 10px 10px;
+  background:radial-gradient(70% 52% at 50% 34%,#7a4a26 0,#3a1e0f 58%,#1b0d06 100%);box-shadow:inset 0 10px 22px #000b,0 0 0 1.5px #3b2114}
+.stb-lamp{position:absolute;left:50%;top:0;width:150px;height:120px;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 20%,#ffd27a40,#0000 70%);pointer-events:none}
+.stb-rena{position:absolute;left:50%;bottom:31px;width:224px;height:224px;padding:0;border:0;border-radius:44% 44% 30% 30%;background:none;transform:translateX(-50%);-webkit-tap-highlight-color:transparent}
+.stb-rena:focus-visible{outline-offset:-6px}
+.stb-rena:active .stb-art{transform:scale(.97)}
+.stb-art{display:block;width:100%;height:100%;overflow:visible;transition:transform .18s var(--ease-out)}
+.stb-fx{position:absolute;inset:0;pointer-events:none}
+.stb-fly{position:absolute;display:block;width:42px;height:42px;transform:translate(-50%,-50%);opacity:0}
+.stb-fly svg{display:block;width:100%;height:100%}
+.stb-z{width:auto;height:auto;font:400 1rem/1 var(--titulo);color:#CFE4FF;text-shadow:0 2px 0 #081B38}
+.stb-door{position:absolute;left:0;right:0;bottom:0;display:grid;place-items:center;height:34px;
+  background:linear-gradient(180deg,#b17a48 0 5px,#0000 5px),repeating-linear-gradient(90deg,#0000 0 30px,#00000047 30px 32px),linear-gradient(180deg,#8a5632,#6b3f1f);box-shadow:0 -3px 6px #0008}
+.stb-state{display:inline-block;padding:4px 12px;border-radius:7px;font:800 .7rem/1.1 var(--texto);letter-spacing:.09em;text-transform:uppercase;color:#E6F0FF;
+  background:linear-gradient(180deg,#1c3f7a,#0c2247);box-shadow:inset 0 0 0 1.5px #9db7d8,0 2px 0 #0007}
+.stb-stall.is-ready .stb-state{color:#FFF4DC;background:linear-gradient(180deg,#1B8E66,#104638);box-shadow:inset 0 0 0 1.5px var(--ouro),0 2px 0 #0007}
+
+/* Partes da rena */
+.stb-art g{transform-box:view-box}
+.stb-r-head{transform-origin:100px 150px;transition:transform .3s var(--ease-spring);animation:stb-respira 4.2s ease-in-out infinite}
+.stb-r-open{transform-origin:100px 94px;animation:stb-pisca 5.4s linear infinite}
+.stb-stall:nth-child(3n+1) .stb-r-open{animation-delay:-1.7s}.stb-stall:nth-child(3n+2) .stb-r-open{animation-delay:-3.4s}
+.stb-stall:nth-child(even) .stb-r-head{animation-delay:-2s}
+@keyframes stb-respira{50%{transform:translateY(-2.500px)}}
+@keyframes stb-pisca{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.stb-r-glow{transform-origin:100px 114px;animation:stb-brilha 2.4s ease-in-out infinite}
+@keyframes stb-brilha{50%{transform:scale(1.35);opacity:.12}}
+.stb-r-goggles,.stb-r-harness{opacity:0;transform-origin:100px 60px;transition:opacity .25s}
+.stb-r-harness{transform-origin:100px 180px}
+.stb-r-bell{transform-origin:100px 170px}
+.stb-r-jaw{transform-origin:100px 134px}
+.stb-r-muzzle{transform-origin:100px 120px}
+.stb-r-shut{opacity:0}
+.stb-r-lids{transition:opacity .25s}
+.stb-stall.is-ready .stb-r-goggles,.stb-stall.is-ready .stb-r-harness{opacity:1}
+.stb-stall.is-ready .stb-r-lids{opacity:0}
+.stb-art.is-pet .stb-r-open,.stb-art.is-rest .stb-r-open,.stb-art.is-pet .stb-r-lids,.stb-art.is-rest .stb-r-lids{opacity:0}
+.stb-art.is-pet .stb-r-shut,.stb-art.is-rest .stb-r-shut{opacity:1}
+.stb-art.is-pet .stb-r-head{animation:none;transform:rotate(-6deg) translateY(3px)}
+.stb-art.is-rest .stb-r-head{animation:none;transform:rotate(5deg) translateY(6px)}
+.stb-art.is-chewing .stb-r-jaw{animation:stb-mastiga .3s ease-in-out 3}
+.stb-art.is-chewing .stb-r-muzzle{animation:stb-bochecha .3s ease-in-out 3}
+@keyframes stb-mastiga{50%{transform:scale(.7,.2) translateY(-3px)}}
+@keyframes stb-bochecha{50%{transform:scale(1.05,.95)}}
+
+/* Ações */
+.stb-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.stb-acts .btn{min-height:50px;padding:.45em .55em;gap:.4em;font-size:.86rem;line-height:1.12}
+.stb-acts .btn::before,.stb-acts .btn::after{display:none}
+.btn.stb-night{--b1:#234a8c;--b2:#0c2247;--bb:#9db7d8}
+
+/* Medidores */
+.stb-meters{display:grid;gap:9px;margin-top:14px;padding:12px;border-radius:12px;background:#00000038;box-shadow:inset 0 2px 5px #0007,inset 0 0 0 1px #c6924040}
+.stb-meter-l{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;font:800 .68rem/1.1 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--ouro)}
+.stb-meter-l b{font:800 .86rem/1 var(--texto);letter-spacing:0;color:#FFF4DC;font-variant-numeric:tabular-nums}
+.stb-bar{height:13px;border-radius:7px;overflow:hidden;background:#140a05;box-shadow:inset 0 2px 3px #000c,0 1px 0 #ffffff1f}
+.stb-bar-fill{display:block;height:100%;border-radius:7px;transform-origin:0 50%;transition:transform .7s var(--ease-out);
+  background:linear-gradient(180deg,#ffffff59 0 35%,#0000 35%),linear-gradient(90deg,#167A56,#5fd6a3)}
+.stb-stall.is-low .stb-bar-fill{background:linear-gradient(180deg,#ffffff59 0 35%,#0000 35%),linear-gradient(90deg,#B91C2B,#E8792B)}
+.stb-speed{display:flex;gap:3px;padding:0 4px}
+.stb-speed i{flex:1;height:11px;border-radius:2px;transform:skewX(-24deg);background:#ffffff24}
+.stb-speed i.is-on{background:linear-gradient(180deg,#FFE9B5,#FFD27A 50%,#C69240)}
+.stb-meter-mood{display:flex;justify-content:space-between;align-items:center}
+.stb-meter-mood .stb-meter-l{margin:0}
+.stb-mood{display:flex;gap:3px}
+.stb-mood-i{width:21px;height:21px;fill:#ffffff24;stroke:#ffffff4d;stroke-width:1}
+.stb-mood-i.is-on{fill:var(--ouro);stroke:#8A5A1A}
+.stb-mood-i.is-new{animation:stb-toca .5s var(--ease-spring) both}
+@keyframes stb-toca{from{transform:scale(.2) rotate(-40deg)}}
+
+/* Ficha */
+.stb-facts{margin:12px 2px 0}
+.stb-facts>div{padding:7px 0;border-top:1.5px dashed #c6924059}
+.stb-facts>div:first-child{border-top:0;padding-top:0}
+.stb-facts dt{font:800 .64rem/1.2 var(--texto);letter-spacing:.13em;text-transform:uppercase;color:var(--ouro)}
+.stb-facts dd{margin:2px 0 0;font:700 .92rem/1.35 var(--texto);color:#FFF4DC}
+
+/* Rodapé */
+.stb-foot{margin-top:6px;text-align:center}
+.stb-summary{margin-bottom:10px;font:400 1.15rem/1.2 var(--titulo);color:#FFF4DC}
+.stb-summary b{font-weight:400;font-size:1.5rem;color:var(--ouro)}
+.stb-hint{margin-top:12px;font:700 .82rem/1.35 var(--texto);color:#FFF4DC;opacity:.85}
+
+@media(max-width:350px){
+  .stb{--w:min(84vw,330px)}
+  .stb-acts .btn{font-size:.8rem;padding-inline:.4em}
+  .stb-acts .btn .ic{width:1.1em;height:1.1em}
+}
+
+/* Telas largas: grade de baias */
+@media(min-width:760px) and (min-height:560px){
+  .stb-top{flex-direction:row;justify-content:center}
+  .stb-nav{display:none}
+  .stb-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:30px 18px;margin:0;padding:20px 0 16px;overflow:visible;scroll-snap-type:none}
+  .stb-stall{flex:none}
+  .stb-foot{max-width:420px;margin-inline:auto}
+}
+
+@media(prefers-reduced-motion:reduce){.stb-r-head,.stb-r-open,.stb-r-glow{animation:none}}
+html.calm .stb-r-head,html.calm .stb-r-open,html.calm .stb-r-glow{animation:none}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Vila do Papai Noel · Direto do Polo Norte para a sua casa</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#081B38">
+<meta name="description" content="Explore a vila do Papai Noel, descubra se entrou na lista dos comportados, mande um presente virtual e encontre a passagem secreta. Experiência fictícia de Natal da Marcos Dev.">
+<meta property="og:title" content="A Vila do Papai Noel">
+<meta property="og:description" content="Explore a vila e descubra a passagem secreta.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Marcos Dev">
+<meta property="og:url" content="https://marcosdevweb.com.br/projetos/papai-noel/">
+<meta property="og:image" content="https://marcosdevweb.com.br/projetos/papai-noel/assets/images/vila-do-papai-noel-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vila do Papai Noel iluminada sob a aurora boreal, com a árvore de Natal e a estrela dourada ao centro.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Vila do Papai Noel">
+<meta name="twitter:description" content="Explore a vila e descubra a passagem secreta.">
+<meta name="twitter:image" content="https://marcosdevweb.com.br/projetos/papai-noel/assets/images/vila-do-papai-noel-og.jpg">
+<link rel="icon" href="assets/icons/estrela.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/village.css">
+<script type="module" src="scripts/main.js"></script>
+</head>
+<body>
+
+<main id="vila" class="vila" data-phase="intro">
+  <div id="world" class="world">
+    <picture>
+      <source media="(max-aspect-ratio: 19/20)" type="image/avif" srcset="assets/images/vila-vertical-640w.avif 640w, assets/images/vila-vertical-863w.avif 863w" sizes="100vw">
+      <source media="(max-aspect-ratio: 19/20)" type="image/webp" srcset="assets/images/vila-vertical-640w.webp 640w, assets/images/vila-vertical-863w.webp 863w" sizes="100vw">
+      <source type="image/avif" srcset="assets/images/vila-640w.avif 640w, assets/images/vila-863w.avif 863w, assets/images/vila-1280w.avif 1280w" sizes="100vw">
+      <source type="image/webp" srcset="assets/images/vila-640w.webp 640w, assets/images/vila-863w.webp 863w, assets/images/vila-1280w.webp 1280w" sizes="100vw">
+      <img id="art" src="assets/images/vila-1280w.webp" width="1672" height="941" fetchpriority="high" decoding="async"
+           alt="Vila nevada do Papai Noel à noite: fábrica de brinquedos, casa com torre do relógio, correio, trenó com renas e uma grande árvore de Natal com estrela dourada.">
+    </picture>
+    <div id="ambient" class="ambient" aria-hidden="true"></div>
+    <div id="eggs" class="eggs"></div>
+    <nav id="spots" class="spots" aria-label="Lugares da vila"></nav>
+  </div>
+  <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="hud hud-top">
+    <div class="crest">
+      <svg class="crest-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M24 8v32M10.200 16l27.600 16M10.200 32l27.600-16M19.500 11.500L24 16l4.500-4.500M19.500 36.500L24 32l4.500 4.500"/></svg>
+      <div><b>Polo Norte</b><small>Vila do Papai Noel</small></div>
+    </div>
+    <div class="hud-tools">
+      <button type="button" id="calm" class="tool" aria-pressed="true" aria-label="Neve e movimento"></button>
+      <button type="button" id="help" class="tool" aria-label="Como explorar a vila"></button>
+    </div>
+  </header>
+
+  <section id="intro" class="intro" aria-labelledby="intro-title">
+    <p class="intro-kicker">Direto do Polo Norte para a sua casa</p>
+    <h1 id="intro-title"><span>A Vila do</span> Papai Noel</h1>
+    <p class="intro-ho">Ho, ho, ho!</p>
+    <p class="intro-text">Que bom que você chegou! Ainda temos muito trabalho antes da meia-noite.</p>
+    <button type="button" id="enter" class="btn gold big"><span>Entrar na vila</span></button>
+  </section>
+
+  <footer class="hud hud-bottom">
+    <button type="button" id="progress" class="plaque" aria-label="Lugares da vila e progresso"></button>
+    <button type="button" id="hint" class="plaque"></button>
+  </footer>
+  <noscript><p class="noscript">Ative o JavaScript para explorar a vila do Papai Noel.</p></noscript>
+</main>
+
+<dialog id="scene" class="scene" aria-labelledby="scene-title">
+  <div class="scene-frame">
+    <header class="scene-head">
+      <button type="button" id="scene-back" class="scene-back" aria-label="Voltar à vila"></button>
+      <div class="scene-titles"><small id="scene-kicker"></small><h2 id="scene-title"></h2></div>
+    </header>
+    <div id="scene-body" class="scene-body"></div>
+    <div id="scene-toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+</dialog>
+
+<dialog id="passage" class="passage" aria-labelledby="psg-title"></dialog>
+<div id="os" class="os" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
