@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Moldura de teste</title>
+<style>html,body{margin:0;background:#111}iframe{border:0;display:block}</style>
+<!-- Uso: moldura.html?w=320&h=568            abre a prévia num quadro do tamanho pedido
+          moldura.html?w=320&h=568&autoteste=1 roda o roteiro de tests/autoteste.js e copia o resultado
+          &mov=0 força movimento reduzido; &ir=de-perto rola até a seção -->
+<iframe id="quadro" title="Prévia"></iframe>
+<pre id="resultado" hidden></pre>
+<script>
+  const p = new URLSearchParams(location.search)
+  const quadro = document.getElementById('quadro')
+  quadro.width = p.get('w') || 390
+  quadro.height = p.get('h') || 844
+  const destino = new URLSearchParams()
+  for (const chave of ['autoteste', 'mov', 'ate']) if (p.get(chave)) destino.set(chave, p.get(chave))
+  quadro.src = '../index.html?' + destino + (p.get('ir') ? '#' + p.get('ir') : '')
+  if (p.get('autoteste')) {
+    const espera = setInterval(() => {
+      const doc = quadro.contentDocument
+      const fim = doc && doc.documentElement.dataset.autoteste
+      if (!fim) return
+      clearInterval(espera)
+      document.getElementById('resultado').textContent = doc.getElementById('autoteste').textContent
+      document.title = 'AUTOTESTE ' + fim
+    }, 100)
+  }
+</script>
+</html>
