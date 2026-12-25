@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>João · Ozonteck | A oportunidade está nas suas mãos</title>
+<meta name="description" content="Abra a caixa, explore os produtos e veja como começar na revenda com o acompanhamento do João. Apresentação independente.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#020807">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="A oportunidade está nas suas mãos">
+<meta property="og:description" content="Abra a caixa, explore os produtos e veja como começar com o acompanhamento do João. Apresentação independente.">
+<meta property="og:url" content="https://marcosdevweb.com.br/projetos/joao-ozonteck/">
+<meta property="og:image" content="https://marcosdevweb.com.br/projetos/joao-ozonteck/assets/images/og-joao-ozonteck-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Caixa verde-esmeralda aberta com perfumes e cosméticos ilustrativos flutuando sobre fundo escuro">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="scripts/vendor/three-0.170.0.module.min.js">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-vista="inicio" data-caixa="fechada">
+
+<canvas id="palco" aria-hidden="true"></canvas>
+<div class="palco-reserva" aria-hidden="true"></div>
+<div class="veu" aria-hidden="true"></div>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="João, revendedor independente. Ir ao início">
+    <svg class="marca-simbolo" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="9" r="5"/><circle cx="8.5" cy="22" r="5"/><circle cx="23.5" cy="22" r="5"/></g></svg>
+    <span class="marca-texto"><strong data-rep-nome>João</strong><span data-rep-papel>Revendedor independente</span></span>
+  </a>
+  <p class="selo-previa">Prévia de conceito</p>
+</header>
+
+<main id="conteudo">
+
+  <!-- INÍCIO: a caixa e os dois caminhos -->
+  <section class="tela" id="inicio" data-tela="inicio" aria-labelledby="t-inicio">
+    <div class="alvo" data-alvo>
+      <button class="toque-caixa" type="button" id="areaCaixa" aria-label="Abrir a caixa"></button>
+    </div>
+    <div class="painel painel-livre">
+      <div class="bloco" data-estado="fechada">
+        <h1 id="t-inicio" class="titulo-xl">E se o teu próximo passo <em>começasse aqui?</em></h1>
+        <p class="apoio">Descubra os produtos e conheça uma nova forma de empreender com o meu acompanhamento.</p>
+        <div class="linha-acoes">
+          <button class="btn btn-principal btn-pulso" type="button" id="abrirCaixa">Toque para descobrir</button>
+          <button class="btn-texto" type="button" id="pularAbertura">Pular animação</button>
+        </div>
+        <p class="atalhos"><a href="#equipe">Fazer parte da equipe</a> <a href="#produtos">Comprar produtos</a></p>
+      </div>
+      <div class="bloco" data-estado="aberta" hidden>
+        <h2 class="titulo-lg" id="t-caminhos" tabindex="-1">Como você quer <em>começar?</em></h2>
+        <div class="caminhos">
+          <a class="caminho caminho-principal" href="#equipe">
+            <strong>Quero fazer parte da equipe</strong>
+            <span>Conheça o modelo de negócio, os produtos e o acompanhamento que você terá para começar.</span>
+          </a>
+          <a class="caminho" href="#produtos">
+            <strong>Quero comprar produtos</strong>
+            <span>Explore as opções disponíveis e converse comigo para fazer seu pedido.</span>
+          </a>
+        </div>
+        <p class="atalhos"><a href="#comecar" data-ir="comecar:abaSimular">Simular meus ganhos</a> <a href="#equipe" data-ir="equipe:abaRede">Entender como funciona</a></p>
+        <p class="nota-fina"><span data-aviso="caixa"></span> <button class="btn-texto" type="button" id="reverAbertura">Rever abertura</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS: prateleira giratória e seletor de fragrâncias -->
+  <section class="tela" id="produtos" data-tela="produtos" aria-labelledby="t-produtos" hidden>
+    <div class="alvo" data-alvo>
+      <button class="seta seta-esq" type="button" id="catAnterior" aria-label="Categoria anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="seta seta-dir" type="button" id="catProxima" aria-label="Próxima categoria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <p class="selo-ilustrativo">Produtos ilustrativos</p>
+    </div>
+    <div class="painel">
+      <h2 id="t-produtos" class="sr">Explore os produtos</h2>
+      <div id="modoPrateleira">
+        <div class="trilho" id="abasCategorias" role="tablist" aria-label="Categorias de produtos"></div>
+        <div class="ficha" id="fichaCategoria" role="tabpanel" aria-live="polite">
+          <p class="rotulo" id="fichaRotulo"></p>
+          <h3 class="titulo-md" id="fichaNome"></h3>
+          <p class="texto" id="fichaTexto"></p>
+          <div class="linha-acoes">
+            <button class="btn btn-principal" type="button" id="fichaAcao"></button>
+            <button class="btn btn-borda" type="button" id="fichaAcao2" hidden>Quero conhecer os produtos</button>
+          </div>
+        </div>
+      </div>
+      <div id="modoQuiz" hidden>
+        <div class="quiz-topo">
+          <button class="btn-texto" type="button" id="quizVoltar">Voltar</button>
+          <p class="rotulo" id="quizPasso" aria-live="polite"></p>
+          <div class="progresso" aria-hidden="true"><i id="quizBarra"></i></div>
+        </div>
+        <div id="quizPergunta">
+          <h3 class="titulo-md" id="quizTitulo" tabindex="-1"></h3>
+          <div class="opcoes" id="quizOpcoes"></div>
+        </div>
+        <div id="quizResultado" hidden>
+          <p class="rotulo">Seu perfil olfativo</p>
+          <h3 class="titulo-lg" id="resNome" tabindex="-1"></h3>
+          <p class="texto" id="resTexto"></p>
+          <p class="texto texto-fraco" id="resAlt"></p>
+          <div class="linha-acoes">
+            <button class="btn btn-principal" type="button" id="resAcao">Quero conhecer as opções com o João</button>
+            <button class="btn-texto" type="button" id="resRefazer">Refazer</button>
+          </div>
+          <p class="nota-fina">Sugestão por perfil, não é um perfume específico do catálogo. Elementos em volta do frasco são ilustrativos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPE: rede educativa, ganhos e acompanhamento -->
+  <section class="tela" id="equipe" data-tela="equipe" aria-labelledby="t-equipe" hidden>
+    <div class="alvo" data-alvo>
+      <div class="rotulos-rede" id="rotulosRede"></div>
+    </div>
+    <div class="painel">
+      <div class="subabas" role="tablist" aria-label="Equipe">
+        <button role="tab" type="button" id="abaRede" aria-controls="pRede" aria-selected="true">Como funciona</button>
+        <button role="tab" type="button" id="abaGanhos" aria-controls="pGanhos" aria-selected="false" tabindex="-1">Ganhos</button>
+        <button role="tab" type="button" id="abaApoio" aria-controls="pApoio" aria-selected="false" tabindex="-1">Seu apoio</button>
+      </div>
+      <div id="pRede" role="tabpanel" aria-labelledby="abaRede">
+        <h2 id="t-equipe" class="titulo-md">Construa sua equipe, <em>um passo por vez</em></h2>
+        <div id="redeInicio">
+          <p class="texto">O ponto luminoso é você. Toque nele para ver como as conexões da venda direta se formam.</p>
+          <button class="btn btn-principal" type="button" id="redeComecar">Tocar no ponto</button>
+        </div>
+        <div id="redePassos" hidden>
+          <ol class="passos" id="listaPassos"></ol>
+          <div class="cartao-no" id="cartaoNo" aria-live="polite"></div>
+        </div>
+        <p class="aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3v.5"/></svg><span>Ilustração educativa: não representa ganhos nem tamanho de equipe. <span data-aviso="resultados"></span></span></p>
+        <div class="linha-acoes">
+          <button class="btn btn-principal" type="button" data-contato="equipe">Quero fazer parte da equipe</button>
+          <button class="btn-texto" type="button" data-ir="equipe:abaGanhos">Entender como funciona</button>
+        </div>
+      </div>
+      <div id="pGanhos" role="tabpanel" aria-labelledby="abaGanhos" hidden>
+        <h2 class="titulo-md">Como funcionam <em>os ganhos</em></h2>
+        <div class="trilho" id="caminhosGanho" role="group" aria-label="Formas de ganho previstas no plano"></div>
+        <div class="ganho" id="fichaGanho" aria-live="polite">
+          <h3 class="ganho-titulo" id="ganhoTitulo"></h3>
+          <p class="texto" id="ganhoTexto"></p>
+          <div id="ganhoVenda">
+            <div class="conta" id="ganhoConta"></div>
+            <p class="texto texto-fraco" id="ganhoDetalhe"></p>
+            <button class="btn btn-borda btn-largo" type="button" data-ir="comecar:abaSimular">Simular meus ganhos</button>
+          </div>
+          <div id="ganhoNiveis" hidden>
+            <div class="trilho niveis" id="listaNiveis" role="group" aria-label="Níveis da equipe"></div>
+            <div class="cartao-nivel" id="cartaoNivel"></div>
+          </div>
+        </div>
+        <button class="btn-texto abre-fecha" type="button" id="regrasAbrir" aria-expanded="false" aria-controls="listaRegras">Condições para receber</button>
+        <ul class="regras" id="listaRegras" hidden></ul>
+        <p class="aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3v.5"/></svg><span id="avisoPlano"></span></p>
+        <div class="linha-acoes">
+          <button class="btn btn-principal" type="button" data-contato="equipe">Quero fazer parte da equipe</button>
+          <button class="btn-texto" type="button" data-contato="tabela">Pedir a tabela atual</button>
+        </div>
+      </div>
+      <div id="pApoio" role="tabpanel" aria-labelledby="abaApoio" hidden>
+        <h2 class="titulo-md">Você não precisa <em>começar sozinho.</em></h2>
+        <div class="apresentacao">
+          <div class="retrato" id="retrato"></div>
+          <blockquote class="texto" id="boasVindas"></blockquote>
+        </div>
+        <div class="origens" id="origensApoio" role="group" aria-label="Quem oferece"></div>
+        <ul class="grade-apoio" id="listaApoio"></ul>
+        <div class="cartao-no" id="cartaoApoio" aria-live="polite"></div>
+        <div class="linha-acoes">
+          <button class="btn btn-principal" type="button" data-contato="equipe">Quero fazer parte da equipe</button>
+          <button class="btn-texto" type="button" data-contato="conversa">Falar com o João</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO COMEÇAR: simulação, kit, investimento e jornada -->
+  <section class="tela" id="comecar" data-tela="comecar" aria-labelledby="t-comecar" hidden>
+    <div class="alvo" data-alvo>
+      <div class="vitrine" id="vitrine" aria-hidden="true">
+        <p class="vitrine-conta"><strong id="vitrineNumero"></strong><span>perfumes no mês</span></p>
+        <div class="vitrine-frascos" id="vitrineFrascos"></div>
+        <div class="vitrine-prateleira"></div>
+      </div>
+      <p class="selo-ilustrativo" id="seloComecar">Caixa e itens ilustrativos</p>
+    </div>
+    <div class="painel">
+      <div class="subabas" role="tablist" aria-label="Como começar">
+        <button role="tab" type="button" id="abaSimular" aria-controls="pSimular" aria-selected="true">Simular</button>
+        <button role="tab" type="button" id="abaKit" aria-controls="pKit" aria-selected="false" tabindex="-1">Kit</button>
+        <button role="tab" type="button" id="abaCustos" aria-controls="pCustos" aria-selected="false" tabindex="-1">Valores</button>
+        <button role="tab" type="button" id="abaJornada" aria-controls="pJornada" aria-selected="false" tabindex="-1">Jornada</button>
+      </div>
+      <!-- simulação ilustrativa: único trecho da página com contas em reais -->
+      <div id="pSimular" role="tabpanel" aria-labelledby="abaSimular">
+        <h2 id="t-comecar" class="titulo-md">Quanto você pode ganhar <em>revendendo?</em></h2>
+        <p class="texto">Faça uma simulação e descubra como as vendas podem se encaixar na sua rotina.</p>
+        <div class="sim-quantidade">
+          <label for="simQuantidade">Perfumes vendidos por mês</label>
+          <output id="simNumero" for="simQuantidade"></output>
+          <input type="range" id="simQuantidade" min="0" max="100" step="1" value="10">
+          <div class="sim-atalhos" id="simAtalhos" role="group" aria-label="Quantidades rápidas"></div>
+        </div>
+        <div class="sim-resultado" id="simResultado">
+          <div class="sim-destaque">
+            <span class="sim-rotulo">Lucro bruto no mês</span>
+            <span class="selo" id="simSelo"></span>
+            <strong id="simLucro"></strong>
+            <span class="sim-apoio" id="simPorVenda"></span>
+          </div>
+          <dl class="sim-linhas">
+            <div><dt>Quantidade vendida</dt><dd id="simQtd"></dd></div>
+            <div><dt>Custo dos produtos vendidos</dt><dd id="simCusto"></dd></div>
+            <div><dt>Faturamento mensal</dt><dd id="simFaturamento"></dd></div>
+            <div id="simLinhaFinal"><dt>Resultado após despesas informadas</dt><dd id="simFinal"></dd></div>
+          </dl>
+          <p class="aviso aviso-fixo" id="simAviso"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3v.5"/></svg><span data-sim="aviso"></span></p>
+        </div>
+        <button class="btn btn-principal btn-largo" type="button" data-contato="simulacao">Quero começar com o João</button>
+        <button class="btn-texto abre-fecha" type="button" id="simPersonalizar" aria-expanded="false" aria-controls="simCampos">Personalizar simulação</button>
+        <div class="sim-campos" id="simCampos" hidden>
+          <label class="campo"><span>Custo unitário</span><span class="campo-valor"><i>R$</i><input type="text" inputmode="decimal" id="simCampoCusto" autocomplete="off" maxlength="10" aria-describedby="simErro"></span></label>
+          <label class="campo"><span>Preço de venda</span><span class="campo-valor"><i>R$</i><input type="text" inputmode="decimal" id="simCampoPreco" autocomplete="off" maxlength="10" aria-describedby="simErro"></span></label>
+          <label class="campo"><span>Despesas adicionais no mês</span><span class="campo-valor"><i>R$</i><input type="text" inputmode="decimal" id="simCampoDespesas" autocomplete="off" maxlength="10" aria-describedby="simErro"></span></label>
+          <p class="nota-fina sim-erro" id="simErro" role="status"></p>
+          <p class="nota-fina" data-sim="nota"></p>
+          <button class="btn-texto" type="button" id="simRestaurar">Voltar ao exemplo</button>
+        </div>
+      </div>
+      <!-- /simulação ilustrativa -->
+      <div id="pKit" role="tabpanel" aria-labelledby="abaKit" hidden>
+        <h2 class="titulo-md">Seu <em>primeiro passo</em></h2>
+        <p class="texto">Você começa com uma primeira compra de produtos, escolhidos por você. Toque nos itens para conhecer as linhas.</p>
+        <div class="trilho trilho-kit" id="itensKit"></div>
+        <div class="cartao-no" id="cartaoKit" aria-live="polite"></div>
+        <p class="nota-fina" data-aviso="caixa"></p>
+        <button class="btn btn-principal btn-largo" type="button" data-contato="kits">Consultar os kits</button>
+      </div>
+      <div id="pCustos" role="tabpanel" aria-labelledby="abaCustos" hidden>
+        <h2 class="titulo-md">Quanto preciso <em>para começar?</em></h2>
+        <p class="texto">Cadastro gratuito não significa começar sem custos. Existe uma compra de produtos para começar, e algumas bonificações dependem de você se manter ativo.</p>
+        <dl class="condicoes" id="listaCondicoes"></dl>
+        <p class="nota-fina" id="notaCondicoes"></p>
+        <button class="btn btn-principal btn-largo" type="button" data-contato="kits">Consultar kits disponíveis com o João</button>
+      </div>
+      <div id="pJornada" role="tabpanel" aria-labelledby="abaJornada" hidden>
+        <h2 class="titulo-md">Sua <em>jornada</em></h2>
+        <ol class="jornada" id="listaJornada"></ol>
+        <button class="btn btn-principal btn-largo" type="button" data-contato="equipe">Quero fazer parte da equipe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="tela" id="contato" data-tela="contato" aria-labelledby="t-contato" hidden>
+    <div class="alvo" data-alvo></div>
+    <div class="painel">
+      <h2 id="t-contato" class="titulo-md">Fale com o <em data-rep-nome>João</em></h2>
+      <p class="texto">Escolha o assunto. A mensagem já sai pronta.</p>
+      <div class="caminhos">
+        <button class="caminho caminho-principal" type="button" data-contato="equipe">
+          <strong>Quero fazer parte da equipe</strong>
+          <span>Revenda, investimento inicial e acompanhamento.</span>
+        </button>
+        <button class="caminho" type="button" data-contato="produtos">
+          <strong>Quero conhecer os produtos</strong>
+          <span>Opções disponíveis e como pedir.</span>
+        </button>
+      </div>
+      <p class="atalhos"><a href="#comecar" data-ir="comecar:abaSimular">Simular meus ganhos</a> <button class="btn-texto" type="button" data-contato="kits">Consultar os kits</button></p>
+      <button class="btn btn-borda btn-largo" type="button" id="btnCadastro" aria-describedby="notaCadastro">Cadastro oficial pelo link do João</button>
+      <p class="nota-fina" id="notaCadastro"></p>
+      <footer class="rodape">
+        <p data-aviso="previa"></p>
+        <p data-aviso="ilustrativo"></p>
+        <p data-aviso="independente"></p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<nav class="abas" aria-label="Seções">
+  <a href="#inicio" data-nav="inicio" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-4 8 4v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 9l8 4 8-4M12 13v6"/></svg><span>Início</span></a>
+  <a href="#produtos" data-nav="produtos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="9" width="10" height="11" rx="2"/><path d="M10 9V6h4v3M10.5 3.5h3"/></svg><span>Produtos</span></a>
+  <a href="#equipe" data-nav="equipe" class="aba-central"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="M10 10.3L6.4 7.2M14 10.3l3.6-3.1M10 13.7l-3.6 3.1M14 13.7l3.6 3.1"/></svg><span>Equipe</span></a>
+  <a href="#comecar" data-nav="comecar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c4-1 5-4 7-7s4-6 7-7M14 5h5v5"/></svg><span>Começar</span></a>
+  <a href="#contato" data-nav="contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><span>Contato</span></a>
+</nav>
+
+<!-- Folha de mensagem: mostra e copia. Nada é enviado. -->
+<dialog class="folha" id="folhaContato" aria-labelledby="folhaTitulo">
+  <div class="folha-pega" aria-hidden="true"></div>
+  <h2 class="titulo-md" id="folhaTitulo"></h2>
+  <p class="texto" id="folhaIntro"></p>
+  <div class="mensagem" id="folhaMensagem" tabindex="0" aria-label="Mensagem pronta"></div>
+  <div class="linha-acoes">
+    <button class="btn btn-principal" type="button" id="folhaCopiar">Copiar mensagem</button>
+    <a class="btn btn-borda" id="folhaWhats" aria-disabled="true" role="link">Abrir WhatsApp</a>
+  </div>
+  <p class="nota-fina" id="folhaNota" aria-live="polite"></p>
+  <button class="btn-texto folha-fechar" type="button" id="folhaFechar">Fechar</button>
+</dialog>
+
+<noscript><p class="sem-script">Esta apresentação interativa precisa de JavaScript. Apresentação independente do João sobre produtos Ozonteck: fale com ele para conhecer os produtos e a revenda.</p></noscript>
+<script type="module" src="scripts/main.js"></script>
+</body>
+</html>
