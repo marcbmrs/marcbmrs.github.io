@@ -1,11 +1,11 @@
 # Cia Só Split — “De perto”
 
-Demonstração independente criada pela Marcos Dev, na direção “Marca que Ganha Vida” (DR-0019), para a Cia Só Split, de Jackson Mello: instalação e manutenção de ar-condicionado split em Viamão e Porto Alegre. Não é o site oficial, não foi contratada e não está publicada.
+Demonstração independente criada pela Marcos Dev, na direção “Marca que Ganha Vida” (DR-0019), para a Cia Só Split, de Jackson Mello: instalação e manutenção de ar-condicionado split em Viamão e Porto Alegre. Não é o site oficial, não foi contratada. Publicada em 25/12/2026 como prévia, com `noindex, nofollow`, para Marcos revisar pelo celular.
 
-- **Estado (25/12/2026):** prévia local completa. Sem commit, sem push, sem publicação, sem envio ao Jackson e sem registro no CRM.
+- **Estado (25/12/2026):** prévia completa e publicada a pedido de Marcos (commit `49da94b` na `main`, só esta pasta). Sem envio ao Jackson e sem registro no CRM.
 - **Público:** quem recebe a indicação e quer conferir o trabalho antes de chamar.
 - **Ação principal:** falar com o Jackson pelo WhatsApp em um toque.
-- **URL pública esperada, se um dia for publicada:** `https://marcbmrs.github.io/projetos/cia-so-split/` (hoje com `noindex, nofollow`, fora do sitemap).
+- **URL pública:** `https://marcosdevweb.com.br/projetos/cia-so-split/` (`marcbmrs.github.io` redireciona para lá; `noindex, nofollow`, fora do sitemap). Conferida no ar em 25/12/2026: página, estilos, scripts, fontes e imagens respondem 200.
 - **Contexto e histórico:** [.kora/context/cliente-cia-so-split.md](../../.kora/context/cliente-cia-so-split.md).
 
 ## Como abrir
@@ -119,7 +119,7 @@ Nota: **95/100** para a etapa de conceito interno. A decisão de mostrar ou publ
 - **A aleta que abre é um efeito sobre a foto**, posicionado em porcentagem. Trocar a imagem exige reposicionar.
 - **Sem leitor de tela real e sem Lighthouse** nesta rodada.
 - **Marca provisória.** Sem o cartão, cores e símbolo são uma aproximação.
-- `og:url` e `og:image` apontam para `marcbmrs.github.io`. Se a publicação for em outro domínio, ajustar antes e conferir o cartão no endereço final.
+- `og:url` e `og:image` apontam para `marcbmrs.github.io`. O endereço redireciona para `marcosdevweb.com.br`; antes de enviar o link ao Jackson, apontar para o domínio final e conferir o cartão de compartilhamento.
 
 ## Pendências
 
@@ -132,4 +132,4 @@ Pedir ao Jackson, antes de qualquer uso real:
 5. Cidades e bairros atendidos, e horário de atendimento, se quiser mostrar.
 6. A situação da presença digital anterior (o que era, onde estava), para investigar sem tocar em nada.
 
-Decisões de Marcos: mostrar ou não a prévia, publicar ou não, e em qual endereço.
+Decisões de Marcos: mostrar ou não a prévia ao Jackson e manter ou não a página no ar.
