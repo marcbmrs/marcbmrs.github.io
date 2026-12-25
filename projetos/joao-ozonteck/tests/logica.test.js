@@ -214,6 +214,11 @@ test('simulação: entradas inválidas são barradas', () => {
   assert.equal(lerValor('30,5'), 30.5)
   assert.equal(lerValor('30.50'), 30.5)
   assert.equal(lerValor('1.200,00'), 1200)
+  for (const valor of ['1200', '1.200', '1.200,00']) {
+    assert.equal(lerValor(valor), 1200)
+    assert.equal(simular({ quantidade: 30, custo: 30, preco: 60, despesas: valor }).resultado, -300)
+  }
+  assert.equal(lerValor('100.001'), null)
   assert.equal(lerValor(' R$ 45,90 '), 45.9)
   assert.equal(lerValor(0), 0)
   for (const ruim of ['', 'abc', '-5', '1e9', '12,345', '1,2,3', '30 reais', '<b>', null, undefined, NaN, Infinity, -1, 100001, '999999999'])

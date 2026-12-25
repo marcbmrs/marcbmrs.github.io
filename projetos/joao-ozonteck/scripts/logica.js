@@ -121,7 +121,7 @@ export function lerValor(texto) {
   if (typeof texto === 'number') return Number.isFinite(texto) && texto >= 0 && texto <= VALOR_MAXIMO ? Math.round(texto * 100) / 100 : null
   let t = String(texto == null ? '' : texto).trim().replace(/^R\$\s*/i, '').replace(/\s/g, '')
   if (!/^\d{1,3}(\.\d{3})+(,\d{1,2})?$|^\d+([.,]\d{1,2})?$/.test(t)) return null
-  t = t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t
+  if (t.includes(',') || /\.\d{3}$/.test(t)) t = t.replace(/\./g, '').replace(',', '.')
   const n = Number(t)
   return Number.isFinite(n) && n <= VALOR_MAXIMO ? Math.round(n * 100) / 100 : null
 }

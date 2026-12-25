@@ -138,6 +138,7 @@
         <div id="redePassos" hidden>
           <ol class="passos" id="listaPassos"></ol>
           <div class="cartao-no" id="cartaoNo" aria-live="polite"></div>
+          <button id="redeAvancar" class="btn-texto" type="button">Próximo passo →</button>
         </div>
         <p class="aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3v.5"/></svg><span>Ilustração educativa: não representa ganhos nem tamanho de equipe. <span data-aviso="resultados"></span></span></p>
         <div class="linha-acoes">
@@ -215,29 +216,31 @@
         </div>
         <div class="sim-resultado" id="simResultado">
           <div class="sim-destaque">
-            <span class="sim-rotulo">Lucro bruto no mês</span>
+            <span class="sim-rotulo" id="simTitulo">Lucro bruto no mês</span>
             <span class="selo" id="simSelo"></span>
-            <strong id="simLucro"></strong>
+            <strong id="simPrincipal"><span id="simLucro"></span></strong>
+            <span class="sim-apoio" id="simMeta"></span>
             <span class="sim-apoio" id="simPorVenda"></span>
           </div>
           <dl class="sim-linhas">
             <div><dt>Quantidade vendida</dt><dd id="simQtd"></dd></div>
             <div><dt>Custo dos produtos vendidos</dt><dd id="simCusto"></dd></div>
             <div><dt>Faturamento mensal</dt><dd id="simFaturamento"></dd></div>
-            <div id="simLinhaFinal"><dt>Resultado após despesas informadas</dt><dd id="simFinal"></dd></div>
+            <div id="simLinhaFinal"><dt>Resultado após despesas informadas</dt><dd><span id="simFinal"></span></dd></div>
           </dl>
           <p class="aviso aviso-fixo" id="simAviso"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3v.5"/></svg><span data-sim="aviso"></span></p>
         </div>
-        <button class="btn btn-principal btn-largo" type="button" data-contato="simulacao">Quero começar com o João</button>
         <button class="btn-texto abre-fecha" type="button" id="simPersonalizar" aria-expanded="false" aria-controls="simCampos">Personalizar simulação</button>
         <div class="sim-campos" id="simCampos" hidden>
           <label class="campo"><span>Custo unitário</span><span class="campo-valor"><i>R$</i><input type="text" inputmode="decimal" id="simCampoCusto" autocomplete="off" maxlength="10" aria-describedby="simErro"></span></label>
           <label class="campo"><span>Preço de venda</span><span class="campo-valor"><i>R$</i><input type="text" inputmode="decimal" id="simCampoPreco" autocomplete="off" maxlength="10" aria-describedby="simErro"></span></label>
           <label class="campo"><span>Despesas adicionais no mês</span><span class="campo-valor"><i>R$</i><input type="text" inputmode="decimal" id="simCampoDespesas" autocomplete="off" maxlength="10" aria-describedby="simErro"></span></label>
           <p class="nota-fina sim-erro" id="simErro" role="status"></p>
+          <output id="simResumo" for="simCampoCusto simCampoPreco simCampoDespesas simQuantidade"></output>
           <p class="nota-fina" data-sim="nota"></p>
           <button class="btn-texto" type="button" id="simRestaurar">Voltar ao exemplo</button>
         </div>
+        <button class="btn btn-principal btn-largo" type="button" data-contato="simulacao">Quero começar com o João</button>
       </div>
       <!-- /simulação ilustrativa -->
       <div id="pKit" role="tabpanel" aria-labelledby="abaKit" hidden>

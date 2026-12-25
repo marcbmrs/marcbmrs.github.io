@@ -2,7 +2,7 @@
 
 Prévia de conceito, criada pela Marcos Dev dentro da direção “Marca que Ganha Vida” (DR-0019), para o João, revendedor independente de produtos Ozonteck. Não é o site oficial da Ozonteck, não foi contratada e não está publicada.
 
-- **Estado (25/12/2026):** prévia local completa, evoluída no mesmo dia para ferramenta de apresentação e recrutamento da equipe (calculadora de revenda, ganhos do plano, benefícios, investimento e jornada). Aguardando revisão de Marcos. Sem commit, sem push, sem publicação, sem contato com o João e sem registro no CRM.
+- **Estado (25/12/2026):** prévia evoluída para apresentação e recrutamento e **publicada a pedido de Marcos** para revisão no celular, em `https://marcosdevweb.com.br/projetos/joao-ozonteck/` (commit `5d122fe` na `main`, feito a partir de `C:\MarcosDev-Originais\joao-ozonteck\publicacao`). Continua com `noindex, nofollow`, WhatsApp e cadastro desativados. Sem contato com o João e sem registro no CRM. As linhas de índice em `.kora/binding.md`, `.kora/trabalho/README.md` e `projetos/README.md` ainda estão só na cópia local.
 - **Objetivo principal:** levar quem se interessa pela revenda a conversar com o João sobre entrar na equipe dele.
 - **Objetivo secundário:** levar quem quer comprar (principalmente perfumes) a pedir as opções para ele.
 - **URL pública esperada, se um dia for publicada:** `https://marcosdevweb.com.br/projetos/joao-ozonteck/` (hoje com `noindex, nofollow`).
@@ -208,3 +208,15 @@ A prévia continua local. O contato encaminhou material sobre a empresa. Esta re
 ## Pesquisa comercial · 25/12/2026
 
 Fontes, divergências com o vídeo e orientação para a aba Começar em C:/MarcosDev-Originais/joao-ozonteck/pesquisa-ganhos-2026-12-25.md. Validar tabela, pontuação, regras de ativação, autorização publicitária e link do representante antes de divulgação. A pesquisa não alterou a experiência nem autorizou publicação.
+
+## Revisão da calculadora pelo Codex
+
+Na versão com simulador, passaram 36 testes de lógica e página e 11 percursos no Chrome (nove tamanhos e dois cenários sem WebGL). Verificação estática da prévia aprovada com o domínio do CNAME. Capturas adicionais em `C:/MarcosDev-Originais/joao-ozonteck/revisao-calculadora/`. Revisão em navegador, sem aparelho físico.
+
+- Antes da correção em `scripts/logica.js`, função `lerValor`, despesas digitadas como `1.200` viravam `1,20` ao sair do campo. Com 30 vendas no exemplo, o resultado mudava de prejuízo para lucro.
+
+## Atualização da prévia
+
+O simulador aceita milhares com ponto e mantém decimais com vírgula ou ponto. Mostra a média de vendas em 30 dias e prioriza o saldo quando há despesas. O painel móvel foi compactado e o saldo acompanha os campos de edição. A equipe avança por toque nos números ou em Próximo passo, sem cronômetro. Os cartões de apoio no celular separam ícone e título.
+
+Teste de regressão em `tests/logica.test.js` para a equivalência entre `1200`, `1.200` e `1.200,00`. Verificações de interface em `tests/autoteste.js` para avanço manual, meta diária e prejuízo em destaque. A prévia mantém dados ilustrativos, noindex e contato desativado.

@@ -308,14 +308,16 @@ const listaPassos = $('#listaPassos')
 PASSOS_EQUIPE.forEach((p, i) => {
   const li = el('li')
   const b = el('button', { type: 'button', 'aria-label': `Passo ${i + 1}: ${p.titulo}` }, String(i + 1).padStart(2, '0'))
-  b.addEventListener('click', () => { pararSequencia(); irParaEtapa(i + 1) })
+  b.addEventListener('click', () => irParaEtapa(i + 1))
   li.append(b)
   listaPassos.append(li)
 })
-let sequencia = 0
-function pararSequencia() { clearTimeout(sequencia) }
+let passoAtual = 1
+$('#redeAvancar').addEventListener('click', () => irParaEtapa(passoAtual % PASSOS_EQUIPE.length + 1))
 const revelados = () => (estado.etapaRede ? PASSOS_EQUIPE[estado.etapaRede - 1].revela : 0)
 function irParaEtapa(n, mostrarPasso = true) {
+  passoAtual = n
+  $('#redeAvancar').textContent = n === PASSOS_EQUIPE.length ? 'Rever desde o início' : 'Próximo passo →'
   estado.etapaRede = Math.max(estado.etapaRede, n)
   $('#redeInicio').hidden = true
   $('#redePassos').hidden = false
@@ -342,20 +344,12 @@ function mostrarNo(id, titulo, texto) {
 }
 function comecarRede() {
   vibrar()
-  pararSequencia()
-  if (reduzido || !cena) { irParaEtapa(PASSOS_EQUIPE.length); irParaEtapa(1); return }
-  let n = 0
-  const avancar = () => {
-    n++
-    irParaEtapa(n)
-    if (n < PASSOS_EQUIPE.length) sequencia = setTimeout(avancar, 1500)
-  }
-  avancar()
+  irParaEtapa(1)
+  listaPassos.querySelector('button').focus({ preventScroll: true })
 }
 function tocarNo(id) {
   if (estado.subEquipe !== 'rede') trocarAba.abaRede()
   if (id === 'voce' && estado.etapaRede === 0) return comecarRede()
-  pararSequencia()
   $('#redeInicio').hidden = true
   $('#redePassos').hidden = false
   mostrarNo(id)
@@ -387,7 +381,6 @@ function sincronizarRede() {
 }
 ligarSubabas($('#equipe .subabas'), id => {
   estado.subEquipe = id === 'abaApoio' ? 'apoio' : id === 'abaGanhos' ? 'ganhos' : 'rede'
-  pararSequencia()
   sincronizarRede()
 })
 // rótulos acompanham os pontos 3D
@@ -585,7 +578,8 @@ function desenharSimulacao() {
   sim.quantidade = r.quantidade
   campoQtd.value = r.quantidade
   campoQtd.style.setProperty('--p', `${(r.quantidade / cfgSim.quantidadeMaxima) * 100}%`)
-  campoQtd.setAttribute('aria-valuetext', `${r.quantidade} perfumes por mês, lucro bruto de ${formatarReais(r.lucroBruto)}`)
+  const saldo = r.despesas > 0 ? `, resultado após despesas de ${formatarReais(r.resultado)}` : ''
+  campoQtd.setAttribute('aria-valuetext', `${r.quantidade} perfumes por mês, lucro bruto de ${formatarReais(r.lucroBruto)}${saldo}`)
   $('#simNumero').textContent = r.quantidade
   $('#vitrineNumero').textContent = r.quantidade
   for (const b of $$('#simAtalhos button')) b.setAttribute('aria-pressed', Number(b.dataset.q) === r.quantidade)
@@ -597,8 +591,22 @@ function desenharSimulacao() {
   $('#simPorVenda').textContent = r.lucroUnitario < 0
     ? 'Preço abaixo do custo: cada venda sai no prejuízo.'
     : `${formatarReais(r.lucroUnitario)} por perfume vendido, antes das despesas`
-  $('#simLinhaFinal').classList.toggle('prejuizo', r.prejuizo)
-  $('.sim-destaque').classList.toggle('prejuizo', r.lucroBruto < 0)
+  const comDespesas = r.despesas > 0
+  const principal = comDespesas ? $('#simFinal') : $('#simLucro')
+  const detalhe = comDespesas ? $('#simLucro') : $('#simFinal')
+  if (!$('#simPrincipal').contains(principal)) {
+    $('#simPrincipal').append(principal)
+    $('#simLinhaFinal dd').append(detalhe)
+  }
+  $('#simTitulo').textContent = comDespesas ? 'Resultado após despesas informadas' : 'Lucro bruto no mês'
+  $('#simLinhaFinal dt').textContent = comDespesas ? 'Lucro bruto no mês' : 'Resultado após despesas informadas'
+  $('#simLinhaFinal').classList.toggle('prejuizo', r.lucroBruto < 0)
+  $('.sim-destaque').classList.toggle('prejuizo', r.prejuizo)
+  $('#simResumo').textContent = `${r.prejuizo ? 'Prejuízo' : 'Saldo'} após despesas · ${formatarReais(r.resultado)}`
+  $('#simResumo').classList.toggle('prejuizo', r.prejuizo)
+  const media = (r.quantidade / 30).toLocaleString('pt-BR', { maximumFractionDigits: 2 })
+  $('#simMeta').textContent = r.quantidade === 0 ? 'Nenhuma venda no mês' :
+    `Meta em 30 dias · ${media} ${r.quantidade === 30 ? 'perfume' : 'perfumes'} por dia em média`
   niveisDaVitrine(r.quantidade, cfgSim.quantidadeMaxima, frascos.length).forEach((n, i) => {
     frascos[i].style.setProperty('--n', n.toFixed(3))
     frascos[i].classList.toggle('aceso', n > 0)

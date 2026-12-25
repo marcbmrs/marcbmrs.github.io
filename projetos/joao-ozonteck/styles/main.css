@@ -317,7 +317,6 @@ blockquote.texto { font: 500 italic 17px/1.35 var(--serifa); color: var(--texto)
   background: radial-gradient(70% 60% at 50% 72%, rgba(15, 174, 132, .24), transparent 70%);
 }
 body[data-comecar="simular"] .vitrine { display: flex; }
-@media (max-width: 959px) and (min-height: 501px) { body[data-comecar="simular"] #comecar .painel { max-height: 70%; } }
 body[data-vista="comecar"][data-comecar="simular"] #palco { opacity: .12 !important; }
 .vitrine-conta { display: flex; align-items: baseline; gap: 8px; margin: auto 0 6px; }
 .vitrine-conta strong { font: 500 clamp(28px, 20cqh, 64px)/1 var(--serifa); font-variant-numeric: lining-nums tabular-nums; }
@@ -367,6 +366,34 @@ body[data-vista="comecar"][data-comecar="simular"] #palco { opacity: .12 !import
 .campo-valor:has([aria-invalid="true"]) { border-color: #ff9c8c; box-shadow: none; }
 .sim-erro { color: #ffb4a8; }
 .sim-erro:empty { display: none; }
+#simResumo { color: var(--esmeralda-viva); font-weight: 700; font-size: 14px; }
+#simResumo.prejuizo { color: #ffb4a8; }
+#simMeta { color: var(--texto); font-weight: 700; }
+#simPrincipal { min-width: 0; overflow-wrap: anywhere; }
+#simPrincipal:has(#simFinal) { font-size: clamp(30px, 9vw, 40px); }
+#redeAvancar { min-height: 44px; }
+@media (max-width: 959px) {
+  .grade-apoio button { flex-direction: column; justify-content: center; text-align: center; padding: 8px 4px; gap: 5px; }
+  .grade-apoio button span { text-wrap: balance; }
+}
+@media (max-width: 359px) {
+  .grade-apoio { grid-template-columns: 1fr; }
+}
+@media (max-width: 959px) and (min-height: 501px) {
+  body[data-comecar="simular"] #comecar .alvo { min-height: 118px; }
+  body[data-comecar="simular"] #comecar .painel { max-height: calc(100% - 118px); padding: 8px 12px 14px; }
+  #pSimular > .texto { display: none; }
+  #pSimular, #pSimular > * + * { margin-top: 6px; }
+  #pSimular .titulo-md { font-size: 21px; }
+  #pSimular .sim-resultado { padding: 10px; }
+  #pSimular .sim-linhas { margin-top: 6px; padding-top: 6px; gap: 4px 8px; }
+  #pSimular .sim-destaque strong { font-size: 38px; }
+  #pSimular .sim-destaque.prejuizo strong { font-size: 29px; }
+  #pSimular .sim-quantidade output { font-size: 30px; }
+  #pSimular .sim-quantidade { gap: 0; }
+  #comecar .subabas { padding: 2px; }
+  #comecar .subabas button { min-height: 44px; }
+}
 
 /* ---------- jornada progressiva ---------- */
 .jornada::after { content: ''; position: absolute; left: 19px; top: 22px; width: 1px; height: calc((100% - 44px) * var(--progresso, 0)); background: var(--esmeralda-viva); box-shadow: 0 0 8px var(--esmeralda-viva); transition: height .5s ease; }
