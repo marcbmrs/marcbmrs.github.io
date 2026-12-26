@@ -132,7 +132,7 @@ test('favoritos, ajudas e receitas alternam e recusam ids desconhecidos', () => 
 });
 
 test('funções de estado não alteram o objeto recebido', () => {
-  const e = Object.freeze({ ...L.estadoInicial(), favoritos: Object.freeze([]), prefs: Object.freeze({ som: false, cenaParada: false }) });
+  const e = Object.freeze({ ...L.estadoInicial(), favoritos: Object.freeze([]), descobertas: Object.freeze([]), prefs: Object.freeze({ som: false, cenaParada: false, luz: 'auto' }) });
   L.alternarFavorito(e, 'samambaias');
   L.definirPreferencia(e, 'som', true);
   L.registrarVisita(e, dia(2026, 12, 25));
@@ -198,7 +198,7 @@ test('normalizar descarta lixo, versões antigas e estados impossíveis', () => 
   assert.equal(e.receitaServida, null);
   assert.equal(e.visitas, 0);
   assert.equal(e.primeiraVisita, null);
-  assert.deepEqual(e.prefs, { som: false, cenaParada: true });
+  assert.deepEqual(e.prefs, { som: false, cenaParada: true, luz: 'auto' });
   assert.equal(L.normalizar({ v: 1, sentou: true, lugarGuardado: true, lugarGuardadoEm: 'ontem' }).lugarGuardado, false);
 });
 
@@ -207,3 +207,92 @@ test('contato: WhatsApp oficial em E.164 com mensagem codificada', () => {
   assert.match(link, /^https:\/\/wa\.me\/55\d{10,11}\?text=/);
   assert.equal(decodeURIComponent(link.split('text=')[1]), D.CONTATO.mensagem);
 });
+
+// ---------- segunda rodada ----------
+const hora = (h, m = 0, seg = 0) => new Date(2026, 11, 25, h, m, seg);
+
+test('dia e noite: 06:00 inclusive até 18:00 exclusive, no horário local', () => {
+  assert.equal(L.periodoDaHora(hora(5, 59, 59)), 'noite');
+  assert.equal(L.periodoDaHora(hora(6, 0)), 'dia');
+  assert.equal(L.periodoDaHora(hora(17, 59, 59)), 'dia');
+  assert.equal(L.periodoDaHora(hora(18, 0)), 'noite');
+  assert.equal(L.periodoDaHora(hora(0, 0)), 'noite');
+  assert.equal(L.periodoDaHora(hora(12, 0)), 'dia');
+  assert.deepEqual([D.LUZ.dia, D.LUZ.noite], [360, 1080], 'horários ficam em dados.js, em minutos');
+});
+
+test('preferência de luz é uma coisa, cenário exibido é outra', () => {
+  assert.equal(L.cenarioDaLuz('auto', hora(23)), 'noite');
+  assert.equal(L.cenarioDaLuz('dia', hora(23)), 'dia');
+  assert.equal(L.cenarioDaLuz('noite', hora(10)), 'noite');
+  assert.equal(L.cenarioDaLuz('qualquer', hora(10)), 'dia');
+  let e = L.estadoInicial();
+  assert.equal(e.prefs.luz, 'auto');
+  e = L.alternarLuz(e, hora(10));
+  assert.equal(e.prefs.luz, 'noite', 'de dia, a janela leva à noite e fica manual');
+  e = L.alternarLuz(e, hora(10));
+  assert.equal(e.prefs.luz, 'dia');
+  assert.equal(L.definirLuz(e, 'auto').prefs.luz, 'auto');
+  assert.equal(L.definirLuz(e, 'madrugada'), e, 'recusa valor desconhecido');
+  assert.equal(L.definirPreferencia(e, 'luz', true), e, 'luz não é chave de liga e desliga');
+});
+
+test('próxima virada: tempo exato até 06:00 ou 18:00', () => {
+  assert.equal(L.msAteVirada(hora(17, 59, 30)), 30000);
+  assert.equal(L.msAteVirada(hora(5, 59, 0)), 60000);
+  assert.equal(L.msAteVirada(hora(6, 0, 0)), 12 * 3600000);
+  assert.equal(L.msAteVirada(hora(18, 0, 0)), 12 * 3600000);
+  assert.equal(L.msAteVirada(hora(23, 0, 0)), 7 * 3600000);
+  assert.equal(L.msAteVirada(hora(0, 0, 0)), 6 * 3600000);
+});
+
+test('estado da primeira versão é lido sem perder o progresso', () => {
+  const antigo = { v: 1, entrou: true, sentou: true, lugarGuardado: true, lugarGuardadoEm: '2026-12-24', recadoLido: true, favoritos: ['samambaias'], ajudas: [],
+    receitasSalvas: ['pao-da-amizade'], receitaServida: 'pao-da-amizade', visitas: 3, primeiraVisita: '2026-12-20', prefs: { som: true, cenaParada: false } };
+  const e = L.normalizar(antigo);
+  assert.equal(e.lugarGuardado, true);
+  assert.equal(e.lugarGuardadoEm, '2026-12-24');
+  assert.equal(e.receitaServida, 'pao-da-amizade');
+  assert.deepEqual(e.favoritos, ['samambaias']);
+  assert.deepEqual(e.descobertas, []);
+  assert.deepEqual(e.prefs, { som: true, cenaParada: false, luz: 'auto' });
+  assert.equal(L.normalizar({ ...antigo, prefs: { luz: 'noite' } }).prefs.luz, 'noite');
+  assert.equal(L.normalizar({ ...antigo, prefs: { luz: 'eclipse' } }).prefs.luz, 'auto');
+  assert.deepEqual(L.normalizar({ ...antigo, descobertas: ['mel', 'mel', 'dragão', 4] }).descobertas, ['mel']);
+});
+
+test('descobertas: cada uma conta uma vez e o progresso não tem pontuação', () => {
+  let e = L.estadoInicial();
+  assert.equal(D.DESCOBERTAS.length, 8);
+  let r = L.descobrir(e, 'lareira');
+  assert.equal(r.nova, true);
+  e = r.estado;
+  r = L.descobrir(e, 'lareira');
+  assert.equal(r.nova, false);
+  assert.equal(r.estado, e);
+  assert.equal(L.descobrir(e, 'estufa').nova, false, 'o que ficou de fora não entra');
+  const p = L.progressoDescobertas(e);
+  assert.equal(p.achadas, 1);
+  assert.equal(p.total, 8);
+});
+
+test('receita secreta: só o ingrediente dourado libera, salva e serve', () => {
+  let e = L.estadoInicial();
+  const id = D.RECEITA_SECRETA.id;
+  assert.equal(L.paginasDoLivro(e).length, 6, 'índice e cinco receitas');
+  assert.equal(L.servirReceita(e, id), e);
+  assert.equal(L.alternarReceitaSalva(e, id), e);
+  assert.equal(L.paginaDaReceita(e, id), 0, 'página desconhecida cai no índice');
+  assert.equal(L.normalizar({ v: 1, receitaServida: id, receitasSalvas: [id] }).receitaServida, null, 'sem a descoberta, não há receita secreta salva');
+  e = L.descobrir(e, 'mel').estado;
+  assert.deepEqual(L.paginasDoLivro(e).slice(0, 2), ['indice', D.RECEITAS[0].id]);
+  assert.equal(L.paginasDoLivro(e).length, 7);
+  assert.equal(L.paginaDaReceita(e, id), 6);
+  assert.equal(L.receitasDoLivro(e).at(-1).nome, D.RECEITA_SECRETA.nome);
+  e = L.servirReceita(L.alternarReceitaSalva(e, id), id);
+  assert.equal(e.receitaServida, id);
+  assert.deepEqual(L.normalizar(JSON.parse(JSON.stringify(e))).receitasSalvas, [id]);
+  for (const c of ['nome', 'frase', 'tempo', 'rende']) assert.ok(D.RECEITA_SECRETA[c], c);
+  assert.ok(D.RECEITA_SECRETA.ingredientes.length >= 4 && D.RECEITA_SECRETA.preparo.length >= 3);
+});
+

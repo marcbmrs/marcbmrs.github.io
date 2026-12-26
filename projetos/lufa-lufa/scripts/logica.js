@@ -86,12 +86,16 @@
       ajudas: [],
       receitasSalvas: [],
       receitaServida: null,
-      prefs: { som: false, cenaParada: false },
+      descobertas: [],
+      prefs: { som: false, cenaParada: false, luz: 'auto' },
     };
   }
 
   const idsRecados = () => D.RECADOS.map((r) => r.id);
   const idsReceitas = () => D.RECEITAS.map((r) => r.id);
+  const idsDescobertas = () => D.DESCOBERTAS.map((d) => d.id);
+  // A receita escondida só vale para quem achou o ingrediente.
+  const receitasLiberadas = (descobertas) => (descobertas.includes('mel') ? [...idsReceitas(), D.RECEITA_SECRETA.id] : idsReceitas());
   const listaLimpa = (lista, validos) => (Array.isArray(lista) ? [...new Set(lista.filter((i) => validos.includes(i)))] : []);
 
   // Aceita qualquer coisa lida do aparelho e devolve um estado coerente.
@@ -109,10 +113,13 @@
     e.recadoLido = e.sentou && (bruto.recadoLido === true || e.lugarGuardado);
     e.favoritos = listaLimpa(bruto.favoritos, idsRecados());
     e.ajudas = listaLimpa(bruto.ajudas, idsRecados().filter((id) => recadoPorId(id).tipo === 'pedido' && id !== D.RECADO_PRINCIPAL));
-    e.receitasSalvas = listaLimpa(bruto.receitasSalvas, idsReceitas());
-    e.receitaServida = idsReceitas().includes(bruto.receitaServida) ? bruto.receitaServida : null;
+    // Estados gravados pela primeira versão não têm descobertas nem iluminação: valem os padrões.
+    e.descobertas = listaLimpa(bruto.descobertas, idsDescobertas());
+    const liberadas = receitasLiberadas(e.descobertas);
+    e.receitasSalvas = listaLimpa(bruto.receitasSalvas, liberadas);
+    e.receitaServida = liberadas.includes(bruto.receitaServida) ? bruto.receitaServida : null;
     const p = bruto.prefs && typeof bruto.prefs === 'object' ? bruto.prefs : {};
-    e.prefs = { som: p.som === true, cenaParada: p.cenaParada === true };
+    e.prefs = { som: p.som === true, cenaParada: p.cenaParada === true, luz: D.LUZ.preferencias.includes(p.luz) ? p.luz : 'auto' };
     return e;
   }
 
@@ -147,24 +154,39 @@
   }
 
   function alternarReceitaSalva(estado, id) {
-    if (!receitaPorId(id)) return estado;
+    if (!receitasLiberadas(estado.descobertas).includes(id)) return estado;
     return { ...estado, receitasSalvas: alternar(estado.receitasSalvas, id) };
   }
 
   function servirReceita(estado, id) {
-    if (id !== null && !receitaPorId(id)) return estado;
+    if (id !== null && !receitasLiberadas(estado.descobertas).includes(id)) return estado;
     return { ...estado, receitaServida: id };
   }
 
   function definirPreferencia(estado, nome, valor) {
-    if (!(nome in estado.prefs)) return estado;
+    if (nome !== 'som' && nome !== 'cenaParada') return estado;
     return { ...estado, prefs: { ...estado.prefs, [nome]: valor === true } };
   }
 
   /* ---------- Mural e cozinha ---------- */
 
   function recadoPorId(id) { return D.RECADOS.find((r) => r.id === id) || null; }
-  function receitaPorId(id) { return D.RECEITAS.find((r) => r.id === id) || null; }
+  function receitaPorId(id) {
+    if (id === D.RECEITA_SECRETA.id) return D.RECEITA_SECRETA;
+    return D.RECEITAS.find((r) => r.id === id) || null;
+  }
+  // Livro de receitas: as cinco de sempre e, para quem achou o ingrediente, a página escondida.
+  function receitasDoLivro(estado) {
+    return receitasLiberadas(estado.descobertas).map(receitaPorId);
+  }
+  // Página 0 é o índice (“Como tu tá hoje?”); as demais são receitas.
+  function paginasDoLivro(estado) {
+    return ['indice', ...receitasLiberadas(estado.descobertas)];
+  }
+  function paginaDaReceita(estado, id) {
+    const i = paginasDoLivro(estado).indexOf(id);
+    return i > 0 ? i : 0;
+  }
   function receitaDoHumor(id) {
     const h = D.HUMORES.find((x) => x.id === id);
     return h ? receitaPorId(h.receita) : null;
@@ -179,6 +201,56 @@
   }
 
   const temRecadoNovo = (estado) => estado.sentou && !estado.recadoLido;
+
+  /* ---------- Dia e noite ---------- */
+
+  const minutosDoDia = (data) => data.getHours() * 60 + data.getMinutes();
+
+  // Período pelo relógio local do aparelho. Sem fuso fixo e sem localização.
+  function periodoDaHora(data) {
+    const m = minutosDoDia(data);
+    return m >= D.LUZ.dia && m < D.LUZ.noite ? 'dia' : 'noite';
+  }
+
+  // A preferência salva (auto, dia, noite) é uma coisa; o cenário exibido é outra.
+  function cenarioDaLuz(preferencia, data) {
+    return preferencia === 'dia' || preferencia === 'noite' ? preferencia : periodoDaHora(data);
+  }
+
+  // Milissegundos até a próxima virada (06:00 ou 18:00 locais).
+  function msAteVirada(data) {
+    const m = minutosDoDia(data);
+    const alvo = new Date(data.getTime());
+    alvo.setSeconds(0, 0);
+    if (m < D.LUZ.dia) alvo.setHours(0, D.LUZ.dia);
+    else if (m < D.LUZ.noite) alvo.setHours(0, D.LUZ.noite);
+    else { alvo.setDate(alvo.getDate() + 1); alvo.setHours(0, D.LUZ.dia); }
+    return Math.max(0, alvo.getTime() - data.getTime());
+  }
+
+  function definirLuz(estado, preferencia) {
+    if (!D.LUZ.preferencias.includes(preferencia)) return estado;
+    return { ...estado, prefs: { ...estado.prefs, luz: preferencia } };
+  }
+
+  // Toque na janela: vai para o período oposto ao exibido e vira escolha manual.
+  function alternarLuz(estado, data) {
+    return definirLuz(estado, cenarioDaLuz(estado.prefs.luz, data) === 'dia' ? 'noite' : 'dia');
+  }
+
+  /* ---------- Descobertas ---------- */
+
+  function descobertaPorId(id) { return D.DESCOBERTAS.find((d) => d.id === id) || null; }
+
+  // Cada descoberta conta uma vez só. Devolve o estado e se foi a primeira vez.
+  function descobrir(estado, id) {
+    if (!descobertaPorId(id) || estado.descobertas.includes(id)) return { estado, nova: false };
+    return { estado: { ...estado, descobertas: [...estado.descobertas, id] }, nova: true };
+  }
+
+  function progressoDescobertas(estado) {
+    return { achadas: estado.descobertas.length, total: D.DESCOBERTAS.length };
+  }
 
   /* ---------- Bilhete da mesa ---------- */
 
@@ -244,7 +316,9 @@
     diaLocal, diaValido, diasEntre,
     estadoInicial, normalizar, registrarVisita, marcarEntrada, sentar, lerRecado, guardarLugar,
     alternarFavorito, alternarAjuda, alternarReceitaSalva, servirReceita, definirPreferencia,
-    recadoPorId, receitaPorId, receitaDoHumor, recadosVisiveis, temRecadoNovo,
+    recadoPorId, receitaPorId, receitaDoHumor, receitasDoLivro, paginasDoLivro, paginaDaReceita, recadosVisiveis, temRecadoNovo,
+    periodoDaHora, cenarioDaLuz, msAteVirada, definirLuz, alternarLuz,
+    descobertaPorId, descobrir, progressoDescobertas,
     mensagemDeRetorno, bilheteDaMesa, criarArmazem, linkContato,
   };
 });

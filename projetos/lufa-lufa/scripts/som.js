@@ -96,7 +96,45 @@
     const t = ctx.currentTime + 0.02;
     if (tipo === 'sino') { nota(659.3, t, 1.4, 0.16); nota(987.8, t + 0.16, 1.6, 0.12); nota(1318.5, t + 0.34, 1.9, 0.08); }
     else if (tipo === 'servir') { nota(523.3, t, 0.5, 0.12); nota(784, t + 0.09, 0.7, 0.09); }
-    else if (tipo === 'papel') {
+    else if (tipo === 'fogo') {
+      // A lareira responde: um sopro que cresce e alguns estalos próximos.
+      const fonte = ctx.createBufferSource();
+      fonte.buffer = ruido(1.1, true);
+      const grave = ctx.createBiquadFilter();
+      grave.type = 'lowpass';
+      grave.frequency.value = 620;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.9, t + 0.25);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.05);
+      fonte.connect(grave).connect(g).connect(mestre);
+      fonte.start(t);
+      [0.08, 0.21, 0.4, 0.62].forEach((d) => {
+        const e = ctx.createBufferSource();
+        e.buffer = ruido(0.04, false);
+        const faixa = ctx.createBiquadFilter();
+        faixa.type = 'bandpass';
+        faixa.frequency.value = 1500 + Math.random() * 2600;
+        const ge = ctx.createGain();
+        ge.gain.setValueAtTime(0.16, t + d);
+        ge.gain.exponentialRampToValueAtTime(0.0008, t + d + 0.06);
+        e.connect(faixa).connect(ge).connect(mestre);
+        e.start(t + d);
+      });
+    } else if (tipo === 'vapor') {
+      const fonte = ctx.createBufferSource();
+      fonte.buffer = ruido(0.9, false);
+      const faixa = ctx.createBiquadFilter();
+      faixa.type = 'bandpass';
+      faixa.frequency.value = 5200;
+      faixa.Q.value = 0.7;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.035, t + 0.18);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+      fonte.connect(faixa).connect(g).connect(mestre);
+      fonte.start(t);
+    } else if (tipo === 'papel') {
       const fonte = ctx.createBufferSource();
       fonte.buffer = ruido(0.22, false);
       const faixa = ctx.createBiquadFilter();

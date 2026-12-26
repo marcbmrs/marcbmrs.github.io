@@ -16,19 +16,52 @@
     sala: {
       proporcao: 9 / 16,
       essencial: { x0: 0.03, x1: 0.97, y0: 0.08, y1: 0.86 },
+      // A sala de dia e a de noite são a mesma cena com outra luz: os pontos valem para as duas.
       pontos: {
-        mesa: { x: 0.476, y: 0.711, rotulo: 'Bilhete' },
+        mesa: { x: 0.455, y: 0.722, rotulo: 'Bilhete' },
         mural: { x: 0.139, y: 0.431, rotulo: 'Mural' },
         cozinha: { x: 0.855, y: 0.452, rotulo: 'Cozinha' },
-        sobre: { x: 0.489, y: 0.361, rotulo: 'Quem criou?' },
+        texugo: { x: 0.489, y: 0.361 },
+        janela: { x: 0.73, y: 0.165 },
+        lareira: { x: 0.445, y: 0.553 },
+        caneca: { x: 0.602, y: 0.652 },
+        poltrona: { x: 0.868, y: 0.648 },
+        samambaia: { x: 0.545, y: 0.228 },
       },
-      // Camadas da mesa, medidas no pôster original de 1536 × 2720.
-      segundoLugar: { x: 250 / 1536, y: 1840 / 2720, largura: 360 / 1536, altura: 230 / 2720 },
-      vaporSegundo: { x: 512 / 1536, y: 1838 / 2720 },
+      // Para onde a câmera se aproxima antes de abrir cada lugar.
+      camera: {
+        mesa: { x: 0.475, y: 0.705, escala: 1.5 },
+        mural: { x: 0.139, y: 0.44, escala: 1.55 },
+        cozinha: { x: 0.848, y: 0.47, escala: 2.5 },
+      },
+      // Segunda caneca: recorte do último quadro do clipe aprovado, nas coordenadas da sala.
+      segundoLugar: { x: 0.2571, y: 0.6404, largura: 0.2253 },
+      vapor: { x: 0.578, y: 0.652 },
       servido: { x: 0.59, y: 0.745, largura: 0.105 },
-      luz: { x: 0.44, y: 0.71 },
+      // Cena de "Guardar um lugar": enquadramento do último quadro do clipe em relação à sala
+      // (medido pela caneca, pelo texugo e pela janela) e o corte usado à noite para tirar a janela diurna.
+      cenaMesa: {
+        fim: { x: 0.463, y: 0.779, escala: 1.19 },
+        noite: { x: 0.46, y: 0.74, escala: 1.5 },
+        fimNoite: { x: 0.461, y: 0.754, escala: 1.785 },
+        sinoEm: 3.25,
+      },
+    },
+    cozinha: {
+      proporcao: 9 / 16,
+      essencial: { x0: 0.04, x1: 0.96, y0: 0.1, y1: 0.86 },
+      pontos: {
+        livro: { x: 0.5, y: 0.735, rotulo: 'Abrir livro de receitas' },
+        forno: { x: 0.13, y: 0.468 },
+        mel: { x: 0.845, y: 0.432 },
+      },
+      camera: { livro: { x: 0.5, y: 0.72, escala: 1.45 } },
     },
   };
+
+  // Iluminação da sala. Horário local do aparelho, em minutos desde a meia-noite.
+  // Dia das 06:00 (inclusive) às 18:00 (exclusive); o resto é noite.
+  const LUZ = { dia: 6 * 60, noite: 18 * 60, preferencias: ['auto', 'dia', 'noite'] };
 
   const RECADO_PRINCIPAL = 'primeiro-dia';
 
@@ -215,6 +248,60 @@
     },
   ];
 
+  // Receita escondida: só entra no livro depois que a pessoa acha o ingrediente na cozinha.
+  const RECEITA_SECRETA = {
+    id: 'bolo-de-mel-da-casa',
+    nome: 'Bolo de mel da casa',
+    frase: 'O bolo do recado do mural. Sempre sobra um pedaço para quem chega depois.',
+    tempo: '1 h',
+    rende: '12 fatias',
+    ingredientes: [
+      '3 ovos',
+      '1 xícara de mel',
+      '1/2 xícara de açúcar mascavo',
+      '1/2 xícara de óleo',
+      '1 xícara de chá preto forte, já frio',
+      '2 e 1/2 xícaras de farinha de trigo',
+      '1 colher de chá de canela e 1 pitada de cravo em pó',
+      '1 colher de sopa de fermento químico',
+    ],
+    preparo: [
+      'Bate os ovos com o mel, o açúcar e o óleo até ficar claro.',
+      'Junta o chá frio, a canela e o cravo.',
+      'Põe a farinha aos poucos, mexendo só até sumir, e por último o fermento.',
+      'Despeja em forma untada e assa a 180 °C por 40 minutos, até o palito sair limpo.',
+      'Corta em doze. Guarda um pedaço embrulhado para quem ainda não chegou.',
+    ],
+  };
+
+  // Descobertas da sala e da cozinha. Nenhuma bloqueia a história: são gestos pequenos, guardados no diário.
+  const DESCOBERTAS = [
+    { id: 'janela', onde: 'sala', icone: 'i-vitral', objeto: 'Caco de vitral', nome: 'A janela escolhe a hora',
+      pista: 'Lá no alto, o vidro colorido muda com um toque.',
+      mensagem: 'A janela da sala faz dia ou noite quando tu pedir. Sozinha, ela segue a hora do teu aparelho.' },
+    { id: 'lareira', onde: 'sala', icone: 'i-brasa', objeto: 'Brasa acesa', nome: 'O fogo responde',
+      pista: 'A lareira gosta de atenção.',
+      mensagem: 'O fogo cresceu um pouco quando tu chegou perto. Aqui ele nunca apaga.' },
+    { id: 'texugo', onde: 'sala', icone: 'i-bilhete', objeto: 'Bilhete dobrado', nome: 'O bilhete do texugo',
+      pista: 'Quem guarda a lareira esconde um papel.',
+      mensagem: 'Atrás do texugo tinha um bilhete: “Toda sala boa foi feita por alguém que pensou em quem ia chegar.”' },
+    { id: 'caneca', onde: 'sala', icone: 'i-vapor', objeto: 'Fio de vapor', nome: 'Ainda tá quente',
+      pista: 'Confere se a caneca esfriou.',
+      mensagem: 'Subiu um fio de vapor. Alguém acabou de servir.' },
+    { id: 'poltrona', onde: 'sala', icone: 'i-cachecol', objeto: 'Cachecol amarelo e preto', nome: 'O cachecol da Lia',
+      pista: 'Um recado do mural fala de algo esquecido perto do fogo.',
+      mensagem: 'O cachecol do recado da Lia tá dobrado no braço da poltrona, esperando o dono.' },
+    { id: 'samambaia', onde: 'sala', icone: 'i-folha', objeto: 'Folha de samambaia', nome: 'Samambaias regadas',
+      pista: 'Alguém pediu no mural para cuidar das plantas da janela.',
+      mensagem: 'Tu regou as samambaias da janela. A Duda disse que elas também gostam de conversa.' },
+    { id: 'forno', onde: 'cozinha', icone: 'i-pao', objeto: 'Pão quentinho', nome: 'Fornada do dia',
+      pista: 'Na cozinha, o forno a lenha nunca esfria.',
+      mensagem: 'Saiu uma fornada agora. O cheiro chega até a sala.' },
+    { id: 'mel', onde: 'cozinha', icone: 'i-mel', objeto: 'Pote de mel', nome: 'O ingrediente dourado',
+      pista: 'Na prateleira da cozinha, um pote dourado abre uma página nova do livro.',
+      mensagem: 'O pote de mel soltou a página escondida do livro: Bolo de mel da casa.' },
+  ];
+
   const TEXTOS = {
     bilheteChegada: 'Guardei teu lugar.',
     sentar: 'Sentar à mesa',
@@ -225,6 +312,10 @@
     retornoMesmoDia: 'Obrigado por guardar meu lugar.',
     retornoDiaSeguinte: 'Obrigado por ontem. Hoje eu guardei teu lugar.',
     retornoDepois: 'Que bom que tu voltou. Guardei teu lugar.',
+    luzAuto: 'Automático segue o horário do teu aparelho',
+    anoiteceu: 'Anoiteceu na sala.',
+    amanheceu: 'Amanheceu na sala.',
+    voltarAuto: 'Voltar ao automático',
   };
 
   // Contato oficial publicado no site da Marcos Dev (index.html da raiz), conferido em 25/12/2026.
@@ -234,5 +325,5 @@
     site: 'https://marcosdevweb.com.br/',
   };
 
-  return { CENAS, RECADOS, RECADO_PRINCIPAL, ROTULO_TIPO, HUMORES, RECEITAS, TEXTOS, CONTATO };
+  return { CENAS, LUZ, RECADOS, RECADO_PRINCIPAL, ROTULO_TIPO, HUMORES, RECEITAS, RECEITA_SECRETA, DESCOBERTAS, TEXTOS, CONTATO };
 });
