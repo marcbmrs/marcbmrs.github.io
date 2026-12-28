@@ -1,16 +1,5 @@
 // Produtos fictícios. Referências no formato 'tradicao:Entidade' ou só 'tradicao'.
-const products = [
-  ['Chave de Bará',3490,'Semijoias',['batuque:Bará']],
-  ['Chapéu com faixa vermelha',14990,'Chapéus',['quimbanda']],
-  ['Espelho de Oxum',4290,'Semijoias',['batuque:Oxum','candomble:Oxum']],
-  ['Argolas Coração',58990,'Joias',['batuque:Oxum']],
-  ['Machado de Xangô',3990,'Semijoias',['batuque:Xangô','candomble:Xangô','umbanda:Xangô']],
-  ['Anel Ondas',24990,'Joias',[]],
-  ['Âncora de Iemanjá',3690,'Semijoias',['batuque:Iemanjá','umbanda:Iemanjá']],
-  ['Chapéu com rosa roxa',16990,'Chapéus',['quimbanda:Maria Mulambo']]
-].map(([name,price,category,refs])=>({name,price,category,refs}))
-  .concat(pecas.map(p=>({name:p.nome,price:p.preco,category:p.categoria,refs:p.refs,peca:p})))
-  .map((p,id)=>({...p,id,stock:8,qty:0}))
+const products=pecas.map((p,id)=>({id,name:p.nome,price:p.preco,category:p.categoria,refs:p.refs,peca:p,stock:8,qty:0}))
 
 // Identidade de cada ambiente. As cores ficam em styles/main.css, em [data-mundo].
 const visual = {
@@ -83,15 +72,11 @@ const fotoPeca=(pasta,n,w)=>`assets/images/pecas/${pasta}/${n}-${w}w.webp`
 const comPingente=new Set('bara-2 candomble-exu-3 candomble-ibeji-3 candomble-logunede-4 candomble-xango-3 iemanja-3 nana-4 oia-4 orunmilaia-4 ossain-4 otim-3 oxum-3 oxum-ibeji-3 quimbanda-exu-caveira-3 quimbanda-exu-pantera-4 quimbanda-maria-padilha-4 quimbanda-menina-da-praia-4 quimbanda-tranca-ruas-3 umbanda-baianos-4 umbanda-criancas-3 umbanda-ibeji-3 umbanda-oxum-4 umbanda-pretos-velhos-3 umbanda-xango-3 xango-3 xango-ibeji-2 xapana-2'.split(' '))
 const recorte=p=>/^(Colar|Gargantilha) /.test(p.nome)||p.pasta==='oxum-5'?' colar':comPingente.has(p.pasta)?' pingente':''
 function photo(id){
-  const peca=products[id].peca
-  if(peca)return `<span class="photo inteira${recorte(peca)}"><img src="${fotoPeca(peca.pasta,1,400)}" alt="" loading="lazy" width="400" height="600"></span>`
-  const file=id%2?'colecao':'pingentes'
-  return `<picture class="photo" style="--x:${id%4>1?-100:0}%;--y:${id>3?-100:0}%">
-    <source type="image/avif" srcset="assets/images/${file}-768w.avif">
-    <img src="assets/images/${file}-768w.webp" alt="" width="768" height="768"></picture>`
+  const {peca}=products[id]
+  return `<span class="photo${recorte(peca)}"><img src="${fotoPeca(peca.pasta,1,400)}" alt="" loading="lazy" width="400" height="600"></span>`
 }
 // Vitrine do topo da página inicial: uma peça de cada religião e um chapéu em uso. Troque as pastas para mudar as peças.
-const destaques=['xango-2','candomble-eua-3','umbanda-nana-3','quimbanda-exu-pantera-2','umbanda-malandros-1'].map(pasta=>products.find(p=>p.peca?.pasta===pasta))
+const destaques=['xango-2','candomble-eua-3','umbanda-nana-3','quimbanda-exu-pantera-2','umbanda-malandros-1'].map(pasta=>products.find(p=>p.peca.pasta===pasta))
 let quadro=0
 function montarVitrine(){
   $('vitrine').innerHTML=destaques.map(p=>`<div class="quadro ${p.category==='Chapéus'?'uso':''}">${[2,4].map(n=>`<span><img data-n="${n}" alt="${p.peca.alt[n-1]}" width="900" height="1350"></span>`).join('')}</div>`).join('')
@@ -109,15 +94,16 @@ function verQuadro(i){
   $('destaque').href=href(p.refs[0].split(':')[0],'peca',p.id)
   $('destaque').innerHTML=`<strong>${p.name}</strong><span>${tags(p)} · ${money(p.price)}</span>`
 }
-// O detalhe de uma peça do catálogo ilustra o cartão de cada religião.
-const capa=id=>`<span class="photo inteira"><img src="${fotoPeca(visual[id].capa,2,900)}" alt="" loading="lazy" width="900" height="1350"></span>`
+// O detalhe de uma peça do catálogo ilustra o cartão de cada religião e a apresentação da loja.
+const detalhe=pasta=>`<span class="photo"><img src="${fotoPeca(pasta,2,900)}" alt="" loading="lazy" width="900" height="1350"></span>`
+const capa=id=>detalhe(visual[id].capa)
 const worldCards=()=>tradicoes.map(t=>`<a class="world" data-mundo="${t.id}" href="${href(t.id)}">${capa(t.id)}${symbol(t.id)}<strong>${t.nome}</strong><span>${visual[t.id].frase}</span></a>`).join('')
 
 function grid(){
   $('filters').innerHTML=['Todos','Joias','Semijoias','Chapéus'].map(c=>
     `<button data-act="filter" aria-pressed="${category===c}">${c}</button>`).join('')
   // Uma peça de cada entidade por vez, para a vitrine começar variada.
-  const ordem=p=>p.peca?Number(p.peca.pasta.split('-').pop()):0
+  const ordem=p=>Number(p.peca.pasta.split('-').pop())
   const lista=products.filter(p=>(category==='Todos'||category===p.category)&&(world==='inicio'||inTrad(p,world))).sort((a,b)=>ordem(a)-ordem(b))
   $('mais').innerHTML=!todas&&lista.length>vitrine?button('todas',`Ver todas as ${lista.length} peças`,'','cta'):''
   $('grid').innerHTML=lista.slice(0,todas?undefined:vitrine).map(p=>
@@ -196,7 +182,7 @@ function page(){
       `<a href="${href(world,'simbolo',s)}">${icone(s)}${s}</a>`).join('')}</div>`:''}
     ${link(href('inicio'),'← Voltar à página principal')}</div>`:''
   $('worlds').innerHTML=worldCards()
-  $('pair').innerHTML=photo(5)+photo(0)
+  $('pair').innerHTML=detalhe('oxum-doko-3')+detalhe('umbanda-ogum-1')
   grid()
   count()
   reveal()
@@ -315,7 +301,7 @@ const views={
     const p=products[id]
     if(!p)return false
     const d=p.peca
-    show(p.name,(d?galeria(d):photo(p.id))+`<h3>${money(p.price)}</h3><p>${p.category} · Imagem ilustrativa</p>`+(d?fichaPeca(d):'')+
+    show(p.name,galeria(d)+`<h3>${money(p.price)}</h3><p>${p.category} · Imagem ilustrativa</p>`+fichaPeca(d)+
       p.refs.filter(r=>r.includes(':')).map(r=>link(href(r.split(':')[0],'entidade',r.split(':')[1]),refLabel(r)+' ↗')).join('')+
       `<div class="sticky">${p.stock>p.qty?cta('add','Adicionar à sacola',p.id):p.stock?link(href(world,'sacola'),'Estoque já na sacola','cta'):'Esgotado'}</div>`)
   },

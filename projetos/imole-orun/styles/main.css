@@ -123,7 +123,7 @@ article .empty,.empty{grid-column:1/-1}
 .product{display:block;font:20px/1.25 Georgia,serif}
 .product .tag{margin-top:4px}
 .photo{display:block;aspect-ratio:1;overflow:hidden;border-radius:16px;margin-bottom:12px;position:relative;background:var(--s2)}
-.photo img{width:200%;height:200%;position:absolute;left:var(--x);top:var(--y);filter:brightness(.86)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .add{position:absolute;right:10px;top:10px;background:var(--bg);color:var(--hi);border-radius:50%;width:44px;height:44px;font-size:25px;line-height:1}
 #refs h2{margin:36px 0 18px}
 #refs{scroll-margin-top:60px}#loja,#escolha{scroll-margin-top:40px}
@@ -326,7 +326,6 @@ dialog.imersivo{width:100%;padding:0;border:0;background:#070707}
 .rosinha{fill:#c5202c;stroke:#5e0a12;stroke-width:1;stroke-linecap:round}.rosinha .folha{fill:#2f6b3c;stroke:none}
 
 /* Peças com galeria */
-.photo.inteira img{width:100%;height:100%;left:0;top:0;object-fit:cover;object-position:50% 45%;filter:none}
 .photo.colar img{object-position:50% 100%}.photo.pingente img{object-position:50% 80%}
 .galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;scrollbar-width:none;background:var(--s2)}
 .galeria img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
