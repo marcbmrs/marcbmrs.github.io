@@ -79,9 +79,12 @@ function fios(t){
 const dots=text=>[...new Set((text||'').toLowerCase().match(tonsRegex))].map(c=>`<i style="background:${tons[c]}"></i>`).join('')
 
 const fotoPeca=(pasta,n,w)=>`assets/images/pecas/${pasta}/${n}-${w}w.webp`
+// O recorte quadrado desce nos colares e nas pulseiras com pingente, para o pingente aparecer inteiro.
+const comPingente=new Set('bara-2 candomble-exu-3 candomble-ibeji-3 candomble-logunede-4 candomble-xango-3 iemanja-3 nana-4 oia-4 orunmilaia-4 ossain-4 otim-3 oxum-3 oxum-ibeji-3 quimbanda-exu-caveira-3 quimbanda-exu-pantera-4 quimbanda-maria-padilha-4 quimbanda-menina-da-praia-4 quimbanda-tranca-ruas-3 umbanda-baianos-4 umbanda-criancas-3 umbanda-ibeji-3 umbanda-oxum-4 umbanda-pretos-velhos-3 umbanda-xango-3 xango-3 xango-ibeji-2 xapana-2'.split(' '))
+const recorte=p=>/^(Colar|Gargantilha) /.test(p.nome)||p.pasta==='oxum-5'?' colar':comPingente.has(p.pasta)?' pingente':''
 function photo(id){
   const peca=products[id].peca
-  if(peca)return `<span class="photo inteira"><img src="${fotoPeca(peca.pasta,1,400)}" alt="" loading="lazy" width="400" height="600"></span>`
+  if(peca)return `<span class="photo inteira${recorte(peca)}"><img src="${fotoPeca(peca.pasta,1,400)}" alt="" loading="lazy" width="400" height="600"></span>`
   const file=id%2?'colecao':'pingentes'
   return `<picture class="photo" style="--x:${id%4>1?-100:0}%;--y:${id>3?-100:0}%">
     <source type="image/avif" srcset="assets/images/${file}-768w.avif">

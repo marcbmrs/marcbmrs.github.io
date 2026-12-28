@@ -327,6 +327,7 @@ dialog.imersivo{width:100%;padding:0;border:0;background:#070707}
 
 /* Peças com galeria */
 .photo.inteira img{width:100%;height:100%;left:0;top:0;object-fit:cover;object-position:50% 45%;filter:none}
+.photo.colar img{object-position:50% 100%}.photo.pingente img{object-position:50% 80%}
 .galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;scrollbar-width:none;background:var(--s2)}
 .galeria img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
 /* Chapéu em uso: o corte preserva o topo da foto */
