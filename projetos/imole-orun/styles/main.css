@@ -312,6 +312,14 @@ dialog.imersivo{width:100%;padding:0;border:0;background:#070707}
 .vizinhos{background:#070707;border-top:1px solid #ffffff24;padding-block:9px max(9px,env(safe-area-inset-bottom))}
 }
 .motion .palco .cena{animation:aproximar 16s cubic-bezier(.16,.6,.3,1) both}
+/* Troca de entidade: o novo cenário entra por cima do antigo, sem passar pelo preto */
+.palco .cena.espera{opacity:0;animation:none!important}
+.motion .palco .cena.entra{animation:cobrir .55s cubic-bezier(.2,0,0,1) both}
+.motion .palco .cena.entra img{animation:chegar 14s cubic-bezier(.16,.6,.3,1) both}
+@keyframes cobrir{from{opacity:0;transform:translateX(calc(var(--lado,0)*7%))}}
+@keyframes chegar{from{transform:scale(1.08)}}
+.motion .ficha.chegando>:nth-child(n){animation:lateral .35s cubic-bezier(.2,0,0,1) both}
+@keyframes lateral{from{opacity:0;transform:translateX(calc(var(--lado,0)*34px))}}
 @keyframes aproximar{from{transform:scale(1.1);opacity:0}7%{opacity:1}to{transform:none}}
 .motion .palco .fio{animation:pendulo 5.5s ease-in-out infinite alternate}
 @keyframes pendulo{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
@@ -328,6 +336,33 @@ dialog.imersivo{width:100%;padding:0;border:0;background:#070707}
 .rosinha{fill:#c5202c;stroke:#5e0a12;stroke-width:1;stroke-linecap:round}.rosinha .folha{fill:#2f6b3c;stroke:none}
 
 @media(min-width:1001px){.ficha .prontas{width:max-content;max-width:88vw;grid-auto-columns:150px}}
+
+/* Foto em tela cheia */
+.fotos{position:relative;--l:min(100%,calc(57dvh*2/3))}
+.galeria img{cursor:zoom-in}
+.ampliar,.lado{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#070707a8;color:#fff}
+.fotos .ampliar{top:10px;right:calc((100% - var(--l))/2 + 10px)}
+.fotos .lado{top:calc(57dvh/2 - 22px);left:calc((100% - var(--l))/2 + 10px);opacity:0;transition:opacity .15s}
+.fotos .proxima{left:auto;right:calc((100% - var(--l))/2 + 10px)}
+.fotos:hover .lado,.fotos .lado:focus-visible{opacity:1}
+@media(hover:none){.fotos .lado{display:none}}
+dialog.lupa{width:100%;height:100dvh;margin:0;padding:0;border:0;background:#070707;color:#fff;overflow:hidden;--hi:#fff}
+dialog.lupa[open]{animation:none}
+dialog.lupa::backdrop{background:none}
+.mesa{position:absolute;inset:0;overflow:clip;display:grid;place-items:center;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.ampliada .mesa{cursor:grab}.ampliada .mesa:active{cursor:grabbing}
+.mesa img{display:block;width:min(100vw,calc(100dvh*2/3));height:auto;aspect-ratio:2/3;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+.lupabarra{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;left:12px;display:flex;align-items:center;gap:8px;pointer-events:none}
+.lupabarra span{margin-right:auto;padding:8px 14px;border-radius:20px;background:#070707a8;font-size:14px}
+.lupabarra button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#070707a8;color:#fff;pointer-events:auto}
+.lupa .lado{top:calc(50% - 22px);left:12px}.lupa .proxima{left:auto;right:12px}
+.ampliada .lado,.ampliada .dica{visibility:hidden}
+@media(hover:none){.lupa .lado{display:none}.dica .mouse{display:none}}
+@media(hover:hover){.dica .toque{display:none}}
+.dica{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));margin:0;text-align:center;font-size:14px;pointer-events:none;text-shadow:0 1px 6px #000}
+.dica span{padding:8px 14px;border-radius:20px;background:#070707a8}
+.lupa[open] .dica{animation:sumir 3.4s ease-in both}
+@keyframes sumir{0%,80%{opacity:1}to{opacity:0}}
 
 /* Peças com galeria */
 .photo.colar img{object-position:50% 100%}.photo.pingente img{object-position:50% 80%}

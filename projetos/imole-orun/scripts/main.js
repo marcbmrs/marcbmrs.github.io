@@ -240,7 +240,33 @@ function show(title,html,classe='',luz=''){
 }
 // Tela imersiva: cenário inteiro, contas nas cores do Orixá e passagem na ordem do guia.
 const fio=(nome,c)=>{const l=contas(nome,c);return `<svg class="fio" viewBox="0 0 900 120" aria-hidden="true">${Array.from({length:76},(_,i)=>{const u=(i+.5)/76;const y=-6+400*u*(1-u);return enfeites[world]&&i%15===7?enfeites[world](u*900,y+3,(.5-u)*50):conta(u*900,y,5.4,l[i%l.length])}).join('')}</svg>`}
+// Trocar de entidade: o cenário antigo fica parado embaixo até o novo carregar e entrar por cima, do lado do gesto.
+let sentido=0
+function congelar(){
+  if(!dialog.open||!dialog.classList.contains('imersivo'))return []
+  const pilha=[...dialog.querySelectorAll('.palco .cena:not(.espera)')]
+  for(const el of [...pilha,...pilha.map(p=>p.querySelector('img'))]){
+    const {transform,opacity,translate}=getComputedStyle(el)
+    Object.assign(el.style,{transform,opacity,translate,animation:'none'})
+  }
+  return pilha
+}
+async function revelar(antigas){
+  const nova=dialog.querySelector('.palco .cena'), img=nova.querySelector('img')
+  nova.classList.add('espera')
+  nova.style.setProperty('--lado',sentido)
+  dialog.querySelector('.ficha').classList.add('chegando')
+  dialog.querySelector('.ficha').style.setProperty('--lado',sentido)
+  nova.before(...antigas)
+  await img.decode().catch(()=>{})
+  if(!nova.isConnected)return
+  nova.classList.replace('espera','entra')
+  const tirar=()=>antigas.forEach(a=>a.remove())
+  if(motion)nova.addEventListener('animationend',e=>{if(e.target===nova)tirar()})
+  else tirar()
+}
 function orixa(t,item,prontas){
+  const antigas=congelar()
   const [nome,c]=item, d=cenas[world][nome], lista=t.grupos.flatMap(g=>g[1]), k=lista.indexOf(item)
   const vizinho=(passo,rotulo)=>{const [n]=lista[(k+passo+lista.length)%lista.length];return `<a data-troca="${passo}" href="${href(world,'entidade',n)}" aria-label="${rotulo}: ${n}">${passo<0?'‹ ':''}${n}${passo>0?' ›':''}</a>`}
   show(nome,`<div class="palco" aria-hidden="true">${cena(nome,1536)}<canvas class="particulas" data-efeito="${d.efeito}"></canvas>${fio(nome,c)}</div>
@@ -251,11 +277,17 @@ function orixa(t,item,prontas){
     ${prontas.length?`<h3>Peças prontas</h3><div class="prontas">${prontas.map(p=>`<a href="${href(world,'peca',p.id)}">${photo(p.id)}<span>${p.name}</span><b>${money(p.price)}</b></a>`).join('')}</div>`:''}
     <p class="note">Cenário ilustrativo. ${t.validado?'A ligação com a natureza está':'Conteúdo de pesquisa,'} em validação pela loja.</p></div>
     <nav class="vizinhos" aria-label="Outras referências">${vizinho(-1,'Anterior')}<span>${k+1} de ${lista.length}</span>${vizinho(1,'Próximo')}</nav>`,'imersivo',d.luz)
+  if(antigas.length)revelar(antigas)
+  sentido=0
+  // Os cenários vizinhos carregam antes, para a próxima troca ser imediata.
+  for(const passo of [1,-1])document.createElement('div').innerHTML=cena(lista[(k+passo+lista.length)%lista.length][0],1536)
 }
 // Galeria deslizante com miniaturas e ficha das peças que têm quatro fotos.
-const galeria=d=>`<div class="galeria${d.categoria==='Chapéus'?' chapeu':''}" tabindex="0" role="group" aria-label="Fotos da peça">${d.alt.map((a,i)=>
+const galeria=d=>`<div class="fotos"><div class="galeria${d.categoria==='Chapéus'?' chapeu':''}" tabindex="0" role="group" aria-label="Fotos da peça">${d.alt.map((a,i)=>
   `<img src="${fotoPeca(d.pasta,i+1,900)}" alt="${a}" ${i?'loading="lazy"':''} width="900" height="1350">`).join('')}</div>
-  <div class="miniaturas">${d.alt.map((a,i)=>`<button data-act="foto" data-id="${i}" aria-label="Foto ${i+1} de ${d.alt.length}" ${i?'':'aria-current="true"'}><img src="${fotoPeca(d.pasta,i+1,400)}" alt="" width="400" height="600"></button>`).join('')}</div>`
+  <div class="miniaturas">${d.alt.map((a,i)=>`<button data-act="foto" data-id="${i}" aria-label="Foto ${i+1} de ${d.alt.length}" ${i?'':'aria-current="true"'}><img src="${fotoPeca(d.pasta,i+1,400)}" alt="" width="400" height="600"></button>`).join('')}</div>
+  <button class="ampliar" data-act="ampliar" aria-label="Ver foto em tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></button>
+  <button class="lado" data-act="passarfoto" data-id="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><button class="lado proxima" data-act="passarfoto" data-id="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>`
 // Por que a peça é da entidade: o texto é o último parágrafo da descrição; símbolos e cores vêm do guia e só entram
 // quando a própria peça os cita. Nestas duas, gravata e bengala falam de como usar, e não do desenho.
 const soNoUso={'ze-pelintra-1':['Gravata','Bengala'],'quimbanda-ze-pelintra-2':['Gravata']}
@@ -534,6 +566,10 @@ function guardarTela(){
     foco:dialog.contains(document.activeElement)&&document.activeElement.getAttribute('href'),lados:roladas.map(s=>dialog.querySelector(s)?.scrollLeft)})
 }
 function voltarTela(){
+  if(lupa.open){
+    encerrarLupa()
+    if(location.hash===tela&&chave()===atual)return
+  }
   guardarTela()
   atual=chave()
   const m=memoria.get(atual)
@@ -732,9 +768,10 @@ document.addEventListener('click',e=>{
     e.preventDefault()
     const hash=a.getAttribute('href')
     if(hash===location.hash||(hash==='#/inicio'&&!location.hash))scrollTo(0,0)
-    else go(hash,!!a.dataset.troca)
+    else{sentido=Number(a.dataset.troca||0);go(hash,!!a.dataset.troca)}
     return
   }
+  if(e.target.closest('.galeria img'))return abrirLupa(products[location.hash.split('/')[3]].peca)
   const el=e.target.closest('[data-act]')
   if(!el)return
   const {act,id}=el.dataset
@@ -838,6 +875,14 @@ document.addEventListener('click',e=>{
       const g=dialog.querySelector('.galeria')
       g.scrollTo({left:g.clientWidth*id,behavior:motion?'smooth':'auto'});break
     }
+    case 'passarfoto':{
+      const g=dialog.querySelector('.galeria'), n=g.children.length
+      g.scrollTo({left:g.clientWidth*((Math.round(g.scrollLeft/g.clientWidth)+Number(id)+n)%n),behavior:motion?'smooth':'auto'});break
+    }
+    case 'ampliar':abrirLupa(products[location.hash.split('/')[3]].peca);break
+    case 'lupafechar':fecharLupa();break
+    case 'lupazoom':alternarZoom(...meio());break
+    case 'lupapassar':passar(Number(id));break
     case 'back':history.back();break
     case 'close':close();break
   }

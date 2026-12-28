@@ -36,6 +36,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 <script defer src="scripts/pecas.js"></script>
 <script defer src="scripts/busca.js"></script>
 <script defer src="scripts/main.js"></script>
+<script defer src="scripts/lupa.js"></script>
 </head>
 <body>
 <div id="abertura" data-act="pular">
@@ -106,4 +107,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 </nav>
 <div id="aviso" class="aviso" role="status"></div>
 <dialog aria-labelledby="title"><div class="dialoghead"><button data-act="back" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><h2 id="title"></h2><button data-act="close" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="body"></div></dialog>
+<dialog id="lupa" class="lupa" aria-label="Foto da peça em tela cheia">
+<div class="mesa"><img alt="" width="900" height="1350" draggable="false"></div>
+<div class="lupabarra"><span id="lupaconta" role="status"></span><button id="lupazoom" data-act="lupazoom" aria-label="Ampliar foto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="mais" d="M10 7v6"/></svg></button><button id="lupafechar" data-act="lupafechar" aria-label="Fechar foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<button class="lado" data-act="lupapassar" data-id="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><button class="lado proxima" data-act="lupapassar" data-id="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+<p class="dica" aria-hidden="true"><span class="toque">Toque duas vezes ou afaste os dedos para ampliar</span><span class="mouse">Clique para ampliar</span></p>
+</dialog>
 </body></html>
