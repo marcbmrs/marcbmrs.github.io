@@ -228,6 +228,7 @@ function show(title,html,classe='',luz=''){
   limparAviso()
   trocouTela=true
   dialog.className=classe
+  delete dialog.dataset.mundo
   dialog.style.cssText=luz?`--hi:${luz};--fill:${luz};--on:#15100c`:''
   $('title').textContent=title
   $('body').innerHTML=html
@@ -246,8 +247,8 @@ function orixa(t,item,prontas){
     <div class="ficha">${medalha(nome,c)}<p class="lugar">${d.lugar}</p><p class="nomeorixa" aria-hidden="true">${nome}</p>
     <dl>${c.Cores?`<dt>Cores</dt><dd><span class="dots">${dots(c.Cores)}</span>${c.Cores}</dd>`:''}${Object.entries(c).filter(([k])=>!['Cores','Símbolos'].includes(k)).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     <div class="ferramentas">${simbolos(c.Símbolos).map(s=>`<a href="${href(world,'simbolo',s)}">${icone(s)}${s}</a>`).join('')}</div>
-    ${prontas.length?`<h3>Peças prontas</h3><div class="prontas">${prontas.map(p=>`<a href="${href(world,'peca',p.id)}">${photo(p.id)}<span>${p.name}</span><b>${money(p.price)}</b></a>`).join('')}</div>`:''}
     ${c.Símbolos?link(href(world,'encomendar',nome),'Encomendar peça artesanal','cta'):''}
+    ${prontas.length?`<h3>Peças prontas</h3><div class="prontas">${prontas.map(p=>`<a href="${href(world,'peca',p.id)}">${photo(p.id)}<span>${p.name}</span><b>${money(p.price)}</b></a>`).join('')}</div>`:''}
     <p class="note">Cenário ilustrativo. ${t.validado?'A ligação com a natureza está':'Conteúdo de pesquisa,'} em validação pela loja.</p></div>
     <nav class="vizinhos" aria-label="Outras referências">${vizinho(-1,'Anterior')}<span>${k+1} de ${lista.length}</span>${vizinho(1,'Próximo')}</nav>`,'imersivo',d.luz)
 }
@@ -255,7 +256,30 @@ function orixa(t,item,prontas){
 const galeria=d=>`<div class="galeria${d.categoria==='Chapéus'?' chapeu':''}" tabindex="0" role="group" aria-label="Fotos da peça">${d.alt.map((a,i)=>
   `<img src="${fotoPeca(d.pasta,i+1,900)}" alt="${a}" ${i?'loading="lazy"':''} width="900" height="1350">`).join('')}</div>
   <div class="miniaturas">${d.alt.map((a,i)=>`<button data-act="foto" data-id="${i}" aria-label="Foto ${i+1} de ${d.alt.length}" ${i?'':'aria-current="true"'}><img src="${fotoPeca(d.pasta,i+1,400)}" alt="" width="400" height="600"></button>`).join('')}</div>`
-const fichaPeca=d=>`<p class="resumo">${d.resumo}</p>${d.descricao.split(/\n+/).map(t=>`<p>${t}</p>`).join('')}
+// Por que a peça é da entidade: o texto é o último parágrafo da descrição; símbolos e cores vêm do guia e só entram
+// quando a própria peça os cita. Nestas duas, gravata e bengala falam de como usar, e não do desenho.
+const soNoUso={'ze-pelintra-1':['Gravata','Bengala'],'quimbanda-ze-pelintra-2':['Gravata']}
+const paragrafos=d=>d.descricao.split(/\n+/)
+function citados(p){
+  const [m,nome]=p.refs[0].split(':'), c=findItem(trad(m),nome)[1]
+  const texto=new Set(separar((p.peca.resumo+' '+paragrafos(p.peca).at(-1)).replaceAll(nome,' ')).map(raiz))
+  const cita=s=>separar(s.replace(/\(.*\)/,'')).map(raiz).every(w=>texto.has(w))
+  // O símbolo que dá nome à peça vem primeiro.
+  const doNome=new Set(separar(p.name.replaceAll(nome,' ')).map(raiz)), noNome=s=>separar(s).map(raiz).some(w=>doNome.has(w))
+  return {simbolos:simbolos(c.Símbolos,m).filter(s=>cita(s)&&!soNoUso[p.peca.pasta]?.includes(s)).sort((a,b)=>noNome(b)-noNome(a)),
+    cores:[...new Set((c.Cores||'').toLowerCase().match(tonsRegex))].filter(x=>x!=='colorido'&&cita(x))}
+}
+function porque(p){
+  const [m,nome]=p.refs[0].split(':'), t=trad(m), c=findItem(t,nome)[1], tem=citados(p)
+  const tipo=p.category==='Chapéus'?'Chapéu':({Gargantilha:'Colar',Oxum:'Colar',Bracelete:'Pulseira',Anel:'Anel',Colar:'Colar',Pulseira:'Pulseira',Brincos:'Brincos'})[p.name.split(' ')[0]]||''
+  return `<section class="porque"><div class="cabeca"><a href="${href(m,'entidade',nome)}" aria-label="Conhecer ${nome}">${medalha(nome,c,m)}</a><h3>Por que esta peça é de ${nome}</h3></div>
+    <p>${paragrafos(p.peca).at(-1)}</p>
+    ${tem.simbolos.length||tem.cores.length?`<div class="sugestoes" role="group" aria-label="Símbolos e cores de ${nome} nesta peça">${tem.simbolos.map(s=>`<a href="${href(m,'simbolo',s)}">${icone(s)}${s}</a>`).join('')}${
+      tem.cores.map(x=>`<span><i style="background:${tons[x]}"></i>${x[0].toUpperCase()+x.slice(1)}</span>`).join('')}</div>`:''}
+    ${t.validado?'':'<p class="note">Significado em validação pela loja.</p>'}
+    <div class="caminhos">${link(href(m,'entidade',nome),`Conhecer ${nome} ›`)}${link(href(m,'encomendar',nome,tem.simbolos[0]||'',tipo),'Quero uma feita para mim ›')}</div></section>`
+}
+const fichaPeca=d=>`<p class="resumo">${d.resumo}</p>${paragrafos(d).slice(0,-1).map(t=>`<p>${t}</p>`).join('')}
   <h3>Detalhes</h3><ul>${d.detalhes.map(t=>`<li>${t}</li>`).join('')}</ul>
   <dl class="dados"><dt>Medidas</dt><dd>${d.medidas}</dd></dl>
   <p class="note">Peça, medidas e valor ilustrativos, para avaliação dos sócios.</p>`
@@ -382,6 +406,19 @@ function resultados(){
   $('fala').textContent=n?contar(n)+(n===1?' encontrada':' encontradas'):entidades.length?entidades.length+' referências encontradas':'Nada encontrado'
 }
 
+// Medalha com o símbolo escolhido no centro do fio de contas.
+const medalhaCom=(nome,c,m,simbolo)=>`<span class="medalha">${anel(contas(nome,c,m))}${icone(simbolo)}</span>`
+const marcada=nome=>dialog.querySelector(`[name=${nome}]:checked`).value
+const resumoEncomenda=r=>[r.piece,r.finish,r.symbol].filter(Boolean).join(' · ')
+const lerEncomenda=()=>({piece:marcada('piece'),finish:marcada('piece')==='Chapéu'?'':marcada('finish'),symbol:marcada('symbol')})
+function escolhida(){
+  const e=lerEncomenda()
+  $('finishlabel').hidden=!e.finish
+  $('escolhida').textContent=resumoEncomenda(e)
+}
+// Sol da marca que se desenha quando o pedido termina.
+const sol=()=>`<div class="sol">${document.querySelector('#abertura .marca svg').outerHTML}</div>`
+
 // Cada tela tem endereço próprio, por isso o botão voltar do aparelho funciona. Retornar false fecha o painel.
 const views={
   religioes(){show('Escolha sua religião',`<div class="worlds">${worldCards()}</div>${link('#/inicio','Página principal da loja')}`)},
@@ -389,8 +426,7 @@ const views={
     const p=products[id]
     if(!p)return false
     const d=p.peca
-    show(p.name,galeria(d)+`<h3>${money(p.price)}</h3><p>${p.category} · Imagem ilustrativa</p>`+tamanhos(p)+fichaPeca(d)+
-      p.refs.filter(r=>r.includes(':')).map(r=>link(href(r.split(':')[0],'entidade',r.split(':')[1]),refLabel(r)+' ↗')).join('')+
+    show(p.name,galeria(d)+`<h3>${money(p.price)}</h3><p>${p.category} · Imagem ilustrativa</p>`+tamanhos(p)+porque(p)+fichaPeca(d)+
       `<div class="sticky">${p.stock>p.qty?cta('add',(p.peca.opcoes.length?escolha(p):'Adicionar à sacola')+' · '+money(p.price),p.id):p.stock?link(href(world,'sacola'),'Estoque já na sacola','cta'):'Esgotado'}</div>`)
   },
   entidade(name){
@@ -410,20 +446,28 @@ const views={
     const donos=t.grupos.flatMap(([,itens])=>itens).filter(([,c])=>simbolos(c.Símbolos).includes(nome))
     if(!donos.length)return false
     show(nome,`<div class="altar solto">${icone(nome)}</div><h3>Pertence a</h3><div class="entities">${donos.map(([n,c])=>
-      `<a class="entity" href="${href(world,'entidade',n)}">${medalha(n,c)}<strong>${n}</strong></a>`).join('')}</div>`)
+      `<a class="entity" href="${href(world,'entidade',n)}">${medalha(n,c)}<strong>${n}</strong></a>`).join('')}</div>
+      <h3>Encomendar com ${nome}</h3><p>Escolha para quem é a peça. O símbolo já vai marcado.</p>
+      <div class="sugestoes">${donos.map(([n])=>`<a href="${href(world,'encomendar',n,nome)}">${n} ›</a>`).join('')}</div>`)
   },
-  encomendar(name){
+  encomendar(name,simbolo,tipo){
     const t=trad(world), item=findItem(t,name)
     if(!item||!item[1].Símbolos)return false
-    const options=list=>list.map(o=>`<option>${o}</option>`).join('')
-    show('Encomendar peça',`<h3>${name} · ${t.nome}</h3><p class="note">Peça feita artesanalmente a partir desta referência. Demonstração sem cobrança. Nenhum dado pessoal é necessário.</p>
-      <label>Peça<select id="piece">${options(['Pingente','Anel','Brincos','Pulseira','Colar','Chapéu'])}</select></label>
-      <label id="finishlabel">Acabamento<select id="finish">${options(['Semijoia','Joia'])}</select></label>
-      ${visual[world].elementos?`<fieldset><legend>Símbolo principal</legend><div class="ferramentas">${simbolos(item[1].Símbolos).map((s,i)=>
-        `<label><input type="radio" name="symbol" value="${s}" ${i?'':'checked'}>${icone(s)}${s}</label>`).join('')}</div></fieldset>`:
-        `<label>Símbolo principal<select id="symbol">${options(simbolos(item[1].Símbolos))}</select></label>`}
-      <div class="sticky">${cta('pedir','Simular pedido de encomenda',name)}</div>`)
-    $('piece').onchange=()=>$('finishlabel').hidden=$('piece').value==='Chapéu'
+    const c=item[1], lista=simbolos(c.Símbolos), tipos=['Pingente','Anel','Brincos','Pulseira','Colar','Chapéu']
+    // Quem vem de um símbolo ou de uma peça já encontra a escolha marcada.
+    const marcado=lista.includes(simbolo)?simbolo:lista[0], tipoMarcado=tipos.includes(tipo)?tipo:tipos[0]
+    const opcoes=(nome,valores,atual)=>`<div>${valores.map(v=>`<label><input type="radio" name="${nome}" value="${v}" ${v===atual?'checked':''}><span>${v}</span></label>`).join('')}</div>`
+    const prontas=products.filter(p=>p.refs.includes(world+':'+name))
+    show('Encomendar peça',`<div class="bancada"><div class="previa">${medalhaCom(name,c,world,marcado)}</div><div><p class="lugar">${name} · ${t.nome}</p><h3>Joias feitas à mão por um dos sócios</h3><p id="escolhida" role="status"></p></div></div>
+      <ol class="passos"><li><b>Você escolhe</b>Peça, acabamento e símbolo.</li><li><b>O artesão confirma</b>Medidas, prazo e valor, antes de produzir.</li><li><b>Ele faz a sua</b>A partir da referência de ${name}.</li></ol>
+      <fieldset class="principal"><legend>Símbolo principal</legend><div class="ferramentas">${lista.map(s=>
+        `<label><input type="radio" name="symbol" value="${s}" ${s===marcado?'checked':''}>${icone(s)}${s}</label>`).join('')}</div></fieldset>
+      <fieldset class="tamanhos"><legend>Peça</legend>${opcoes('piece',tipos,tipoMarcado)}</fieldset>
+      <fieldset class="tamanhos" id="finishlabel"><legend>Acabamento</legend>${opcoes('finish',['Semijoia','Joia'],'Semijoia')}</fieldset>
+      ${prontas.length?`<h3>Inspire-se nas peças prontas</h3><div class="prontas">${prontas.map(p=>`<a href="${href(world,'peca',p.id)}">${photo(p.id)}<span>${p.name}</span><b>${money(p.price)}</b></a>`).join('')}</div>`:''}
+      <p class="note">Demonstração sem cobrança. Nenhum dado pessoal é necessário.</p>
+      <div class="sticky">${cta('pedir','Simular pedido de encomenda',name)}</div>`,'encomenda')
+    escolhida()
   },
   buscar(){
     show('Buscar na loja','<input id="query" type="search" aria-label="Pesquisar" placeholder="Ex.: colar de Ogum" autocomplete="off" enterkeyhint="search"><p class="sr" id="fala" role="status"></p><div id="results"></div>')
@@ -453,14 +497,22 @@ const views={
     $('delivery').onchange()
   },
   pedido(number){
-    const encomenda=requests.some(r=>r.number===number)
+    const encomenda=requests.find(r=>r.number===number)
     if(!encomenda&&!orders.some(o=>String(o.number)===number))return /^E?\d+$/.test(number)&&
       show('Pedido reiniciado','<p>Esta é uma demonstração: os pedidos ficam só enquanto a página está aberta e recomeçam ao recarregar.</p>'+cta('close','Voltar à loja'))
     const feito=orders.find(o=>String(o.number)===number)
-    show((encomenda?'Encomenda #':'Pedido #')+number,(encomenda?
-      '<h3>Pedido de orçamento simulado</h3><p>Nenhum valor foi cobrado. Na loja real, o artesão confirma medidas, prazo e valor antes da produção.</p>':
-      '<h3>Pagamento simulado</h3><p>Nenhum valor foi cobrado. Veja como o pedido chega ao painel da loja.</p>'+feito.items+`<div class="row"><div>Total<small>${feito.payment} · ${feito.delivery}</small></div><b>${money(feito.value)}</b></div>`)+
-      link(href(world,'painel'),'Ver no painel','cta')+button('close','Voltar à loja','','link'))
+    // A conclusão usa as cores da religião das peças; com mais de uma religião, fica a da página.
+    const refs=encomenda?[encomenda.id]:[...new Set(feito.linhas.flatMap(i=>i.p.refs))], mundos=[...new Set(refs.map(r=>r.split(':')[0]))], m=mundos.length===1?mundos[0]:world
+    const medalhao=r=>{const [x,n]=r.split(':'),c=findItem(trad(x),n)[1];return `<a href="${href(x,'entidade',n)}">${encomenda?medalhaCom(n,c,x,encomenda.symbol):medalha(n,c,x)}<strong>${n}</strong><small>${trad(x).nome}</small></a>`}
+    show((encomenda?'Encomenda #':'Pedido #')+number,`<div class="concluido">${sol()}<h3>${encomenda?'Encomenda enviada ao artesão':'Pedido concluído'}</h3>${trad(m)?`<p class="phrase">${visual[m].frase}</p>`:''}
+      <p class="note">${encomenda?'Pedido de orçamento simulado':'Pagamento simulado'}. Nenhum valor foi cobrado.</p></div>
+      <div class="achadas" role="group" aria-label="Entidades">${refs.map(medalhao).join('')}</div>`+(encomenda?
+      `<dl class="dados"><dt>Peça</dt><dd>${encomenda.piece}</dd>${encomenda.finish?`<dt>Acabamento</dt><dd>${encomenda.finish}</dd>`:''}<dt>Símbolo</dt><dd>${encomenda.symbol}</dd></dl>
+      <p>Na loja real, o artesão confirma medidas, prazo e valor antes da produção.</p>`:
+      `<div class="achados">${feito.linhas.map(i=>`<a class="achado" href="${href(world,'peca',i.p.id)}">${photo(i.p.id)}<span><strong>${i.n} × ${i.p.name}</strong>${tamanho(i)?`<small>${tamanho(i)}</small>`:''}<b>${money(i.p.price*i.n)}</b></span></a>`).join('')}</div>
+      <div class="row"><div>Total<small>${feito.payment} · ${feito.delivery}</small></div><b>${money(feito.value)}</b></div>`)+
+      cta('close','Voltar à loja')+link(href(world,'painel'),'Ver no painel (sócios)'))
+    if(trad(m))dialog.dataset.mundo=m
   },
   painel(){
     show('Painel administrativo','<p class="note">Ambiente de demonstração. Recarregue a página para reiniciar pedidos e estoque.</p>'+
@@ -478,7 +530,7 @@ const memoria=new Map(), chave=()=>history.state?.k||'primeira'
 let atual=chave()
 const roladas=['.prontas','.galeria','.achadas']
 function guardarTela(){
-  memoria.set(atual,{hash:tela,y:scrollY,category,todas,entidade,abertos:[...abertos],topo:dialog.scrollTop,busca:$('query')?.value,tamanho:dialog.querySelector('[name=tamanho]:checked')?.value,
+  memoria.set(atual,{hash:tela,y:scrollY,category,todas,entidade,abertos:[...abertos],topo:dialog.scrollTop,busca:$('query')?.value,marcados:[...dialog.querySelectorAll('input:checked')].map(i=>[i.name,i.value]),
     foco:dialog.contains(document.activeElement)&&document.activeElement.getAttribute('href'),lados:roladas.map(s=>dialog.querySelector(s)?.scrollLeft)})
 }
 function voltarTela(){
@@ -489,7 +541,7 @@ function voltarTela(){
 }
 let tela=location.hash
 function route(m){
-  const [w,view='',arg='']=location.hash.slice(2).split('/').map(decodeURIComponent)
+  const [w,view='',arg='',...resto]=location.hash.slice(2).split('/').map(decodeURIComponent)
   const next=trad(w)?w:'inicio'
   tela=location.hash
   if(next!==world){
@@ -497,10 +549,10 @@ function route(m){
     page()
     if(m)scrollTo(0,m.y)
   }
-  if(!Object.hasOwn(views,view)||views[view](arg)===false){if(dialog.open)dialog.close()}
+  if(!Object.hasOwn(views,view)||views[view](arg,...resto)===false){if(dialog.open)dialog.close()}
   else if(m){
     if(m.busca){$('query').value=m.busca;m.abertos.forEach(a=>abertos.add(a));resultados()}
-    if(m.tamanho)dialog.querySelector(`[name=tamanho][value="${m.tamanho}"]`)?.click()
+    for(const [n,v] of m.marcados)dialog.querySelector(`[name="${n}"][value="${v}"]:not(:checked)`)?.click()
     if(m.foco)[...dialog.querySelectorAll('a')].find(a=>a.getAttribute('href')===m.foco)?.focus({preventScroll:true})
     roladas.forEach((s,i)=>{const el=dialog.querySelector(s);if(el&&m.lados[i])el.scrollTo({left:m.lados[i],behavior:'instant'})})
     dialog.scrollTo({top:m.topo,behavior:'instant'})
@@ -641,6 +693,8 @@ addEventListener('storage',e=>{
 })
 dialog.addEventListener('change',e=>{
   // Escolher o tamanho libera o botão de compra da peça.
+  if(e.target.name==='symbol')dialog.querySelector('.previa .icone').outerHTML=icone(e.target.value)
+  if(['symbol','piece','finish'].includes(e.target.name))escolhida()
   if(e.target.name==='tamanho'){
     const b=dialog.querySelector('.sticky [data-act=add]')
     b.textContent='Adicionar à sacola · '+money(products[b.dataset.id].price)
@@ -767,7 +821,7 @@ document.addEventListener('click',e=>{
     case 'pay':{
       if(!bag().length)return
       const number=1001+orders.length
-      orders.unshift({number,items:summary(),value:total()+Number($('delivery').value),payment:$('payment').value,
+      orders.unshift({number,items:summary(),linhas:bag().map(i=>({...i})),value:total()+Number($('delivery').value),payment:$('payment').value,
         delivery:$('delivery').selectedOptions[0].textContent,ready:false})
       for(const i of bag())i.p.stock-=i.n
       sacola.length=0
@@ -775,8 +829,8 @@ document.addEventListener('click',e=>{
       count();grid();go(href(world,'pedido',number),true);break
     }
     case 'pedir':{
-      const number='E'+(requests.length+1), piece=$('piece').value
-      requests.unshift({number,piece,ref:trad(world).nome+' · '+id,finish:piece==='Chapéu'?'':$('finish').value,symbol:(document.querySelector('[name=symbol]:checked')||$('symbol')).value})
+      const number='E'+(requests.length+1)
+      requests.unshift({number,id:world+':'+id,ref:trad(world).nome+' · '+id,...lerEncomenda()})
       go(href(world,'pedido',number),true);break
     }
     case 'ready':orders.find(o=>o.number===Number(id)).ready=true;views.painel();break

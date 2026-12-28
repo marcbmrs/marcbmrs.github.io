@@ -304,7 +304,7 @@ dialog.imersivo{width:100%;padding:0;border:0;background:#070707}
 .palco{height:64dvh}
 .palco .cena:after{background:linear-gradient(0deg,#070707 3%,transparent 58%),linear-gradient(#070707a0,transparent 26%)}
 .fio{width:620px}
-.ficha{margin:0;padding:34dvh 16px 20px}
+.ficha{margin:0;padding:27dvh 16px 20px}
 .ficha .medalha{width:88px}
 .entity:has(.cena){min-height:236px}.entity:has(.cena) .medalha{width:64px}
 #refs .entities:has(.cena){grid-template-columns:1fr 1fr;gap:10px}
@@ -490,6 +490,47 @@ dialog.compra{scroll-padding:80px 0 150px}
 @media(min-width:1001px){.porentidade:not([hidden]){flex-wrap:wrap;row-gap:10px}}
 @media(max-width:1000px){.porentidade{margin-inline:-6vw!important;padding-inline:6vw}}
 
+/* No computador as peças prontas ficam na primeira tela, e o botão de encomenda vem depois delas. */
+@media(min-width:1001px){.ficha{display:flex;flex-direction:column}.ficha>.cta{order:1;width:100%}.ficha>.note{order:2}}
+
+/* Por que a peça é da entidade */
+.porque{margin:22px 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--s1)}
+.porque .cabeca{display:flex;align-items:center;gap:14px}
+.porque .cabeca h3{margin:0;font-size:21px;line-height:1.2}
+.porque .medalha{width:76px}
+.porque>p{margin:12px 0}
+.porque .note{margin:12px 0 0}
+.caminhos{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px}
+
+/* Encomenda com o artesão */
+.bancada{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:16px}
+.bancada .medalha{width:clamp(112px,32vw,136px)}
+.bancada h3{margin:4px 0 6px;font-size:22px;line-height:1.2}
+.bancada p{margin:0}
+#escolhida{color:var(--hi);font-weight:bold;font-size:15px}
+.motion .previa .icone{animation:encaixar .3s cubic-bezier(.16,1,.3,1)}
+@keyframes encaixar{from{transform:translateY(26px) scale(.7);opacity:0}}
+.passos{list-style:none;counter-reset:p;display:grid;gap:12px;margin:20px 0;padding:0}
+.passos li{counter-increment:p;position:relative;min-height:36px;padding-left:50px;font-size:14px;line-height:1.4;color:var(--mute)}
+.passos li:before{content:counter(p);position:absolute;left:0;top:0;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--hi);border-radius:50%;color:var(--hi);font:16px Georgia,serif}
+.passos b{display:block;color:var(--text);font-size:15px}
+.principal legend{padding:0;margin-bottom:10px;color:var(--hi);font-weight:bold}
+.encomenda .prontas b{font-family:Arial,sans-serif}
+
+/* Pedido concluído */
+.concluido{text-align:center;padding:14px 0 4px}
+.concluido h3{margin:12px 0 4px;font-size:26px}
+.concluido p{margin:4px auto}
+.concluido .phrase{color:var(--hi)}
+.sol svg{width:96px;height:96px;fill:none;stroke:currentColor;color:var(--hi);overflow:visible}
+.sol svg *{transform-origin:30px 30px}
+.sol .star{stroke:none}
+.motion .sol .ring{stroke-dasharray:1;animation:traco .5s cubic-bezier(.4,0,.2,1) both}
+.motion .sol .rays{animation:raios .55s cubic-bezier(.16,1,.3,1) .12s both}
+.motion .sol .star{animation:estrela .45s cubic-bezier(.16,1,.3,1) .15s both}
+dialog:has(.concluido) .achadas{justify-content:safe center;margin-bottom:12px}
+dialog[data-mundo]{background:var(--bg);color:var(--text)}
+
 /* Busca */
 #results h3 small{font:13px Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
 .achados{display:grid;gap:2px}
@@ -505,7 +546,7 @@ dialog.compra{scroll-padding:80px 0 150px}
 .achadas strong{font:15px/1.2 Georgia,serif}
 .achadas small{font-size:12px;letter-spacing:0;text-transform:none;color:var(--mute)}
 .sugestoes{display:flex;flex-wrap:wrap;gap:8px}
-.sugestoes button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--s1);color:var(--text);font-size:14px}
+.sugestoes>*{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--s1);color:var(--text);font-size:14px}
 .sugestoes i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px var(--mute)}
 .sugestoes .icone{width:24px;height:24px}
 
