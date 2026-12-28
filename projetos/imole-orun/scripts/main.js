@@ -1,0 +1,428 @@
+// Produtos fictícios. Referências no formato 'tradicao:Entidade' ou só 'tradicao'.
+const products = [
+  ['Chave de Bará',3490,'Semijoias',['batuque:Bará']],
+  ['Chapéu com faixa vermelha',14990,'Chapéus',['quimbanda']],
+  ['Espelho de Oxum',4290,'Semijoias',['batuque:Oxum','candomble:Oxum']],
+  ['Argolas Coração',58990,'Joias',['batuque:Oxum']],
+  ['Machado de Xangô',3990,'Semijoias',['batuque:Xangô','candomble:Xangô','umbanda:Xangô']],
+  ['Anel Ondas',24990,'Joias',[]],
+  ['Âncora de Iemanjá',3690,'Semijoias',['batuque:Iemanjá','umbanda:Iemanjá']],
+  ['Chapéu com rosa roxa',16990,'Chapéus',['quimbanda:Maria Mulambo']]
+].map(([name,price,category,refs])=>({name,price,category,refs}))
+  .concat(pecas.map(p=>({name:p.nome,price:p.preco,category:p.categoria,refs:p.refs,peca:p})))
+  .map((p,id)=>({...p,id,stock:8,qty:0}))
+
+// Identidade de cada ambiente. As cores ficam em styles/main.css, em [data-mundo].
+const visual = {
+  batuque:{frase:'O axé do Sul, no toque do tambor.',capa:0,elementos:true,svg:icones.Tambor},
+  candomble:{frase:'A força dos Orixás em cada detalhe.',capa:2,elementos:true,svg:'<ellipse cx="32" cy="32" rx="17" ry="25"/><path d="M32 12c-5 8-5 32 0 40 5-8 5-32 0-40M23 20l5 2M21 28h7M21 36h7M23 44l5-2M41 20l-5 2M43 28h-7M43 36h-7M41 44l-5-2"/>'},
+  umbanda:{frase:'Luz, fé e caridade para o caminho.',capa:6,elementos:true,svg:'<path d="M24 32h16v24H24zM32 32v-5M32 27c-7-6-2-12 0-19 2 7 7 13 0 19M18 56h28M12 20l-5-3M52 20l5-3M12 30H6M52 30h6"/>'},
+  quimbanda:{frase:'Presença e força nas encruzilhadas.',capa:7,elementos:true,svg:'<path d="M32 58V8M27 14l5-7 5 7M14 14v10c0 12 36 12 36 0V14M10 19l4-6 4 6M46 19l4-6 4 6M25 44h14"/>'}
+}
+const $ = id=>document.getElementById(id)
+const dialog=document.querySelector('dialog')
+const money=cents=>(cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const orders=[]
+const requests=[]
+let world=null
+let category='Todos'
+let todas=false
+const vitrine=12
+
+const button=(act,label,id='',cls='')=>`<button data-act="${act}" data-id="${id}" class="${cls}">${label}</button>`
+const cta=(act,label,id)=>button(act,label,id,'cta')
+const href=(...parts)=>'#/'+parts.map(encodeURIComponent).join('/')
+const link=(to,label,cls='link')=>`<a class="${cls}" href="${to}">${label}</a>`
+const trad=id=>tradicoes.find(t=>t.id===id)
+const symbol=id=>`<svg class="symbol" viewBox="0 0 64 64" aria-hidden="true">${visual[id].svg}</svg>`
+const refLabel=r=>{const [t,n]=r.split(':');return trad(t).nome+(n?' · '+n:'')}
+const inTrad=(p,t)=>p.refs.some(r=>r.split(':')[0]===t)
+const tags=p=>[...new Set(p.refs.map(r=>trad(r.split(':')[0]).nome))].join(' · ')
+const findItem=(t,name)=>t&&t.grupos.flatMap(([,itens])=>itens).find(i=>i[0]===name)
+const fields=c=>Object.entries(c).map(([k,v])=>`<p><b>${k}</b> · ${v}</p>`).join('')
+
+// Bolinhas de cor lidas do próprio texto de cores do guia. Nomes compostos vêm antes dos simples.
+const tons={'azul-marinho':'#1f3a7a','azul-escuro':'#23459a','azul-turquesa':'#2fb8c4','azul-claro':'#9fd0f2','azul fraco':'#9fd0f2',azul:'#2f6fd0',
+  'amarelo queimado':'#c98a12','amarelo-ouro':'#e8b923',amarelo:'#f4d233',vermelho:'#cf2b2b',verde:'#2f8f4a',branco:'#ffffff',preto:'#000000',
+  roxo:'#6d2f9c','lilás':'#b99be0',rosa:'#f08bb4',marrom:'#7a4a2a',dourado:'#d9a441',prata:'#c4c9cf',coral:'#ff7f5c',
+  colorido:'conic-gradient(#cf2b2b,#f4d233,#2f8f4a,#2f6fd0,#f08bb4,#cf2b2b)'}
+const tonsRegex=new RegExp(Object.keys(tons).join('|'),'gi')
+const cores=text=>[...new Set((text||'').toLowerCase().match(tonsRegex))]
+  .flatMap(c=>c==='colorido'?['vermelho','amarelo','verde','azul','rosa']:c).map(c=>tons[c])
+// Elementos próprios de um ambiente: ferramentas em ícone e guias de contas nas cores de cada Orixá.
+const icone=nome=>icones[nome]?`<svg class="icone" viewBox="0 0 64 64" aria-hidden="true">${icones[nome]}</svg>`:''
+// "Ofá e abebê" vira duas ferramentas. Explicações entre parênteses ficam só no texto do guia.
+const simbolos=text=>(text||'').split(visual[world]?.elementos?/, | ou (?=muleta)| e (?=abebê|escudo|caveira)/:', ').filter(Boolean)
+  .map(s=>visual[world]?.elementos?s.replace(/ \(.*\)| prateado/g,''):s).map(s=>s[0].toUpperCase()+s.slice(1))
+const buzio=(x,y,g=0)=>`<g class="buzio" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g})"><ellipse rx="6.500" ry="9.500"/><path d="M0-7c-2 4-2 10 0 14M-3-4h2M-3.500 0h2M-3 4h2M3-4H1M3.500 0h-2M3 4H1"/></g>`
+const flor=(x,y,g=0)=>`<g class="flor" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g})">${[0,72,144,216,288].map(a=>`<ellipse cy="-5.500" rx="3.600" ry="5" transform="rotate(${a})"/>`).join('')}<circle r="2.600"/></g>`
+// Enfeite entre as contas, um por religião.
+const rosinha=(x,y,g=0)=>`<g class="rosinha" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g})"><path class="folha" d="M-6 4c-6 0-8 3-8 6 5 1 8-1 8-6zM6 4c6 0 8 3 8 6-5 1-8-1-8-6z"/><circle r="8"/><path d="M0 0c0-2 3-1 3 1 0 3-6 3-6-1 0-5 8-5 9 1 0 6-9 7-12 2"/></g>`
+const enfeites={candomble:buzio,umbanda:flor,quimbanda:rosinha}
+const contas=(nome,c)=>cores(cenas[world][nome].contas||c.Cores)
+const conta=(x,y,r,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}"/><circle class="luz" cx="${(x-r*.3).toFixed(1)}" cy="${(y-r*.3).toFixed(1)}" r="${(r*.3).toFixed(1)}"/>`
+function anel(c){
+  const n=Math.round(30/c.length)*c.length
+  return `<svg class="anel" viewBox="0 0 100 100" aria-hidden="true">${Array.from({length:n},(_,i)=>
+    conta(50+44.5*Math.sin(i/n*2*Math.PI),50-44.5*Math.cos(i/n*2*Math.PI),4.3,c[i%c.length])).join('')}</svg>`
+}
+const medalha=(nome,c)=>`<span class="medalha">${anel(contas(nome,c))}${icone(cenas[world][nome].icone||simbolos(c.Símbolos)[0])}</span>`
+// Fios de contas pendurados, um arco por Orixá, na ordem do guia.
+function fios(t){
+  const vao=150, itens=t.grupos.flatMap(g=>g[1])
+  return `<svg class="fios" viewBox="0 0 ${vao*itens.length} 74" aria-hidden="true">${itens.map(([nome,c],k)=>{
+    const lista=contas(nome,c)
+    return Array.from({length:18},(_,i)=>{const u=(i+.5)/18;return conta((k+u)*vao,8+220*u*(1-u),4.4,lista[i%lista.length])}).join('')+(enfeites[world]?.(k*vao,12)||'')
+  }).join('')}</svg>`
+}
+const dots=text=>[...new Set((text||'').toLowerCase().match(tonsRegex))].map(c=>`<i style="background:${tons[c]}"></i>`).join('')
+
+const fotoPeca=(pasta,n,w)=>`assets/images/pecas/${pasta}/${n}-${w}w.webp`
+function photo(id){
+  const peca=products[id].peca
+  if(peca)return `<span class="photo inteira"><img src="${fotoPeca(peca.pasta,1,400)}" alt="" loading="lazy" width="400" height="600"></span>`
+  const file=id%2?'colecao':'pingentes'
+  return `<picture class="photo" style="--x:${id%4>1?-100:0}%;--y:${id>3?-100:0}%">
+    <source type="image/avif" srcset="assets/images/${file}-768w.avif">
+    <img src="assets/images/${file}-768w.webp" alt="" width="768" height="768"></picture>`
+}
+const worldCards=()=>tradicoes.map(t=>`<a class="world" data-mundo="${t.id}" href="${href(t.id)}">${photo(visual[t.id].capa)}${symbol(t.id)}<strong>${t.nome}</strong><span>${visual[t.id].frase}</span></a>`).join('')
+
+function grid(){
+  $('filters').innerHTML=['Todos','Joias','Semijoias','Chapéus'].map(c=>
+    `<button data-act="filter" aria-pressed="${category===c}">${c}</button>`).join('')
+  // Uma peça de cada entidade por vez, para a vitrine começar variada.
+  const ordem=p=>p.peca?Number(p.peca.pasta.split('-').pop()):0
+  const lista=products.filter(p=>(category==='Todos'||category===p.category)&&(world==='inicio'||inTrad(p,world))).sort((a,b)=>ordem(a)-ordem(b))
+  $('mais').innerHTML=!todas&&lista.length>vitrine?button('todas',`Ver todas as ${lista.length} peças`,'','cta'):''
+  $('grid').innerHTML=lista.slice(0,todas?undefined:vitrine).map(p=>
+    `<article><a class="product" href="${href(world,'peca',p.id)}">${photo(p.id)}${p.name}${world==='inicio'?`<span class="tag">${tags(p)||'Sem tradição específica'}</span>`:''}</a>
+    <p>${p.stock?money(p.price):'Esgotado'}</p>
+    ${p.stock>p.qty?`<button class="add" aria-label="Adicionar ${p.name}" data-act="add" data-id="${p.id}">+</button>`:''}</article>`).join('')||
+    `<p class="empty">Nenhuma peça pronta nesta linha. ${button('refs','Encomendar por referência ↓','','link')}</p>`
+}
+function count(){
+  const n=products.reduce((sum,p)=>sum+p.qty,0)
+  document.querySelectorAll('.count').forEach(el=>el.textContent=n)
+}
+function page(){
+  const t=trad(world)
+  document.documentElement.dataset.mundo=world
+  document.title=t?t.nome+' • Imole Orun':'Imole Orun • Joias, semijoias e chapéus'
+  document.querySelector('[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
+  document.querySelectorAll('[data-view]').forEach(a=>a.href=a.dataset.view?href(world,a.dataset.view):'#/inicio')
+  $('menu').innerHTML=[['inicio','Início'],...tradicoes.map(x=>[x.id,x.nome])].map(([id,nome])=>
+    `<a href="${href(id)}" ${id===world?'aria-current="page"':''}>${nome}</a>`).join('')
+  $('home').hidden=!!t
+  $('lojatitle').textContent=t?'Peças prontas':'Toda a coleção'
+  $('world').innerHTML=t?`<section class="worldhero ${cenas[world]?'comcena':''}">${cenas[world]?cena('capa',1536)+`<canvas class="particulas" data-efeito="${cenas[world].capa.efeito}" aria-hidden="true"></canvas>`:''}<div class="intro"><small>Imole Orun</small><h1>${t.nome}</h1>
+    <p class="phrase">${visual[world].frase}</p><p>${t.intro}</p>
+    <div class="buttons">${cta('pecas','Ver peças')}${button('refs','Encomendar por referência','','ghost')}</div></div>
+    ${cenas[world]?'':`<div class="cover">${photo(visual[world].capa)}<span>${symbol(world)}</span></div>`}</section>${visual[world].elementos?`<div class="varal">${fios(t)}</div>`:''}`:''
+  $('refs').innerHTML=t?`<div class="wrap"><p class="note">${t.validado?'Referências da Imole Orun.':'Conteúdo de pesquisa, em validação pela loja.'} As correspondências podem variar entre casas e tradições.</p>${t.nota?`<p class="note">${t.nota}</p>`:''}
+    ${t.grupos.map(([titulo,itens])=>`<h2>${titulo}</h2><div class="entities">${itens.map(([nome,c])=>
+      `<a class="entity" href="${href(world,'entidade',nome)}">${visual[world].elementos?cena(nome,640,'loading="lazy" width="640" height="427"')+medalha(nome,c):`<span class="dots">${dots(c.Cores)}</span>`}<strong>${nome}</strong><span>${c.Símbolos||c.Domínio||c.Cores}</span></a>`).join('')}</div>`).join('')}
+    ${visual[world].elementos?`<h2>Ferramentas e símbolos</h2><p class="lead">Toque em uma ferramenta para ver a quem ela pertence.</p><div class="ferramentas">${
+      [...new Set(t.grupos.flatMap(([,itens])=>itens.flatMap(([,c])=>simbolos(c.Símbolos))))].map(s=>
+      `<a href="${href(world,'simbolo',s)}">${icone(s)}${s}</a>`).join('')}</div>`:''}
+    ${link(href('inicio'),'← Voltar à página principal')}</div>`:''
+  $('worlds').innerHTML=worldCards()
+  $('pair').innerHTML=photo(5)+photo(0)
+  grid()
+  count()
+  reveal()
+  if(motion)document.querySelectorAll('#world .particulas').forEach(particulas)
+  scrollTo(0,0)
+}
+
+function show(title,html,classe='',luz=''){
+  dialog.className=classe
+  dialog.style.cssText=luz?`--hi:${luz};--fill:${luz};--on:#15100c`:''
+  $('title').textContent=title
+  $('body').innerHTML=html
+  dialog.querySelector('[data-act=back]').hidden=!(history.state?.d>1)
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+  if(motion)dialog.querySelectorAll('.particulas').forEach(particulas)
+  ;($('query')||dialog.querySelector('[data-act=close]')).focus()
+}
+// Tela imersiva: cenário inteiro, contas nas cores do Orixá e passagem na ordem do guia.
+const fio=(nome,c)=>{const l=contas(nome,c);return `<svg class="fio" viewBox="0 0 900 120" aria-hidden="true">${Array.from({length:76},(_,i)=>{const u=(i+.5)/76;const y=-6+400*u*(1-u);return enfeites[world]&&i%15===7?enfeites[world](u*900,y+3,(.5-u)*50):conta(u*900,y,5.4,l[i%l.length])}).join('')}</svg>`}
+function orixa(t,item,prontas){
+  const [nome,c]=item, d=cenas[world][nome], lista=t.grupos.flatMap(g=>g[1]), k=lista.indexOf(item)
+  const vizinho=(passo,rotulo)=>{const [n]=lista[(k+passo+lista.length)%lista.length];return `<a data-troca="${passo}" href="${href(world,'entidade',n)}" aria-label="${rotulo}: ${n}">${passo<0?'‹ ':''}${n}${passo>0?' ›':''}</a>`}
+  show(nome,`<div class="palco" aria-hidden="true">${cena(nome,1536)}<canvas class="particulas" data-efeito="${d.efeito}"></canvas>${fio(nome,c)}</div>
+    <div class="ficha">${medalha(nome,c)}<p class="lugar">${d.lugar}</p><p class="nomeorixa" aria-hidden="true">${nome}</p>
+    <dl>${c.Cores?`<dt>Cores</dt><dd><span class="dots">${dots(c.Cores)}</span>${c.Cores}</dd>`:''}${Object.entries(c).filter(([k])=>!['Cores','Símbolos'].includes(k)).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    <div class="ferramentas">${simbolos(c.Símbolos).map(s=>`<a href="${href(world,'simbolo',s)}">${icone(s)}${s}</a>`).join('')}</div>
+    ${prontas.length?`<h3>Peças prontas</h3><div class="prontas">${prontas.map(p=>`<a href="${href(world,'peca',p.id)}">${photo(p.id)}<span>${p.name}</span><b>${money(p.price)}</b></a>`).join('')}</div>`:''}
+    ${c.Símbolos?link(href(world,'encomendar',nome),'Encomendar peça artesanal','cta'):''}
+    <p class="note">Cenário ilustrativo. ${t.validado?'A ligação com a natureza está':'Conteúdo de pesquisa,'} em validação pela loja.</p></div>
+    <nav class="vizinhos" aria-label="Outras referências">${vizinho(-1,'Anterior')}<span>${k+1} de ${lista.length}</span>${vizinho(1,'Próximo')}</nav>`,'imersivo',d.luz)
+}
+// Galeria deslizante com miniaturas e ficha das peças que têm quatro fotos.
+const galeria=d=>`<div class="galeria${d.categoria==='Chapéus'?' chapeu':''}" tabindex="0" role="group" aria-label="Fotos da peça">${d.alt.map((a,i)=>
+  `<img src="${fotoPeca(d.pasta,i+1,900)}" alt="${a}" ${i?'loading="lazy"':''} width="900" height="1350">`).join('')}</div>
+  <div class="miniaturas">${d.alt.map((a,i)=>`<button data-act="foto" data-id="${i}" aria-label="Foto ${i+1} de ${d.alt.length}" ${i?'':'aria-current="true"'}><img src="${fotoPeca(d.pasta,i+1,400)}" alt="" width="400" height="600"></button>`).join('')}</div>`
+const fichaPeca=d=>`<p class="resumo">${d.resumo}</p>${d.descricao.split(/\n+/).map(t=>`<p>${t}</p>`).join('')}
+  <h3>Detalhes</h3><ul>${d.detalhes.map(t=>`<li>${t}</li>`).join('')}</ul>
+  <dl class="dados"><dt>Medidas</dt><dd>${d.medidas}</dd>${d.opcoes.length?`<dt>Opções</dt><dd>${d.opcoes.join(' · ')}</dd>`:''}</dl>
+  <p class="note">Peça, medidas e valor ilustrativos, para avaliação dos sócios.</p>`
+const bag=()=>products.filter(p=>p.qty)
+const total=()=>bag().reduce((sum,p)=>sum+p.price*p.qty,0)
+const summary=()=>bag().map(p=>`<div class="row">${p.qty} × ${p.name}<b>${money(p.price*p.qty)}</b></div>`).join('')
+const rows=list=>list.map(p=>`<div class="row">${link(href(world,'peca',p.id),p.name+' ↗')}${money(p.price)}</div>`).join('')
+
+// Cada tela tem endereço próprio, por isso o botão voltar do aparelho funciona. Retornar false fecha o painel.
+const views={
+  religioes(){show('Escolha sua religião',`<div class="worlds">${worldCards()}</div>${link('#/inicio','Página principal da loja')}`)},
+  peca(id){
+    const p=products[id]
+    if(!p)return false
+    const d=p.peca
+    show(p.name,(d?galeria(d):photo(p.id))+`<h3>${money(p.price)}</h3><p>${p.category} · Imagem ilustrativa</p>`+(d?fichaPeca(d):'')+
+      p.refs.filter(r=>r.includes(':')).map(r=>link(href(r.split(':')[0],'entidade',r.split(':')[1]),refLabel(r)+' ↗')).join('')+
+      `<div class="sticky">${p.stock>p.qty?cta('add','Adicionar à sacola',p.id):p.stock?link(href(world,'sacola'),'Estoque já na sacola','cta'):'Esgotado'}</div>`)
+  },
+  entidade(name){
+    const t=trad(world), item=findItem(t,name)
+    if(!item)return false
+    const prontas=products.filter(p=>p.refs.includes(world+':'+name))
+    const rico=visual[world].elementos
+    if(rico)return orixa(t,item,prontas)
+    show(name,`<span class="dots big">${dots(item[1].Cores)}</span><p class="tag">${t.nome}</p>${fields(item[1])}
+      ${t.validado?'':'<p class="note">Conteúdo de pesquisa, em validação pela loja.</p>'}
+      ${prontas.length?'<h3>Peças prontas</h3>'+rows(prontas):''}
+      ${item[1].Símbolos?`<div class="sticky">${link(href(world,'encomendar',name),'Encomendar peça artesanal','cta')}</div>`:''}`)
+  },
+  simbolo(nome){
+    const t=trad(world)
+    if(!t||!visual[world].elementos)return false
+    const donos=t.grupos.flatMap(([,itens])=>itens).filter(([,c])=>simbolos(c.Símbolos).includes(nome))
+    if(!donos.length)return false
+    show(nome,`<div class="altar solto">${icone(nome)}</div><h3>Pertence a</h3><div class="entities">${donos.map(([n,c])=>
+      `<a class="entity" href="${href(world,'entidade',n)}">${medalha(n,c)}<strong>${n}</strong></a>`).join('')}</div>`)
+  },
+  encomendar(name){
+    const t=trad(world), item=findItem(t,name)
+    if(!item||!item[1].Símbolos)return false
+    const options=list=>list.map(o=>`<option>${o}</option>`).join('')
+    show('Encomendar peça',`<h3>${name} · ${t.nome}</h3><p class="note">Peça feita artesanalmente a partir desta referência. Demonstração sem cobrança. Nenhum dado pessoal é necessário.</p>
+      <label>Peça<select id="piece">${options(['Pingente','Anel','Brincos','Pulseira','Colar','Chapéu'])}</select></label>
+      <label id="finishlabel">Acabamento<select id="finish">${options(['Semijoia','Joia'])}</select></label>
+      ${visual[world].elementos?`<fieldset><legend>Símbolo principal</legend><div class="ferramentas">${simbolos(item[1].Símbolos).map((s,i)=>
+        `<label><input type="radio" name="symbol" value="${s}" ${i?'':'checked'}>${icone(s)}${s}</label>`).join('')}</div></fieldset>`:
+        `<label>Símbolo principal<select id="symbol">${options(simbolos(item[1].Símbolos))}</select></label>`}
+      <div class="sticky">${cta('pedir','Simular pedido de encomenda',name)}</div>`)
+    $('piece').onchange=()=>$('finishlabel').hidden=$('piece').value==='Chapéu'
+  },
+  buscar(){
+    show('Buscar na loja','<input id="query" type="search" aria-label="Pesquisar" placeholder="Nome, cor ou símbolo"><div id="results"></div>')
+    $('query').oninput=()=>{
+      const q=normalize($('query').value.trim())
+      const found=rows(products.filter(p=>normalize([p.name,...p.refs.map(refLabel)].join(' ')).includes(q)||normalize(p.category).startsWith(q)))+
+        (q?tradicoes.flatMap(t=>t.grupos.flatMap(([,itens])=>itens.filter(([n,c])=>normalize(n+' '+Object.values(c).join(' ')).includes(q)).map(([n,c])=>
+          `<div class="row">${link(href(t.id,'entidade',n),n+' · '+t.nome+' ↗')}<span class="dots">${dots(c.Cores)}</span></div>`))).join(''):'')
+      $('results').innerHTML=found||'<p>Nenhum resultado. Tente outro nome ou cor.</p>'
+    }
+    $('query').oninput()
+  },
+  sacola(){
+    show('Sua sacola',bag().length?bag().map(p=>`<div class="row"><strong>${p.name}</strong>
+      <div class="qty">${button('minus','−',p.id)}${p.qty}${button('plus','+',p.id)}</div>
+      ${money(p.price*p.qty)} ${p.stock===p.qty?' · Limite do estoque':''}</div>`).join('')+
+      `<h3>Subtotal · ${money(total())}</h3><div class="sticky">${link(href(world,'finalizar'),'Finalizar compra','cta')}</div>${button('close','Continuar comprando','','link')}`:
+      '<p>Sua sacola está vazia.</p>'+cta('close','Ver produtos'))
+  },
+  finalizar(){
+    if(!bag().length)return views.sacola()
+    show('Finalizar compra',summary()+`
+      <p class="note">Demonstração sem cobrança. Nenhum dado pessoal é necessário.</p>
+      <label>Entrega<select id="delivery"><option value="0">Retirada na loja · Grátis</option><option value="1500">Entrega simulada · R$ 15,00</option></select></label>
+      <label>Pagamento<select id="payment"><option>Pix</option><option>Cartão de crédito</option></select></label>
+      <h3 id="total"></h3><div class="sticky">${cta('pay','Simular pagamento')}</div>`)
+    $('delivery').onchange=()=>$('total').textContent='Total · '+money(total()+Number($('delivery').value))
+    $('delivery').onchange()
+  },
+  pedido(number){
+    const encomenda=requests.some(r=>r.number===number)
+    if(!encomenda&&!orders.some(o=>String(o.number)===number))return false
+    show((encomenda?'Encomenda #':'Pedido #')+number,(encomenda?
+      '<h3>Pedido de orçamento simulado</h3><p>Nenhum valor foi cobrado. Na loja real, o artesão confirma medidas, prazo e valor antes da produção.</p>':
+      '<h3>Pagamento simulado</h3><p>Nenhum valor foi cobrado. Veja como o pedido chega ao painel da loja.</p>')+
+      link(href(world,'painel'),'Ver no painel','cta')+button('close','Voltar à loja','','link'))
+  },
+  painel(){
+    show('Painel administrativo','<p class="note">Ambiente de demonstração. Recarregue a página para reiniciar os dados.</p>'+
+      `<h3>Pedidos · ${orders.length}</h3>`+
+      (orders.map(o=>`<details open><summary>#${o.number} · ${money(o.value)} · ${o.ready?'Separado':'Pago (simulação)'}</summary>
+      ${o.items}<p>${o.payment} · ${o.delivery}</p>${o.ready?'':cta('ready','Marcar como separado',o.number)}</details>`).join('')||'<p>Simule uma compra para ver o primeiro pedido.</p>')+
+      `<h3>Encomendas artesanais · ${requests.length}</h3>`+
+      (requests.map(r=>`<div class="row">#${r.number} · ${r.piece}${r.finish?' · '+r.finish:''}<b>${r.ref}</b><span>Símbolo: ${r.symbol} · Aguardando orçamento</span></div>`).join('')||'<p>Simule uma encomenda para ver o primeiro pedido.</p>')+
+      '<h3>Estoque</h3>'+products.map(p=>`<div class="row">${p.name}<b>${p.stock} un.</b></div>`).join(''))
+  }
+}
+
+function route(){
+  const [w,view='',arg='']=location.hash.slice(2).split('/').map(decodeURIComponent)
+  const next=trad(w)?w:'inicio'
+  if(next!==world){world=next;category='Todos';todas=false;page()}
+  if((!Object.hasOwn(views,view)||views[view](arg)===false)&&dialog.open)dialog.close()
+}
+// d conta quantas telas foram abertas sobre a página, para fechar todas de uma vez.
+function go(hash,replace){
+  // Painel de outra religião: a página dela entra no histórico antes, para fechar e permanecer nela.
+  const parts=hash.split('/')
+  if(parts.length>2&&parts[1]!==world&&!replace)history.pushState({d:0},'',parts.slice(0,2).join('/'))
+  const d=hash.split('/').length>2?(history.state?.d||0)+(replace?0:1):0
+  // Painel aberto por link direto não tem página da loja antes dele: fechar vai para a religião.
+  const direto=d>0&&(history.state?.direto||(!history.state&&location.hash.split('/').length>2))
+  history[replace?'replaceState':'pushState']({d,direto},'',hash)
+  // Ao trocar de religião, a nova identidade se abre como luz a partir do toque.
+  const next=trad(parts[1])?parts[1]:'inicio'
+  if(motion&&next!==world&&document.startViewTransition)document.startViewTransition(route)
+  else route()
+}
+function close(){
+  if(history.state?.d&&!history.state.direto)history.go(-history.state.d)
+  else go(href(world),true)
+}
+// Movimento: entradas na rolagem, céu de estrelas e abertura. Nada disso roda com redução de movimento.
+const root=document.documentElement
+const motion=root.classList.contains('motion')
+const seen=motion&&new IntersectionObserver(list=>list.forEach(e=>{
+  if(!e.isIntersecting)return
+  e.target.classList.add('in')
+  seen.unobserve(e.target)
+}),{rootMargin:'0px 0px -8% 0px'})
+function reveal(){
+  if(!motion)return
+  document.querySelectorAll('.worlds>.world,#grid>article,#refs .entity,#refs .ferramentas>a').forEach(el=>{
+    el.dataset.reveal=''
+    el.style.setProperty('--i',[...el.parentNode.children].indexOf(el)%4)
+  })
+  document.querySelectorAll('[data-reveal]:not(.in)').forEach(el=>seen.observe(el))
+}
+function sky(canvas){
+  const ctx=canvas.getContext('2d')
+  let stars=[], visible=false, last=0
+  const draw=time=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height)
+    for(const s of stars){
+      ctx.globalAlpha=s.a*(.55+.45*Math.sin(time/1000*s.v+s.f))
+      ctx.beginPath();ctx.arc(s.x*canvas.width,s.y*canvas.height,s.r*devicePixelRatio,0,7);ctx.fill()
+    }
+  }
+  const loop=time=>{
+    if(!visible)return
+    if(time-last>40){last=time;draw(time)}
+    requestAnimationFrame(loop)
+  }
+  new ResizeObserver(()=>{
+    canvas.width=canvas.clientWidth*devicePixelRatio
+    canvas.height=canvas.clientHeight*devicePixelRatio
+    ctx.fillStyle='#ffe9bd'
+    const n=Math.min(170,canvas.clientWidth*canvas.clientHeight/5200)
+    while(stars.length<n)stars.push({x:Math.random(),y:Math.random(),r:.4+Math.random()**3*1.5,a:.35+Math.random()*.65,v:.6+Math.random()*1.6,f:Math.random()*6})
+    stars.length=Math.ceil(n)
+    draw(0)
+  }).observe(canvas)
+  if(motion)new IntersectionObserver(([e])=>{
+    const start=e.isIntersecting&&!visible
+    visible=e.isIntersecting
+    if(start)requestAnimationFrame(loop)
+  }).observe(canvas)
+}
+// A abertura dura 3 s: 2,5 s de cena e 0,5 s clareando sobre a página. Toque, Esc ou Pular encerram.
+let timers=[]
+function abertura(){
+  scrollTo(0,0)
+  root.classList.add('abertura')
+  root.classList.remove('clareia')
+  // A contagem começa no primeiro quadro desenhado, para não encurtar em aparelho lento.
+  requestAnimationFrame(()=>{
+    if(!abrindo())return
+    root.classList.add('toca')
+    timers=[setTimeout(clarear,2500)]
+  })
+  try{sessionStorage.setItem('abertura','1')}catch{}
+}
+function clarear(){
+  timers.forEach(clearTimeout)
+  root.classList.add('clareia')
+  timers=[setTimeout(()=>root.classList.remove('abertura','toca','clareia'),500)]
+}
+const abrindo=()=>root.classList.contains('abertura')&&!root.classList.contains('clareia')
+const scrollToId=id=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+
+addEventListener('popstate',route)
+// A miniatura marcada acompanha a foto em tela. O evento scroll não sobe, por isso a captura.
+dialog.addEventListener('scroll',e=>{
+  if(!e.target.classList?.contains('galeria'))return
+  const n=Math.round(e.target.scrollLeft/e.target.clientWidth)
+  dialog.querySelectorAll('.miniaturas button').forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))
+},true)
+// Passar entre referências com as setas do teclado ou deslizando o dedo.
+const trocar=passo=>dialog.classList.contains('imersivo')&&dialog.querySelector(`[data-troca="${passo}"]`).click()
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')trocar(1);if(e.key==='ArrowLeft')trocar(-1)})
+let toque=null
+dialog.addEventListener('touchstart',e=>{toque=e.changedTouches[0]},{passive:true})
+dialog.addEventListener('touchend',e=>{
+  const f=e.changedTouches[0], dx=f.clientX-toque.clientX
+  if(Math.abs(dx)>70&&Math.abs(f.clientY-toque.clientY)<45)trocar(dx<0?1:-1)
+},{passive:true})
+dialog.addEventListener('cancel',e=>{e.preventDefault();close()})
+document.addEventListener('keydown',e=>{if(abrindo()&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();clarear()}})
+document.addEventListener('click',e=>{
+  root.style.setProperty('--px',(e.clientX||innerWidth/2)+'px')
+  root.style.setProperty('--py',(e.clientY||innerHeight/2)+'px')
+  const a=e.target.closest('a[href^="#/"]')
+  if(a){
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return
+    e.preventDefault()
+    const hash=a.getAttribute('href')
+    if(hash===location.hash||(hash==='#/inicio'&&!location.hash))scrollTo(0,0)
+    else go(hash,!!a.dataset.troca)
+    return
+  }
+  const el=e.target.closest('[data-act]')
+  if(!el)return
+  const {act,id}=el.dataset
+  const p=products[id]
+  switch(act){
+    case 'todas':todas=true;grid();document.querySelectorAll('#grid .product')[vitrine].focus();break
+    case 'filter':category=el.textContent;todas=false;grid();document.querySelector('#filters [aria-pressed=true]').focus();break
+    case 'pular':if(abrindo())clarear();break
+    case 'abertura':go('#/inicio');abertura();break
+    case 'escolher':scrollToId('escolha');break
+    case 'pecas':scrollToId('loja');break
+    case 'refs':scrollToId(world==='inicio'?'escolha':'refs');break
+    case 'add':p.qty=Math.min(p.stock,p.qty+1);count();grid();go(href(world,'sacola'));break
+    case 'plus':case 'minus':p.qty=Math.min(p.stock,Math.max(0,p.qty+(act==='plus'?1:-1)));count();grid();views.sacola();break
+    case 'pay':{
+      if(!bag().length)return
+      const number=1001+orders.length
+      orders.unshift({number,items:summary(),value:total()+Number($('delivery').value),payment:$('payment').value,
+        delivery:$('delivery').selectedOptions[0].textContent,ready:false})
+      for(const item of bag()){item.stock-=item.qty;item.qty=0}
+      count();grid();go(href(world,'pedido',number),true);break
+    }
+    case 'pedir':{
+      const number='E'+(requests.length+1), piece=$('piece').value
+      requests.unshift({number,piece,ref:trad(world).nome+' · '+id,finish:piece==='Chapéu'?'':$('finish').value,symbol:(document.querySelector('[name=symbol]:checked')||$('symbol')).value})
+      go(href(world,'pedido',number),true);break
+    }
+    case 'ready':orders.find(o=>o.number===Number(id)).ready=true;views.painel();break
+    case 'foto':{
+      const g=dialog.querySelector('.galeria')
+      g.scrollTo({left:g.clientWidth*id,behavior:motion?'smooth':'auto'});break
+    }
+    case 'back':history.back();break
+    case 'close':close();break
+  }
+})
+route()
+document.querySelector('.nome').innerHTML=[...'Imole Orun'].map((c,i)=>c===' '?' ':`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('')
+document.querySelectorAll('.sky').forEach(sky)
+if(root.classList.contains('abertura'))abertura()

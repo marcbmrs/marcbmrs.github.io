@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR" data-mundo="inicio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14100d">
+<meta name="description" content="Prévia da Imole Orun, joias, semijoias e chapéus inspirados nas tradições de matriz africana.">
+<title>Imole Orun • Joias, semijoias e chapéus</title>
+<link rel="stylesheet" href="styles/main.css">
+<script>
+// Antes da primeira pintura: movimento só para quem não pediu redução, abertura uma vez por visita.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('motion')
+  let vista;try{vista=sessionStorage.getItem('abertura')}catch{}
+  if(!vista&&['','#/','#/inicio'].includes(location.hash))document.documentElement.classList.add('abertura')
+}
+</script>
+<script defer src="scripts/referencias.js"></script>
+<script defer src="scripts/icones.js"></script>
+<script defer src="scripts/cenas.js"></script>
+<script defer src="scripts/pecas.js"></script>
+<script defer src="scripts/main.js"></script>
+</head>
+<body>
+<div id="abertura" data-act="pular">
+<canvas class="sky" aria-hidden="true"></canvas>
+<div class="marca"><i class="halo"></i><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="rays" cx="30" cy="30" r="24" stroke-dasharray="1.6 3.113" stroke-width="12"/><circle class="ring" cx="30" cy="30" r="16" stroke-width="1.4" pathLength="1"/><path class="star" d="M30 16Q31 29 44 30Q31 31 30 44Q29 31 16 30Q29 29 30 16" fill="currentColor"/></svg></div>
+<p class="nome" aria-label="Imole Orun"></p><p class="sentido">céu brilhante</p>
+<button data-act="pular">Pular</button>
+</div>
+<div class="bar">Prévia para sócios · Produtos e valores ilustrativos<a data-view="painel" href="#/inicio/painel">Painel administrativo ↗</a></div>
+<header>
+<a href="#/inicio" class="brand"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" stroke-dasharray="1.6 3.113" stroke-width="12"/><circle cx="30" cy="30" r="16" stroke-width="2"/><path d="M30 16Q31 29 44 30Q31 31 30 44Q29 31 16 30Q29 29 30 16" fill="currentColor"/></svg>Imole Orun</a>
+<nav id="menu" aria-label="Religiões"></nav>
+<div class="actions">
+<a data-view="buscar" href="#/inicio/buscar" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></a>
+<a data-view="sacola" href="#/inicio/sacola" aria-label="Sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 15H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg><b class="count">0</b></a></div>
+</header>
+<main>
+<div id="home">
+<section class="hero">
+<picture><source type="image/avif" srcset="assets/images/capa-768w.avif 768w, assets/images/capa-1536w.avif 1536w"><img width="1536" height="768" src="assets/images/capa-1536w.webp" alt="Chapéu preto com faixa vermelha, colar com pingente e brincos dourados"></picture>
+<canvas class="sky" aria-hidden="true"></canvas>
+<div class="herotext"><small>Joias feitas à mão</small>
+<h1><span class="line"><span>Joias, semijoias</span></span><span class="line"><em>e chapéus.</em></span></h1>
+<p>Peças inspiradas nas tradições de matriz africana.</p>
+<button class="cta" data-act="escolher">Escolher minha religião <span aria-hidden="true">↓</span></button></div>
+</section>
+<section class="wrap" id="escolha">
+<div class="heading" data-reveal><h2>Qual é a sua religião?</h2>
+<p class="lead">Escolha e a loja se transforma: peças, símbolos e cores da sua tradição.</p></div>
+<div class="worlds" id="worlds"></div>
+</section>
+<section id="sobre">
+<div class="meaning"><canvas class="sky" aria-hidden="true"></canvas>
+<p data-reveal>Imole Orun, em iorubá</p><h2 data-reveal>céu brilhante</h2><i class="horizon"></i></div>
+<div class="wrap craft">
+<div class="pair" id="pair" data-reveal></div>
+<div><h3 data-reveal>Joias feitas à mão por um dos sócios</h3>
+<p class="lead" data-reveal>Joias, semijoias e chapéus para Batuque, Candomblé, Umbanda e Quimbanda.</p>
+<ol class="steps">
+<li data-reveal><b>Escolha sua religião</b>Veja a loja com as peças e referências da sua tradição.</li>
+<li data-reveal><b>Encontre a peça</b>Leve uma peça pronta ou procure o Orixá ou a entidade.</li>
+<li data-reveal><b>Encomende a sua</b>Escolha o tipo de peça, o acabamento e o símbolo.</li>
+</ol></div>
+<p class="pending">Espaço reservado para história da loja, contato, redes sociais e prazos. Conteúdo a ser enviado pelos sócios.</p>
+</div>
+</section>
+</div>
+<div id="world"></div>
+<section class="wrap" id="loja">
+<h2 id="lojatitle"></h2>
+<div id="filters" class="chips" role="group" aria-label="Linha de produto"></div>
+<div id="grid"></div>
+<div id="mais"></div>
+</section>
+<div id="refs"></div>
+</main>
+<footer>Imole Orun · Demonstração sem vendas reais<button class="link" data-act="abertura">Rever abertura</button></footer>
+<nav class="tabbar" aria-label="Navegação principal">
+<a data-view="" href="#/inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Início</a>
+<a data-view="religioes" href="#/inicio/religioes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="4"/><circle cx="17" cy="7" r="4"/><circle cx="7" cy="17" r="4"/><circle cx="17" cy="17" r="4"/></svg>Religiões</a>
+<a data-view="buscar" href="#/inicio/buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Buscar</a>
+<a data-view="sacola" href="#/inicio/sacola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 15H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Sacola<b class="count">0</b></a>
+</nav>
+<dialog aria-labelledby="title"><div class="dialoghead"><button data-act="back" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><h2 id="title"></h2><button data-act="close" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="body"></div></dialog>
+</body></html>
