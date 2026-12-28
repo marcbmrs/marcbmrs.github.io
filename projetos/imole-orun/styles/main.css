@@ -45,12 +45,31 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .wrap{padding-block:44px}
 
 .hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(480px,calc(100svh - 120px),820px);padding-block:40px;background:#14100d}
-.hero picture,.hero:before,.hero .sky{position:absolute;inset:0;z-index:-2}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 44%}
-.hero:before{content:"";background:linear-gradient(90deg,#14100d 4%,transparent 68%),linear-gradient(0deg,#14100d,transparent 34%);z-index:-1}
+/* Vitrine: detalhe da peça e a peça em uso, lado a lado. No celular fica só a foto principal. */
+.vitrine,.hero:before,.hero .sky{position:absolute;inset:0;z-index:-2}
+.vitrine{left:36%}
+.quadro{position:absolute;inset:0;display:grid;grid-template-columns:1.25fr 1fr;gap:3px;opacity:0;transition:opacity 1s ease-in-out}
+.quadro.ativo{opacity:1}
+.quadro span{overflow:hidden;min-height:0}
+.quadro img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.quadro span+span img{object-position:50% 40%}
+.hero:before{content:"";background:linear-gradient(90deg,#14100d 36%,transparent 58%),linear-gradient(0deg,#14100df2,transparent 30%);z-index:-1}
+.destaque{position:absolute;right:max(16px,6vw);bottom:26px;left:calc(36% + 6vw);display:flex;align-items:end;justify-content:space-between;gap:24px}
+.destaque>a{text-shadow:0 1px 10px #14100d}
+.destaque>a strong{display:block;font:400 25px/1.2 Georgia,serif;color:var(--text)}
+.destaque>a span{display:block;font-size:14px;color:var(--text);opacity:.86;margin-top:4px}
+.destaque>a:hover strong{color:var(--hi)}
+.marcas{display:flex;align-items:center;flex:none}
+.marcas button{display:grid;place-items:center;width:44px;height:44px;padding:0 3px;background:none;border:0;color:var(--text)}
+.marcas i{position:relative;overflow:hidden;width:100%;height:3px;border-radius:3px;background:#ffffff4d}
+.marcas i:before{content:"";position:absolute;inset:0;background:var(--hi);transform:scaleX(0);transform-origin:0 50%}
+.marcas .vista i:before,.marcas [aria-current] i:before{transform:none}
+.pausa:before{content:"";width:10px;height:12px;border:solid;border-width:0 3px}
+.marcas.parada .pausa:before{width:0;height:0;border-width:7px 0 7px 11px;border-color:transparent transparent transparent currentColor}
+html:not(.motion) .pausa{display:none}
 .sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .sky{z-index:-1;-webkit-mask:linear-gradient(115deg,#000 20%,transparent 52%);mask:linear-gradient(115deg,#000 20%,transparent 52%)}
-.hero h1{font-size:clamp(42px,6.2vw,104px);line-height:1.04;margin:20px 0 18px}
+.hero h1{font-size:clamp(42px,4.3vw,84px);line-height:1.04;margin:20px 0 18px}
 .line{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.1em}
 .line>*{display:inline-block}
 .hero h1 em{background:linear-gradient(100deg,var(--hi) 40%,#fff6df 50%,var(--hi) 60%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
@@ -179,14 +198,21 @@ header{height:62px;justify-content:center;padding-top:env(safe-area-inset-top);b
 .tabbar a:active{color:var(--hi)}
 .tabbar .count{position:absolute;top:6px;left:calc(50% + 8px);font-size:11px;padding:1px 6px}
 .worlds{grid-template-columns:1fr 1fr}
+.quadro{grid-template-columns:1fr}
+.quadro:not(.uso) span+span,.quadro.uso span:first-child{display:none}
 #grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:640px){
 .wrap{padding-block:32px}
 .bar{font-size:11px}.bar a{text-align:right}
-.hero{min-height:min(620px,calc(100svh - 190px));align-items:flex-end;padding-block:26px}
-.hero picture{bottom:38%}.hero img{object-position:62% center}
-.hero:before{background:linear-gradient(0deg,#14100d 40%,transparent 66%)}
+.hero{min-height:min(720px,calc(100svh - 170px));flex-direction:column;align-items:stretch;justify-content:flex-end;padding-block:210px 22px}
+.vitrine{left:0;bottom:200px}
+.quadro.uso img{object-position:50% 12%}
+.hero:before{background:linear-gradient(0deg,#14100d 262px,#14100dcc 320px,transparent 440px)}
+.destaque{position:static;order:-1;gap:8px;align-items:center;margin-bottom:16px}
+.destaque>a{min-width:0}.destaque>a strong{font-size:18px}.destaque>a span{font-size:12px}
+.marcas button{width:24px}.marcas .pausa{width:34px}
+.hero h1{margin:12px 0 12px}
 .hero p{font-size:16px;margin-bottom:20px}
 .hero .cta{width:100%}
 .worlds,dialog .worlds{gap:10px}
@@ -343,7 +369,12 @@ dialog.imersivo{width:100%;padding:0;border:0;background:#070707}
 @keyframes clarear{to{opacity:0;transform:scale(1.06)}}
 
 /* Movimento da página */
-.motion .hero picture{animation:assentar 2.4s cubic-bezier(.16,1,.3,1) both}
+.motion .vitrine{animation:assentar 2.4s cubic-bezier(.16,1,.3,1) both}
+.motion .quadro img{scale:1.14;transition:scale 8s cubic-bezier(.2,.6,.3,1)}
+.motion .quadro.ativo img{scale:1}
+.motion .marcas [aria-current] i:before{animation:encher 6s linear both}
+.motion .marcas:is(.parada,.longe) i:before,.motion:has(dialog[open]) .marcas i:before{animation-play-state:paused!important}
+@keyframes encher{from{transform:scaleX(0)}to{transform:none}}
 .motion .line>*{animation:subir 1s cubic-bezier(.16,1,.3,1) .15s both}
 .motion .line+.line>em{animation:subir 1s cubic-bezier(.16,1,.3,1) .27s both,brilho 7s ease-in-out 1.4s infinite}
 .motion .herotext>small,.motion .herotext>p,.motion .herotext>.cta{animation:entrar .8s cubic-bezier(.16,1,.3,1) .45s both}

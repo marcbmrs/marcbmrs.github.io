@@ -87,6 +87,25 @@ function photo(id){
     <source type="image/avif" srcset="assets/images/${file}-768w.avif">
     <img src="assets/images/${file}-768w.webp" alt="" width="768" height="768"></picture>`
 }
+// Vitrine do topo da página inicial: uma peça de cada religião e um chapéu em uso. Troque as pastas para mudar as peças.
+const destaques=['xango-2','candomble-eua-3','umbanda-nana-3','quimbanda-exu-pantera-2','umbanda-malandros-1'].map(pasta=>products.find(p=>p.peca?.pasta===pasta))
+let quadro=0
+function montarVitrine(){
+  $('vitrine').innerHTML=destaques.map(p=>`<div class="quadro ${p.category==='Chapéus'?'uso':''}">${[2,4].map(n=>`<span><img data-n="${n}" alt="${p.peca.alt[n-1]}" width="900" height="1350"></span>`).join('')}</div>`).join('')
+  $('marcas').innerHTML=destaques.map((p,i)=>`<button data-act="quadro" data-id="${i}" aria-label="Ver ${p.name}"><i></i></button>`).join('')+
+    '<button class="pausa" data-act="pausa" aria-label="Pausar a troca de peças" aria-pressed="false"></button>'
+  verQuadro(0)
+}
+function verQuadro(i){
+  quadro=(i+destaques.length)%destaques.length
+  const p=destaques[quadro], quadros=[...$('vitrine').children]
+  // Carrega a peça em tela e a seguinte; as outras esperam a vez.
+  for(const k of [quadro,(quadro+1)%destaques.length])quadros[k].querySelectorAll('img:not([src])').forEach(img=>img.src=fotoPeca(destaques[k].peca.pasta,img.dataset.n,900))
+  quadros.forEach((q,k)=>{q.classList.toggle('ativo',k===quadro);q.setAttribute('aria-hidden',k!==quadro)})
+  document.querySelectorAll('#marcas [data-act=quadro]').forEach((b,k)=>{b.classList.toggle('vista',k<quadro);k===quadro?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})
+  $('destaque').href=href(p.refs[0].split(':')[0],'peca',p.id)
+  $('destaque').innerHTML=`<strong>${p.name}</strong><span>${tags(p)} · ${money(p.price)}</span>`
+}
 const worldCards=()=>tradicoes.map(t=>`<a class="world" data-mundo="${t.id}" href="${href(t.id)}">${photo(visual[t.id].capa)}${symbol(t.id)}<strong>${t.nome}</strong><span>${visual[t.id].frase}</span></a>`).join('')
 
 function grid(){
@@ -372,6 +391,17 @@ dialog.addEventListener('touchend',e=>{
   const f=e.changedTouches[0], dx=f.clientX-toque.clientX
   if(Math.abs(dx)>70&&Math.abs(f.clientY-toque.clientY)<45)trocar(dx<0?1:-1)
 },{passive:true})
+// Vitrine: a barra da peça em tela marca o tempo e, ao encher, chama a próxima. Fora da tela ela espera.
+montarVitrine()
+$('marcas').addEventListener('animationend',()=>verQuadro(quadro+1))
+new IntersectionObserver(([e])=>$('marcas').classList.toggle('longe',!e.isIntersecting),{threshold:.3}).observe($('vitrine'))
+const topo=$('vitrine').parentNode
+let dedo=null
+topo.addEventListener('touchstart',e=>{dedo=e.changedTouches[0]},{passive:true})
+topo.addEventListener('touchend',e=>{
+  const f=e.changedTouches[0], dx=f.clientX-dedo.clientX
+  if(Math.abs(dx)>50&&Math.abs(f.clientY-dedo.clientY)<45)verQuadro(quadro+(dx<0?1:-1))
+},{passive:true})
 dialog.addEventListener('cancel',e=>{e.preventDefault();close()})
 document.addEventListener('keydown',e=>{if(abrindo()&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();clarear()}})
 document.addEventListener('click',e=>{
@@ -395,6 +425,13 @@ document.addEventListener('click',e=>{
     case 'filter':category=el.textContent;todas=false;grid();document.querySelector('#filters [aria-pressed=true]').focus();break
     case 'pular':if(abrindo())clarear();break
     case 'abertura':go('#/inicio');abertura();break
+    case 'quadro':verQuadro(Number(id));break
+    case 'pausa':{
+      const parada=$('marcas').classList.toggle('parada')
+      el.setAttribute('aria-pressed',parada)
+      el.setAttribute('aria-label',parada?'Continuar a troca de peças':'Pausar a troca de peças')
+      break
+    }
     case 'escolher':scrollToId('escolha');break
     case 'pecas':scrollToId('loja');break
     case 'refs':scrollToId(world==='inicio'?'escolha':'refs');break

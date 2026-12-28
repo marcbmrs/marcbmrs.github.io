@@ -8,6 +8,7 @@
 <meta name="description" content="Prévia da Imole Orun, joias, semijoias e chapéus inspirados nas tradições de matriz africana.">
 <title>Imole Orun • Joias, semijoias e chapéus</title>
 <link rel="stylesheet" href="styles/main.css">
+<link rel="preload" as="image" href="assets/images/pecas/xango-2/2-900w.webp">
 <script>
 // Antes da primeira pintura: movimento só para quem não pediu redução, abertura uma vez por visita.
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -40,12 +41,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 <main>
 <div id="home">
 <section class="hero">
-<picture><source type="image/avif" srcset="assets/images/capa-768w.avif 768w, assets/images/capa-1536w.avif 1536w"><img width="1536" height="768" src="assets/images/capa-1536w.webp" alt="Chapéu preto com faixa vermelha, colar com pingente e brincos dourados"></picture>
+<div class="vitrine" id="vitrine"></div>
 <canvas class="sky" aria-hidden="true"></canvas>
 <div class="herotext"><small>Joias feitas à mão</small>
 <h1><span class="line"><span>Joias, semijoias</span></span><span class="line"><em>e chapéus.</em></span></h1>
 <p>Peças inspiradas nas tradições de matriz africana.</p>
 <button class="cta" data-act="escolher">Escolher minha religião <span aria-hidden="true">↓</span></button></div>
+<div class="destaque" role="group" aria-label="Peças em destaque">
+<a id="destaque" href="#/inicio"></a>
+<div class="marcas" id="marcas"></div></div>
 </section>
 <section class="wrap" id="escolha">
 <div class="heading" data-reveal><h2>Qual é a sua religião?</h2>
