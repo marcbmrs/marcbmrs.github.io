@@ -1,0 +1,100 @@
+/* Severo Garage V6 · Estrada da Fome · palco do mapa, placas, volante e embalagem */
+.estrada{background:#0b0a09;overflow:hidden;scroll-margin-top:0}
+.palco{position:relative;height:calc(100dvh - var(--abas) - env(safe-area-inset-bottom));min-height:560px;max-height:980px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(90% 60% at 50% 58%,#2a2018 0,#15110d 55%,#0b0a09 100%)}
+#tela{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.painel-estrada{position:absolute;left:0;right:0;top:0;z-index:3;padding:12px 14px 14px;display:grid;gap:4px;pointer-events:none;
+  background:linear-gradient(#0b0a09 0,#0b0a09e6 62%,#0b0a0900 100%)}
+.painel-estrada>*{pointer-events:auto}
+.painel-estrada small{font:var(--titulo);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--amarelo)}
+.painel-estrada h2{font:var(--titulo);font-size:clamp(25px,7.4vw,34px);text-transform:uppercase;line-height:.95;outline:0}
+#convite{color:var(--apagado);font-size:14px}
+.painel-estrada .carona{margin-top:2px;padding:4px 4px 4px 10px;gap:10px;background:#1b1510e6;border-radius:12px}
+.painel-estrada .carona .mini{--l:46px}
+.painel-estrada .carona p{font-size:13px;line-height:1.3;color:var(--apagado)}
+.painel-estrada .carona b{font-size:17px}
+
+/* antes do mapa carregar (ou se ele falhar), as garagens são uma lista simples de botões */
+.placas{position:absolute;inset:132px 14px 80px;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-content:center;justify-content:center}
+.placa{min-height:48px;padding:0;border-radius:6px}
+.placa span{display:block;background:#0c5f38;color:#fff;border-radius:5px;box-shadow:inset 0 0 0 1.5px #0c5f38,inset 0 0 0 3px #ffffffd9,0 3px 8px #0009;
+  font:var(--titulo);font-size:clamp(12.5px,3.5vw,17px);letter-spacing:.04em;line-height:1;padding:8px 10px 7px;white-space:nowrap}
+.placa.entrega span:after{content:' · entrega';font-size:.74em;letter-spacing:.06em;color:#d8f0df}
+.viva .placas{inset:0;display:block;pointer-events:none}
+.viva .placa{position:absolute;left:0;top:0;pointer-events:auto;display:block;will-change:transform;border-radius:8px}
+.viva .placa span{position:absolute;left:50%;top:0;transform:translate(-50%,-100%);transition:transform .2s var(--mola)}
+.viva .placa:active span{transform:translate(-50%,-100%) scale(.94)}
+.placa:focus-visible{outline:3px solid var(--branco);outline-offset:3px}
+.sem-mapa #tela,.sem-mapa .volante,.sem-mapa .botoes-mapa{display:none}
+
+.volante{position:absolute;left:0;top:0;z-index:4;width:68px;height:68px;border-radius:50%;touch-action:none;cursor:grab;display:none;will-change:transform}
+.viva .volante{display:block}
+.volante.pegando{cursor:grabbing}
+.volante i{position:absolute;inset:8px;border-radius:50%;border:2px dashed #ffc329cc;animation:roda 9s linear infinite,chama 1.6s ease-in-out infinite}
+.dirigiu .volante i,.volante.pegando i{animation:none;opacity:0}
+.volante:focus-visible{outline:3px solid var(--branco);outline-offset:-4px}
+.volante:focus-visible i{opacity:1}
+@keyframes roda{to{transform:rotate(360deg)}}
+@keyframes chama{50%{opacity:.35;inset:2px}}
+
+.botoes-mapa{position:absolute;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:4;display:none;gap:8px;flex-direction:column}
+.viva .botoes-mapa{display:flex}
+.botoes-mapa .redondo{width:48px;height:48px;background:#151515eb;border-color:#fff9ef55}
+.entrar{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;transform:translateX(-50%);min-height:48px;padding:0 16px 0 18px;border-radius:99px;
+  background:var(--amarelo);color:var(--carvao);box-shadow:0 6px 18px #000a;white-space:nowrap;animation:surge-entrar .28s var(--mola)}
+.entrar[hidden]{display:none}
+@keyframes surge-entrar{from{transform:translateX(-50%) translateY(16px);opacity:0}}
+.roteiro{display:none}
+.nota-estrada{max-width:1180px;margin:auto;padding:14px 5vw 6px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between}
+.nota-estrada .nota{margin:0;max-width:62ch}
+.canais{display:inline-flex;align-items:center;min-height:44px;color:var(--amarelo);font-weight:700}
+
+/* folha da garagem: escurece menos, para o portão aberto continuar à vista */
+dialog.garagem::backdrop{background:#0005}
+#conteudo a.linha span{font:600 12.5px/1.2 system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--apagado)}
+
+/* embalagem pra viagem, na bancada */
+.embalagem{position:absolute;left:50%;top:0;z-index:3;width:min(46cqw,230px);transform:translate(-50%,-100%);pointer-events:none;opacity:0}
+.saco{position:relative;aspect-ratio:1/1.06;background:linear-gradient(100deg,#b98a4c 0,#d2a566 22%,#c6975a 58%,#a87b41 100%);
+  clip-path:polygon(4% 9%,10% 4%,16% 9%,22% 4%,28% 9%,34% 4%,40% 9%,46% 4%,52% 9%,58% 4%,64% 9%,70% 4%,76% 9%,82% 4%,88% 9%,96% 5%,100% 100%,0 100%);
+  display:grid;place-content:center;justify-items:center;gap:2px;color:#1b130b;text-transform:uppercase;font:var(--titulo)}
+.saco:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0000 0 30%,#0000001f 30% 31%,#0000 31% 69%,#ffffff24 69% 70%,#0000 70%),linear-gradient(#0000 60%,#00000026)}
+.saco b{font-size:clamp(26px,9cqw,46px);letter-spacing:.03em;position:relative}
+.saco small{font-size:clamp(9px,2.6cqw,13px);letter-spacing:.5em;padding-left:.5em;position:relative}
+.saco i{font:var(--titulo);font-style:normal;font-size:clamp(9px,2.4cqw,12px);letter-spacing:.14em;background:var(--amarelo);padding:4px 8px 3px;border-radius:99px;margin-top:8px;rotate:-5deg;position:relative}
+.embalando .embalagem{animation:embala 1.15s cubic-bezier(.3,.9,.3,1) both}
+.embalando .etiquetas,.embalando .comandos{opacity:0;transition:opacity .2s}
+@keyframes embala{
+  0%{opacity:0;transform:translate(-50%,calc(var(--chao,70cqh) + 40%)) rotate(-3deg)}
+  30%{opacity:1;transform:translate(-50%,calc(var(--chao,70cqh) - 96%)) rotate(1deg)}
+  62%{opacity:1;transform:translate(-50%,calc(var(--chao,70cqh) - 100%)) rotate(-1deg) scale(1.03)}
+  100%{opacity:0;transform:translate(34cqw,calc(var(--chao,70cqh) + 60%)) rotate(14deg) scale(.2)}}
+
+@media(max-width:899px){.entrar{left:10px;right:68px;transform:none;justify-content:center;animation-name:sobe-entrar}}
+@keyframes sobe-entrar{from{translate:0 16px;opacity:0}}
+@media(max-height:660px) and (max-width:899px){
+  .palco{min-height:520px}
+  .painel-estrada small{display:none}
+  .painel-estrada{padding:8px 12px 10px;gap:2px}
+  .painel-estrada h2{font-size:clamp(19px,6.4vw,26px)}
+  #convite{font-size:12.5px}
+  .placa span{font-size:11px;padding:6px 6px 5px}
+}
+@media(min-width:900px){
+  .palco{height:calc(100vh - 20px);max-height:960px;max-width:1500px;margin:auto}
+  .painel-estrada{right:auto;bottom:0;width:clamp(330px,34%,460px);padding:clamp(28px,5vw,72px) 0 0 5vw;align-content:start;gap:12px;background:none}
+  .painel-estrada h2{font-size:clamp(44px,5.2vw,76px)}
+  .painel-estrada small{font-size:14px}
+  #convite{font-size:17px}
+  .painel-estrada .carona{padding:8px 8px 8px 14px}
+  .painel-estrada .carona .mini{--l:64px}
+  .painel-estrada .carona p{font-size:15px}
+  .placas{inset:40px 5vw 40px 40%}
+  .roteiro{display:grid;gap:0;margin-top:10px;max-width:340px;border-top:1px solid var(--linha)}
+  .roteiro button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:0 4px;border-bottom:1px solid var(--linha);font:var(--titulo);font-size:18px;text-transform:uppercase;letter-spacing:.03em;text-align:left;transition:padding .18s,color .18s}
+  .roteiro button span{font:600 12.5px/1 system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--apagado)}
+  .roteiro button:hover,.roteiro button:focus-visible{color:var(--amarelo);padding-left:12px}
+  .botoes-mapa{left:5vw;right:auto;bottom:5vh;flex-direction:row}
+  .entrar{left:calc(40% + 30%)}
+}
+@media(prefers-reduced-motion:reduce){.volante i{animation:none}.embalagem{display:none}}

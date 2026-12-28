@@ -1,0 +1,17 @@
+.partida{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:repeating-linear-gradient(#292826,#161616 31px,#080808 32px,#464441 35px);border-bottom:12px solid var(--amarelo);box-shadow:0 26px 70px 10px #ffa51f99;animation:portao 1.75s cubic-bezier(.7,0,.25,1) forwards}
+.partida div{font:var(--titulo);font-size:min(21vw,128px);line-height:.9;text-transform:uppercase;text-align:center;transform:skew(-9deg);text-shadow:4px 6px #090909;animation:chegada .45s var(--saida)}
+.partida span{display:block;color:var(--amarelo);font-size:.46em;letter-spacing:.45em;padding-left:.45em}
+.partida div:after{content:"";display:block;height:9px;background:repeating-linear-gradient(120deg,var(--amarelo) 0 16px,transparent 16px 20px);margin-top:20px;transform-origin:left;animation:acelerar .8s ease-out}
+#pular{position:absolute;bottom:10%;background:#151515;padding:0 16px;border:1px solid #888;border-radius:24px}
+@keyframes portao{0%,46%{transform:none}100%{transform:translateY(-104%);visibility:hidden}}
+@keyframes chegada{from{transform:translateX(-100vw) skew(-16deg)}}
+@keyframes acelerar{from{transform:scaleX(0)}}
+body:has(:target) .partida,body:has(:focus-visible:not(#pular)) .partida{display:none}
+#conteudo a.linha{display:flex;text-decoration:none;color:var(--amarelo);min-height:48px;align-items:center}
+@media(prefers-reduced-motion:reduce){.partida{display:none}}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){
+#lista button{animation:subida linear both;animation-timeline:view();animation-range:entry 0% entry 25%}
+@keyframes subida{from{opacity:.3;transform:translateY(24px)}}
+}
+}

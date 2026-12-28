@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Severo Garage • Burgers com nome de carro — Conceito independente da Marcos Dev</title>
+<meta name="theme-color" content="#151515">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Abre o Opalão, o Fuca e o Dojão camada por camada, descobre qual combina com a tua fome e dirige um carro clássico até a garagem pelas estradas do Rio Grande do Sul. Conceito independente da Marcos Dev, com receitas ilustrativas.">
+<meta property="og:title" content="Severo Garage • Burgers com nome de carro">
+<meta property="og:description" content="Abre o burger camada por camada e dirige até a tua garagem. Conceito independente da Marcos Dev.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marcosdevweb.com.br/projetos/severo-garage/">
+<meta property="og:image" content="https://marcosdevweb.com.br/projetos/severo-garage/assets/images/cartao-estrada-da-fome.jpg">
+<meta property="og:image:alt" content="Maquete noturna: um carro clássico amarelo segue pela estrada iluminada até uma garagem de portão aberto. Conceito independente da Marcos Dev.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/main.css">
+<script src="scripts/logica.js" defer></script>
+<script src="scripts/main.js" defer></script>
+<link rel="stylesheet" href="styles/rota.css">
+<link rel="stylesheet" href="styles/estrada.css">
+</head>
+<body>
+<div class="partida"><div aria-hidden="true">Severo<span>Garage</span></div><button id="pular">Pular abertura ↑</button></div>
+<svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-camadas" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-fome" viewBox="0 0 24 24"><path d="M3 19a10 10 0 1 1 18 0zM12 6v2M5 10l2 1M19 10l-2 1M12 15l4-7"/><circle cx="12" cy="15" r="1"/></symbol>
+<symbol id="i-burger" viewBox="0 0 24 24"><path d="M2 10c0-10 20-10 20 0zM2 13l5 1 5-1 5 1 5-1M3 17h18q0 4-4 4H7q-4 0-4-4zM9 7h.1M14 6h.1"/></symbol>
+<symbol id="i-carro" viewBox="0 0 24 24"><path d="M2 16v-3l2-1 2-5h10l3 5 3 1v4h-2M8 16h8M2 16h2M6 12h13"/><circle cx="6" cy="16" r="2"/><circle cx="18" cy="16" r="2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-inteiro" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M9 9h6v6H9z"/></symbol>
+<symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-seta" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-fechar" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="vitrine" id="inicio"><header class="topo">
+<h1 class="marca">Severo <small>Garage</small></h1>
+<button class="selo" data-ir="sobre" aria-haspopup="dialog">Conceito independente <b>da Marcos Dev</b></button>
+</header>
+
+<main>
+<section class="cena" aria-label="Burgers da Severo Garage">
+<div class="parede" aria-hidden="true">
+<div class="letreiro">Severo<small>Garage</small></div>
+<i class="po"></i><i class="po"></i><i class="po"></i><i class="po"></i><i class="po"></i><i class="po"></i>
+</div>
+<div class="bancada" aria-hidden="true"><div class="tampo"></div><div class="frente"></div></div>
+<div class="maquinas" aria-hidden="true"></div>
+<ol class="etiquetas" aria-hidden="true"></ol>
+<div class="clarao" aria-hidden="true"></div>
+<div class="embalagem" aria-hidden="true"><div class="saco"><b>Severo</b><small>Garage</small><i>pra viagem</i></div></div>
+<button id="burger" aria-expanded="false" aria-describedby="dica"></button>
+<div class="comandos">
+<button class="redondo anterior" data-ir="anterior" aria-label="Máquina anterior"><svg><use href="#i-seta"/></svg></button>
+<p class="dica" id="dica"><span></span></p>
+<button class="redondo" data-ir="proxima" aria-label="Próxima máquina"><svg><use href="#i-seta"/></svg></button>
+</div>
+</section>
+
+<section class="ficha" aria-label="Máquina na bancada">
+<div class="modelos" role="group" aria-label="Escolher máquina"></div>
+<div class="texto" aria-live="polite"><h2 id="modelo" class="oculto"></h2><p id="descricao"></p></div>
+<div class="tecnica"><small>Ficha técnica · da base ao topo</small><ol id="pecas"></ol></div>
+<p class="aviso">Receita e imagens ilustrativas</p>
+<div class="acoes">
+<button class="primario" data-ir="alternar"><svg><use href="#i-camadas"/></svg><span id="verbo">Desmontar</span></button>
+<button class="contorno" data-ir="querer">Quero esse <svg><use href="#i-seta"/></svg></button>
+</div>
+</section>
+</main>
+
+<nav class="abas" aria-label="Principal">
+<button data-ir="inicio" aria-current="page"><svg><use href="#i-burger"/></svg>Início</button>
+<button data-ir="cardapio"><svg><use href="#i-camadas"/></svg>Cardápio</button>
+<button data-ir="fome" aria-haspopup="dialog"><svg><use href="#i-fome"/></svg>Minha fome</button>
+<button data-ir="historia"><svg><use href="#i-carro"/></svg>História</button>
+<button data-ir="lojas"><svg><use href="#i-pin"/></svg>Mapa</button>
+</nav></div>
+<div class="institucional">
+<section id="cardapio" class="bloco">
+<small>Cardápio · Burgers</small>
+<h2>Clássicos da casa</h2>
+<div id="lista"></div>
+<p class="nota">Seleção ilustrativa. Toca no teu favorito pra ver as camadas na bancada.</p>
+</section>
+<section id="historia"><div class="bloco historia">
+<div class="conto"><small>Porto Alegre · Desde 2016</small><h2>Da garagem<br>pra chapa.</h2>
+<p>A Severo Garage nasceu em Porto Alegre, da paixão dos sócios por carros e hambúrgueres. Por isso os clássicos da casa têm nome de carro.</p></div>
+<ol class="frota" tabindex="0" aria-label="Os três clássicos e os carros que dão nome a eles">
+<li><svg class="carro-lado" viewBox="0 0 200 84" aria-hidden="true"><ellipse cx="100" cy="76" rx="92" ry="5" fill="#0003"/><path class="lataria" d="M8 62Q4 46 24 43Q40 14 88 12Q132 11 152 39Q178 41 192 50Q197 58 192 63Z"/><path class="vidro" d="M54 40Q64 21 88 20V40ZM95 20Q123 21 138 40H95Z"/><circle class="farol" cx="192" cy="50" r="4"/><g class="roda" style="transform-origin:46px 62px"><circle cx="46" cy="62" r="14"/><circle class="calota" cx="46" cy="62" r="7"/><path class="raio" d="M39 62h14M46 55v14"/></g><g class="roda" style="transform-origin:154px 62px"><circle cx="154" cy="62" r="14"/><circle class="calota" cx="154" cy="62" r="7"/><path class="raio" d="M147 62h14M154 55v14"/></g></svg><strong>Fuca</strong><p>No Sul, Fusca é Fuca. Aqui é o clássico direto, de carne e queijo.</p></li>
+<li><svg class="carro-lado" viewBox="0 0 200 84" aria-hidden="true"><ellipse cx="100" cy="76" rx="92" ry="5" fill="#0003"/><path class="lataria" d="M5 62L8 45L58 40L84 19L130 18L172 40L194 45L197 62Z"/><path class="vidro" d="M66 40L88 25L104 24V40ZM111 24L128 24L158 40H111Z"/><circle class="farol" cx="192" cy="50" r="4"/><g class="roda" style="transform-origin:44px 62px"><circle cx="44" cy="62" r="14"/><circle class="calota" cx="44" cy="62" r="7"/><path class="raio" d="M37 62h14M44 55v14"/></g><g class="roda" style="transform-origin:158px 62px"><circle cx="158" cy="62" r="14"/><circle class="calota" cx="158" cy="62" r="7"/><path class="raio" d="M151 62h14M158 55v14"/></g></svg><strong>Opalão</strong><p>Apelido de Opala. Leva cheddar, cebola caramelizada e bacon.</p></li>
+<li><svg class="carro-lado" viewBox="0 0 200 84" aria-hidden="true"><ellipse cx="100" cy="76" rx="92" ry="5" fill="#0003"/><path class="lataria" d="M3 62L4 41L56 39L72 20L134 20L148 39L197 41L198 62Z"/><path class="vidro" d="M63 39L77 26L100 26V39ZM107 26L130 26L140 39H107Z"/><circle class="farol" cx="192" cy="50" r="4"/><g class="roda" style="transform-origin:40px 62px"><circle cx="40" cy="62" r="14"/><circle class="calota" cx="40" cy="62" r="7"/><path class="raio" d="M33 62h14M40 55v14"/></g><g class="roda" style="transform-origin:162px 62px"><circle cx="162" cy="62" r="14"/><circle class="calota" cx="162" cy="62" r="7"/><path class="raio" d="M155 62h14M162 55v14"/></g></svg><strong>Dojão</strong><p>Como o povo chama o Dodge. O mais carregado, com duas cebolas.</p></li>
+</ol>
+<a href="https://www.instagram.com/severogarage/" target="_blank" rel="noopener noreferrer">@severogarage ↗</a>
+</div></section>
+<section id="lojas" class="estrada" aria-labelledby="titulo-estrada">
+<div class="palco" id="palco">
+<canvas id="tela" aria-hidden="true"></canvas>
+<div class="painel-estrada">
+<small>Estrada da Fome · Rio Grande do Sul</small>
+<h2 id="titulo-estrada" tabindex="-1">Pra qual garagem a gente vai?</h2>
+<p id="convite">Toca numa garagem ou dirige até ela.</p>
+<div class="carona" id="carona" role="status" hidden></div>
+<div class="roteiro" id="roteiro" aria-label="Garagens"></div>
+</div>
+<div class="placas" id="placas"></div>
+<button class="volante" id="volante" type="button" aria-label="Carro. Arrasta pelas estradas ou usa as setas pra dirigir"><i aria-hidden="true"></i></button>
+<button class="entrar" id="entrar" type="button" hidden><span></span><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+<div class="botoes-mapa">
+<button class="redondo" data-ir="enquadrar" aria-label="Ver o mapa inteiro"><svg aria-hidden="true"><use href="#i-inteiro"/></svg></button>
+<button class="redondo" data-ir="luz" id="luz" aria-pressed="true" aria-label="Noite ligada. Trocar para dia"><svg aria-hidden="true"><use href="#i-lua"/></svg></button>
+</div>
+</div>
+<div class="nota-estrada">
+<p class="nota">Maquete ilustrativa com parte da rede. Arroio do Meio é entrega feita pela loja de Lajeado. Confere horário, preço e disponibilidade com a loja.</p>
+<a class="canais" href="https://linktr.ee/severo.garage" target="_blank" rel="noopener noreferrer">Outros canais da rede ↗</a>
+</div>
+</section>
+<footer class="rodape">Conceito independente da Marcos Dev · Sem vínculo oficial com a Severo Garage. <a href="#inicio">Voltar ao topo ↑</a></footer></div>
+
+<dialog aria-labelledby="titulo"><div class="folha">
+<button class="redondo fechar" data-ir="fechar" aria-label="Fechar"><svg><use href="#i-fechar"/></svg></button>
+<small class="sobretitulo">Severo Garage</small>
+<h2 id="titulo" tabindex="-1"></h2>
+<div id="conteudo"></div>
+<footer>Conceito independente da Marcos Dev · Receitas e imagens ilustrativas · Nenhum pedido é feito por aqui</footer>
+</div></dialog>
+</body>
+</html>
