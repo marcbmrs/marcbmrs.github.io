@@ -14,10 +14,10 @@ const products = [
 
 // Identidade de cada ambiente. As cores ficam em styles/main.css, em [data-mundo].
 const visual = {
-  batuque:{frase:'O axé do Sul, no toque do tambor.',capa:0,elementos:true,svg:icones.Tambor},
-  candomble:{frase:'A força dos Orixás em cada detalhe.',capa:2,elementos:true,svg:'<ellipse cx="32" cy="32" rx="17" ry="25"/><path d="M32 12c-5 8-5 32 0 40 5-8 5-32 0-40M23 20l5 2M21 28h7M21 36h7M23 44l5-2M41 20l-5 2M43 28h-7M43 36h-7M41 44l-5-2"/>'},
-  umbanda:{frase:'Luz, fé e caridade para o caminho.',capa:6,elementos:true,svg:'<path d="M24 32h16v24H24zM32 32v-5M32 27c-7-6-2-12 0-19 2 7 7 13 0 19M18 56h28M12 20l-5-3M52 20l5-3M12 30H6M52 30h6"/>'},
-  quimbanda:{frase:'Presença e força nas encruzilhadas.',capa:7,elementos:true,svg:'<path d="M32 58V8M27 14l5-7 5 7M14 14v10c0 12 36 12 36 0V14M10 19l4-6 4 6M46 19l4-6 4 6M25 44h14"/>'}
+  batuque:{frase:'O axé do Sul, no toque do tambor.',capa:0,elementos:true},
+  candomble:{frase:'A força dos Orixás em cada detalhe.',capa:2,elementos:true},
+  umbanda:{frase:'Luz, fé e caridade para o caminho.',capa:6,elementos:true},
+  quimbanda:{frase:'Presença e força nas encruzilhadas.',capa:7,elementos:true}
 }
 const $ = id=>document.getElementById(id)
 const dialog=document.querySelector('dialog')
@@ -35,7 +35,7 @@ const cta=(act,label,id)=>button(act,label,id,'cta')
 const href=(...parts)=>'#/'+parts.map(encodeURIComponent).join('/')
 const link=(to,label,cls='link')=>`<a class="${cls}" href="${to}">${label}</a>`
 const trad=id=>tradicoes.find(t=>t.id===id)
-const symbol=id=>`<svg class="symbol" viewBox="0 0 64 64" aria-hidden="true">${visual[id].svg}</svg>`
+const symbol=id=>`<img class="symbol" src="assets/images/religioes/${id}-216w.webp" alt="" width="216" height="216">`
 const refLabel=r=>{const [t,n]=r.split(':');return trad(t).nome+(n?' · '+n:'')}
 const inTrad=(p,t)=>p.refs.some(r=>r.split(':')[0]===t)
 const tags=p=>[...new Set(p.refs.map(r=>trad(r.split(':')[0]).nome))].join(' · ')

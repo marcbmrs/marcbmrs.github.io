@@ -80,7 +80,7 @@ html:not(.motion) .pausa{display:none}
 .world{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:460px;padding:24px;border-radius:22px;border:1px solid var(--line);background:var(--pattern),var(--s1);background-color:var(--s1);color:var(--text)}
 .world:before{content:"";position:absolute;inset:40% 0 0;z-index:-1;background:linear-gradient(transparent,var(--s1) 55%)}
 .world .photo{position:absolute;inset:0 0 auto;z-index:-2;margin:0;border-radius:0;background:none;-webkit-mask:linear-gradient(#000 50%,transparent 98%);mask:linear-gradient(#000 50%,transparent 98%)}
-.world .symbol{width:58px;height:58px;padding:11px;border-radius:50%;background:var(--fill);color:var(--on);stroke-width:2.4;margin-bottom:8px}
+.world .symbol{width:78px;height:78px;margin-bottom:8px;border-radius:50%;box-shadow:0 6px 18px #0009}
 .world strong{font:30px/1.1 Georgia,serif;color:var(--hi)}
 .world span{font-size:15px;color:var(--text);line-height:1.4}
 .meaning{position:relative;isolation:isolate;overflow:hidden;display:grid;place-content:center;text-align:center;min-height:min(620px,78svh);padding:60px 16px;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
@@ -109,7 +109,7 @@ html:not(.motion) .pausa{display:none}
 .cover{position:relative;width:min(100%,400px);justify-self:center}
 .cover .photo{border-radius:50%;border:6px solid var(--s2);outline:1px solid var(--hi);margin:0}
 .cover>span{position:absolute;right:0;bottom:0;background:var(--fill);color:var(--on);border-radius:50%;padding:16px;display:flex}
-.cover .symbol{width:64px;height:64px;stroke-width:2}
+.cover .symbol{width:64px;height:64px}
 #world,#refs{animation:enter .45s ease-out}
 @keyframes enter{from{opacity:0;transform:translateY(10px)}}
 
@@ -135,7 +135,7 @@ article .empty,.empty{grid-column:1/-1}
 .dots i{width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 1px var(--mute)}
 .dots.big i{width:34px;height:34px}
 /* Elementos próprios do ambiente */
-.icone,.symbol{stroke-linecap:round;stroke-linejoin:round}
+.icone{stroke-linecap:round;stroke-linejoin:round}
 .f{fill:color-mix(in srgb,currentColor 22%,transparent)}
 .icone{width:44px;height:44px;stroke-width:2;color:var(--hi)}
 .anel,.fios{stroke:none;overflow:visible}
@@ -218,7 +218,7 @@ header{height:62px;justify-content:center;padding-top:env(safe-area-inset-top);b
 .worlds,dialog .worlds{gap:10px}
 .hero .sky{-webkit-mask:linear-gradient(#000,transparent 45%);mask:linear-gradient(#000,transparent 45%)}
 #escolha{padding-block:40px 48px}
-.world{min-height:264px;padding:14px;border-radius:18px}.world .symbol{width:44px;height:44px;padding:8px;margin-bottom:4px}
+.world{min-height:264px;padding:14px;border-radius:18px}.world .symbol{width:62px;height:62px;margin-bottom:4px}
 .world strong{font-size:22px}.world span{font-size:13px}
 .meaning{min-height:min(440px,62svh)}.meaning p{font-size:16px}
 .craft{grid-template-columns:1fr;gap:60px}
