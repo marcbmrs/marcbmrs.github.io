@@ -96,7 +96,7 @@ function verQuadro(i){
   quadros.forEach((q,k)=>{q.classList.toggle('ativo',k===quadro);q.setAttribute('aria-hidden',k!==quadro)})
   document.querySelectorAll('#marcas [data-act=quadro]').forEach((b,k)=>{b.classList.toggle('vista',k<quadro);k===quadro?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})
   $('destaque').href=href(p.refs[0].split(':')[0],'peca',p.id)
-  $('destaque').innerHTML=`<strong>${p.name}</strong><span>${tags(p)} · ${money(p.price)}</span>`
+  $('destaque').innerHTML=`<strong>${p.name}</strong><span>${tags(p)} · ${money(p.price)}</span><span class="ver">Ver peça →</span>`
 }
 // O detalhe de uma peça do catálogo ilustra o cartão de cada religião e a apresentação da loja.
 const detalhe=pasta=>`<span class="photo"><img src="${fotoPeca(pasta,2,900)}" alt="" loading="lazy" width="900" height="1350"></span>`
@@ -104,17 +104,27 @@ const capa=id=>detalhe(visual[id].capa)
 const worldCards=()=>tradicoes.map(t=>`<a class="world" data-mundo="${t.id}" href="${href(t.id)}">${capa(t.id)}${symbol(t.id)}<strong>${t.nome}</strong><span>${visual[t.id].frase}</span></a>`).join('')
 
 function grid(){
-  $('filters').innerHTML=['Todos','Joias','Semijoias','Chapéus'].map(c=>
+  const daqui=products.filter(p=>world==='inicio'||inTrad(p,world))
+  $('filters').innerHTML=['Todos',...['Joias','Semijoias','Chapéus'].filter(c=>daqui.some(p=>p.category===c))].map(c=>
     `<button data-act="filter" aria-pressed="${category===c}">${c}</button>`).join('')
   // Uma peça de cada entidade por vez, para a vitrine começar variada.
   const ordem=p=>Number(p.peca.pasta.split('-').pop())
-  const lista=products.filter(p=>(category==='Todos'||category===p.category)&&(world==='inicio'||inTrad(p,world))).sort((a,b)=>ordem(a)-ordem(b))
+  let lista=daqui.filter(p=>category==='Todos'||category===p.category).sort((a,b)=>ordem(a)-ordem(b))
+  if(world==='inicio')lista=alternar(lista,ordem)
   $('mais').innerHTML=!todas&&lista.length>vitrine?button('todas',`Ver todas as ${lista.length} peças`,'','cta'):''
   $('grid').innerHTML=lista.slice(0,todas?undefined:vitrine).map(p=>
     `<article><a class="product" href="${href(world,'peca',p.id)}">${photo(p.id)}${p.name}${world==='inicio'?`<span class="tag">${tags(p)||'Sem tradição específica'}</span>`:''}</a>
     <p>${p.stock?money(p.price):'Esgotado'}</p>
-    ${p.stock?`<button class="add" aria-label="${nomeAdd(p)}" aria-disabled="${p.qty===p.stock}" data-act="add" data-id="${p.id}">${selo(p)}</button>`:''}</article>`).join('')||
-    `<p class="empty">Nenhuma peça pronta nesta linha. ${button('refs','Encomendar por referência ↓','','link')}</p>`
+    ${p.stock?`<button class="add" aria-label="${nomeAdd(p)}" aria-disabled="${p.qty===p.stock}" data-act="add" data-id="${p.id}">${selo(p)}</button>`:''}</article>`).join('')
+}
+// Na página inicial as religiões se revezam, e o tipo de peça muda de uma entidade para a outra.
+function alternar(lista,ordem){
+  const filas=tradicoes.map((t,i)=>{
+    const l=lista.filter(p=>p.refs[0].startsWith(t.id+':')), entidades=[...new Set(l.map(p=>p.refs[0]))]
+    const posicao=p=>entidades.indexOf(p.refs[0]), volta=p=>(ordem(p)+3*(posicao(p)+i+1))%4
+    return l.sort((a,b)=>volta(a)-volta(b)||posicao(a)-posicao(b))
+  })
+  return Array.from({length:Math.max(...filas.map(f=>f.length))},(_,k)=>filas.map(f=>f[k])).flat().filter(Boolean)
 }
 function count(){
   const n=products.reduce((sum,p)=>sum+p.qty,0)
@@ -307,7 +317,7 @@ const views={
     const d=p.peca
     show(p.name,galeria(d)+`<h3>${money(p.price)}</h3><p>${p.category} · Imagem ilustrativa</p>`+fichaPeca(d)+
       p.refs.filter(r=>r.includes(':')).map(r=>link(href(r.split(':')[0],'entidade',r.split(':')[1]),refLabel(r)+' ↗')).join('')+
-      `<div class="sticky">${p.stock>p.qty?cta('add','Adicionar à sacola',p.id):p.stock?link(href(world,'sacola'),'Estoque já na sacola','cta'):'Esgotado'}</div>`)
+      `<div class="sticky">${p.stock>p.qty?cta('add','Adicionar à sacola · '+money(p.price),p.id):p.stock?link(href(world,'sacola'),'Estoque já na sacola','cta'):'Esgotado'}</div>`)
   },
   entidade(name){
     const t=trad(world), item=findItem(t,name)
@@ -375,7 +385,8 @@ const views={
   },
   pedido(number){
     const encomenda=requests.some(r=>r.number===number)
-    if(!encomenda&&!orders.some(o=>String(o.number)===number))return false
+    if(!encomenda&&!orders.some(o=>String(o.number)===number))return /^E?\d+$/.test(number)&&
+      show('Pedido reiniciado','<p>Esta é uma demonstração: os pedidos ficam só enquanto a página está aberta e recomeçam ao recarregar.</p>'+cta('close','Voltar à loja'))
     show((encomenda?'Encomenda #':'Pedido #')+number,(encomenda?
       '<h3>Pedido de orçamento simulado</h3><p>Nenhum valor foi cobrado. Na loja real, o artesão confirma medidas, prazo e valor antes da produção.</p>':
       '<h3>Pagamento simulado</h3><p>Nenhum valor foi cobrado. Veja como o pedido chega ao painel da loja.</p>')+
@@ -392,24 +403,52 @@ const views={
   }
 }
 
-function route(){
+// Voltar devolve a tela como estava: rolagem, busca, foto da galeria, filtro e lista aberta.
+const memoria=new Map(), chave=()=>history.state?.k||'primeira'
+let atual=chave()
+const roladas=['.prontas','.galeria']
+function guardarTela(){
+  memoria.set(atual,{hash:tela,y:scrollY,category,todas,topo:dialog.scrollTop,busca:$('query')?.value,
+    foco:dialog.contains(document.activeElement)&&document.activeElement.getAttribute('href'),lados:roladas.map(s=>dialog.querySelector(s)?.scrollLeft)})
+}
+function voltarTela(){
+  guardarTela()
+  atual=chave()
+  const m=memoria.get(atual)
+  route(m?.hash===location.hash?m:null)
+}
+let tela=location.hash
+function route(m){
   const [w,view='',arg='']=location.hash.slice(2).split('/').map(decodeURIComponent)
   const next=trad(w)?w:'inicio'
-  if(next!==world){world=next;category='Todos';todas=false;page()}
-  if((!Object.hasOwn(views,view)||views[view](arg)===false)&&dialog.open)dialog.close()
+  tela=location.hash
+  if(next!==world){
+    world=next;category=m?.category||'Todos';todas=!!m?.todas
+    page()
+    if(m)scrollTo(0,m.y)
+  }
+  if(!Object.hasOwn(views,view)||views[view](arg)===false){if(dialog.open)dialog.close()}
+  else if(m){
+    if(m.busca){$('query').value=m.busca;$('query').oninput()}
+    if(m.foco)[...dialog.querySelectorAll('a')].find(a=>a.getAttribute('href')===m.foco)?.focus({preventScroll:true})
+    roladas.forEach((s,i)=>{const el=dialog.querySelector(s);if(el&&m.lados[i])el.scrollTo({left:m.lados[i],behavior:'instant'})})
+    dialog.scrollTo({top:m.topo,behavior:'instant'})
+  }
 }
 // d conta quantas telas foram abertas sobre a página, para fechar todas de uma vez.
 function go(hash,replace){
+  guardarTela()
   // Painel de outra religião: a página dela entra no histórico antes, para fechar e permanecer nela.
   const parts=hash.split('/')
-  if(parts.length>2&&parts[1]!==world&&!replace)history.pushState({d:0},'',parts.slice(0,2).join('/'))
+  if(parts.length>2&&parts[1]!==world&&!replace)history.pushState({d:0,k:Date.now()+'p'},'',parts.slice(0,2).join('/'))
   const d=hash.split('/').length>2?(history.state?.d||0)+(replace?0:1):0
   // Painel aberto por link direto não tem página da loja antes dele: fechar vai para a religião.
   const direto=d>0&&(history.state?.direto||(!history.state&&location.hash.split('/').length>2))
-  history[replace?'replaceState':'pushState']({d,direto},'',hash)
+  atual=Date.now()+'-'+memoria.size+Math.random()
+  history[replace?'replaceState':'pushState']({d,direto,k:atual},'',hash)
   // Ao trocar de religião, a nova identidade se abre como luz a partir do toque.
   const next=trad(parts[1])?parts[1]:'inicio'
-  if(motion&&next!==world&&document.startViewTransition)document.startViewTransition(route)
+  if(motion&&next!==world&&document.startViewTransition)document.startViewTransition(()=>route())
   else route()
 }
 function close(){
@@ -484,7 +523,7 @@ function clarear(){
 const abrindo=()=>root.classList.contains('abertura')&&!root.classList.contains('clareia')
 const scrollToId=id=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
 
-addEventListener('popstate',route)
+addEventListener('popstate',voltarTela)
 // A miniatura marcada acompanha a foto em tela. O evento scroll não sobe, por isso a captura.
 dialog.addEventListener('scroll',e=>{
   if(!e.target.classList?.contains('galeria'))return
@@ -493,7 +532,7 @@ dialog.addEventListener('scroll',e=>{
 },true)
 // Passar entre referências com as setas do teclado ou deslizando o dedo.
 const trocar=passo=>dialog.classList.contains('imersivo')&&dialog.querySelector(`[data-troca="${passo}"]`).click()
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')trocar(1);if(e.key==='ArrowLeft')trocar(-1)})
+document.addEventListener('keydown',e=>{if(e.target.closest?.('.prontas'))return;if(e.key==='ArrowRight')trocar(1);if(e.key==='ArrowLeft')trocar(-1)})
 // Na fileira de peças prontas, deslizar passa as peças e não troca de referência.
 let toque=null
 dialog.addEventListener('touchstart',e=>{toque=e.target.closest('.prontas')?null:e.changedTouches[0]},{passive:true})
@@ -507,6 +546,11 @@ montarVitrine()
 $('marcas').addEventListener('animationend',()=>verQuadro(quadro+1))
 new IntersectionObserver(([e])=>$('marcas').classList.toggle('longe',!e.isIntersecting),{threshold:.3}).observe($('vitrine'))
 const topo=$('vitrine').parentNode
+// A foto do topo inteira abre a peça em tela; o link com o nome atende o teclado.
+topo.addEventListener('click',e=>{
+  const v=$('vitrine').getBoundingClientRect()
+  if(e.isTrusted&&!e.target.closest('a,button,.herotext')&&e.clientX>=v.left&&e.clientY<=v.bottom)$('destaque').click()
+})
 let dedo=null
 topo.addEventListener('touchstart',e=>{dedo=e.changedTouches[0]},{passive:true})
 topo.addEventListener('touchend',e=>{

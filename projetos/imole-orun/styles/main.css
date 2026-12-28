@@ -7,6 +7,8 @@
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
+/* Deslizar para o lado passa peças; não aciona o voltar do navegador. */
+html,body{overscroll-behavior-x:none}
 html{color-scheme:dark;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Arial,sans-serif;transition:background-color .35s}
 button,a{color:inherit;cursor:pointer;text-decoration:none;font:inherit;touch-action:manipulation}
@@ -59,6 +61,8 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .destaque>a strong{display:block;font:400 25px/1.2 Georgia,serif;color:var(--text)}
 .destaque>a span{display:block;font-size:14px;color:var(--text);opacity:.86;margin-top:4px}
 .destaque>a:hover strong{color:var(--hi)}
+.destaque>a .ver{color:var(--hi);opacity:1;font-weight:bold}
+#vitrine:not(:empty)~.sky{cursor:pointer}
 .marcas{display:flex;align-items:center;flex:none}
 .marcas button{display:grid;place-items:center;width:44px;height:44px;padding:0 3px;background:none;border:0;color:var(--text)}
 .marcas i{position:relative;overflow:hidden;width:100%;height:3px;border-radius:3px;background:#ffffff4d}
@@ -119,7 +123,6 @@ html:not(.motion) .pausa{display:none}
 #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 18px}
 article{position:relative}
 article p{margin:5px 0;font-weight:bold;color:var(--hi)}
-article .empty,.empty{grid-column:1/-1}
 .product{display:block;font:20px/1.25 Georgia,serif}
 .product .tag{margin-top:4px}
 .photo{display:block;aspect-ratio:1;overflow:hidden;border-radius:16px;margin-bottom:12px;position:relative;background:var(--s2)}
@@ -242,7 +245,7 @@ header{height:62px;justify-content:center;padding-top:env(safe-area-inset-top);b
 .cover>span{padding:11px}.cover .symbol{width:42px;height:42px}
 .worldhero .phrase{font-size:19px}
 .buttons>*{width:100%}
-.chips{margin-inline:-16px;padding-inline:16px}
+.chips{margin-inline:-16px;padding-inline:16px;gap:6px}.chips button{padding-inline:clamp(6px,calc((100vw - 272px)/8),19px)}
 #grid{grid-template-columns:1fr 1fr;gap:22px 12px}
 .product{font-size:17px}
 .entities{grid-template-columns:1fr 1fr;gap:10px}
@@ -324,10 +327,12 @@ dialog.imersivo{width:100%;padding:0;border:0;background:#070707}
 
 .rosinha{fill:#c5202c;stroke:#5e0a12;stroke-width:1;stroke-linecap:round}.rosinha .folha{fill:#2f6b3c;stroke:none}
 
+@media(min-width:1001px){.ficha .prontas{width:max-content;max-width:88vw;grid-auto-columns:150px}}
+
 /* Peças com galeria */
 .photo.colar img{object-position:50% 100%}.photo.pingente img{object-position:50% 80%}
-.galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;scrollbar-width:none;background:var(--s2)}
-.galeria img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
+.galeria{width:min(100%,calc(57dvh*2/3));margin-inline:auto;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;scrollbar-width:none;background:var(--s2)}
+.galeria img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;scroll-snap-align:start}
 /* Chapéu em uso: o corte preserva o topo da foto */
 .chapeu img:last-child,.chapeu+.miniaturas button:last-child img{object-position:50% 0}
 .miniaturas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 14px}
@@ -387,7 +392,7 @@ dialog.imersivo{width:100%;padding:0;border:0;background:#070707}
 .motion .quadro img{scale:1.14;transition:scale 8s cubic-bezier(.2,.6,.3,1)}
 .motion .quadro.ativo img{scale:1}
 .motion .marcas [aria-current] i:before{animation:encher 6s linear both}
-.motion .marcas:is(.parada,.longe) i:before,.motion:has(dialog[open]) .marcas i:before{animation-play-state:paused!important}
+.motion .marcas:is(.parada,.longe) i:before,.motion.abertura:not(.clareia) .marcas i:before,.motion:has(dialog[open]) .marcas i:before{animation-play-state:paused!important}
 @keyframes encher{from{transform:scaleX(0)}to{transform:none}}
 .motion .line>*{animation:subir 1s cubic-bezier(.16,1,.3,1) .15s both}
 .motion .line+.line>em{animation:subir 1s cubic-bezier(.16,1,.3,1) .27s both,brilho 7s ease-in-out 1.4s infinite}
