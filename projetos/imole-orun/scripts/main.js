@@ -23,7 +23,7 @@ const orders=[]
 const requests=[]
 let world=null
 let category='Todos'
-let todas=false
+let mais=0
 let entidade=''
 const vitrine=12
 
@@ -105,7 +105,7 @@ function verQuadro(i){
 // O detalhe de uma peça do catálogo ilustra o cartão de cada religião e a apresentação da loja.
 const detalhe=pasta=>`<span class="photo"><img src="${fotoPeca(pasta,2,900)}" alt="" loading="lazy" width="900" height="1350"></span>`
 const capa=id=>detalhe(visual[id].capa)
-const worldCards=()=>tradicoes.map(t=>`<a class="world" data-mundo="${t.id}" href="${href(t.id)}">${capa(t.id)}${symbol(t.id)}<strong>${t.nome}</strong><span>${visual[t.id].frase}</span></a>`).join('')
+const worldCards=atual=>tradicoes.map(t=>`<a class="world" data-mundo="${t.id}" href="${href(t.id)}" ${t.id===atual?'aria-current="page"':''}>${t.id===atual?'<em class="aqui">Você está aqui</em>':''}${capa(t.id)}${symbol(t.id)}<strong>${t.nome}</strong><span>${visual[t.id].frase}</span></a>`).join('')
 
 // Medalhas que filtram a vitrine da religião: só entram as entidades que têm peça.
 const daEntidade=(p,nome)=>p.refs.includes(world+':'+nome)
@@ -115,6 +115,19 @@ function medalhas(){
   $('entidades').innerHTML=itens.length?`<button data-act="entidade" data-id="" class="todas"><span class="medalha"><svg viewBox="0 0 24 24" aria-hidden="true">${visual[world].linha}</svg></span>Todas</button>`+
     itens.map(([n,c])=>`<button data-act="entidade" data-id="${n}">${medalha(n,c)}${n}</button>`).join(''):''
 }
+// Peças ligadas a uma referência do guia: as dela ou, nos reinos, as das entidades que o guia lista pelo mesmo nome.
+const listadas=(t,c)=>(c.Entidades||'').split(', ').filter(n=>findItem(t,n))
+const pecasDe=(t,nome,c)=>{const nomes=c.Entidades?listadas(t,c):[nome];return nomes.flatMap(n=>products.filter(p=>p.refs.includes(t.id+':'+n)))}
+// Cartão da vitrine. Dentro da religião, mostra a entidade e o símbolo que a própria peça cita.
+const simboloDe=p=>citados(p).simbolos[0]
+function cartao(p){
+  const s=world!=='inicio'&&simboloDe(p), nome=entidade?s:p.refs[0].split(':')[1]
+  return `<article><a class="product" href="${href(world,'peca',p.id)}">${photo(p.id)}${p.name}${world==='inicio'?`<span class="tag">${tags(p)||'Sem tradição específica'}</span>`:nome?`<span class="tag de">${s?icone(s):''}${nome}</span>`:''}</a>
+    <p>${p.stock?money(p.price):'Esgotado'}</p>
+    ${p.stock?`<button class="add" aria-label="${nomeAdd(p)}" aria-disabled="${p.qty===p.stock}" data-act="add" data-id="${p.id}">${selo(p)}</button>`:''}</article>`
+}
+// Fileira do início: peças das quatro religiões, diferentes das que abrem "Toda a coleção".
+const fileira=()=>$('fileira').innerHTML=alternar([...products]).filter(p=>!destaques.includes(p)).slice(vitrine,vitrine+8).map(cartao).join('')
 // Número da peça dentro da entidade.
 const ordem=p=>Number(p.peca.pasta.split('-').pop())
 function grid(){
@@ -125,20 +138,19 @@ function grid(){
   $('conhecer').innerHTML=entidade?link(href(world,'entidade',entidade),`Conhecer ${entidade} ›`):''
   $('filters').innerHTML=['Todos',...['Joias','Semijoias','Chapéus'].filter(c=>daqui.some(p=>p.category===c))].map(c=>
     `<button data-act="filter" aria-pressed="${category===c}">${c}</button>`).join('')
-  // Uma peça de cada entidade por vez, para a vitrine começar variada.
   let lista=daqui.filter(p=>category==='Todos'||category===p.category).sort((a,b)=>ordem(a)-ordem(b))
-  if(world==='inicio')lista=alternar(lista)
-  $('mais').innerHTML=!todas&&lista.length>vitrine?button('todas',`Ver todas as ${lista.length} peças`,'','cta'):''
-  $('grid').innerHTML=lista.slice(0,todas?undefined:vitrine).map(p=>
-    `<article><a class="product" href="${href(world,'peca',p.id)}">${photo(p.id)}${p.name}${world==='inicio'?`<span class="tag">${tags(p)||'Sem tradição específica'}</span>`:''}</a>
-    <p>${p.stock?money(p.price):'Esgotado'}</p>
-    ${p.stock?`<button class="add" aria-label="${nomeAdd(p)}" aria-disabled="${p.qty===p.stock}" data-act="add" data-id="${p.id}">${selo(p)}</button>`:''}</article>`).join('')
+  if(!entidade)lista=alternar(lista)
+  // A vitrine da religião abre com uma peça de cada entidade; depois vêm mais 12 por vez.
+  const inicial=world!=='inicio'&&!entidade&&category==='Todos'?Math.max(vitrine,new Set(lista.map(p=>p.refs[0])).size):vitrine
+  const n=Math.min(lista.length,inicial+mais*vitrine), resta=lista.length-n
+  $('mais').innerHTML=resta?`<p class="tag">${n} de ${lista.length} peças</p>${button('mais',`Ver mais ${contar(Math.min(vitrine,resta))}`,'','cta')}`:''
+  $('grid').innerHTML=lista.slice(0,n).map(cartao).join('')
 }
 // Na página inicial as religiões se revezam, e o tipo de peça muda de uma entidade para a outra.
 function alternar(lista){
   const filas=tradicoes.map((t,i)=>{
     const l=lista.filter(p=>p.refs[0].startsWith(t.id+':')), entidades=[...new Set(l.map(p=>p.refs[0]))]
-    const posicao=p=>entidades.indexOf(p.refs[0]), volta=p=>(ordem(p)+3*(posicao(p)+i+1))%4
+    const posicao=p=>entidades.indexOf(p.refs[0]), volta=p=>ordem(p)>4?4:(ordem(p)+3*(posicao(p)+i+1))%4
     return l.sort((a,b)=>volta(a)-volta(b)||posicao(a)-posicao(b))
   })
   return Array.from({length:Math.max(...filas.map(f=>f.length))},(_,k)=>filas.map(f=>f[k])).flat().filter(Boolean)
@@ -203,6 +215,7 @@ function page(){
     abaInicio.setAttribute('aria-current','page')
   }
   $('home').hidden=!!t
+  if(!t)fileira()
   medalhas()
   $('world').innerHTML=t?`<section class="worldhero ${cenas[world]?'comcena':''}">${cenas[world]?cena('capa',1536)+`<canvas class="particulas" data-efeito="${cenas[world].capa.efeito}" aria-hidden="true"></canvas>`:''}<div class="intro"><small>Imole Orun</small><h1>${t.nome}</h1>
     <p class="phrase">${visual[world].frase}</p><p>${t.intro}</p>
@@ -210,7 +223,7 @@ function page(){
     ${cenas[world]?'':`<div class="cover">${capa(world)}<span>${symbol(world)}</span></div>`}</section>${visual[world].elementos?`<div class="varal">${fios(t)}</div>`:''}`:''
   $('refs').innerHTML=t?`<div class="wrap"><p class="note">${t.validado?'Referências da Imole Orun.':'Conteúdo de pesquisa, em validação pela loja.'} As correspondências podem variar entre casas e tradições.</p>${t.nota?`<p class="note">${t.nota}</p>`:''}
     ${t.grupos.map(([titulo,itens])=>`<h2>${titulo}</h2><div class="entities">${itens.map(([nome,c])=>
-      `<a class="entity" href="${href(world,'entidade',nome)}">${visual[world].elementos?cena(nome,640,'loading="lazy" width="640" height="427"')+medalha(nome,c):`<span class="dots">${dots(c.Cores)}</span>`}<strong>${nome}</strong><span>${c.Símbolos||c.Domínio||c.Cores}</span></a>`).join('')}</div>`).join('')}
+      `<a class="entity" href="${href(world,'entidade',nome)}">${visual[world].elementos?cena(nome,640,'loading="lazy" width="640" height="427"')+medalha(nome,c):`<span class="dots">${dots(c.Cores)}</span>`}<strong>${nome}</strong><span>${c.Símbolos||c.Domínio||c.Cores}</span>${(c.Símbolos||c.Entidades)&&!pecasDe(t,nome,c).length?'<em class="aqui">Sob encomenda</em>':''}</a>`).join('')}</div>`).join('')}
     ${visual[world].elementos?`<h2>Ferramentas e símbolos</h2><p class="lead">Toque em uma ferramenta para ver a quem ela pertence.</p><div class="ferramentas">${
       [...new Set(t.grupos.flatMap(([,itens])=>itens.flatMap(([,c])=>simbolos(c.Símbolos))))].map(s=>
       `<a href="${href(world,'simbolo',s)}">${icone(s)}${s}</a>`).join('')}</div>`:''}
@@ -268,13 +281,16 @@ async function revelar(antigas){
 function orixa(t,item,prontas){
   const antigas=congelar()
   const [nome,c]=item, d=cenas[world][nome], lista=t.grupos.flatMap(g=>g[1]), k=lista.indexOf(item)
+  const titulo=c.Símbolos?'Peças prontas':c.Entidades?'Peças das entidades deste reino':'Peças da religião'
   const vizinho=(passo,rotulo)=>{const [n]=lista[(k+passo+lista.length)%lista.length];return `<a data-troca="${passo}" href="${href(world,'entidade',n)}" aria-label="${rotulo}: ${n}">${passo<0?'‹ ':''}${n}${passo>0?' ›':''}</a>`}
   show(nome,`<div class="palco" aria-hidden="true">${cena(nome,1536)}<canvas class="particulas" data-efeito="${d.efeito}"></canvas>${fio(nome,c)}</div>
     <div class="ficha">${medalha(nome,c)}<p class="lugar">${d.lugar}</p><p class="nomeorixa" aria-hidden="true">${nome}</p>
-    <dl>${c.Cores?`<dt>Cores</dt><dd><span class="dots">${dots(c.Cores)}</span>${c.Cores}</dd>`:''}${Object.entries(c).filter(([k])=>!['Cores','Símbolos'].includes(k)).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-    <div class="ferramentas">${simbolos(c.Símbolos).map(s=>`<a href="${href(world,'simbolo',s)}">${icone(s)}${s}</a>`).join('')}</div>
+    <dl>${c.Cores?`<dt>Cores</dt><dd><span class="dots">${dots(c.Cores)}</span>${c.Cores}</dd>`:''}${Object.entries(c).filter(([k])=>!['Cores','Símbolos'].includes(k)).map(([k,v])=>`<dt>${k}</dt><dd>${k==='Entidades'?v.split(', ').map(n=>findItem(t,n)?link(href(world,'entidade',n),n+' ›'):`<span>${n}</span>`).join(''):v}</dd>`).join('')}</dl>
+    ${c.Símbolos?`<div class="ferramentas" role="group" aria-label="Símbolos de ${nome}">${simbolos(c.Símbolos).map(s=>`<button data-act="destacar" data-id="${s}" aria-pressed="false">${icone(s)}${s}</button>`).join('')}</div>`:''}
     ${c.Símbolos?link(href(world,'encomendar',nome),'Encomendar peça artesanal','cta'):''}
-    ${prontas.length?`<h3>Peças prontas</h3><div class="prontas">${prontas.map(p=>`<a href="${href(world,'peca',p.id)}">${photo(p.id)}<span>${p.name}</span><b>${money(p.price)}</b></a>`).join('')}</div>`:''}
+    ${prontas.length?`<h3 class="titulopecas" aria-live="polite">${titulo}</h3><div class="prontas">${prontas.map(p=>`<a href="${href(world,'peca',p.id)}" data-simbolos="${citados(p).simbolos.join('|')}"><span class="comselo">${photo(p.id)}${simboloDe(p)?`<i class="selo">${icone(simboloDe(p))}</i>`:''}</span><span>${p.name}</span><b>${money(p.price)}</b></a>`).join('')}</div>`:
+      c.Símbolos?'':'<p>Ainda não há peça pronta para esta referência.</p>'}
+    ${c.Símbolos?'<p class="quem" hidden></p>':`<p class="saidas">${button('vitrine','Ver todas as peças ›','','link')}${button('vitrine','Encomendar por referência ›','refs','link')}</p>`}
     <p class="note">Cenário ilustrativo. ${t.validado?'A ligação com a natureza está':'Conteúdo de pesquisa,'} em validação pela loja.</p></div>
     <nav class="vizinhos" aria-label="Outras referências">${vizinho(-1,'Anterior')}<span>${k+1} de ${lista.length}</span>${vizinho(1,'Próximo')}</nav>`,'imersivo',d.luz)
   if(antigas.length)revelar(antigas)
@@ -311,9 +327,18 @@ function porque(p){
     ${t.validado?'':'<p class="note">Significado em validação pela loja.</p>'}
     <div class="caminhos">${link(href(m,'entidade',nome),`Conhecer ${nome} ›`)}${link(href(m,'encomendar',nome,tem.simbolos[0]||'',tipo),'Quero uma feita para mim ›')}</div></section>`
 }
+// Medidas em linhas curtas, separadas só onde começa outra medida.
+function medidasEmLinhas(texto){
+  let t=texto.replace(/^Medidas ilustrativas( aproximadas)?( de (?=\d))?/,'').replace(/ \(medidas ilustrativas\)/,'').replace(/\.$/,'').trim(), antes=''
+  const m=t.match(/^([^\d:—–]*(?:aro \d+)?)\s*[:—–]\s*/)
+  if(m){antes=m[1].trim().replace(/^(de|do|da|para o) /,'');t=t.slice(m[0].length)}
+  const linhas=t.split(/; |\. |, (?!incluindo|sem |por |\d+ e \d)| e (?=\D+\d|[\d,]+(?: × [\d,]+)? (?:cm|mm) (?:de|para|no|na) )/)
+  return [antes,...linhas].map(l=>l.replace(/^(com|de|da|do|e|para o) /,'').replace(/,$/,'').trim()).filter(Boolean).map(l=>l[0].toUpperCase()+l.slice(1))
+}
 const fichaPeca=d=>`<p class="resumo">${d.resumo}</p>${paragrafos(d).slice(0,-1).map(t=>`<p>${t}</p>`).join('')}
   <h3>Detalhes</h3><ul>${d.detalhes.map(t=>`<li>${t}</li>`).join('')}</ul>
-  <dl class="dados"><dt>Medidas</dt><dd>${d.medidas}</dd></dl>
+  <h3>Medidas${d.medidas.includes('ilustrativas aproximadas')?' aproximadas':''}</h3><ul class="medidas">${medidasEmLinhas(d.medidas).map(l=>`<li>${l}</li>`).join('')}</ul>
+  ${button('namao','Ver o tamanho na mão ↑','','link')}
   <p class="note">Peça, medidas e valor ilustrativos, para avaliação dos sócios.</p>`
 function bag(){return sacola.filter(i=>i.n)}
 function colocar(p,op,n){
@@ -322,6 +347,7 @@ function colocar(p,op,n){
   else sacola.push({p,op,n})
 }
 const total=()=>bag().reduce((sum,i)=>sum+i.p.price*i.n,0)
+const linhaPeca=i=>`<a class="achado" href="${href(world,'peca',i.p.id)}">${photo(i.p.id)}<span><strong>${i.n} × ${i.p.name}</strong>${tamanho(i)?`<small>${tamanho(i)}</small>`:''}<b>${money(i.p.price*i.n)}</b></span></a>`
 const summary=()=>bag().map(i=>`<div class="row"><div>${i.n} × ${i.p.name}${tamanho(i)?`<small>${tamanho(i)}</small>`:''}</div><b>${money(i.p.price*i.n)}</b></div>`).join('')
 // Tamanho: o nome da medida muda com a peça, e a opção aparece curta ("Aro 18" vira "18").
 const medida=p=>p.category==='Chapéus'?'Medida da cabeça':({Anel:'Aro',Pulseira:'Tamanho',Bracelete:'Tamanho'})[p.name.split(' ')[0]]||'Comprimento'
@@ -334,7 +360,8 @@ const rows=list=>list.map(p=>`<div class="row">${link(href(world,'peca',p.id),p.
 
 // Sacola: a lista é desenhada uma vez; mudar a quantidade só troca textos, e o foco fica no botão tocado.
 let removida=null
-const escolhas={delivery:0,payment:0}
+const escolhas={delivery:'0',payment:'Pix'}
+const entregas=[['0','Retirada na loja','Grátis'],['1500','Entrega simulada','R$ 15,00']]
 const contar=n=>n===1?'1 peça':n+' peças'
 const desligar=(b,sim)=>b.setAttribute('aria-disabled',sim)
 const codigo=i=>i.p.id+':'+i.op, nomear=i=>i.p.name+(tamanho(i)?', '+tamanho(i):'')
@@ -378,7 +405,7 @@ function ajustar(i){
 // Vitrine: o + mostra quantas já estão na sacola, sem redesenhar a lista.
 const selo=p=>p.qty?`+<b>${p.qty}</b>`:'+'
 const nomeAdd=p=>`Adicionar ${p.name}${p.qty?`, ${p.qty} na sacola`:''}`
-const selos=()=>document.querySelectorAll('#grid .add').forEach(b=>{
+const selos=()=>document.querySelectorAll('article .add').forEach(b=>{
   const p=products[b.dataset.id]
   b.innerHTML=selo(p);b.setAttribute('aria-label',nomeAdd(p));desligar(b,p.qty===p.stock)
 })
@@ -448,12 +475,17 @@ function escolhida(){
   $('finishlabel').hidden=!e.finish
   $('escolhida').textContent=resumoEncomenda(e)
 }
+// Entrega e total acompanham o cartão marcado em Finalizar.
+function somar(){
+  $('frete').textContent=entregas.find(([v])=>v===escolhas.delivery)[2]
+  $('total').querySelector('b').textContent=money(total()+Number(escolhas.delivery))
+}
 // Sol da marca que se desenha quando o pedido termina.
 const sol=()=>`<div class="sol">${document.querySelector('#abertura .marca svg').outerHTML}</div>`
 
 // Cada tela tem endereço próprio, por isso o botão voltar do aparelho funciona. Retornar false fecha o painel.
 const views={
-  religioes(){show('Escolha sua religião',`<div class="worlds">${worldCards()}</div>${link('#/inicio','Página principal da loja')}`)},
+  religioes(){show('Escolha sua religião',`<div class="worlds">${worldCards(world)}</div>${link('#/inicio','Página principal da loja')}`)},
   peca(id){
     const p=products[id]
     if(!p)return false
@@ -464,7 +496,8 @@ const views={
   entidade(name){
     const t=trad(world), item=findItem(t,name)
     if(!item)return false
-    const prontas=products.filter(p=>p.refs.includes(world+':'+name))
+    // Sem símbolos nem entidades no guia (regra de cores), a tela mostra uma amostra da religião.
+    const c=item[1], prontas=c.Símbolos||c.Entidades?pecasDe(t,name,c):alternar(products.filter(p=>inTrad(p,world))).slice(0,8)
     const rico=visual[world].elementos
     if(rico)return orixa(t,item,prontas)
     show(name,`<span class="dots big">${dots(item[1].Cores)}</span><p class="tag">${t.nome}</p>${fields(item[1])}
@@ -514,19 +547,12 @@ const views={
   },
   finalizar(){
     if(!bag().length)return views.sacola()
-    show('Finalizar compra',summary()+`
-      <p class="note">Demonstração sem cobrança. Nenhum dado pessoal é necessário.</p>
-      <label>Entrega<select id="delivery"><option value="0">Retirada na loja · Grátis</option><option value="1500">Entrega simulada · R$ 15,00</option></select></label>
-      <label>Pagamento<select id="payment"><option>Pix</option><option>Cartão de crédito</option></select></label>
-      <div class="sticky"><p id="total" class="subtotal"><span>Total</span><b></b></p>${cta('pay','Simular pagamento')}</div>`,'compra')
+    const cartoes=(nome,titulo,itens)=>`<fieldset class="cartoes"><legend>${titulo}</legend><div>${itens.map(([v,rotulo,extra])=>`<label><input type="radio" name="${nome}" value="${v}" ${escolhas[nome]===v?'checked':''}><span>${rotulo}${extra?`<b>${extra}</b>`:''}</span></label>`).join('')}</div></fieldset>`
     // Voltar à sacola não perde a entrega e o pagamento já escolhidos.
-    for(const k of ['delivery','payment'])$(k).selectedIndex=escolhas[k]
-    $('payment').onchange=()=>escolhas.payment=$('payment').selectedIndex
-    $('delivery').onchange=()=>{
-      escolhas.delivery=$('delivery').selectedIndex
-      $('total').querySelector('b').textContent=money(total()+Number($('delivery').value))
-    }
-    $('delivery').onchange()
+    show('Finalizar compra',`<div class="achados">${bag().map(linhaPeca).join('')}</div>${cartoes('delivery','Entrega',entregas)}${cartoes('payment','Pagamento',[['Pix','Pix'],['Cartão de crédito','Cartão de crédito']])}
+      <p class="note">Demonstração sem cobrança. Nenhum dado pessoal é necessário.</p>
+      <div class="sticky"><p class="parcela"><span>Subtotal · ${contar(bag().reduce((n,i)=>n+i.n,0))}</span><span>${money(total())}</span></p><p class="parcela"><span>Entrega</span><span id="frete"></span></p><p id="total" class="subtotal"><span>Total</span><b></b></p>${cta('pay','Simular pagamento')}</div>`,'compra')
+    somar()
   },
   pedido(number){
     const encomenda=requests.find(r=>r.number===number)
@@ -541,7 +567,7 @@ const views={
       <div class="achadas" role="group" aria-label="Entidades">${refs.map(medalhao).join('')}</div>`+(encomenda?
       `<dl class="dados"><dt>Peça</dt><dd>${encomenda.piece}</dd>${encomenda.finish?`<dt>Acabamento</dt><dd>${encomenda.finish}</dd>`:''}<dt>Símbolo</dt><dd>${encomenda.symbol}</dd></dl>
       <p>Na loja real, o artesão confirma medidas, prazo e valor antes da produção.</p>`:
-      `<div class="achados">${feito.linhas.map(i=>`<a class="achado" href="${href(world,'peca',i.p.id)}">${photo(i.p.id)}<span><strong>${i.n} × ${i.p.name}</strong>${tamanho(i)?`<small>${tamanho(i)}</small>`:''}<b>${money(i.p.price*i.n)}</b></span></a>`).join('')}</div>
+      `<div class="achados">${feito.linhas.map(linhaPeca).join('')}</div>
       <div class="row"><div>Total<small>${feito.payment} · ${feito.delivery}</small></div><b>${money(feito.value)}</b></div>`)+
       cta('close','Voltar à loja')+link(href(world,'painel'),'Ver no painel (sócios)'))
     if(trad(m))dialog.dataset.mundo=m
@@ -562,7 +588,7 @@ const memoria=new Map(), chave=()=>history.state?.k||'primeira'
 let atual=chave()
 const roladas=['.prontas','.galeria','.achadas']
 function guardarTela(){
-  memoria.set(atual,{hash:tela,y:scrollY,category,todas,entidade,abertos:[...abertos],topo:dialog.scrollTop,busca:$('query')?.value,marcados:[...dialog.querySelectorAll('input:checked')].map(i=>[i.name,i.value]),
+  memoria.set(atual,{hash:tela,y:scrollY,category,mais,entidade,destaque:dialog.querySelector('.ferramentas [aria-pressed=true]')?.dataset.id,abertos:[...abertos],topo:dialog.scrollTop,busca:$('query')?.value,marcados:[...dialog.querySelectorAll('input:checked')].map(i=>[i.name,i.value]),
     foco:dialog.contains(document.activeElement)&&document.activeElement.getAttribute('href'),lados:roladas.map(s=>dialog.querySelector(s)?.scrollLeft)})
 }
 function voltarTela(){
@@ -581,7 +607,7 @@ function route(m){
   const next=trad(w)?w:'inicio'
   tela=location.hash
   if(next!==world){
-    world=next;category=m?.category||'Todos';todas=!!m?.todas;entidade=m?.entidade||''
+    world=next;category=m?.category||'Todos';mais=m?.mais||0;entidade=m?.entidade||''
     page()
     if(m)scrollTo(0,m.y)
   }
@@ -589,6 +615,7 @@ function route(m){
   else if(m){
     if(m.busca){$('query').value=m.busca;m.abertos.forEach(a=>abertos.add(a));resultados()}
     for(const [n,v] of m.marcados)dialog.querySelector(`[name="${n}"][value="${v}"]:not(:checked)`)?.click()
+    if(m.destaque)destacar(m.destaque)
     if(m.foco)[...dialog.querySelectorAll('a')].find(a=>a.getAttribute('href')===m.foco)?.focus({preventScroll:true})
     roladas.forEach((s,i)=>{const el=dialog.querySelector(s);if(el&&m.lados[i])el.scrollTo({left:m.lados[i],behavior:'instant'})})
     dialog.scrollTo({top:m.topo,behavior:'instant'})
@@ -624,6 +651,24 @@ const seen=motion&&new IntersectionObserver(list=>list.forEach(e=>{
 }),{rootMargin:'0px 0px -8% 0px'})
 // A vitrine filtrada entra de leve, em vez de piscar.
 function suavizar(){const g=$('grid');g.classList.remove('troca');void g.offsetWidth;g.classList.add('troca')}
+// Com os filtros presos no alto, a lista nova começa logo abaixo deles.
+function aoTopo(){
+  const falta=$('grid').getBoundingClientRect().top-$('filters').getBoundingClientRect().bottom
+  if(falta<0)scrollBy({top:falta-16,behavior:'instant'})
+}
+// Símbolo tocado na tela da entidade: destaca as peças que o citam e leva o símbolo para a encomenda.
+function destacar(s){
+  const f=dialog.querySelector('.ficha'), nome=$('title').textContent, titulo=f.querySelector('.titulopecas'), quem=f.querySelector('.quem')
+  f.querySelectorAll('[data-act=destacar]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===s))
+  let n=0
+  f.querySelectorAll('.prontas a').forEach(a=>{const tem=!s||a.dataset.simbolos.split('|').includes(s);a.classList.toggle('fora',!tem);n+=tem})
+  if(titulo)titulo.textContent=!s?'Peças prontas':n?`${contar(n)} com ${s}`:`Nenhuma peça pronta com ${s}`
+  const c=f.querySelector('.cta')
+  c.textContent=s?`Encomendar com ${s}`:'Encomendar peça artesanal'
+  c.setAttribute('href',s?href(world,'encomendar',nome,s):href(world,'encomendar',nome))
+  quem.hidden=!s
+  quem.innerHTML=s?link(href(world,'simbolo',s),`Ver de quem mais é ${s} ›`):''
+}
 function reveal(){
   if(!motion)return
   document.querySelectorAll('.worlds>.world,#grid>article,#refs .entity,#refs .ferramentas>a').forEach(el=>{
@@ -725,12 +770,13 @@ addEventListener('storage',e=>{
   sacola.length=0;removida=null
   recuperar();count();selos()
   if($('itens'))views.sacola()
-  else if($('payment'))views.finalizar()
+  else if($('frete'))views.finalizar()
 })
 dialog.addEventListener('change',e=>{
   // Escolher o tamanho libera o botão de compra da peça.
   if(e.target.name==='symbol')dialog.querySelector('.previa .icone').outerHTML=icone(e.target.value)
   if(['symbol','piece','finish'].includes(e.target.name))escolhida()
+  if(Object.hasOwn(escolhas,e.target.name)){escolhas[e.target.name]=e.target.value;somar()}
   if(e.target.name==='tamanho'){
     const b=dialog.querySelector('.sticky [data-act=add]')
     b.textContent='Adicionar à sacola · '+money(products[b.dataset.id].price)
@@ -778,9 +824,18 @@ document.addEventListener('click',e=>{
   const [peca,op]=(id||'').split(':').map(Number)
   const p=products[peca], item=sacola.find(i=>i.p===p&&i.op===op)
   switch(act){
-    case 'todas':todas=true;grid();document.querySelectorAll('#grid .product')[vitrine].focus();break
+    case 'mais':{
+      const antes=$('grid').children.length
+      mais++;grid();document.querySelectorAll('#grid .product')[antes].focus({preventScroll:true});break
+    }
+    case 'destacar':{
+      destacar(el.getAttribute('aria-pressed')==='true'?'':id)
+      const primeira=dialog.querySelector('.prontas a:not(.fora)')
+      if(primeira)primeira.parentNode.scrollTo({left:primeira.offsetLeft-primeira.parentNode.firstElementChild.offsetLeft,behavior:motion?'smooth':'auto'})
+      break
+    }
     case 'entidade':
-      entidade=id;category='Todos';todas=false;grid();suavizar()
+      entidade=id;category='Todos';mais=0;grid();suavizar()
       el.scrollIntoView({block:'nearest',inline:'center',behavior:motion?'smooth':'auto'});break
     case 'sugerir':
       $('query').value=id;$('query').oninput()
@@ -791,7 +846,7 @@ document.addEventListener('click',e=>{
       resultados()
       dialog.querySelectorAll('.achados')[k].children[12].focus({preventScroll:true});break
     }
-    case 'filter':category=el.textContent;todas=false;grid();suavizar();document.querySelector('#filters [aria-pressed=true]').focus();break
+    case 'filter':category=el.textContent;mais=0;grid();suavizar();document.querySelector('#filters [aria-pressed=true]').focus({preventScroll:true});aoTopo();break
     case 'pular':if(abrindo())clarear();break
     case 'abertura':go('#/inicio');abertura();break
     case 'quadro':verQuadro(Number(id));break
@@ -858,12 +913,12 @@ document.addEventListener('click',e=>{
     case 'pay':{
       if(!bag().length)return
       const number=1001+orders.length
-      orders.unshift({number,items:summary(),linhas:bag().map(i=>({...i})),value:total()+Number($('delivery').value),payment:$('payment').value,
-        delivery:$('delivery').selectedOptions[0].textContent,ready:false})
+      orders.unshift({number,items:summary(),linhas:bag().map(i=>({...i})),value:total()+Number(escolhas.delivery),payment:escolhas.payment,
+        delivery:entregas.find(([v])=>v===escolhas.delivery).slice(1).join(' · '),ready:false})
       for(const i of bag())i.p.stock-=i.n
       sacola.length=0
-      escolhas.delivery=escolhas.payment=0
-      count();grid();go(href(world,'pedido',number),true);break
+      Object.assign(escolhas,{delivery:'0',payment:'Pix'})
+      count();grid();if(world==='inicio')fileira();go(href(world,'pedido',number),true);break
     }
     case 'pedir':{
       const number='E'+(requests.length+1)
@@ -871,6 +926,9 @@ document.addEventListener('click',e=>{
       go(href(world,'pedido',number),true);break
     }
     case 'ready':orders.find(o=>o.number===Number(id)).ready=true;views.painel();break
+    case 'namao':
+      dialog.querySelector('.miniaturas [data-id="2"]').click()
+      dialog.scrollTo({top:0,behavior:motion?'smooth':'auto'});break
     case 'foto':{
       const g=dialog.querySelector('.galeria')
       g.scrollTo({left:g.clientWidth*id,behavior:motion?'smooth':'auto'});break

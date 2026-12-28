@@ -81,9 +81,6 @@ const tradicoes = [
     intro: 'Culto dedicado a Exus e Pombagiras, com forte presença no Rio Grande do Sul. É separado do Batuque, embora muitas casas pratiquem os dois.',
     nota: 'Algumas peças de Exus com 7 no nome trazem esse número como detalhe. Confira a peça individualmente.',
     grupos: [
-      ['Regra de cores', [
-        ['Cores gerais', {Cores: GERAL}]
-      ]],
       ['Exus e Pombagiras', [
         ['Tranca Ruas', {Cores: GERAL, Símbolos: 'Chave, tridente, capa'}],
         ['Sete Encruzilhadas', {Cores: GERAL, Símbolos: 'Tridente, coroa, número 7'}],
@@ -109,6 +106,9 @@ const tradicoes = [
         ['Reino das Almas', {Domínio: 'Espíritos dos mortos, hospitais', Entidades: 'Tranca Ruas das Almas, Exu Sete Catacumbas'}],
         ['Reino da Lira', {Domínio: 'Noite, música, cabarés', Entidades: 'Maria Padilha, Zé Pelintra, Exu Sete Liras'}],
         ['Reino da Praia', {Domínio: 'Mar e beira d’água', Entidades: 'Exu Maré, Menina da Praia'}]
+      ]],
+      ['Regra de cores', [
+        ['Cores gerais', {Cores: GERAL}]
       ]]
     ]
   }

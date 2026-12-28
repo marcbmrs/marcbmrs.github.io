@@ -133,7 +133,7 @@ article p{margin:5px 0;font-weight:bold;color:var(--hi)}
 .entities{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .entity{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--s1);transition:border-color .2s,transform .2s}
 .entity strong{font:20px/1.2 Georgia,serif}
-.entity>span:last-child{font-size:13px;line-height:1.4;color:var(--mute)}
+.entity>span:last-of-type{font-size:13px;line-height:1.4;color:var(--mute)}
 .dots{display:flex;gap:5px}
 .dots i{width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 1px var(--mute)}
 .dots.big i{width:34px;height:34px}
@@ -272,7 +272,7 @@ dialog[open]{animation-name:rise}
 .entity .cena img{transition:scale 1s cubic-bezier(.16,1,.3,1)}
 .entity:has(.cena):after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 95%,transparent) 14%,color-mix(in srgb,var(--bg) 68%,transparent) 44%,transparent 74%)}
 .entity:has(.cena) .medalha{width:78px;background:radial-gradient(circle,#050906d9 58%,transparent 72%)}
-.entity:has(.cena)>span:last-child{color:var(--text)}
+.entity:has(.cena)>span:last-of-type{color:var(--text)}
 .vizinhos span{white-space:nowrap}
 #refs .entities:has(.cena){grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 dialog.imersivo{width:100%;padding:0;border:0;background:#070707}
@@ -302,7 +302,7 @@ dialog.imersivo{width:100%;padding:0;border:0;background:#070707}
 .comcena .cena:after{background:linear-gradient(0deg,var(--bg) 2%,transparent 40%)}
 .worldhero.comcena{min-height:0}
 .palco{height:64dvh}
-.palco .cena:after{background:linear-gradient(0deg,#070707 3%,transparent 58%),linear-gradient(#070707a0,transparent 26%)}
+.palco .cena:after{background:linear-gradient(0deg,#070707 3%,#070707b8 40%,transparent 68%),linear-gradient(#070707a0,transparent 26%)}
 .fio{width:620px}
 .ficha{margin:0;padding:27dvh 16px 20px}
 .ficha .medalha{width:88px}
@@ -527,6 +527,72 @@ dialog.compra{scroll-padding:80px 0 150px}
 
 /* No computador as peças prontas ficam na primeira tela, e o botão de encomenda vem depois delas. */
 @media(min-width:1001px){.ficha{display:flex;flex-direction:column}.ficha>.cta{order:1;width:100%}.ficha>.note{order:2}}
+
+/* Início: fileira de peças logo após as religiões */
+#olhar{padding-block:0 56px}
+.fileira{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(150px,42vw,230px);gap:14px;margin:18px calc(-1*max(16px,6vw)) 6px;padding-inline:max(16px,6vw);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:max(16px,6vw);scrollbar-width:none}
+.fileira article{scroll-snap-align:start}
+@media(min-width:1001px){.fileira{grid-auto-columns:calc((88vw - 5*18px)/6);gap:18px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}}
+/* No celular, o topo passa do detalhe para a peça em uso no meio do tempo de cada uma */
+@media(max-width:1000px){
+.motion .quadro:not(.uso) span{display:block;grid-area:1/1}
+.motion .quadro:not(.uso) span+span img{object-position:50% 100%;translate:0 -56px}
+.motion .quadro:not(.uso) span+span{opacity:0;transition:opacity 0s 1s}
+.motion:not(.abertura) .quadro.ativo:not(.uso) span+span,.motion.clareia .quadro.ativo:not(.uso) span+span{opacity:1;transition:opacity .8s ease-in-out 2.8s}
+@starting-style{.motion:not(.abertura) .quadro.ativo:not(.uso) span+span{opacity:0}}
+}
+
+/* Vitrine da religião: símbolo no cartão e filtros presos ao rolar */
+.tag.de{display:flex;align-items:center;gap:6px}
+.tag.de .icone{width:22px;height:22px;stroke-width:3}
+#filters{position:sticky;top:76px;z-index:3;margin-block:12px 14px;padding-block:9px;background:var(--bg)}
+@media(max-width:1000px){#filters{top:calc(63px + env(safe-area-inset-top))}}
+#mais{justify-items:center;gap:10px}#mais p{margin:0}
+.aqui{align-self:flex-start;padding:4px 10px;border-radius:12px;background:var(--fill);color:var(--on);font:bold 12px/1.3 Arial,sans-serif}
+.entity .aqui{align-self:center;background:none;border:1px solid var(--hi);color:var(--hi)}
+.world[aria-current]{border-color:var(--hi);box-shadow:inset 0 0 0 1px var(--hi)}
+.world .aqui{position:absolute;top:12px;left:12px}
+
+/* Entidade: símbolos que destacam as peças, e saídas dos reinos */
+.ficha .ferramentas [aria-pressed=true]{border-color:var(--hi);box-shadow:inset 0 0 0 1px var(--hi);color:var(--hi)}
+.ficha dd .link{min-height:32px;margin-right:6px}
+.ficha dd span:not(.dots){margin-right:6px}
+.comselo{position:relative}
+.selo{position:absolute;left:6px;bottom:6px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#070707c4}
+.selo .icone{width:21px;height:21px;stroke-width:3}
+.motion .ficha .prontas a{transition:opacity .2s}
+.ficha .prontas .fora{opacity:.3}
+.quem,.saidas{margin:0}.saidas{display:flex;flex-wrap:wrap;gap:0 22px}
+@media(min-width:1001px){.ficha>:is(.quem,.saidas){order:2}}
+@media(max-width:800px){
+.ficha{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;padding-top:21dvh}
+.ficha>*{grid-column:1/-1}
+.ficha>.medalha{grid-area:1/1/3/2;width:80px;align-self:center}
+.ficha>.lugar{grid-area:1/2;margin:0;align-self:end;font-size:15px}
+.ficha>.nomeorixa{grid-area:2/2;margin:0;align-self:start;font-size:clamp(30px,10vw,44px)}
+.ficha dl{margin:14px 0 12px;gap:4px 16px}
+.ficha .ferramentas{display:flex;flex-wrap:wrap;gap:8px}
+.ficha .ferramentas>*{flex-direction:row;gap:7px;min-height:44px;padding:0 13px 0 9px;border-radius:22px;font-size:14px}
+.ficha .ferramentas .icone{width:26px;height:26px;stroke-width:2.6}
+.ficha .cta{margin-block:12px 0}
+.ficha h3{margin:14px 0 8px;font-size:20px}
+}
+
+/* Medidas e Finalizar */
+.medidas{margin:0;padding:0;list-style:none}
+.medidas li{padding:9px 0;border-bottom:1px solid var(--line)}
+.cartoes{margin:20px 0 0}
+.cartoes legend{padding:0;margin-bottom:8px;color:var(--hi);font-weight:bold}
+.cartoes>div{display:grid;gap:8px}
+.cartoes label{position:relative;margin:0}
+.cartoes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cartoes span{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--s1);color:var(--text);font-size:15px}
+.cartoes span:before{content:"";flex:none;width:18px;height:18px;border:1px solid var(--mute);border-radius:50%}
+.cartoes span b{margin-left:auto;font-weight:normal;color:var(--mute)}
+.cartoes input:checked+span{border-color:var(--hi);background:var(--s2);box-shadow:inset 0 0 0 1px var(--hi)}
+.cartoes input:checked+span:before{border-color:var(--hi);background:radial-gradient(circle,var(--hi) 5px,transparent 5.5px)}
+.cartoes input:focus-visible+span{outline:3px solid var(--hi);outline-offset:2px}
+.parcela{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.6;color:var(--mute)}
 
 /* Por que a peça é da entidade */
 .porque{margin:22px 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--s1)}
