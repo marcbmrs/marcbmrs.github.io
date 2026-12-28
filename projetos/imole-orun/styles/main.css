@@ -477,6 +477,38 @@ dialog.compra{scroll-padding:80px 0 150px}
 .compra h3+.tag{margin-top:0}
 .compra .prontas b{font-family:Arial,sans-serif}
 
+/* Medalhas que filtram a vitrine da religião */
+.porentidade:not([hidden]){display:flex;gap:4px;margin:18px 0 4px;overflow-x:auto;scrollbar-width:none}
+.porentidade button{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 4px 8px;border:0;border-radius:14px;background:none;color:var(--mute);font-size:13px;line-height:1.2}
+.porentidade .medalha{width:66px;transition:background-color .2s}
+.porentidade .todas .medalha{border:1px solid var(--line)}
+.porentidade .todas svg{width:34px;height:34px;fill:none;stroke:var(--hi);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.porentidade [aria-pressed=true]{color:var(--hi);font-weight:bold}
+.porentidade [aria-pressed=true] .medalha{background:var(--s2);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--hi)}
+.motion .porentidade [aria-pressed=true] .anel{rotate:36deg}
+.motion #grid.troca article{animation:enter .22s ease-out}
+@media(min-width:1001px){.porentidade:not([hidden]){flex-wrap:wrap;row-gap:10px}}
+@media(max-width:1000px){.porentidade{margin-inline:-6vw!important;padding-inline:6vw}}
+
+/* Busca */
+#results h3 small{font:13px Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
+.achados{display:grid;gap:2px}
+.achado{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.achado .photo{margin:0;border-radius:12px}
+.achado strong{display:block;font:18px/1.2 Georgia,serif}
+.achado small{display:block;margin:4px 0;font-size:13px;letter-spacing:0;text-transform:none;color:var(--mute)}
+.achado b{color:var(--hi);font-size:15px}
+#results .ghost{width:100%;margin-top:14px}
+.achadas{display:flex;gap:6px;margin:14px -4px 0;overflow-x:auto;scrollbar-width:none}
+.achadas a{flex:0 0 96px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px}
+.achadas .medalha{width:70px;margin-bottom:6px}
+.achadas strong{font:15px/1.2 Georgia,serif}
+.achadas small{font-size:12px;letter-spacing:0;text-transform:none;color:var(--mute)}
+.sugestoes{display:flex;flex-wrap:wrap;gap:8px}
+.sugestoes button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--s1);color:var(--text);font-size:14px}
+.sugestoes i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px var(--mute)}
+.sugestoes .icone{width:24px;height:24px}
+
 /* Escolha de tamanho: na tela da peça, no + da vitrine e na linha da sacola */
 .tamanhos{margin:18px 0 22px}
 .tamanhos legend{padding:0;margin-bottom:10px;color:var(--hi);font-weight:bold}

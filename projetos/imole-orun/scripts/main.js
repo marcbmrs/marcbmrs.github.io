@@ -24,6 +24,7 @@ const requests=[]
 let world=null
 let category='Todos'
 let todas=false
+let entidade=''
 const vitrine=12
 
 const button=(act,label,id='',cls='')=>`<button data-act="${act}" data-id="${id}" class="${cls}">${label}</button>`
@@ -49,21 +50,21 @@ const cores=text=>[...new Set((text||'').toLowerCase().match(tonsRegex))]
 // Elementos próprios de um ambiente: ferramentas em ícone e guias de contas nas cores de cada Orixá.
 const icone=nome=>icones[nome]?`<svg class="icone" viewBox="0 0 64 64" aria-hidden="true">${icones[nome]}</svg>`:''
 // "Ofá e abebê" vira duas ferramentas. Explicações entre parênteses ficam só no texto do guia.
-const simbolos=text=>(text||'').split(visual[world]?.elementos?/, | ou (?=muleta)| e (?=abebê|escudo|caveira)/:', ').filter(Boolean)
-  .map(s=>visual[world]?.elementos?s.replace(/ \(.*\)| prateado/g,''):s).map(s=>s[0].toUpperCase()+s.slice(1))
+const simbolos=(text,m=world)=>(text||'').split(visual[m]?.elementos?/, | ou (?=muleta)| e (?=abebê|escudo|caveira)/:', ').filter(Boolean)
+  .map(s=>visual[m]?.elementos?s.replace(/ \(.*\)| prateado/g,''):s).map(s=>s[0].toUpperCase()+s.slice(1))
 const buzio=(x,y,g=0)=>`<g class="buzio" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g})"><ellipse rx="6.500" ry="9.500"/><path d="M0-7c-2 4-2 10 0 14M-3-4h2M-3.500 0h2M-3 4h2M3-4H1M3.500 0h-2M3 4H1"/></g>`
 const flor=(x,y,g=0)=>`<g class="flor" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g})">${[0,72,144,216,288].map(a=>`<ellipse cy="-5.500" rx="3.600" ry="5" transform="rotate(${a})"/>`).join('')}<circle r="2.600"/></g>`
 // Enfeite entre as contas, um por religião.
 const rosinha=(x,y,g=0)=>`<g class="rosinha" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g})"><path class="folha" d="M-6 4c-6 0-8 3-8 6 5 1 8-1 8-6zM6 4c6 0 8 3 8 6-5 1-8-1-8-6z"/><circle r="8"/><path d="M0 0c0-2 3-1 3 1 0 3-6 3-6-1 0-5 8-5 9 1 0 6-9 7-12 2"/></g>`
 const enfeites={candomble:buzio,umbanda:flor,quimbanda:rosinha}
-const contas=(nome,c)=>cores(cenas[world][nome].contas||c.Cores)
+const contas=(nome,c,m=world)=>cores(cenas[m][nome].contas||c.Cores)
 const conta=(x,y,r,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}"/><circle class="luz" cx="${(x-r*.3).toFixed(1)}" cy="${(y-r*.3).toFixed(1)}" r="${(r*.3).toFixed(1)}"/>`
 function anel(c){
   const n=Math.round(30/c.length)*c.length
   return `<svg class="anel" viewBox="0 0 100 100" aria-hidden="true">${Array.from({length:n},(_,i)=>
     conta(50+44.5*Math.sin(i/n*2*Math.PI),50-44.5*Math.cos(i/n*2*Math.PI),4.3,c[i%c.length])).join('')}</svg>`
 }
-const medalha=(nome,c)=>`<span class="medalha">${anel(contas(nome,c))}${icone(cenas[world][nome].icone||simbolos(c.Símbolos)[0])}</span>`
+const medalha=(nome,c,m=world)=>`<span class="medalha">${anel(contas(nome,c,m))}${icone(cenas[m][nome].icone||simbolos(c.Símbolos,m)[0])}</span>`
 // Fios de contas pendurados, um arco por Orixá, na ordem do guia.
 function fios(t){
   const vao=150, itens=t.grupos.flatMap(g=>g[1])
@@ -106,14 +107,27 @@ const detalhe=pasta=>`<span class="photo"><img src="${fotoPeca(pasta,2,900)}" al
 const capa=id=>detalhe(visual[id].capa)
 const worldCards=()=>tradicoes.map(t=>`<a class="world" data-mundo="${t.id}" href="${href(t.id)}">${capa(t.id)}${symbol(t.id)}<strong>${t.nome}</strong><span>${visual[t.id].frase}</span></a>`).join('')
 
+// Medalhas que filtram a vitrine da religião: só entram as entidades que têm peça.
+const daEntidade=(p,nome)=>p.refs.includes(world+':'+nome)
+function medalhas(){
+  const t=trad(world), itens=t?t.grupos.flatMap(g=>g[1]).filter(([n])=>products.some(p=>daEntidade(p,n))):[]
+  $('entidades').hidden=!itens.length
+  $('entidades').innerHTML=itens.length?`<button data-act="entidade" data-id="" class="todas"><span class="medalha"><svg viewBox="0 0 24 24" aria-hidden="true">${visual[world].linha}</svg></span>Todas</button>`+
+    itens.map(([n,c])=>`<button data-act="entidade" data-id="${n}">${medalha(n,c)}${n}</button>`).join(''):''
+}
+// Número da peça dentro da entidade.
+const ordem=p=>Number(p.peca.pasta.split('-').pop())
 function grid(){
-  const daqui=products.filter(p=>world==='inicio'||inTrad(p,world))
+  const daqui=products.filter(p=>world==='inicio'||(entidade?daEntidade(p,entidade):inTrad(p,world)))
+  if(!daqui.some(p=>p.category===category))category='Todos'
+  document.querySelectorAll('#entidades button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===entidade))
+  $('lojatitle').textContent=world==='inicio'?'Toda a coleção':'Peças prontas'+(entidade?' · '+entidade:'')
+  $('conhecer').innerHTML=entidade?link(href(world,'entidade',entidade),`Conhecer ${entidade} ›`):''
   $('filters').innerHTML=['Todos',...['Joias','Semijoias','Chapéus'].filter(c=>daqui.some(p=>p.category===c))].map(c=>
     `<button data-act="filter" aria-pressed="${category===c}">${c}</button>`).join('')
   // Uma peça de cada entidade por vez, para a vitrine começar variada.
-  const ordem=p=>Number(p.peca.pasta.split('-').pop())
   let lista=daqui.filter(p=>category==='Todos'||category===p.category).sort((a,b)=>ordem(a)-ordem(b))
-  if(world==='inicio')lista=alternar(lista,ordem)
+  if(world==='inicio')lista=alternar(lista)
   $('mais').innerHTML=!todas&&lista.length>vitrine?button('todas',`Ver todas as ${lista.length} peças`,'','cta'):''
   $('grid').innerHTML=lista.slice(0,todas?undefined:vitrine).map(p=>
     `<article><a class="product" href="${href(world,'peca',p.id)}">${photo(p.id)}${p.name}${world==='inicio'?`<span class="tag">${tags(p)||'Sem tradição específica'}</span>`:''}</a>
@@ -121,7 +135,7 @@ function grid(){
     ${p.stock?`<button class="add" aria-label="${nomeAdd(p)}" aria-disabled="${p.qty===p.stock}" data-act="add" data-id="${p.id}">${selo(p)}</button>`:''}</article>`).join('')
 }
 // Na página inicial as religiões se revezam, e o tipo de peça muda de uma entidade para a outra.
-function alternar(lista,ordem){
+function alternar(lista){
   const filas=tradicoes.map((t,i)=>{
     const l=lista.filter(p=>p.refs[0].startsWith(t.id+':')), entidades=[...new Set(l.map(p=>p.refs[0]))]
     const posicao=p=>entidades.indexOf(p.refs[0]), volta=p=>(ordem(p)+3*(posicao(p)+i+1))%4
@@ -189,7 +203,7 @@ function page(){
     abaInicio.setAttribute('aria-current','page')
   }
   $('home').hidden=!!t
-  $('lojatitle').textContent=t?'Peças prontas':'Toda a coleção'
+  medalhas()
   $('world').innerHTML=t?`<section class="worldhero ${cenas[world]?'comcena':''}">${cenas[world]?cena('capa',1536)+`<canvas class="particulas" data-efeito="${cenas[world].capa.efeito}" aria-hidden="true"></canvas>`:''}<div class="intro"><small>Imole Orun</small><h1>${t.nome}</h1>
     <p class="phrase">${visual[world].frase}</p><p>${t.intro}</p>
     <div class="buttons">${cta('pecas','Ver peças')}${button('refs','Encomendar por referência','','ghost')}</div></div>
@@ -335,6 +349,39 @@ function limparAviso(){
   $('aviso').innerHTML=''
 }
 
+// Busca: a religião aberta vem primeiro; cada grupo mostra 12 peças e abre o resto quando a pessoa pede.
+const abertos=new Set()
+const achado=p=>{const [t,n]=p.refs[0].split(':');return `<a class="achado" href="${href(world,'peca',p.id)}">${photo(p.id)}<span><strong>${p.name}</strong><small>${n} · ${trad(t).nome}</small><b>${money(p.price)}</b></span></a>`}
+const grupo=(id,titulo,lista)=>lista.length?`<h3>${titulo} <small>${contar(lista.length)}</small></h3><div class="achados">${lista.slice(0,abertos.has(id)?undefined:12).map(achado).join('')}</div>${
+  lista.length>12&&!abertos.has(id)?button('maisbusca',`Ver todas as ${lista.length}`,id,'ghost'):''}`:''
+const sugestao=(texto,antes='')=>`<button data-act="sugerir" data-id="${texto}">${antes}${texto}</button>`
+function sugestoes(){
+  const t=trad(world), itens=(t?[t]:tradicoes).flatMap(x=>x.grupos.flatMap(g=>g[1]))
+  const tipos=[['Anel'],['Colar'],['Pulseira'],['Brincos'],['Broche'],['Chapéu','Chapéus']].filter(([n,c])=>products.some(p=>(!t||inTrad(p,world))&&(c?p.category===c:p.name.startsWith(n))))
+  const tonsDaqui=Object.keys(tons).filter(c=>!/[- ]|colorido/.test(c)&&itens.some(([,x])=>(x.Cores||'').toLowerCase().match(tonsRegex)?.includes(c)))
+  return `<h3>Tipo de peça</h3><div class="sugestoes">${tipos.map(([n])=>sugestao(n)).join('')}</div>
+    <h3>Cores</h3><div class="sugestoes">${tonsDaqui.map(c=>sugestao(c[0].toUpperCase()+c.slice(1),`<i style="background:${tons[c]}"></i>`)).join('')}</div>
+    ${t?`<h3>Símbolos ${world==='umbanda'||world==='quimbanda'?'da':'do'} ${t.nome}</h3><div class="sugestoes">${[...new Set(itens.flatMap(([,c])=>simbolos(c.Símbolos)))].map(s=>sugestao(s,icone(s))).join('')}</div>`:''}`
+}
+function resultados(){
+  const texto=$('query').value.trim()
+  if(!separar(texto).length){$('results').innerHTML=sugestoes();$('fala').textContent='';return}
+  const r=procurar(texto), t=trad(world)
+  const daqui=l=>l.filter(p=>inTrad(p,world)), fora=l=>l.filter(p=>!inTrad(p,world)), na=t&&(/^(umbanda|quimbanda)$/.test(world)?'Na ':'No ')+t.nome
+  const entidades=t?[...r.entidades.filter(f=>f.t===t),...r.entidades.filter(f=>f.t!==t)]:r.entidades
+  const n=r.pecas.length
+  $('results').innerHTML=(r.corrigida?`<p class="tag">Mostrando resultados para <b>${r.corrigida}</b></p>`:'')+
+    (r.parcial?'<p class="note">Não achamos tudo isso em uma peça só. Veja as mais parecidas.</p>':'')+
+    (entidades.length?`<div class="achadas" role="group" aria-label="Entidades">${entidades.map(f=>`<a href="${href(f.t.id,'entidade',f.nome)}">${medalha(f.nome,f.c,f.t.id)}<strong>${f.nome}</strong><small>${f.t.nome}</small></a>`).join('')}</div>`:'')+
+    (t?grupo('daqui',na,daqui(r.pecas))+grupo('fora',daqui(r.pecas).length?'Em outras religiões':'Só em outras religiões',fora(r.pecas)):grupo('daqui','Peças',r.pecas))+
+    grupo('outras','Outras peças dessas entidades',t&&daqui(r.outras).length?daqui(r.outras):r.outras)||
+    ''
+  if(!$('results').innerHTML||(!n&&!entidades.length))$('results').innerHTML=`<h3 id="nada"></h3><p>Tente o nome da entidade, um símbolo ou uma cor.${t?' Ou peça uma feita à mão a partir das referências da religião.':''}</p>
+    ${cta('vitrine',t?'Encomendar por referência':'Escolher minha religião',t?'refs':'escolha')}${sugestoes()}`
+  if($('nada'))$('nada').textContent=`Nada encontrado para “${texto}”`
+  $('fala').textContent=n?contar(n)+(n===1?' encontrada':' encontradas'):entidades.length?entidades.length+' referências encontradas':'Nada encontrado'
+}
+
 // Cada tela tem endereço próprio, por isso o botão voltar do aparelho funciona. Retornar false fecha o painel.
 const views={
   religioes(){show('Escolha sua religião',`<div class="worlds">${worldCards()}</div>${link('#/inicio','Página principal da loja')}`)},
@@ -379,15 +426,10 @@ const views={
     $('piece').onchange=()=>$('finishlabel').hidden=$('piece').value==='Chapéu'
   },
   buscar(){
-    show('Buscar na loja','<input id="query" type="search" aria-label="Pesquisar" placeholder="Nome, cor ou símbolo"><div id="results"></div>')
-    $('query').oninput=()=>{
-      const q=normalize($('query').value.trim())
-      const found=rows(products.filter(p=>normalize([p.name,...p.refs.map(refLabel)].join(' ')).includes(q)||normalize(p.category).startsWith(q)))+
-        (q?tradicoes.flatMap(t=>t.grupos.flatMap(([,itens])=>itens.filter(([n,c])=>normalize(n+' '+Object.values(c).join(' ')).includes(q)).map(([n,c])=>
-          `<div class="row">${link(href(t.id,'entidade',n),n+' · '+t.nome+' ↗')}<span class="dots">${dots(c.Cores)}</span></div>`))).join(''):'')
-      $('results').innerHTML=found||'<p>Nenhum resultado. Tente outro nome ou cor.</p>'
-    }
-    $('query').oninput()
+    show('Buscar na loja','<input id="query" type="search" aria-label="Pesquisar" placeholder="Ex.: colar de Ogum" autocomplete="off" enterkeyhint="search"><p class="sr" id="fala" role="status"></p><div id="results"></div>')
+    abertos.clear()
+    $('query').oninput=()=>{abertos.clear();resultados()}
+    resultados()
   },
   sacola(){
     removida=null
@@ -434,9 +476,9 @@ const views={
 // Voltar devolve a tela como estava: rolagem, busca, foto da galeria, filtro e lista aberta.
 const memoria=new Map(), chave=()=>history.state?.k||'primeira'
 let atual=chave()
-const roladas=['.prontas','.galeria']
+const roladas=['.prontas','.galeria','.achadas']
 function guardarTela(){
-  memoria.set(atual,{hash:tela,y:scrollY,category,todas,topo:dialog.scrollTop,busca:$('query')?.value,tamanho:dialog.querySelector('[name=tamanho]:checked')?.value,
+  memoria.set(atual,{hash:tela,y:scrollY,category,todas,entidade,abertos:[...abertos],topo:dialog.scrollTop,busca:$('query')?.value,tamanho:dialog.querySelector('[name=tamanho]:checked')?.value,
     foco:dialog.contains(document.activeElement)&&document.activeElement.getAttribute('href'),lados:roladas.map(s=>dialog.querySelector(s)?.scrollLeft)})
 }
 function voltarTela(){
@@ -451,13 +493,13 @@ function route(m){
   const next=trad(w)?w:'inicio'
   tela=location.hash
   if(next!==world){
-    world=next;category=m?.category||'Todos';todas=!!m?.todas
+    world=next;category=m?.category||'Todos';todas=!!m?.todas;entidade=m?.entidade||''
     page()
     if(m)scrollTo(0,m.y)
   }
   if(!Object.hasOwn(views,view)||views[view](arg)===false){if(dialog.open)dialog.close()}
   else if(m){
-    if(m.busca){$('query').value=m.busca;$('query').oninput()}
+    if(m.busca){$('query').value=m.busca;m.abertos.forEach(a=>abertos.add(a));resultados()}
     if(m.tamanho)dialog.querySelector(`[name=tamanho][value="${m.tamanho}"]`)?.click()
     if(m.foco)[...dialog.querySelectorAll('a')].find(a=>a.getAttribute('href')===m.foco)?.focus({preventScroll:true})
     roladas.forEach((s,i)=>{const el=dialog.querySelector(s);if(el&&m.lados[i])el.scrollTo({left:m.lados[i],behavior:'instant'})})
@@ -492,6 +534,8 @@ const seen=motion&&new IntersectionObserver(list=>list.forEach(e=>{
   e.target.classList.add('in')
   seen.unobserve(e.target)
 }),{rootMargin:'0px 0px -8% 0px'})
+// A vitrine filtrada entra de leve, em vez de piscar.
+function suavizar(){const g=$('grid');g.classList.remove('troca');void g.offsetWidth;g.classList.add('troca')}
 function reveal(){
   if(!motion)return
   document.querySelectorAll('.worlds>.world,#grid>article,#refs .entity,#refs .ferramentas>a').forEach(el=>{
@@ -644,7 +688,19 @@ document.addEventListener('click',e=>{
   const p=products[peca], item=sacola.find(i=>i.p===p&&i.op===op)
   switch(act){
     case 'todas':todas=true;grid();document.querySelectorAll('#grid .product')[vitrine].focus();break
-    case 'filter':category=el.textContent;todas=false;grid();document.querySelector('#filters [aria-pressed=true]').focus();break
+    case 'entidade':
+      entidade=id;category='Todos';todas=false;grid();suavizar()
+      el.scrollIntoView({block:'nearest',inline:'center',behavior:motion?'smooth':'auto'});break
+    case 'sugerir':
+      $('query').value=id;$('query').oninput()
+      dialog.scrollTo({top:0,behavior:'instant'});$('query').focus({preventScroll:true});break
+    case 'maisbusca':{
+      abertos.add(id)
+      const antes=el.previousElementSibling, k=[...dialog.querySelectorAll('.achados')].indexOf(antes)
+      resultados()
+      dialog.querySelectorAll('.achados')[k].children[12].focus({preventScroll:true});break
+    }
+    case 'filter':category=el.textContent;todas=false;grid();suavizar();document.querySelector('#filters [aria-pressed=true]').focus();break
     case 'pular':if(abrindo())clarear();break
     case 'abertura':go('#/inicio');abertura();break
     case 'quadro':verQuadro(Number(id));break
@@ -703,9 +759,9 @@ document.addEventListener('click',e=>{
     // Espera o navegador devolver a rolagem antiga antes de levar às peças.
     case 'vitrine':{
       const volta=history.state?.d&&!history.state.direto
-      if(volta)addEventListener('popstate',()=>setTimeout(scrollToId,60,'loja'),{once:true})
+      if(volta)addEventListener('popstate',()=>setTimeout(scrollToId,60,id||'loja'),{once:true})
       close()
-      if(!volta)scrollToId('loja')
+      if(!volta)scrollToId(id||'loja')
       break
     }
     case 'pay':{

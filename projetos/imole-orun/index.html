@@ -34,6 +34,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 <script defer src="scripts/icones.js"></script>
 <script defer src="scripts/cenas.js"></script>
 <script defer src="scripts/pecas.js"></script>
+<script defer src="scripts/busca.js"></script>
 <script defer src="scripts/main.js"></script>
 </head>
 <body>
@@ -88,6 +89,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 <div id="world"></div>
 <section class="wrap" id="loja">
 <h2 id="lojatitle"></h2>
+<div id="entidades" class="porentidade" role="group" aria-label="Filtrar por entidade" hidden></div>
+<div id="conhecer"></div>
 <div id="filters" class="chips" role="group" aria-label="Linha de produto"></div>
 <div id="grid"></div>
 <div id="mais"></div>
