@@ -120,14 +120,47 @@ function grid(){
   $('grid').innerHTML=lista.slice(0,todas?undefined:vitrine).map(p=>
     `<article><a class="product" href="${href(world,'peca',p.id)}">${photo(p.id)}${p.name}${world==='inicio'?`<span class="tag">${tags(p)||'Sem tradição específica'}</span>`:''}</a>
     <p>${p.stock?money(p.price):'Esgotado'}</p>
-    ${p.stock>p.qty?`<button class="add" aria-label="Adicionar ${p.name}" data-act="add" data-id="${p.id}">+</button>`:''}</article>`).join('')||
+    ${p.stock?`<button class="add" aria-label="${nomeAdd(p)}" aria-disabled="${p.qty===p.stock}" data-act="add" data-id="${p.id}">${selo(p)}</button>`:''}</article>`).join('')||
     `<p class="empty">Nenhuma peça pronta nesta linha. ${button('refs','Encomendar por referência ↓','','link')}</p>`
 }
 function count(){
   const n=products.reduce((sum,p)=>sum+p.qty,0)
-  document.querySelectorAll('.count').forEach(el=>el.textContent=n)
+  document.querySelectorAll('.count').forEach(el=>{
+    el.textContent=n>99?'99+':n
+    el.hidden=!n
+    el.parentNode.setAttribute('aria-label',n?`Sacola, ${n} ${n===1?'item':'itens'}`:'Sacola, vazia')
+  })
+  guardar()
+  // Espera um quadro: adicionar dentro da peça abre a sacola por cima da barra.
+  requestAnimationFrame(()=>chegada(n))
 }
+// O contador reage quando a barra está à vista; com um painel aberto, espera ele fechar.
+function chegada(n){
+  if(dialog.open)return
+  if(n>contado){
+    const aba=document.querySelector('.tabbar [data-view=sacola]')
+    aba.classList.remove('chegou')
+    void aba.offsetWidth
+    aba.classList.add('chegou')
+  }
+  contado=n
+}
+// A sacola fica guardada só neste aparelho e volta ao recarregar. Sem permissão de guardar, a loja segue normal.
+function guardar(){
+  try{localStorage.setItem('imole-sacola',JSON.stringify(products.filter(p=>p.qty).map(p=>[p.name,p.qty])))}catch{}
+}
+function recuperar(){
+  try{
+    for(const item of JSON.parse(localStorage.getItem('imole-sacola'))||[]){
+      const p=products.find(p=>p.name===item?.[0])
+      if(p&&item[1]>=1)p.qty=Math.min(p.stock,Math.floor(item[1]))
+    }
+  }catch{}
+  return products.reduce((sum,p)=>sum+p.qty,0)
+}
+let contado=recuperar()
 function page(){
+  limparAviso()
   const t=trad(world)
   document.documentElement.dataset.mundo=world
   document.title=t?t.nome+' • Imole Orun':'Imole Orun • Joias, semijoias e chapéus'
@@ -135,6 +168,17 @@ function page(){
   document.querySelectorAll('[data-view]').forEach(a=>a.href=a.dataset.view?href(world,a.dataset.view):'#/inicio')
   $('menu').innerHTML=[['inicio','Início'],...tradicoes.map(x=>[x.id,x.nome])].map(([id,nome])=>
     `<a href="${href(id)}" ${id===world?'aria-current="page"':''}>${nome}</a>`).join('')
+  // Aba atual da barra: Início ou, dentro de uma religião, Religiões com a medalha dela.
+  const [abaInicio,abaReligioes]=document.querySelectorAll('.tabbar a')
+  abaReligioes.querySelector('img')?.remove()
+  if(t){
+    abaInicio.removeAttribute('aria-current')
+    abaReligioes.setAttribute('aria-current','true')
+    abaReligioes.insertAdjacentHTML('afterbegin',symbol(world))
+  }else{
+    abaReligioes.removeAttribute('aria-current')
+    abaInicio.setAttribute('aria-current','page')
+  }
   $('home').hidden=!!t
   $('lojatitle').textContent=t?'Peças prontas':'Toda a coleção'
   $('world').innerHTML=t?`<section class="worldhero ${cenas[world]?'comcena':''}">${cenas[world]?cena('capa',1536)+`<canvas class="particulas" data-efeito="${cenas[world].capa.efeito}" aria-hidden="true"></canvas>`:''}<div class="intro"><small>Imole Orun</small><h1>${t.nome}</h1>
@@ -158,6 +202,8 @@ function page(){
 }
 
 function show(title,html,classe='',luz=''){
+  limparAviso()
+  trocouTela=true
   dialog.className=classe
   dialog.style.cssText=luz?`--hi:${luz};--fill:${luz};--on:#15100c`:''
   $('title').textContent=title
@@ -194,6 +240,70 @@ const bag=()=>products.filter(p=>p.qty)
 const total=()=>bag().reduce((sum,p)=>sum+p.price*p.qty,0)
 const summary=()=>bag().map(p=>`<div class="row">${p.qty} × ${p.name}<b>${money(p.price*p.qty)}</b></div>`).join('')
 const rows=list=>list.map(p=>`<div class="row">${link(href(world,'peca',p.id),p.name+' ↗')}${money(p.price)}</div>`).join('')
+
+// Sacola: a lista é desenhada uma vez; mudar a quantidade só troca textos, e o foco fica no botão tocado.
+let removida=null
+const escolhas={delivery:0,payment:0}
+const contar=n=>n===1?'1 peça':n+' peças'
+const desligar=(b,sim)=>b.setAttribute('aria-disabled',sim)
+const linha=p=>p.qty?`<li class="item" data-item="${p.id}">${photo(p.id)}<div>
+    <a href="${href(world,'peca',p.id)}">${p.name}</a>
+    <p class="valor"><b></b> <span></span></p>
+    <div class="ajuste"><div class="qty" role="group" aria-label="Quantidade de ${p.name}"><button data-act="minus" data-id="${p.id}" aria-label="Diminuir quantidade de ${p.name}">−</button><b></b><button data-act="plus" data-id="${p.id}" aria-label="Aumentar quantidade de ${p.name}">+</button></div>
+    <button class="remover" data-act="remover" data-id="${p.id}" aria-label="Remover ${p.name}">Remover</button></div>
+    <p class="limite">Quantidade máxima na sacola</p></div></li>`:
+  `<li class="removida"><span>${p.name} saiu da sacola.</span><button class="link" data-act="desfazer" data-id="${p.id}" aria-label="Desfazer a remoção de ${p.name}">Desfazer</button></li>`
+// Outras peças reais do catálogo com a mesma referência; a religião aberta tem preferência.
+function vejaTambem(){
+  const refs=bag().flatMap(p=>p.refs).sort((a,b)=>b.includes(':')-a.includes(':')||b.startsWith(world)-a.startsWith(world))
+  for(const r of refs){
+    const lista=products.filter(p=>(r.includes(':')?p.refs.includes(r):inTrad(p,r))&&!p.qty&&p.stock&&p!==removida?.p).slice(0,4)
+    if(lista.length)return `<h3>Veja também</h3><p class="tag">${refLabel(r)}</p><div class="prontas">${lista.map(p=>`<a href="${href(world,'peca',p.id)}">${photo(p.id)}<span>${p.name}</span><b>${money(p.price)}</b></a>`).join('')}</div>`
+  }
+  return ''
+}
+function desenharSacola(){
+  const lista=products.filter(p=>p.qty||p===removida?.p), cheia=bag().length
+  $('itens').innerHTML=(lista.length?`<ul class="itens">${lista.map(linha).join('')}</ul>`:'')+(cheia?
+    `${button('close','Continuar comprando','','link')}${vejaTambem()}
+    <div class="sticky"><p class="subtotal"><span></span><b></b></p><p class="tag">A entrega você escolhe na próxima etapa.</p>${link(href(world,'finalizar'),'Finalizar compra','cta')}</div>`:
+    `<div class="vazia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 15H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg><h3>Sua sacola está vazia</h3><p>Toque no + de uma peça e ela aparece aqui.</p></div>
+    <div class="sticky">${cta('vitrine','Ver as peças')}</div>`)
+  bag().forEach(ajustar)
+}
+function ajustar(p){
+  const li=dialog.querySelector(`[data-item="${p.id}"]`)
+  li.querySelector('.valor b').textContent=money(p.price*p.qty)
+  li.querySelector('.valor span').textContent=p.qty>1?`${p.qty} × ${money(p.price)}`:''
+  li.querySelector('.qty b').textContent=p.qty
+  desligar(li.querySelector('[data-act=minus]'),p.qty===1)
+  desligar(li.querySelector('[data-act=plus]'),p.qty===p.stock)
+  li.querySelector('.limite').hidden=p.qty<p.stock
+  dialog.querySelector('.subtotal span').textContent='Subtotal · '+contar(bag().reduce((n,x)=>n+x.qty,0))
+  dialog.querySelector('.subtotal b').textContent=money(total())
+}
+// Vitrine: o + mostra quantas já estão na sacola, sem redesenhar a lista.
+const selo=p=>p.qty?`+<b>${p.qty}</b>`:'+'
+const nomeAdd=p=>`Adicionar ${p.name}${p.qty?`, ${p.qty} na sacola`:''}`
+const selos=()=>document.querySelectorAll('#grid .add').forEach(b=>{
+  const p=products[b.dataset.id]
+  b.innerHTML=selo(p);b.setAttribute('aria-label',nomeAdd(p));desligar(b,p.qty===p.stock)
+})
+// Aviso curto ao adicionar pela vitrine. Espera enquanto o mouse ou o foco estiver nele.
+let relogio, origem
+function avisar(p,texto){
+  const novo=!$('aviso').firstChild
+  $('aviso').innerHTML=`<div class="${novo?'novo':''}">${photo(p.id)}<p><strong>${p.name}</strong><span>${texto}</span></p>${link(href(world,'sacola'),'Ver sacola')}</div>`
+  clearTimeout(relogio);relogio=setTimeout(function sair(){
+    if($('aviso').matches(matchMedia('(hover:hover)').matches?':hover,:focus-within':':focus-within'))relogio=setTimeout(sair,2000)
+    else limparAviso()
+  },6000)
+}
+function limparAviso(){
+  clearTimeout(relogio)
+  if($('aviso').contains(document.activeElement))origem?.focus({preventScroll:true})
+  $('aviso').innerHTML=''
+}
 
 // Cada tela tem endereço próprio, por isso o botão voltar do aparelho funciona. Retornar false fecha o painel.
 const views={
@@ -250,11 +360,9 @@ const views={
     $('query').oninput()
   },
   sacola(){
-    show('Sua sacola',bag().length?bag().map(p=>`<div class="row"><strong>${p.name}</strong>
-      <div class="qty">${button('minus','−',p.id)}${p.qty}${button('plus','+',p.id)}</div>
-      ${money(p.price*p.qty)} ${p.stock===p.qty?' · Limite do estoque':''}</div>`).join('')+
-      `<h3>Subtotal · ${money(total())}</h3><div class="sticky">${link(href(world,'finalizar'),'Finalizar compra','cta')}</div>${button('close','Continuar comprando','','link')}`:
-      '<p>Sua sacola está vazia.</p>'+cta('close','Ver produtos'))
+    removida=null
+    show('Sua sacola','<div id="itens"></div><p class="sr" id="fala" role="status"></p>','compra')
+    desenharSacola()
   },
   finalizar(){
     if(!bag().length)return views.sacola()
@@ -262,8 +370,14 @@ const views={
       <p class="note">Demonstração sem cobrança. Nenhum dado pessoal é necessário.</p>
       <label>Entrega<select id="delivery"><option value="0">Retirada na loja · Grátis</option><option value="1500">Entrega simulada · R$ 15,00</option></select></label>
       <label>Pagamento<select id="payment"><option>Pix</option><option>Cartão de crédito</option></select></label>
-      <h3 id="total"></h3><div class="sticky">${cta('pay','Simular pagamento')}</div>`)
-    $('delivery').onchange=()=>$('total').textContent='Total · '+money(total()+Number($('delivery').value))
+      <div class="sticky"><p id="total" class="subtotal"><span>Total</span><b></b></p>${cta('pay','Simular pagamento')}</div>`,'compra')
+    // Voltar à sacola não perde a entrega e o pagamento já escolhidos.
+    for(const k of ['delivery','payment'])$(k).selectedIndex=escolhas[k]
+    $('payment').onchange=()=>escolhas.payment=$('payment').selectedIndex
+    $('delivery').onchange=()=>{
+      escolhas.delivery=$('delivery').selectedIndex
+      $('total').querySelector('b').textContent=money(total()+Number($('delivery').value))
+    }
     $('delivery').onchange()
   },
   pedido(number){
@@ -275,7 +389,7 @@ const views={
       link(href(world,'painel'),'Ver no painel','cta')+button('close','Voltar à loja','','link'))
   },
   painel(){
-    show('Painel administrativo','<p class="note">Ambiente de demonstração. Recarregue a página para reiniciar os dados.</p>'+
+    show('Painel administrativo','<p class="note">Ambiente de demonstração. Recarregue a página para reiniciar pedidos e estoque.</p>'+
       `<h3>Pedidos · ${orders.length}</h3>`+
       (orders.map(o=>`<details open><summary>#${o.number} · ${money(o.value)} · ${o.ready?'Separado':'Pago (simulação)'}</summary>
       ${o.items}<p>${o.payment} · ${o.delivery}</p>${o.ready?'':cta('ready','Marcar como separado',o.number)}</details>`).join('')||'<p>Simule uma compra para ver o primeiro pedido.</p>')+
@@ -404,8 +518,26 @@ topo.addEventListener('touchend',e=>{
   const f=e.changedTouches[0], dx=f.clientX-dedo.clientX
   if(Math.abs(dx)>50&&Math.abs(f.clientY-dedo.clientY)<45)verQuadro(quadro+(dx<0?1:-1))
 },{passive:true})
+dialog.addEventListener('close',()=>{trocouTela=true;count()})
+// Outra aba da loja mudou a sacola: esta acompanha, em vez de gravar por cima.
+addEventListener('storage',e=>{
+  if(e.key!=='imole-sacola')return
+  for(const p of products)p.qty=0
+  recuperar();count();selos()
+  if($('itens'))views.sacola()
+  else if($('payment'))views.finalizar()
+})
 dialog.addEventListener('cancel',e=>{e.preventDefault();close()})
 document.addEventListener('keydown',e=>{if(abrindo()&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();clarear()}})
+// Toque duplo: o segundo toque no mesmo ponto não vale para o que acabou de aparecer ali.
+let ultimo={}, trocouTela=false
+document.addEventListener('keydown',()=>{ultimo={}},true)
+document.addEventListener('click',e=>{
+  if(!e.isTrusted||e.target.closest('[data-troca]'))return
+  if((trocouTela||e.target.closest('#aviso'))&&e.timeStamp-ultimo.t<400&&Math.hypot(e.clientX-ultimo.x,e.clientY-ultimo.y)<24){e.preventDefault();e.stopPropagation();return}
+  trocouTela=false
+  ultimo={t:e.timeStamp,x:e.clientX,y:e.clientY}
+},true)
 document.addEventListener('click',e=>{
   root.style.setProperty('--px',(e.clientX||innerWidth/2)+'px')
   root.style.setProperty('--py',(e.clientY||innerHeight/2)+'px')
@@ -437,14 +569,50 @@ document.addEventListener('click',e=>{
     case 'escolher':scrollToId('escolha');break
     case 'pecas':scrollToId('loja');break
     case 'refs':scrollToId(world==='inicio'?'escolha':'refs');break
-    case 'add':p.qty=Math.min(p.stock,p.qty+1);count();grid();go(href(world,'sacola'));break
-    case 'plus':case 'minus':p.qty=Math.min(p.stock,Math.max(0,p.qty+(act==='plus'?1:-1)));count();grid();views.sacola();break
+    case 'add':{
+      const cabe=p.qty<p.stock
+      if(cabe)p.qty++
+      count();selos()
+      if(dialog.open)go(href(world,'sacola'))
+      else{origem=el;avisar(p,cabe?`${p.qty} na sacola`:'Quantidade máxima na sacola')}
+      break
+    }
+    case 'plus':case 'minus':{
+      const antes=p.qty
+      p.qty=Math.min(p.stock,Math.max(1,p.qty+(act==='plus'?1:-1)))
+      if(p.qty===antes)break
+      count();selos();ajustar(p)
+      $('fala').textContent=`${p.name}: ${p.qty}. Subtotal ${money(total())}.`;break
+    }
+    case 'remover':{
+      removida={p,qty:p.qty};p.qty=0
+      count();selos();desenharSacola()
+      $('fala').textContent=p.name+' saiu da sacola.'
+      trocouTela=true
+      dialog.querySelector('[data-act=desfazer]').focus();break
+    }
+    case 'desfazer':{
+      p.qty=removida.qty;removida=null
+      count();selos();desenharSacola()
+      $('fala').textContent=p.name+' voltou para a sacola.'
+      trocouTela=true
+      dialog.querySelector(`[data-item="${id}"] .remover`).focus();break
+    }
+    // Espera o navegador devolver a rolagem antiga antes de levar às peças.
+    case 'vitrine':{
+      const volta=history.state?.d&&!history.state.direto
+      if(volta)addEventListener('popstate',()=>setTimeout(scrollToId,60,'loja'),{once:true})
+      close()
+      if(!volta)scrollToId('loja')
+      break
+    }
     case 'pay':{
       if(!bag().length)return
       const number=1001+orders.length
       orders.unshift({number,items:summary(),value:total()+Number($('delivery').value),payment:$('payment').value,
         delivery:$('delivery').selectedOptions[0].textContent,ready:false})
       for(const item of bag()){item.stock-=item.qty;item.qty=0}
+      escolhas.delivery=escolhas.payment=0
       count();grid();go(href(world,'pedido',number),true);break
     }
     case 'pedir':{
