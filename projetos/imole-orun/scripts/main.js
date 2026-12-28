@@ -504,9 +504,11 @@ dialog.addEventListener('scroll',e=>{
 // Passar entre referências com as setas do teclado ou deslizando o dedo.
 const trocar=passo=>dialog.classList.contains('imersivo')&&dialog.querySelector(`[data-troca="${passo}"]`).click()
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')trocar(1);if(e.key==='ArrowLeft')trocar(-1)})
+// Na fileira de peças prontas, deslizar passa as peças e não troca de referência.
 let toque=null
-dialog.addEventListener('touchstart',e=>{toque=e.changedTouches[0]},{passive:true})
+dialog.addEventListener('touchstart',e=>{toque=e.target.closest('.prontas')?null:e.changedTouches[0]},{passive:true})
 dialog.addEventListener('touchend',e=>{
+  if(!toque)return
   const f=e.changedTouches[0], dx=f.clientX-toque.clientX
   if(Math.abs(dx)>70&&Math.abs(f.clientY-toque.clientY)<45)trocar(dx<0?1:-1)
 },{passive:true})
