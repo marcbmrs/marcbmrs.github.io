@@ -14,10 +14,10 @@ const products = [
 
 // Identidade de cada ambiente. As cores ficam em styles/main.css, em [data-mundo].
 const visual = {
-  batuque:{frase:'O axé do Sul, no toque do tambor.',capa:0,elementos:true},
-  candomble:{frase:'A força dos Orixás em cada detalhe.',capa:2,elementos:true},
-  umbanda:{frase:'Luz, fé e caridade para o caminho.',capa:6,elementos:true},
-  quimbanda:{frase:'Presença e força nas encruzilhadas.',capa:7,elementos:true}
+  batuque:{frase:'O axé do Sul, no toque do tambor.',capa:'bara-3',elementos:true},
+  candomble:{frase:'A força dos Orixás em cada detalhe.',capa:'candomble-xango-2',elementos:true},
+  umbanda:{frase:'Luz, fé e caridade para o caminho.',capa:'umbanda-oxala-3',elementos:true},
+  quimbanda:{frase:'Presença e força nas encruzilhadas.',capa:'quimbanda-exu-pantera-1',elementos:true}
 }
 const $ = id=>document.getElementById(id)
 const dialog=document.querySelector('dialog')
@@ -106,7 +106,9 @@ function verQuadro(i){
   $('destaque').href=href(p.refs[0].split(':')[0],'peca',p.id)
   $('destaque').innerHTML=`<strong>${p.name}</strong><span>${tags(p)} · ${money(p.price)}</span>`
 }
-const worldCards=()=>tradicoes.map(t=>`<a class="world" data-mundo="${t.id}" href="${href(t.id)}">${photo(visual[t.id].capa)}${symbol(t.id)}<strong>${t.nome}</strong><span>${visual[t.id].frase}</span></a>`).join('')
+// O detalhe de uma peça do catálogo ilustra o cartão de cada religião.
+const capa=id=>`<span class="photo inteira"><img src="${fotoPeca(visual[id].capa,2,900)}" alt="" loading="lazy" width="900" height="1350"></span>`
+const worldCards=()=>tradicoes.map(t=>`<a class="world" data-mundo="${t.id}" href="${href(t.id)}">${capa(t.id)}${symbol(t.id)}<strong>${t.nome}</strong><span>${visual[t.id].frase}</span></a>`).join('')
 
 function grid(){
   $('filters').innerHTML=['Todos','Joias','Semijoias','Chapéus'].map(c=>
@@ -138,7 +140,7 @@ function page(){
   $('world').innerHTML=t?`<section class="worldhero ${cenas[world]?'comcena':''}">${cenas[world]?cena('capa',1536)+`<canvas class="particulas" data-efeito="${cenas[world].capa.efeito}" aria-hidden="true"></canvas>`:''}<div class="intro"><small>Imole Orun</small><h1>${t.nome}</h1>
     <p class="phrase">${visual[world].frase}</p><p>${t.intro}</p>
     <div class="buttons">${cta('pecas','Ver peças')}${button('refs','Encomendar por referência','','ghost')}</div></div>
-    ${cenas[world]?'':`<div class="cover">${photo(visual[world].capa)}<span>${symbol(world)}</span></div>`}</section>${visual[world].elementos?`<div class="varal">${fios(t)}</div>`:''}`:''
+    ${cenas[world]?'':`<div class="cover">${capa(world)}<span>${symbol(world)}</span></div>`}</section>${visual[world].elementos?`<div class="varal">${fios(t)}</div>`:''}`:''
   $('refs').innerHTML=t?`<div class="wrap"><p class="note">${t.validado?'Referências da Imole Orun.':'Conteúdo de pesquisa, em validação pela loja.'} As correspondências podem variar entre casas e tradições.</p>${t.nota?`<p class="note">${t.nota}</p>`:''}
     ${t.grupos.map(([titulo,itens])=>`<h2>${titulo}</h2><div class="entities">${itens.map(([nome,c])=>
       `<a class="entity" href="${href(world,'entidade',nome)}">${visual[world].elementos?cena(nome,640,'loading="lazy" width="640" height="427"')+medalha(nome,c):`<span class="dots">${dots(c.Cores)}</span>`}<strong>${nome}</strong><span>${c.Símbolos||c.Domínio||c.Cores}</span></a>`).join('')}</div>`).join('')}
