@@ -477,6 +477,27 @@ dialog.compra{scroll-padding:80px 0 150px}
 .compra h3+.tag{margin-top:0}
 .compra .prontas b{font-family:Arial,sans-serif}
 
+/* Escolha de tamanho: na tela da peça, no + da vitrine e na linha da sacola */
+.tamanhos{margin:18px 0 22px}
+.tamanhos legend{padding:0;margin-bottom:10px;color:var(--hi);font-weight:bold}
+.tamanhos>div,.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.tamanhos label{position:relative;margin:0}
+.tamanhos input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tamanhos span,.opcoes button{display:grid;place-items:center;min-width:52px;min-height:44px;padding:0 14px;border:1px solid var(--mute);border-radius:12px;font-size:15px;color:var(--text)}
+.tamanhos input:checked+span{background:var(--fill);border-color:var(--fill);color:var(--on);font-weight:bold}
+.tamanhos input:focus-visible+span{outline:3px solid var(--hi);outline-offset:2px}
+.motion .tamanhos span{transition:background-color .15s,color .15s,border-color .15s}
+.motion .chama span{animation:chama .5s ease-out}
+@keyframes chama{40%{border-color:var(--hi);box-shadow:0 0 0 4px color-mix(in srgb,var(--hi) 35%,transparent)}}
+.item .tam{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:14px;color:var(--mute)}
+.item .tam select{width:auto;min-height:44px;margin:0;padding:0 10px}
+.row>div{flex:1;min-width:0}.row small{display:block;font-size:13px;font-weight:normal;letter-spacing:0;text-transform:none;color:var(--mute)}
+.aviso>.pergunta{padding:8px 8px 12px}
+.pergunta [data-act=fecharaviso]{width:44px;height:44px;border:0;background:none;color:var(--text);font-size:24px}
+.pergunta .opcoes{grid-column:1/-1}
+.opcoes button{background:none}
+@media(hover:hover){.opcoes button:hover{background:var(--fill);border-color:var(--fill);color:var(--on)}}
+
 /* + da vitrine com a quantidade, e aviso ao adicionar */
 .add b{position:absolute;right:-5px;top:-5px;min-width:22px;padding:0 5px;border-radius:11px;background:var(--fill);color:var(--on);font:bold 12px/22px Arial,sans-serif}
 .add[aria-disabled=true]{opacity:1;color:var(--mute)}

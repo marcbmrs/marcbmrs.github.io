@@ -1,5 +1,8 @@
 // Produtos fictícios. Referências no formato 'tradicao:Entidade' ou só 'tradicao'.
-const products=pecas.map((p,id)=>({id,name:p.nome,price:p.preco,category:p.categoria,refs:p.refs,peca:p,stock:8,qty:0}))
+// Cada linha da sacola é uma peça em um tamanho: op é a posição em opcoes, e n é a quantidade.
+const sacola=[]
+const products=pecas.map((p,id)=>({id,name:p.nome,price:p.preco,category:p.categoria,refs:p.refs,peca:p,stock:8,
+  get qty(){return sacola.reduce((n,i)=>n+(i.p===this?i.n:0),0)}}))
 
 // Identidade de cada ambiente. As cores ficam em styles/main.css, em [data-mundo].
 const visual = {
@@ -150,13 +153,16 @@ function chegada(n){
 }
 // A sacola fica guardada só neste aparelho e volta ao recarregar. Sem permissão de guardar, a loja segue normal.
 function guardar(){
-  try{localStorage.setItem('imole-sacola',JSON.stringify(products.filter(p=>p.qty).map(p=>[p.name,p.qty])))}catch{}
+  try{localStorage.setItem('imole-sacola',JSON.stringify(bag().map(i=>[i.p.name,i.n,i.p.peca.opcoes[i.op]])))}catch{}
 }
 function recuperar(){
   try{
     for(const item of JSON.parse(localStorage.getItem('imole-sacola'))||[]){
       const p=products.find(p=>p.name===item?.[0])
-      if(p&&item[1]>=1)p.qty=Math.min(p.stock,Math.floor(item[1]))
+      if(!p||!(item[1]>=1))continue
+      // Sacola antiga, sem o tamanho de uma peça que tem opções, não volta: a loja não adivinha a medida.
+      const op=p.peca.opcoes.length?p.peca.opcoes.indexOf(item[2]):0, n=Math.min(p.stock-p.qty,Math.floor(item[1]))
+      if(op>=0&&n>0)colocar(p,op,n)
     }
   }catch{}
   return products.reduce((sum,p)=>sum+p.qty,0)
@@ -237,11 +243,23 @@ const galeria=d=>`<div class="galeria${d.categoria==='Chapéus'?' chapeu':''}" t
   <div class="miniaturas">${d.alt.map((a,i)=>`<button data-act="foto" data-id="${i}" aria-label="Foto ${i+1} de ${d.alt.length}" ${i?'':'aria-current="true"'}><img src="${fotoPeca(d.pasta,i+1,400)}" alt="" width="400" height="600"></button>`).join('')}</div>`
 const fichaPeca=d=>`<p class="resumo">${d.resumo}</p>${d.descricao.split(/\n+/).map(t=>`<p>${t}</p>`).join('')}
   <h3>Detalhes</h3><ul>${d.detalhes.map(t=>`<li>${t}</li>`).join('')}</ul>
-  <dl class="dados"><dt>Medidas</dt><dd>${d.medidas}</dd>${d.opcoes.length?`<dt>Opções</dt><dd>${d.opcoes.join(' · ')}</dd>`:''}</dl>
+  <dl class="dados"><dt>Medidas</dt><dd>${d.medidas}</dd></dl>
   <p class="note">Peça, medidas e valor ilustrativos, para avaliação dos sócios.</p>`
-const bag=()=>products.filter(p=>p.qty)
-const total=()=>bag().reduce((sum,p)=>sum+p.price*p.qty,0)
-const summary=()=>bag().map(p=>`<div class="row">${p.qty} × ${p.name}<b>${money(p.price*p.qty)}</b></div>`).join('')
+function bag(){return sacola.filter(i=>i.n)}
+function colocar(p,op,n){
+  const i=sacola.find(i=>i.p===p&&i.op===op)
+  if(i)i.n+=n
+  else sacola.push({p,op,n})
+}
+const total=()=>bag().reduce((sum,i)=>sum+i.p.price*i.n,0)
+const summary=()=>bag().map(i=>`<div class="row"><div>${i.n} × ${i.p.name}${tamanho(i)?`<small>${tamanho(i)}</small>`:''}</div><b>${money(i.p.price*i.n)}</b></div>`).join('')
+// Tamanho: o nome da medida muda com a peça, e a opção aparece curta ("Aro 18" vira "18").
+const medida=p=>p.category==='Chapéus'?'Medida da cabeça':({Anel:'Aro',Pulseira:'Tamanho',Bracelete:'Tamanho'})[p.name.split(' ')[0]]||'Comprimento'
+const curto=o=>o.replace(/^(Aro|Corrente de|Pulso de) /,'').replace(/ \((.+)\)$| — (.+)$/,' · $1$2').replace(' de largura interna','')
+const tamanho=i=>i.p.peca.opcoes.length?`${medida(i.p)}: ${curto(i.p.peca.opcoes[i.op])}`:''
+const escolha=p=>`Escolha ${({Aro:'o aro',Comprimento:'o comprimento','Medida da cabeça':'a medida'})[medida(p)]||'o tamanho'}`
+const tamanhos=p=>p.peca.opcoes.length&&p.stock>p.qty?`<fieldset class="tamanhos"><legend>${medida(p)}</legend><div>${p.peca.opcoes.map((o,k)=>
+  `<label><input type="radio" name="tamanho" value="${k}"><span>${curto(o)}</span></label>`).join('')}</div></fieldset>`:''
 const rows=list=>list.map(p=>`<div class="row">${link(href(world,'peca',p.id),p.name+' ↗')}${money(p.price)}</div>`).join('')
 
 // Sacola: a lista é desenhada uma vez; mudar a quantidade só troca textos, e o foco fica no botão tocado.
@@ -249,24 +267,26 @@ let removida=null
 const escolhas={delivery:0,payment:0}
 const contar=n=>n===1?'1 peça':n+' peças'
 const desligar=(b,sim)=>b.setAttribute('aria-disabled',sim)
-const linha=p=>p.qty?`<li class="item" data-item="${p.id}">${photo(p.id)}<div>
+const codigo=i=>i.p.id+':'+i.op, nomear=i=>i.p.name+(tamanho(i)?', '+tamanho(i):'')
+const linha=i=>{const p=i.p, id=codigo(i), nome=nomear(i);return i.n?`<li class="item" data-item="${id}">${photo(p.id)}<div>
     <a href="${href(world,'peca',p.id)}">${p.name}</a>
+    ${tamanho(i)?`<label class="tam">${medida(p)}<select data-tam="${id}" aria-label="${medida(p)} de ${p.name}">${p.peca.opcoes.map((o,k)=>`<option value="${k}" ${k===i.op?'selected':''}>${curto(o)}</option>`).join('')}</select></label>`:''}
     <p class="valor"><b></b> <span></span></p>
-    <div class="ajuste"><div class="qty" role="group" aria-label="Quantidade de ${p.name}"><button data-act="minus" data-id="${p.id}" aria-label="Diminuir quantidade de ${p.name}">−</button><b></b><button data-act="plus" data-id="${p.id}" aria-label="Aumentar quantidade de ${p.name}">+</button></div>
-    <button class="remover" data-act="remover" data-id="${p.id}" aria-label="Remover ${p.name}">Remover</button></div>
+    <div class="ajuste"><div class="qty" role="group" aria-label="Quantidade de ${nome}"><button data-act="minus" data-id="${id}" aria-label="Diminuir quantidade de ${nome}">−</button><b></b><button data-act="plus" data-id="${id}" aria-label="Aumentar quantidade de ${nome}">+</button></div>
+    <button class="remover" data-act="remover" data-id="${id}" aria-label="Remover ${nome}">Remover</button></div>
     <p class="limite">Quantidade máxima na sacola</p></div></li>`:
-  `<li class="removida"><span>${p.name} saiu da sacola.</span><button class="link" data-act="desfazer" data-id="${p.id}" aria-label="Desfazer a remoção de ${p.name}">Desfazer</button></li>`
+  `<li class="removida"><span>${nome} saiu da sacola.</span><button class="link" data-act="desfazer" data-id="${id}" aria-label="Desfazer a remoção de ${nome}">Desfazer</button></li>`}
 // Outras peças reais do catálogo com a mesma referência; a religião aberta tem preferência.
 function vejaTambem(){
-  const refs=bag().flatMap(p=>p.refs).sort((a,b)=>b.includes(':')-a.includes(':')||b.startsWith(world)-a.startsWith(world))
+  const refs=bag().flatMap(i=>i.p.refs).sort((a,b)=>b.includes(':')-a.includes(':')||b.startsWith(world)-a.startsWith(world))
   for(const r of refs){
-    const lista=products.filter(p=>(r.includes(':')?p.refs.includes(r):inTrad(p,r))&&!p.qty&&p.stock&&p!==removida?.p).slice(0,4)
+    const lista=products.filter(p=>(r.includes(':')?p.refs.includes(r):inTrad(p,r))&&!p.qty&&p.stock&&p!==removida?.i.p).slice(0,4)
     if(lista.length)return `<h3>Veja também</h3><p class="tag">${refLabel(r)}</p><div class="prontas">${lista.map(p=>`<a href="${href(world,'peca',p.id)}">${photo(p.id)}<span>${p.name}</span><b>${money(p.price)}</b></a>`).join('')}</div>`
   }
   return ''
 }
 function desenharSacola(){
-  const lista=products.filter(p=>p.qty||p===removida?.p), cheia=bag().length
+  const lista=sacola.filter(i=>i.n||i===removida?.i), cheia=bag().length
   $('itens').innerHTML=(lista.length?`<ul class="itens">${lista.map(linha).join('')}</ul>`:'')+(cheia?
     `${button('close','Continuar comprando','','link')}${vejaTambem()}
     <div class="sticky"><p class="subtotal"><span></span><b></b></p><p class="tag">A entrega você escolhe na próxima etapa.</p>${link(href(world,'finalizar'),'Finalizar compra','cta')}</div>`:
@@ -274,15 +294,15 @@ function desenharSacola(){
     <div class="sticky">${cta('vitrine','Ver as peças')}</div>`)
   bag().forEach(ajustar)
 }
-function ajustar(p){
-  const li=dialog.querySelector(`[data-item="${p.id}"]`)
-  li.querySelector('.valor b').textContent=money(p.price*p.qty)
-  li.querySelector('.valor span').textContent=p.qty>1?`${p.qty} × ${money(p.price)}`:''
-  li.querySelector('.qty b').textContent=p.qty
-  desligar(li.querySelector('[data-act=minus]'),p.qty===1)
+function ajustar(i){
+  const {p,n}=i, li=dialog.querySelector(`[data-item="${codigo(i)}"]`)
+  li.querySelector('.valor b').textContent=money(p.price*n)
+  li.querySelector('.valor span').textContent=n>1?`${n} × ${money(p.price)}`:''
+  li.querySelector('.qty b').textContent=n
+  desligar(li.querySelector('[data-act=minus]'),n===1)
   desligar(li.querySelector('[data-act=plus]'),p.qty===p.stock)
   li.querySelector('.limite').hidden=p.qty<p.stock
-  dialog.querySelector('.subtotal span').textContent='Subtotal · '+contar(bag().reduce((n,x)=>n+x.qty,0))
+  dialog.querySelector('.subtotal span').textContent='Subtotal · '+contar(bag().reduce((n,x)=>n+x.n,0))
   dialog.querySelector('.subtotal b').textContent=money(total())
 }
 // Vitrine: o + mostra quantas já estão na sacola, sem redesenhar a lista.
@@ -302,6 +322,13 @@ function avisar(p,texto){
     else limparAviso()
   },6000)
 }
+// O + de uma peça com opções pergunta o tamanho ali mesmo, sem sair da vitrine. Fica até a pessoa escolher ou fechar.
+function perguntar(p){
+  clearTimeout(relogio)
+  $('aviso').innerHTML=`<div class="novo pergunta">${photo(p.id)}<p><strong>${p.name}</strong><span>${escolha(p)}</span></p><button data-act="fecharaviso" aria-label="Fechar">×</button>
+    <div class="opcoes" role="group" aria-label="${medida(p)}">${p.peca.opcoes.map((o,k)=>`<button data-act="tamanho" data-id="${p.id}:${k}">${curto(o)}</button>`).join('')}</div></div>`
+  $('aviso').querySelector('[data-act=tamanho]').focus({preventScroll:true})
+}
 function limparAviso(){
   clearTimeout(relogio)
   if($('aviso').contains(document.activeElement))origem?.focus({preventScroll:true})
@@ -315,9 +342,9 @@ const views={
     const p=products[id]
     if(!p)return false
     const d=p.peca
-    show(p.name,galeria(d)+`<h3>${money(p.price)}</h3><p>${p.category} · Imagem ilustrativa</p>`+fichaPeca(d)+
+    show(p.name,galeria(d)+`<h3>${money(p.price)}</h3><p>${p.category} · Imagem ilustrativa</p>`+tamanhos(p)+fichaPeca(d)+
       p.refs.filter(r=>r.includes(':')).map(r=>link(href(r.split(':')[0],'entidade',r.split(':')[1]),refLabel(r)+' ↗')).join('')+
-      `<div class="sticky">${p.stock>p.qty?cta('add','Adicionar à sacola · '+money(p.price),p.id):p.stock?link(href(world,'sacola'),'Estoque já na sacola','cta'):'Esgotado'}</div>`)
+      `<div class="sticky">${p.stock>p.qty?cta('add',(p.peca.opcoes.length?escolha(p):'Adicionar à sacola')+' · '+money(p.price),p.id):p.stock?link(href(world,'sacola'),'Estoque já na sacola','cta'):'Esgotado'}</div>`)
   },
   entidade(name){
     const t=trad(world), item=findItem(t,name)
@@ -387,9 +414,10 @@ const views={
     const encomenda=requests.some(r=>r.number===number)
     if(!encomenda&&!orders.some(o=>String(o.number)===number))return /^E?\d+$/.test(number)&&
       show('Pedido reiniciado','<p>Esta é uma demonstração: os pedidos ficam só enquanto a página está aberta e recomeçam ao recarregar.</p>'+cta('close','Voltar à loja'))
+    const feito=orders.find(o=>String(o.number)===number)
     show((encomenda?'Encomenda #':'Pedido #')+number,(encomenda?
       '<h3>Pedido de orçamento simulado</h3><p>Nenhum valor foi cobrado. Na loja real, o artesão confirma medidas, prazo e valor antes da produção.</p>':
-      '<h3>Pagamento simulado</h3><p>Nenhum valor foi cobrado. Veja como o pedido chega ao painel da loja.</p>')+
+      '<h3>Pagamento simulado</h3><p>Nenhum valor foi cobrado. Veja como o pedido chega ao painel da loja.</p>'+feito.items+`<div class="row"><div>Total<small>${feito.payment} · ${feito.delivery}</small></div><b>${money(feito.value)}</b></div>`)+
       link(href(world,'painel'),'Ver no painel','cta')+button('close','Voltar à loja','','link'))
   },
   painel(){
@@ -408,7 +436,7 @@ const memoria=new Map(), chave=()=>history.state?.k||'primeira'
 let atual=chave()
 const roladas=['.prontas','.galeria']
 function guardarTela(){
-  memoria.set(atual,{hash:tela,y:scrollY,category,todas,topo:dialog.scrollTop,busca:$('query')?.value,
+  memoria.set(atual,{hash:tela,y:scrollY,category,todas,topo:dialog.scrollTop,busca:$('query')?.value,tamanho:dialog.querySelector('[name=tamanho]:checked')?.value,
     foco:dialog.contains(document.activeElement)&&document.activeElement.getAttribute('href'),lados:roladas.map(s=>dialog.querySelector(s)?.scrollLeft)})
 }
 function voltarTela(){
@@ -430,6 +458,7 @@ function route(m){
   if(!Object.hasOwn(views,view)||views[view](arg)===false){if(dialog.open)dialog.close()}
   else if(m){
     if(m.busca){$('query').value=m.busca;$('query').oninput()}
+    if(m.tamanho)dialog.querySelector(`[name=tamanho][value="${m.tamanho}"]`)?.click()
     if(m.foco)[...dialog.querySelectorAll('a')].find(a=>a.getAttribute('href')===m.foco)?.focus({preventScroll:true})
     roladas.forEach((s,i)=>{const el=dialog.querySelector(s);if(el&&m.lados[i])el.scrollTo({left:m.lados[i],behavior:'instant'})})
     dialog.scrollTo({top:m.topo,behavior:'instant'})
@@ -561,11 +590,30 @@ dialog.addEventListener('close',()=>{trocouTela=true;count()})
 // Outra aba da loja mudou a sacola: esta acompanha, em vez de gravar por cima.
 addEventListener('storage',e=>{
   if(e.key!=='imole-sacola')return
-  for(const p of products)p.qty=0
+  sacola.length=0;removida=null
   recuperar();count();selos()
   if($('itens'))views.sacola()
   else if($('payment'))views.finalizar()
 })
+dialog.addEventListener('change',e=>{
+  // Escolher o tamanho libera o botão de compra da peça.
+  if(e.target.name==='tamanho'){
+    const b=dialog.querySelector('.sticky [data-act=add]')
+    b.textContent='Adicionar à sacola · '+money(products[b.dataset.id].price)
+  }
+  // Trocar o tamanho na sacola; se ele já estiver lá, as duas linhas viram uma.
+  if(e.target.dataset.tam){
+    const [id,op]=e.target.dataset.tam.split(':').map(Number), i=sacola.find(i=>i.p.id===id&&i.op===op), novo=Number(e.target.value)
+    const igual=sacola.findIndex(x=>x.p===i.p&&x.op===novo)
+    removida=null
+    if(igual>=0)i.n+=sacola.splice(igual,1)[0].n
+    i.op=novo
+    guardar();desenharSacola()
+    $('fala').textContent=`${nomear(i)}: ${i.n}.`
+    dialog.querySelector(`[data-tam="${codigo(i)}"]`).focus()
+  }
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open&&$('aviso').querySelector('.pergunta'))limparAviso()})
 dialog.addEventListener('cancel',e=>{e.preventDefault();close()})
 document.addEventListener('keydown',e=>{if(abrindo()&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();clarear()}})
 // Toque duplo: o segundo toque no mesmo ponto não vale para o que acabou de aparecer ali.
@@ -592,7 +640,8 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]')
   if(!el)return
   const {act,id}=el.dataset
-  const p=products[id]
+  const [peca,op]=(id||'').split(':').map(Number)
+  const p=products[peca], item=sacola.find(i=>i.p===p&&i.op===op)
   switch(act){
     case 'todas':todas=true;grid();document.querySelectorAll('#grid .product')[vitrine].focus();break
     case 'filter':category=el.textContent;todas=false;grid();document.querySelector('#filters [aria-pressed=true]').focus();break
@@ -609,33 +658,47 @@ document.addEventListener('click',e=>{
     case 'pecas':scrollToId('loja');break
     case 'refs':scrollToId(world==='inicio'?'escolha':'refs');break
     case 'add':{
-      const cabe=p.qty<p.stock
-      if(cabe)p.qty++
+      const cabe=p.qty<p.stock, marcado=dialog.open&&dialog.querySelector('[name=tamanho]:checked')
+      if(cabe&&p.peca.opcoes.length&&!marcado){
+        if(!dialog.open){limparAviso();origem=el;perguntar(p);break}
+        const f=dialog.querySelector('.tamanhos')
+        f.scrollIntoView({block:'center',behavior:motion?'smooth':'auto'})
+        f.querySelector('input').focus({preventScroll:true})
+        f.classList.remove('chama');void f.offsetWidth;f.classList.add('chama')
+        break
+      }
+      if(cabe)colocar(p,Number(marcado?.value||0),1)
       count();selos()
       if(dialog.open)go(href(world,'sacola'))
       else{origem=el;avisar(p,cabe?`${p.qty} na sacola`:'Quantidade máxima na sacola')}
       break
     }
+    case 'tamanho':
+      if(p.qty<p.stock)colocar(p,op,1)
+      count();selos()
+      origem?.focus({preventScroll:true})
+      avisar(p,`${tamanho({p,op})} · ${p.qty} na sacola`);break
+    case 'fecharaviso':limparAviso();break
     case 'plus':case 'minus':{
-      const antes=p.qty
-      p.qty=Math.min(p.stock,Math.max(1,p.qty+(act==='plus'?1:-1)))
-      if(p.qty===antes)break
-      count();selos();ajustar(p)
-      $('fala').textContent=`${p.name}: ${p.qty}. Subtotal ${money(total())}.`;break
+      if(act==='plus'?p.qty===p.stock:item.n===1)break
+      item.n+=act==='plus'?1:-1
+      // O limite é da peça: outra linha dela, em outro tamanho, também muda.
+      count();selos();bag().forEach(ajustar)
+      $('fala').textContent=`${nomear(item)}: ${item.n}. Subtotal ${money(total())}.`;break
     }
     case 'remover':{
-      removida={p,qty:p.qty};p.qty=0
+      removida={i:item,n:item.n};item.n=0
       count();selos();desenharSacola()
-      $('fala').textContent=p.name+' saiu da sacola.'
+      $('fala').textContent=nomear(item)+' saiu da sacola.'
       trocouTela=true
       dialog.querySelector('[data-act=desfazer]').focus();break
     }
     case 'desfazer':{
-      p.qty=removida.qty;removida=null
+      item.n=Math.min(removida.n,p.stock-p.qty);removida=null
       count();selos();desenharSacola()
-      $('fala').textContent=p.name+' voltou para a sacola.'
+      $('fala').textContent=nomear(item)+' voltou para a sacola.'
       trocouTela=true
-      dialog.querySelector(`[data-item="${id}"] .remover`).focus();break
+      dialog.querySelector(`[data-item="${id}"] .remover`)?.focus();break
     }
     // Espera o navegador devolver a rolagem antiga antes de levar às peças.
     case 'vitrine':{
@@ -650,7 +713,8 @@ document.addEventListener('click',e=>{
       const number=1001+orders.length
       orders.unshift({number,items:summary(),value:total()+Number($('delivery').value),payment:$('payment').value,
         delivery:$('delivery').selectedOptions[0].textContent,ready:false})
-      for(const item of bag()){item.stock-=item.qty;item.qty=0}
+      for(const i of bag())i.p.stock-=i.n
+      sacola.length=0
       escolhas.delivery=escolhas.payment=0
       count();grid();go(href(world,'pedido',number),true);break
     }
