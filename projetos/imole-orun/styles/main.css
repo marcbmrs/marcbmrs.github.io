@@ -198,15 +198,14 @@ header{height:62px;justify-content:center;padding-top:env(safe-area-inset-top);b
 .tabbar:after{content:"";position:absolute;inset:100% 0 auto;height:120px;background:var(--s1);pointer-events:none}
 .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;min-height:65px;padding-bottom:7px;font-size:12px;line-height:14px;color:var(--mute)}
 .tabbar a:focus-visible{outline-offset:-4px}
-.tabbar svg,.tabbar img{position:relative;transition:transform .16s ease-out}
-.tabbar a:active>:is(svg,img){transform:scale(.88)}
+.tabbar svg{position:relative;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s ease-out}
+.tabbar a:active>svg{transform:scale(.88)}
 /* Aba atual: o sol da marca acende atrás do ícone. */
 .tabbar [aria-current]{color:var(--hi);font-weight:bold}
-.tabbar [aria-current] svg{color:var(--on);width:20px;height:20px;margin-bottom:5px}
+.tabbar [aria-current] svg{color:var(--on);width:20px;height:20px;margin-bottom:4px;stroke-width:1.84}
 .tabbar [aria-current]:before{content:"";position:absolute;top:3px;left:calc(50% - 20px);width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,var(--fill) 15.5px,transparent 16px),repeating-conic-gradient(from -5deg,var(--hi) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 15px,transparent 15.5px 18px,#000 18.5px);mask:radial-gradient(circle,#000 15px,transparent 15.5px 18px,#000 18.5px)}
-/* Dentro de uma religião, a medalha dela toma o lugar do ícone. */
-.tabbar .symbol{width:40px;height:40px;margin:0 0 -4px}
-.tabbar .symbol+svg,.tabbar a:has(.symbol):before{display:none}
+/* Dentro de uma religião, o símbolo dela em linha toma o lugar da medalhinha. */
+.tabbar .simbolo+svg{display:none}
 .tabbar .count{position:absolute;top:5px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;font-size:12px;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--s1)}
 .motion .tabbar .chegou svg{animation:pesar .6s ease-out;transform-origin:50% 15%}
 .motion .tabbar .chegou .count{animation:contar .5s cubic-bezier(.2,.8,.3,1)}

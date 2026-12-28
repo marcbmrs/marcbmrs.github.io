@@ -7483,5 +7483,63 @@ const pecas = [
    "Pulseira aberta em círculo na palma de uma mão adulta, com a concha voltada para o pulso.",
    "Mulher de vestido azul-escuro e xale de renda preta usa a pulseira com a mão sobre o peito, na praia à noite."
   ]
+ },
+ {
+  "pasta": "quimbanda-tranca-ruas-5",
+  "preco": 14990,
+  "categoria": "Chapéus",
+  "refs": [
+   "quimbanda:Tranca Ruas"
+  ],
+  "nome": "Chapéu Faixa Vermelha Tranca Ruas",
+  "resumo": "Fedora de feltro preto com aba larga e reta, faixa de cetim vermelho e uma pequena chave dourada presa na diagonal.",
+  "descricao": "A copa em forma de gota tem duas dobras que se encontram na frente. Na base, uma faixa de cetim vermelho acompanha a curva da copa e se destaca pelo brilho suave sobre o feltro preto fosco.\n\nA combinação de preto e vermelho faz referência a Tranca Ruas na Quimbanda. A pequena chave de aspecto envelhecido é o único adorno da faixa. Presa de viés, ela tem três curvas vazadas na parte superior.",
+  "detalhes": [
+   "Aba larga e reta",
+   "Copa em gota com vinco frontal",
+   "Faixa de cetim vermelho profundo",
+   "Chave dourada com três curvas vazadas"
+  ],
+  "medidas": "Medidas ilustrativas para o tamanho 58 cm — aba de 7 cm, copa de 11 cm de altura, faixa de 3,5 cm de largura e chave de 4 cm.",
+  "opcoes": [
+   "56 cm",
+   "58 cm",
+   "60 cm"
+  ],
+  "alt": [
+   "Chapéu de feltro preto com faixa vermelha e chave dourada sobre pedra escura, sob luz quente.",
+   "Detalhe da chave inclinada sobre o cetim vermelho, com as fibras do feltro preto visíveis.",
+   "Duas mãos adultas seguram o chapéu pelas laterais da aba à luz do dia.",
+   "Homem negro usa o chapéu com terno preto e capa de forro vermelho em uma rua colonial iluminada à noite."
+  ]
+ },
+ {
+  "pasta": "quimbanda-maria-mulambo-5",
+  "preco": 16990,
+  "categoria": "Chapéus",
+  "refs": [
+   "quimbanda:Maria Mulambo"
+  ],
+  "nome": "Chapéu Rosa Roxa Maria Mulambo",
+  "resumo": "Chapéu fedora de feltro preto com aba larga e plana, faixa de cetim roxo e uma única rosa na lateral.",
+  "descricao": "A aba larga e plana emoldura a copa de feltro preto, marcada por um vinco em forma de gota e duas dobras na frente. Uma faixa de cetim roxo contorna a base da copa e se encontra com a rosa na lateral.\n\nA combinação de preto e roxo e a escolha da rosa fazem referência a Maria Mulambo na Quimbanda. Nas pétalas, as dobras do cetim formam uma espiral que contrasta com a textura fosca do feltro.",
+  "detalhes": [
+   "Aba larga e plana de feltro preto",
+   "Copa com vinco em gota e dobras frontais",
+   "Faixa de cetim roxo com costura nas bordas",
+   "Rosa lateral com pétalas sobrepostas"
+  ],
+  "medidas": "Medidas ilustrativas para o tamanho 57 cm — aba de 7 cm, copa de 11 cm de altura, faixa de 3,5 cm de largura e rosa de 5,5 cm de diâmetro.",
+  "opcoes": [
+   "55 cm",
+   "57 cm",
+   "59 cm"
+  ],
+  "alt": [
+   "Chapéu de feltro preto sobre pedra escura, visto de frente e de cima, com faixa e rosa de cetim roxo à direita.",
+   "Detalhe das pétalas de cetim roxo enroladas em espiral e da costura na borda da faixa sobre o feltro preto.",
+   "Duas mãos seguram o chapéu pelas laterais da aba larga à luz do dia, diante de um fundo neutro desfocado.",
+   "Mulher de vestido preto e xale roxo usa o chapéu com a rosa acima da têmpora esquerda em uma rua colonial à noite."
+  ]
  }
 ]

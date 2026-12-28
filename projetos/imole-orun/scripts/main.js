@@ -3,10 +3,14 @@ const products=pecas.map((p,id)=>({id,name:p.nome,price:p.preco,category:p.categ
 
 // Identidade de cada ambiente. As cores ficam em styles/main.css, em [data-mundo].
 const visual = {
-  batuque:{frase:'O axé do Sul, no toque do tambor.',capa:'bara-3',elementos:true},
-  candomble:{frase:'A força dos Orixás em cada detalhe.',capa:'candomble-xango-2',elementos:true},
-  umbanda:{frase:'Luz, fé e caridade para o caminho.',capa:'umbanda-oxala-3',elementos:true},
-  quimbanda:{frase:'Presença e força nas encruzilhadas.',capa:'quimbanda-exu-pantera-1',elementos:true}
+  batuque:{frase:'O axé do Sul, no toque do tambor.',capa:'bara-3',elementos:true,
+    linha:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 4 16 4 16 0V6M4 10l4 10 4-11 4 11 4-10"/>'},
+  candomble:{frase:'A força dos Orixás em cada detalhe.',capa:'candomble-xango-2',elementos:true,
+    linha:'<path d="M12 3c4.8 0 7.5 3.4 7.5 8S16.5 21 12 21 4.5 15.6 4.5 11 7.2 3 12 3zM12 3c-2.6 5-2.6 13 0 18M10.3 9h3.5M10 12.5h3.5M10.5 16h3"/>'},
+  umbanda:{frase:'Luz, fé e caridade para o caminho.',capa:'umbanda-oxala-3',elementos:true,
+    linha:'<path d="M12 9.5c-3.8-1.7-2.7-4.7 0-6.5 2.7 1.8 3.8 4.8 0 6.5zv3M8 21v-8.5h8V21M4.5 21h15"/>'},
+  quimbanda:{frase:'Presença e força nas encruzilhadas.',capa:'quimbanda-exu-pantera-1',elementos:true,
+    linha:'<path d="M12 21V3M9.5 5.5 12 3l2.5 2.5M4.5 6v3.5c0 6.5 15 6.5 15 0V6M2.7 7.8 4.5 6l1.8 1.8M17.7 7.8 19.5 6l1.8 1.8M9 18h6"/>'}
 }
 const $ = id=>document.getElementById(id)
 const dialog=document.querySelector('dialog')
@@ -157,13 +161,13 @@ function page(){
   document.querySelectorAll('[data-view]').forEach(a=>a.href=a.dataset.view?href(world,a.dataset.view):'#/inicio')
   $('menu').innerHTML=[['inicio','Início'],...tradicoes.map(x=>[x.id,x.nome])].map(([id,nome])=>
     `<a href="${href(id)}" ${id===world?'aria-current="page"':''}>${nome}</a>`).join('')
-  // Aba atual da barra: Início ou, dentro de uma religião, Religiões com a medalha dela.
+  // Aba atual da barra: Início ou, dentro de uma religião, Religiões com o símbolo dela em linha.
   const [abaInicio,abaReligioes]=document.querySelectorAll('.tabbar a')
-  abaReligioes.querySelector('img')?.remove()
+  abaReligioes.querySelector('.simbolo')?.remove()
   if(t){
     abaInicio.removeAttribute('aria-current')
     abaReligioes.setAttribute('aria-current','true')
-    abaReligioes.insertAdjacentHTML('afterbegin',symbol(world))
+    abaReligioes.insertAdjacentHTML('afterbegin',`<svg class="simbolo" viewBox="0 0 24 24" aria-hidden="true">${visual[world].linha}</svg>`)
   }else{
     abaReligioes.removeAttribute('aria-current')
     abaInicio.setAttribute('aria-current','page')
