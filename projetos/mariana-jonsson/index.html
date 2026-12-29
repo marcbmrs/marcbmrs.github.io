@@ -19,7 +19,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/monograma.svg">
 <link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/movimento.css">
 <script defer src="scripts/main.js"></script>
+<script defer src="scripts/movimento.js"></script>
 </head>
 <body id="inicio">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -42,9 +44,9 @@
   <picture><source type="image/avif" srcset="assets/images/retrato-editorial-640w.avif 640w, assets/images/retrato-editorial-1100w.avif 1100w" sizes="(max-width:760px) 100vw, 56vw">
   <img width="1122" height="1402" src="assets/images/retrato-editorial-1100w.webp" srcset="assets/images/retrato-editorial-640w.webp 640w, assets/images/retrato-editorial-1100w.webp 1100w" sizes="(max-width:760px) 100vw, 56vw" alt="Retrato artístico de uma modelo fictícia" fetchpriority="high"></picture>
   <svg class="traces" viewBox="0 0 1122 1402" aria-hidden="true">
-   <path d="M454 220 Q776 185 827 511 Q915 871 465 946"/>
+   <path pathLength="1" d="M454 220 Q776 185 827 511 Q915 871 465 946"/>
    <path d="M402 487 Q635 528 821 389 M421 769 Q769 738 843 534"/>
-   <path d="M391 330 Q326 466 308 577 Q298 632 365 646 M309 753 Q434 711 588 730"/>
+   <path pathLength="1" d="M391 330 Q326 466 308 577 Q298 632 365 646 M309 753 Q434 711 588 730"/>
    <path d="M209 545 Q189 760 330 908 Q392 989 583 913" />
   </svg>
   <button class="pin top" data-zone="olhar" aria-label="Explorar olhar"><span>Olhar</span></button>
@@ -54,7 +56,7 @@
  </div>
  <div class="intro">
   <p class="tag">Dentista <b>·</b> Porto Alegre</p>
-  <h1 id="title">A beleza da<br><em>sua identidade.</em></h1>
+  <h1 id="title"><span class="linha"><span>A beleza da</span></span> <span class="linha"><em>sua identidade.</em></span></h1>
   <p class="lead">A Dra. Mariana é dentista e cuida da estética do rosto. É a chamada harmonização facial, planejada para cada pessoa.</p>
   <div class="acoes"><a class="pill solid" href="#tratamentos">Ver tratamentos</a><button class="pill outline agenda-hero" data-route="consulta">Agendar consulta</button>
   <button class="ver3d" data-atlas><svg class="cube"><use href="#cube"/></svg>Rosto em 3D</button></div>
@@ -114,7 +116,7 @@
  <button class="aula" data-video="carreira" aria-haspopup="dialog"><b class="capa"><img src="assets/images/capa-video-carreira.webp" width="800" height="450" alt="" loading="lazy"><i class="toque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg></i></b><span>Como se posicionar na harmonização facial<small>Vídeo da Dra. Mariana no YouTube, 33 min</small></span></button>
 </section>
 </main>
-<footer>Estudo independente da Marcos Dev. Sem vínculo oficial com Mariana Jonsson ou a Majon Clinic. Imagens ilustrativas e contato simulado. Vídeos públicos dos perfis da Dra. Mariana.</footer>
+<footer>Estudo independente da Marcos Dev. Sem vínculo oficial com Mariana Jonsson ou a Majon Clinic. Imagens ilustrativas e contato simulado. Vídeos públicos dos perfis da Dra. Mariana.<br><button id="quieto">Pausar animações</button></footer>
 <dialog id="atlas" aria-labelledby="atlas-title" data-estado="carregando" data-modo="escultura">
  <div class="palco">
   <div class="alternativa" aria-hidden="true"></div>
