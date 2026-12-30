@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haus Barber Co. · Prévia de site feita pela Marcos Dev</title>
+<meta name="description" content="Gira o poste da Haus e escolhe a faixa: corte, barba, tattoo, ceva. Proposta independente de site, feita pela Marcos Dev.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0706">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Haus Barber Co. · Gira o poste e marca">
+<meta property="og:description" content="Prévia independente de site, feita pela Marcos Dev. Corte, barba, tattoo e ceva enrolados num poste de barbeiro.">
+<meta property="og:url" content="https://marcosdevweb.com.br/projetos/haus-barber/">
+<meta property="og:image" content="https://marcosdevweb.com.br/projetos/haus-barber/assets/images/compartilhar-haus-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Poste de barbeiro aceso na frente de uma casa de madeira à noite, com a marca Haus">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<main class="rua" data-rua>
+  <div class="fundo" aria-hidden="true"></div>
+  <canvas class="vidro" data-vidro aria-hidden="true"></canvas>
+  <div class="cromo" data-cromo aria-hidden="true">
+    <div class="globo" data-globo><svg class="lobo" viewBox="-72 0 144 166" aria-hidden="true"><path d="M-57 3L-43 28L-22 37L-37 42L-8 76V138L-14 144L-8 162L-26 152L-33 112L-48 118L-69 85L-63 55Z"/><path d="M-57 3L-43 28L-22 37L-37 42L-8 76V138L-14 144L-8 162L-26 152L-33 112L-48 118L-69 85L-63 55Z" transform="scale(-1 1)"/></svg></div>
+    <img class="tampa cima" data-cima src="assets/images/tampa-cima.webp" alt="" draggable="false">
+    <img class="tampa baixo" data-baixo src="assets/images/tampa-baixo.webp" alt="" draggable="false">
+  </div>
+  <header class="topo">
+    <h1><svg class="marca" viewBox="0 0 467 146" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h32v38h43V0h32v110H75V68H32v42H0zM122 110V18L140 0h65l18 18v92h-32V78h-37v32zM154 28v22h37V28zM237 0h32v82h45V0h32v92l-18 18h-73l-18-18zM379 0h88v28h-74v12h56l18 18v34l-18 18h-88V82h74V70h-56l-18-18V18z"/><path d="M0 126h46l-6 20H0z"/><path class="v" d="M56 126h100l-6 20H50z"/><path class="a" d="M166 126h100l-6 20H160z"/><path class="v" d="M276 126h191v20H270z"/></svg><span class="so-leitor">Haus Barber Co., barbearia no Centro de Viamão</span></h1>
+    <button class="luz" type="button" data-luz aria-label="Luz do poste" aria-pressed="true"><span data-luz-nome>Aceso</span><i aria-hidden="true"></i></button>
+  </header>
+  <p class="gira" data-gira aria-hidden="true">Gira o poste</p>
+  <nav class="comando" aria-label="Faixas do poste">
+    <button class="seta" type="button" data-passo="-1" aria-label="Faixa anterior"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+    <button class="abrir" type="button" data-abrir><small>Abrir</small> <span data-nome>Corte</span></button>
+    <button class="seta" type="button" data-passo="1" aria-label="Próxima faixa"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+    <p class="aviso">Proposta independente da Marcos Dev, ainda não vista pela Haus. Imagens feitas com IA.</p>
+  </nav>
+</main>
+
+<dialog class="painel vermelho" id="corte" aria-labelledby="t-corte">
+  <div class="folha">
+    <header class="volta"><button type="button" data-fechar><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar ao poste</button></header>
+    <div class="cartaz">
+      <h2 id="t-corte" tabindex="-1" autofocus>Corte</h2>
+      <div class="objeto"><img src="assets/images/tesoura.webp" alt="Tesoura de barbeiro aberta" width="800" height="800" loading="lazy" decoding="async"></div>
+      <div class="texto">
+      <p class="frase">O que vai ser hoje?</p>
+      <fieldset><legend>Escolhe um</legend>
+        <label class="opcao"><input type="radio" name="corte" value="degradê"><span>Degradê</span></label>
+        <label class="opcao"><input type="radio" name="corte" value="corte social"><span>Social</span></label>
+        <label class="opcao"><input type="radio" name="corte" value="mullet"><span>Mullet</span></label>
+        <label class="opcao"><input type="radio" name="corte" value="platinado"><span>Platinado</span></label>
+        <label class="opcao"><input type="radio" name="corte" value="o corte do guri"><span>Corte do guri</span></label>
+      </fieldset>
+      </div>
+    </div>
+    <button class="proxima" type="button" data-ir="barba"><span>Próxima faixa</span><strong>Barba</strong></button>
+  </div>
+</dialog>
+<dialog class="painel creme" id="barba" aria-labelledby="t-barba">
+  <div class="folha">
+    <header class="volta"><button type="button" data-fechar><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar ao poste</button></header>
+    <div class="cartaz">
+      <h2 id="t-barba" tabindex="-1" autofocus>Barba</h2>
+      <div class="objeto"><img src="assets/images/pincel.webp" alt="Pincel de barba com espuma" width="800" height="800" loading="lazy" decoding="async"></div>
+      <div class="texto">
+      <p class="frase">Desenhada, cheia ou zerada. Tu escolhe, a mão é da casa.</p>
+      <fieldset><legend>Escolhe uma</legend>
+        <label class="opcao"><input type="radio" name="barba" value="barba desenhada"><span>Desenhada</span></label>
+        <label class="opcao"><input type="radio" name="barba" value="barba aparada"><span>Cheia, só aparada</span></label>
+        <label class="opcao"><input type="radio" name="barba" value="barba zerada"><span>Zerada</span></label>
+      </fieldset>
+      </div>
+    </div>
+    <button class="proxima" type="button" data-ir="tattoo"><span>Próxima faixa</span><strong>Tattoo</strong></button>
+  </div>
+</dialog>
+<dialog class="painel azul" id="tattoo" aria-labelledby="t-tattoo">
+  <div class="folha">
+    <header class="volta"><button type="button" data-fechar><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar ao poste</button></header>
+    <div class="cartaz">
+      <h2 id="t-tattoo" tabindex="-1" autofocus>Tattoo</h2>
+      <div class="objeto"><img src="assets/images/maquina.webp" alt="Máquina de tatuagem" width="800" height="800" loading="lazy" decoding="async"></div>
+      <div class="texto">
+      <p class="frase">Na mesma casa funciona a Haus Ink Tattoo. Sai do corte e já conversa sobre o traço.</p>
+      <fieldset><legend>Qual é a ideia?</legend>
+        <label class="opcao"><input type="radio" name="tattoo" value="minha primeira tatuagem"><span>A primeira</span></label>
+        <label class="opcao"><input type="radio" name="tattoo" value="mais uma tatuagem"><span>Mais uma</span></label>
+        <label class="opcao"><input type="radio" name="tattoo" value="cobrir uma tatuagem antiga"><span>Cobrir uma antiga</span></label>
+      </fieldset>
+      </div>
+    </div>
+    <button class="proxima" type="button" data-ir="ceva"><span>Próxima faixa</span><strong>Ceva</strong></button>
+  </div>
+</dialog>
+<dialog class="painel vermelho" id="ceva" aria-labelledby="t-ceva">
+  <div class="folha">
+    <header class="volta"><button type="button" data-fechar><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar ao poste</button></header>
+    <div class="cartaz">
+      <h2 id="t-ceva" tabindex="-1" autofocus>Ceva</h2>
+      <div class="objeto"><img src="assets/images/ceva.webp" alt="Caneca de cerveja gelada" width="800" height="800" loading="lazy" decoding="async"><canvas class="vapor" data-vapor aria-hidden="true"></canvas><span class="dica" aria-hidden="true">Limpa o vidro com o dedo</span></div>
+      <div class="texto">
+      <p class="frase">Boa música, boas histórias e uma gelada. A barbearia também é para isso.</p>
+      <fieldset><legend>Para acompanhar</legend>
+        <label class="opcao"><input type="checkbox" name="ceva" value="ceva"><span>Deixa uma gelando</span></label>
+      </fieldset>
+      <p class="nota">Só para maiores de 18 anos. Se beber, não dirige.</p>
+      </div>
+    </div>
+    <button class="proxima" type="button" data-ir="casa"><span>Próxima faixa</span><strong>A Casa</strong></button>
+  </div>
+</dialog>
+<dialog class="painel creme" id="casa" aria-labelledby="t-casa">
+  <div class="folha">
+    <header class="volta"><button type="button" data-fechar><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar ao poste</button></header>
+    <div class="cartaz">
+      <h2 id="t-casa" tabindex="-1" autofocus>A Casa</h2>
+      <div class="objeto"><img src="assets/images/casa.webp" alt="Miniatura da casa de madeira da Haus, com dois postes de barbeiro na frente" width="800" height="800" loading="lazy" decoding="async"></div>
+      <div class="texto">
+      <p class="frase">“Uma barbearia sem mimimi.” É assim que a Haus se apresenta, desde 2019.</p>
+      <p class="situacao" data-situacao></p>
+      <dl class="horario">
+        <div><dt>Terça a sexta</dt><dd>9h às 19h30</dd></div>
+        <div><dt>Sábado</dt><dd>9h às 18h</dd></div>
+        <div><dt>Domingo e segunda</dt><dd>Fechado</dd></div>
+      </dl>
+      <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Haus+Barber+Co.+Viam%C3%A3o" target="_blank" rel="noopener"><span>Rua Francisco Ferreira Filho, 23<br>Centro de Viamão</span><strong>Ver no mapa</strong></a>
+      <p class="google"><strong>4,9</strong> no Google, em 138 avaliações</p>
+      <details><summary>Por que esse poste na porta?</summary>
+        <p>Barbeiro já fez sangria. O vermelho lembra o sangue e o branco, as ataduras enroladas no bastão. O azul chegou depois, nos Estados Unidos: uns dizem que são as veias, outros, que é a bandeira.</p>
+        <p>É a versão mais contada. Na frente da Haus tem dois.</p>
+      </details>
+      <p class="nota">Horário e nota lidos no Google em 30/12/2026. Em feriado, confirma antes.</p>
+      </div>
+    </div>
+    <button class="proxima" type="button" data-ir="marcar"><span>Próxima faixa</span><strong>Marcar</strong></button>
+  </div>
+</dialog>
+<dialog class="painel azul" id="marcar" aria-labelledby="t-marcar">
+  <div class="folha">
+    <header class="volta"><button type="button" data-fechar><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar ao poste</button></header>
+    <div class="cartaz">
+      <h2 id="t-marcar" tabindex="-1" autofocus>Marcar</h2>
+      <div class="objeto"><img src="assets/images/cadeira.webp" alt="Cadeira de barbeiro antiga em couro marrom" width="800" height="800" loading="lazy" decoding="async"></div>
+      <div class="texto">
+      <p class="frase">Confere e escolhe quando.</p>
+      <ul class="itens" data-itens></ul>
+      <p class="vazio" data-vazio>Nenhuma escolha ainda. Dá para marcar assim mesmo e combinar na cadeira.</p>
+      <fieldset class="tres"><legend>Com quem</legend>
+        <label class="opcao"><input type="radio" name="com" value="com a Duda"><span>Duda</span></label>
+        <label class="opcao"><input type="radio" name="com" value="com o Fernando"><span>Fernando</span></label>
+        <label class="opcao"><input type="radio" name="com" value="com quem tiver vaga"><span>Tanto faz</span></label>
+      </fieldset>
+      <fieldset class="dois" data-dias><legend>Dia</legend></fieldset>
+      <fieldset class="tres"><legend>Turno</legend>
+        <label class="opcao"><input type="radio" name="turno" value="de manhã"><span>Manhã</span></label>
+        <label class="opcao"><input type="radio" name="turno" value="à tarde"><span>Tarde</span></label>
+        <label class="opcao"><input type="radio" name="turno" value="no fim do dia"><span>Fim do dia</span></label>
+      </fieldset>
+      <p class="recado" data-mensagem></p>
+      <button class="cheio" type="button" data-copiar>Copiar mensagem</button>
+      <p class="retorno" data-retorno role="status"></p>
+      <p class="nota">Demonstração: nada é enviado para a Haus. No site oficial, este botão abriria o WhatsApp ou a agenda dela.</p>
+      </div>
+    </div>
+    <button class="proxima" type="button" data-ir="corte"><span>Próxima faixa</span><strong>Corte</strong></button>
+  </div>
+</dialog>
+
+<script src="scripts/logica.js"></script>
+<script src="scripts/vidro.js"></script>
+<script src="scripts/main.js"></script>
+</body>
+</html>
