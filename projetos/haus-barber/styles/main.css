@@ -30,13 +30,14 @@ h1 { line-height: 0; } .marca { width: 86px; height: auto; } .marca path { fill:
 .gira { position: absolute; z-index: 2; left: 50%; bottom: 158px; transform: translateX(-50%); padding: 7px 14px; border-radius: 18px; background: rgb(10 7 6 / .82); font-size: 15px; font-weight: 600; white-space: nowrap; pointer-events: none; transition: opacity .3s; }
 .dentro .topo, .dentro .comando, .dentro .gira { opacity: 0; pointer-events: none; }
 .some { opacity: 0 !important; }
+.comando > * { min-width: 0; }
 .comando { position: absolute; z-index: 2; inset: auto 0 0; padding: 0 16px calc(10px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 56px minmax(0, 300px) 56px; justify-content: center; gap: 10px; }
 .seta { height: 58px; border-radius: 10px; background: rgb(10 7 6 / .78); display: grid; place-items: center; color: var(--creme); }
 .abrir { height: 58px; border-radius: 10px; font: 900 32px/1 'Poste', Impact, sans-serif; text-transform: uppercase; color: var(--creme); background: var(--vermelho); transition: background-color .2s, color .2s, transform .12s; }
 .abrir small { font: 650 17px/1 'Archivo', sans-serif; text-transform: none; margin-right: 3px; vertical-align: 3px; }
 .abrir[data-cor=creme] { background: var(--creme); color: var(--tinta); }
 .abrir[data-cor=azul] { background: var(--azul); }
-.abrir:active, .seta:active, .cheio:active { transform: scale(.98); }
+.abrir:active, .seta:active { transform: scale(.98); }
 .comando :focus-visible { outline-color: #fff; }
 .aviso { grid-column: 1 / -1; font-size: 13px; line-height: 1.3; text-align: center; color: #D3CDBF; text-shadow: 0 1px 6px #000; }
 .rua > *:not(.fundo) { transition: opacity .3s; }
@@ -53,6 +54,8 @@ html:not(.pronto) .vidro, html:not(.pronto) .cromo { opacity: 0; }
 
 /* ---------- faixas abertas ---------- */
 .painel { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; color: var(--cor-texto); background: var(--cor-fundo); }
+/* Quem navega por teclado não perde o foco atrás da barra do WhatsApp. */
+#barbearia, #tattoo { scroll-padding: 12px 0 96px; }
 .painel::backdrop { background: none; }
 .painel.vermelho { --cor-fundo: var(--vermelho); --cor-texto: var(--creme); }
 .painel.creme { --cor-fundo: var(--creme); --cor-texto: var(--tinta); }
@@ -71,14 +74,11 @@ html:not(.pronto) .vidro, html:not(.pronto) .cromo { opacity: 0; }
 .cartaz { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 18px 28px; }
 h2 { font: 900 clamp(54px, 31vw, 190px)/.84 'Poste', Impact, sans-serif; text-transform: uppercase; margin-top: 6px; }
 h2:focus-visible { outline: 0; }
+#barbearia h2 { font-size: clamp(38px, 20.6vw, 170px); }
 #tattoo h2 { font-size: clamp(50px, 28.5vw, 180px); }
-#ceva h2 { font-size: clamp(48px, 25.4vw, 170px); }
 #casa h2 { font-size: clamp(46px, 25vw, 160px); line-height: 1; margin-top: 0; }
-#marcar h2 { font-size: clamp(48px, 27vw, 170px); }
-.objeto { position: relative; height: clamp(170px, 30svh, 300px); margin: -8px -4px 10px; }
+.objeto { position: relative; height: clamp(150px, 26svh, 280px); margin: -8px -4px 10px; }
 .objeto img { width: 100%; height: 100%; object-fit: contain; object-position: 60% 50%; filter: drop-shadow(0 16px 18px rgb(20 4 4 / .38)); }
-.vapor { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
-.dica { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 5px 13px; border-radius: 16px; background: var(--tinta); color: var(--creme); font-size: 15px; font-weight: 600; white-space: nowrap; pointer-events: none; transition: opacity .3s; }
 .frase { font-size: 21px; line-height: 1.25; font-weight: 650; max-width: 26em; text-wrap: pretty; }
 fieldset { border: 0; padding: 0; margin-top: 18px; min-width: 0; }
 legend { padding: 0; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
@@ -94,45 +94,54 @@ legend { padding: 0; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
 .situacao { margin-top: 14px; display: inline-block; padding: 7px 13px; border-radius: 8px; background: var(--tinta); color: var(--creme); font-weight: 700; } .situacao.aberto { background: #146B3A; }
 .horario { margin-top: 12px; border-top: 2px solid; }
 .horario div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgb(13 10 9 / .3); font-weight: 600; }
-.mapa { margin-top: 16px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; border-radius: 10px; background: var(--azul); color: var(--creme); text-decoration: none; font-weight: 600; line-height: 1.3; }
+.mapa { margin-top: 4px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; border-radius: 10px; background: var(--azul); color: var(--creme); text-decoration: none; font-weight: 600; line-height: 1.3; }
 .mapa strong { font: 900 26px/1 'Poste', Impact, sans-serif; white-space: nowrap; }
 .google { margin-top: 14px; font-weight: 600; } .google strong { font: 900 42px/1 'Poste', Impact, sans-serif; margin-right: 4px; vertical-align: -4px; }
 details { margin-top: 14px; border: 2px solid; border-width: 2px 0; } summary { min-height: 52px; padding: 13px 0; font-weight: 700; font-size: 18px; cursor: pointer; } details p { padding-bottom: 12px; }
 .nota { margin-top: 14px; font-size: 15px; line-height: 1.4; }
-.itens { list-style: none; padding: 0; margin-top: 12px; }
-.itens li { display: flex; justify-content: space-between; align-items: center; min-height: 46px; font-weight: 650; font-size: 18px; border-bottom: 1px solid rgb(244 241 234 / .45); }
-.itens button { min-height: 44px; min-width: 52px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.vazio { margin-top: 10px; }
-#marcar .objeto { height: clamp(140px, 22svh, 240px); }
-#marcar fieldset { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; } #marcar input:disabled { cursor: default; } #marcar input:disabled + span { opacity: .45; text-decoration: line-through; }
-#marcar .tres { grid-template-columns: repeat(3, 1fr); }
-#marcar legend { margin-bottom: 8px; }
-#marcar .opcao { border: 2px solid currentColor; }
-#marcar .opcao span { justify-content: center; min-height: 48px; padding: 0; font-size: 24px; }
-#marcar .opcao span::after { display: none; }
-.recado { margin: 20px 0 12px; padding: 14px 16px; background: var(--creme); color: var(--tinta); font-size: 18px; line-height: 1.4; border-radius: 14px 14px 14px 3px; user-select: text; }
-.cheio { width: 100%; min-height: 58px; border-radius: 10px; background: var(--vermelho); color: var(--creme); font: 900 28px/1 'Poste', Impact, sans-serif; }
-.retorno { min-height: 1.45em; margin-top: 8px; font-weight: 700; }
+.objeto img + img { position: absolute; inset: 0; }
+#barbearia .objeto img { object-position: 12% 50%; } #barbearia .objeto img + img { object-position: 88% 50%; }
+.chips { display: grid; gap: 8px; } .chips legend { margin-bottom: 8px; } .dois { grid-template-columns: repeat(2, 1fr); } .tres { grid-template-columns: repeat(3, 1fr); }
+.chips .opcao, .ceva .opcao { border: 2px solid; }
+.chips .opcao span { justify-content: center; min-height: 48px; padding: 0; font-size: 24px; text-align: center; }
+.chips .opcao span::after { display: none; }
+.chips.grande .opcao span { min-height: 68px; font-size: 36px; }
+.chips input:checked + span { padding: 0; }
+input:disabled { cursor: default; } input:disabled + span { opacity: .45; text-decoration: line-through; }
+.ceva { display: grid; grid-template-columns: 124px 1fr; gap: 0 14px; align-items: center; }
+.caneca { position: relative; height: 138px; } .caneca img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 8px 9px rgb(20 4 4 / .35)); }
+.caneca canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.escolha { display: grid; gap: 8px; } .ceva .opcao span { min-height: 48px; padding: 6px 12px; font-size: 22px; } .ceva .opcao span::after { width: 20px; height: 20px; margin-left: 8px; } .escolha .nota { margin-top: 0; font-size: 14px; }
+.legenda { margin-top: 20px; font-size: 15px; font-weight: 600; }
+.recado { margin-top: 6px; padding: 14px 16px; background: var(--creme); color: var(--tinta); font-size: 18px; line-height: 1.4; border-radius: 14px 14px 14px 3px; user-select: text; }
+.enviar { position: sticky; bottom: 0; z-index: 2; margin: 14px -18px -28px; padding: 10px 18px; background: var(--tinta); }
+.whats { min-height: 58px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #25D366; color: var(--tinta); font: 900 28px/1 'Poste', Impact, sans-serif; text-decoration: none; transition: transform .12s; }
+.whats:active, .ir button:active { transform: scale(.98); } .whats:focus-visible { outline-color: #fff; }
+.zap { flex: none; } .zap path { stroke-width: 2; } .zap .fone { fill: currentColor; stroke: none; }
+.ir { margin-top: 16px; display: grid; gap: 8px; } .ir button { min-height: 56px; border-radius: 10px; color: var(--creme); font: 900 26px/1 'Poste', Impact, sans-serif; } .ir .v { background: var(--vermelho); } .ir .a { background: var(--azul); }
+#casa .frase { margin-top: 20px; }
 .proxima { width: 100%; padding: 14px 18px calc(16px + env(safe-area-inset-bottom)); display: flex; align-items: baseline; justify-content: space-between; text-align: left; font-weight: 600; }
 .proxima strong { font: 900 38px/1 'Poste', Impact, sans-serif; text-transform: uppercase; }
 .vermelho .proxima { background: var(--creme); color: var(--azul); } .creme .proxima { background: var(--azul); color: var(--creme); } .azul .proxima { background: var(--vermelho); color: var(--creme); }
 .proxima:focus-visible { outline-offset: -8px; }
 
-@media (max-width: 359px) { .marca { width: 74px; } .luz span { display: none; } }
+@media (max-width: 359px) { .marca { width: 74px; } .luz span, .abrir small { display: none; } }
 @media (max-height: 640px) { .gira { bottom: 122px; } .seta, .abrir { height: 48px; } .abrir { font-size: 27px; } .aviso { font-size: 12px; } .comando { row-gap: 6px; padding-bottom: 6px; } .topo { height: 46px; } }
 @media (min-width: 760px) and (min-height: 521px) {
   .cartaz { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 56px; align-content: center; padding-block: 0 40px; }
   h2 { grid-column: 1 / -1; font-size: clamp(130px, 19vw, 260px); }
-  #casa h2, #marcar h2, #tattoo h2, #ceva h2 { font-size: clamp(120px, 17vw, 230px); }
-  .objeto, #marcar .objeto { height: min(52vh, 520px); margin-top: 0; }
+  #barbearia h2, #casa h2, #tattoo h2 { font-size: clamp(110px, 15vw, 210px); }
+  .objeto { height: min(52vh, 520px); margin-top: 0; }
   .frase { font-size: 25px; }
 }
 @media (min-aspect-ratio: 1/1) { .fundo { background-image: url('../assets/images/casa-paisagem.webp'); } }
 @media (max-height: 520px) and (orientation: landscape) {
   .comando { inset: auto 0 0 auto; width: 300px; } .abrir small { display: none; } .gira { left: auto; right: 60px; transform: none; bottom: 130px; }
-  .cartaz { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } h2, #casa h2, #marcar h2, #tattoo h2, #ceva h2 { font-size: 100px; } .objeto { grid-row: 2; height: 200px; } h2 { grid-column: 1 / -1; }
+  .cartaz { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } h2, #barbearia h2, #casa h2, #tattoo h2 { font-size: 92px; } .objeto { grid-row: 2; height: 200px; } h2 { grid-column: 1 / -1; }
 }
 /* celular com zoom de 200% */
-@media (max-width: 260px) { .dica { white-space: normal; width: 90%; text-align: center; } .comando { grid-template-columns: 44px 1fr 44px; gap: 6px; padding-inline: 8px; } .abrir { font-size: 22px; } .abrir small, .luz span { display: none; } .marca { width: 58px; } .opcao span { font-size: 23px; } #marcar .opcao span { font-size: 17px; } .proxima { flex-wrap: wrap; } .proxima strong { font-size: 30px; } .cheio { font-size: 21px; } #marcar .tres { grid-template-columns: repeat(2, 1fr); } #corte h2, #barba h2, #ceva h2, #tattoo h2, #casa h2, #marcar h2 { font-size: 23vw; } }
+@media (max-width: 260px) { .comando { grid-template-columns: 44px 1fr 44px; gap: 6px; padding-inline: 8px; } .abrir { font-size: 20px; } .abrir small, .luz span { display: none; } .marca { width: 58px; } .opcao span { font-size: 23px; } .chips .opcao span { font-size: 19px; } .chips.grande .opcao span { font-size: 26px; } .tres { grid-template-columns: repeat(2, 1fr); } .ceva { grid-template-columns: 1fr; } .proxima { flex-wrap: wrap; } .proxima strong { font-size: 30px; } .abrir { padding: 0 2px; font-size: 17px; } .whats, .ir button { font-size: 20px; } #tattoo h2, #casa h2 { font-size: 23vw; } #barbearia h2 { font-size: 17.5vw; } }
+/* tela baixa: a barra do WhatsApp rola junto para não tapar as opções */
+@media (max-height: 520px) { .enviar { position: static; } }
 @media (hover: hover) { .opcao:hover input:not(:checked) + span { padding-left: 12px; } .itens button:hover { text-decoration-thickness: 3px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

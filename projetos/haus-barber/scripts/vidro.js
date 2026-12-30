@@ -10,7 +10,7 @@ uniform sampler2D letras; out vec4 saida;
 const float F=${ANGULO.toFixed(6)}, R=${RAIO.toFixed(4)}, L=${PASSO.toFixed(6)}, N=${FAIXAS.length}.;
 const vec3 VERM=vec3(.80,.05,.07), CREME=vec3(.97,.95,.91), AZUL=vec3(.05,.23,.68), PRETO=vec3(.05,.04,.04);
 float h1(vec2 q){ return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453); }
-vec3 tinta(float k){ float m=mod(k,3.); return m<.5?VERM:(m<1.5?CREME:AZUL); }
+vec3 tinta(float k){ float m=mod(k,3.); return m<.5?VERM:(m<1.5?AZUL:CREME); }
 vec3 faixa(vec2 s, float comLetra){            // s: ponto na superfície desenrolada
   float a=s.x+pos/sin(F);
   float n=a*sin(F)-s.y*cos(F), t=a*cos(F)+s.y*sin(F);
@@ -22,7 +22,7 @@ vec3 faixa(vec2 s, float comLetra){            // s: ponto na superfície desenr
   float u=(t-k/tan(F))/L+.5;
   vec2 g=vec2(fract(u),(mod(k,N)+clamp(v,.03,.97))/N);
   float l=textureGrad(letras,g,vec2(dFdx(t)/L,dFdx(n)/N),vec2(dFdy(t)/L,dFdy(n)/N)).r;
-  vec3 ink=mod(k,3.)>.5&&mod(k,3.)<1.5?PRETO:CREME;
+  vec3 ink=mod(k,3.)>1.5?PRETO:CREME;
   return mix(c,ink,l*comLetra);
 }
 vec4 pingo(vec2 q, float cel, float corre){    // xy: desvio, z: brilho, w: sombra
@@ -81,7 +81,7 @@ void main(){
     x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     FAIXAS.forEach((f, i) => {
       const nome = f.nome.toUpperCase(), acento = /[ÀÁÂÃÉÊÍÓÔÕÚ]/.test(nome);
-      let t = 262; const max = 640;
+      let t = 262; const max = nome.length > 7 ? 740 : 640;
       x.font = `900 ${t}px Poste, Impact, sans-serif`;
       const l = x.measureText(nome).width, aperto = Math.min(1, max / l), estica = Math.max(.8, aperto);
       if (aperto < .8) t *= aperto / .8;
@@ -124,7 +124,7 @@ void main(){
       gl.viewport(0, 0, W, H);
       gl.uniform2f(u.tela, W, H); gl.uniform2f(u.centro, m.cx * d, m.cy * d);
       gl.uniform1f(u.w, m.w * d); gl.uniform1f(u.topo, m.topo * d); gl.uniform1f(u.base, m.base * d);
-      // Mantém a conta pequena (precisão da GPU). 6 faixas repetem o desenho inteiro.
+      // Mantém a conta pequena (precisão da GPU). 3 faixas repetem o desenho inteiro.
       gl.uniform1f(u.pos, ((e.pos % 6) + 6) % 6); gl.uniform1f(u.luz, e.luz); gl.uniform1f(u.zoom, e.zoom); gl.uniform1f(u.texto, e.texto); gl.uniform1f(u.tempo, e.tempo % 600);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };

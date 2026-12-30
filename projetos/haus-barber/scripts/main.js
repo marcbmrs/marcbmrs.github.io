@@ -1,5 +1,5 @@
 (() => {
-  const { FAIXAS, faixaEm, indice, maisPerto, mensagem, situacao, proximosDias, ANGULO, RAIO, faixaNoPonto, criarNitidez } = globalThis.Poste;
+  const { FAIXAS, faixaEm, indice, maisPerto, mensagem, linkWhats, situacao, proximosDias, ANGULO, RAIO, faixaNoPonto, criarNitidez } = globalThis.Poste;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const rua = $('[data-rua]'), canvas = $('[data-vidro]'), cromo = $('[data-cromo]'), cima = $('[data-cima]'), baixo = $('[data-baixo]'), globo = $('[data-globo]');
   const abrirBt = $('[data-abrir]'), luzBt = $('[data-luz]'), gira = $('[data-gira]');
@@ -136,8 +136,7 @@
     if (historico) history.pushState({ faixa: id }, '', `#${id}`);
   }
   function mostrar(p) {
-    resumo(); p.showModal(); p.scrollTop = 0;
-    if (p.id === 'ceva') vapor();
+    p.showModal(); p.scrollTop = 0; suar(p);
   }
   function trocar(id, historico = true) {
     const velho = painel, novo = document.getElementById(id);
@@ -168,74 +167,67 @@
   abrirBt.addEventListener('click', () => abrir(faixaEm(alvo ?? e.pos).id));
 
   /* ---------- pedido ---------- */
-  const marcado = (n) => $$(`[name=${n}]:checked`), valor = (n) => marcado(n)[0]?.value;
-  const dias = proximosDias(new Date());
-  $('[data-dias]').append(...dias.map((d) => {
-    const l = document.createElement('label'), i = document.createElement('input'), t = document.createElement('span');
-    l.className = 'opcao'; i.type = 'radio'; i.name = 'dia'; i.value = d.valor; t.textContent = d.rotulo; l.append(i, t); return l;
-  }));
-  const casa = situacao(new Date()), estado = $('[data-situacao]'); estado.textContent = casa.texto; estado.classList.toggle('aberto', casa.aberto);
-  const ESCOLHAS = ['corte', 'barba', 'tattoo', 'ceva'];
-  const pedido = () => ({ itens: ['corte', 'barba'].map(valor).filter(Boolean), com: valor('com'), tattoo: valor('tattoo'), ceva: Boolean(valor('ceva')), dia: valor('dia'), turno: valor('turno') });
-  function resumo() {
-    // Turno que já passou não pode ser pedido para hoje.
-    const d = dias.find((x) => x.valor === valor('dia'));
-    for (const [v, passou] of [['de manhã', d?.semManha], ['à tarde', d?.semTarde]]) { const i = $(`[name=turno][value="${v}"]`); i.disabled = Boolean(passou); if (passou) i.checked = false; }
-    const escolhas = ESCOLHAS.flatMap(marcado);
-    $('[data-itens]').replaceChildren(...escolhas.map((i) => {
-      const li = document.createElement('li'), b = document.createElement('button');
-      li.append(`${FAIXAS.find((f) => f.id === i.name).nome}: ${i.nextElementSibling.textContent.toLowerCase()}`, b);
-      b.type = 'button'; b.textContent = 'Tirar'; b.setAttribute('aria-label', `Tirar ${i.value}`);
-      b.addEventListener('click', () => { i.checked = false; i.dataset.era = ''; resumo(); $('#t-marcar').focus(); });
-      return li;
+  // Cada faixa tem o próprio formulário e a própria mensagem. Nada é guardado nem enviado sem o toque no WhatsApp.
+  for (const f of $$('form[data-pedido]')) {
+    const qual = f.dataset.pedido, dias = proximosDias(new Date(), { ate: qual === 'tattoo' ? 1080 : 1440 });
+    $('[data-dias]', f).append(...dias.map((d) => {
+      const l = document.createElement('label'), i = document.createElement('input'), t = document.createElement('span');
+      l.className = 'opcao'; i.type = 'radio'; i.name = 'dia'; i.value = d.valor; t.textContent = d.rotulo; l.append(i, t); return l;
     }));
-    $('[data-vazio]').hidden = escolhas.length > 0;
-    $('[data-mensagem]').textContent = mensagem(pedido());
-    $('[data-retorno]').textContent = '';
+    const valor = (n) => $(`[name=${n}]:checked`, f)?.value;
+    const resumo = () => {
+      // Turno que já passou não pode ser pedido para hoje.
+      const d = dias.find((x) => x.valor === valor('dia'));
+      for (const [v, passou] of [['de manhã', d?.semManha], ['à tarde', d?.semTarde]]) { const i = $(`[name=turno][value="${v}"]`, f); i.disabled = Boolean(passou); if (passou) i.checked = false; }
+      const resto = $('[data-resto]', f), falta = resto && !valor('ideia');
+      if (resto && resto.hidden !== falta) { resto.hidden = falta; if (!falta) suar(f); }
+      const texto = mensagem(qual, { servico: $$('[name=servico]:checked', f).map((i) => i.value), ...Object.fromEntries(['com', 'ideia', 'lugar', 'tamanho', 'desenho', 'dia', 'turno', 'ceva'].map((n) => [n, valor(n)])) });
+      $('[data-mensagem]', f).textContent = texto; $('[data-whats]', f).href = linkWhats(texto);
+    };
+    f.addEventListener('change', resumo); f.addEventListener('submit', (ev) => ev.preventDefault());
+    // Tocar de novo numa escolha única desmarca. A ideia da tattoo fica, porque ela abre o resto.
+    for (const r of $$('input[type=radio]:not([name=ideia])', f)) r.addEventListener('click', () => {
+      const era = r.dataset.era === '1';
+      for (const o of $$(`[name=${r.name}]`, f)) o.dataset.era = '';
+      if (era) { r.checked = false; resumo(); } else r.dataset.era = '1';
+    });
+    f.reset(); resumo();
   }
-  document.addEventListener('change', resumo);
-  // Tocar de novo numa escolha única desmarca.
-  for (const r of $$('input[type=radio]')) r.addEventListener('click', () => {
-    const era = r.dataset.era === '1';
-    for (const o of $$(`[name=${r.name}]`)) o.dataset.era = '';
-    if (era) { r.checked = false; resumo(); } else r.dataset.era = '1';
-  });
-  $('[data-copiar]').addEventListener('click', async () => {
-    const retorno = $('[data-retorno]');
-    try { await navigator.clipboard.writeText(mensagem(pedido())); retorno.textContent = 'Mensagem copiada.'; }
-    catch { getSelection().selectAllChildren($('[data-mensagem]')); retorno.textContent = 'Não deu para copiar sozinho. A mensagem está selecionada, copia por ela.'; }
-  });
+  const casa = situacao(new Date()), estado = $('[data-situacao]'); estado.textContent = casa.texto; estado.classList.toggle('aberto', casa.aberto);
 
   /* ---------- vidro suado da ceva ---------- */
-  async function vapor() {
-    const c = $('[data-vapor]'), img = c.previousElementSibling, x = c.getContext('2d');
-    await img.decode().catch(() => {}); if (!img.naturalWidth) return;
-    const L = c.width = c.clientWidth, A = c.height = c.clientHeight; c.nextElementSibling.classList.remove('some');
-    // O gelo só existe em cima da caneca: mesma posição do object-fit (contain, 60% 50%).
-    const k = Math.min(L / img.naturalWidth, A / img.naturalHeight), l = img.naturalWidth * k, a = img.naturalHeight * k, ox = (L - l) * .6, oy = (A - a) / 2;
+  function suar(onde) { for (const c of $$('[data-vapor]', onde)) if (c.clientWidth && !c.dataset.limpo) vapor(c); }
+  async function vapor(c) {
+    const img = c.previousElementSibling, x = c.getContext('2d');
+    await img.decode().catch(() => {}); if (!img.naturalWidth || c.dataset.limpo) return;
+    const L = c.width = c.clientWidth, A = c.height = c.clientHeight;
+    // O gelo só existe em cima da caneca: mesma posição do object-fit (contain, no meio).
+    const k = Math.min(L / img.naturalWidth, A / img.naturalHeight), l = img.naturalWidth * k, a = img.naturalHeight * k, ox = (L - l) / 2, oy = (A - a) / 2;
     x.fillStyle = 'rgba(222,234,242,.62)'; x.fillRect(0, 0, L, A);
-    for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(255,255,255,${.12 + Math.random() * .3})`; x.beginPath(); x.arc(ox + Math.random() * l, oy + Math.random() * a, .6 + Math.random() * 2.2, 0, 7); x.fill(); }
+    for (let i = 0; i < 160; i++) { x.fillStyle = `rgba(255,255,255,${.12 + Math.random() * .3})`; x.beginPath(); x.arc(ox + Math.random() * l, oy + Math.random() * a, .5 + Math.random() * 1.6, 0, 7); x.fill(); }
     x.globalCompositeOperation = 'destination-in'; x.drawImage(img, ox, oy, l, a);
     x.globalCompositeOperation = 'destination-out';
   }
-  // Limpar de lado não é rolagem. Sem isto o Chrome engole o toque dado logo depois. Para cima e para baixo a página rola normal.
-  let gelo = null;
-  $('[data-vapor]').addEventListener('touchstart', (ev) => { gelo = { x: ev.touches[0].clientX, y: ev.touches[0].clientY }; }, { passive: true });
-  $('[data-vapor]').addEventListener('touchmove', (ev) => {
-    const t = ev.touches[0]; if (gelo && ev.cancelable && Math.abs(t.clientX - gelo.x) > Math.abs(t.clientY - gelo.y)) ev.preventDefault();
-  }, { passive: false });
-  $('[data-vapor]').addEventListener('pointermove', (ev) => {
-    const c = ev.currentTarget, r = c.getBoundingClientRect(), x = c.getContext('2d'), px = ev.clientX - r.left, py = ev.clientY - r.top, g = x.createRadialGradient(px, py, 0, px, py, 34);
-    g.addColorStop(0, 'rgba(0,0,0,.8)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, 34, 0, 7); x.fill();
-    c.nextElementSibling.classList.add('some');
-  });
+  for (const c of $$('[data-vapor]')) {
+    // Limpar de lado não é rolagem. Sem isto o Chrome engole o toque dado logo depois. Para cima e para baixo a página rola normal.
+    let gelo = null;
+    c.addEventListener('touchstart', (ev) => { gelo = { x: ev.touches[0].clientX, y: ev.touches[0].clientY }; }, { passive: true });
+    c.addEventListener('touchmove', (ev) => {
+      const t = ev.touches[0]; if (gelo && ev.cancelable && Math.abs(t.clientX - gelo.x) > Math.abs(t.clientY - gelo.y)) ev.preventDefault();
+    }, { passive: false });
+    c.addEventListener('pointermove', (ev) => {
+      const r = c.getBoundingClientRect(), x = c.getContext('2d'), px = ev.clientX - r.left, py = ev.clientY - r.top, g = x.createRadialGradient(px, py, 0, px, py, 26);
+      g.addColorStop(0, 'rgba(0,0,0,.8)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, 26, 0, 7); x.fill();
+      c.dataset.limpo = '1';
+    });
+  }
 
   /* ---------- começo ---------- */
   async function comecar() {
-    await Promise.all([document.fonts.load('900 100px Poste', 'MARCAR'), document.fonts.load('700 18px Archivo'), ...[cima, baixo].map((i) => i.decode().catch(() => {}))]);
+    await Promise.all([document.fonts.load('900 100px Poste', 'BARBEARIA'), document.fonts.load('700 18px Archivo'), ...[cima, baixo].map((i) => i.decode().catch(() => {}))]);
     try { pintar = globalThis.criarVidro(canvas); } catch (erro) { console.warn(erro); }
     if (!pintar) document.documentElement.classList.add('sem-vidro');
-    addEventListener('resize', medir); medir(); resumo();
+    addEventListener('resize', medir); medir();
     document.documentElement.classList.add('pronto');
     const id = location.hash.slice(1);
     if (FAIXAS.some((f) => f.id === id)) { e.luz = 1; await abrir(id, { historico: false }); return; }

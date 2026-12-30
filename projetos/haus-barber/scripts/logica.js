@@ -1,12 +1,9 @@
 // Regras puras. Script clássico para a prévia abrir com dois cliques no index.html.
 (function (raiz) {
   const FAIXAS = [
-    { id: 'corte', nome: 'Corte', cor: 'vermelho' },
-    { id: 'barba', nome: 'Barba', cor: 'creme' },
+    { id: 'barbearia', nome: 'Barbearia', cor: 'vermelho' },
     { id: 'tattoo', nome: 'Tattoo', cor: 'azul' },
-    { id: 'ceva', nome: 'Ceva', cor: 'vermelho' },
     { id: 'casa', nome: 'A Casa', cor: 'creme' },
-    { id: 'marcar', nome: 'Marcar', cor: 'azul' },
   ];
   const N = FAIXAS.length;
   const indice = (pos) => ((Math.round(pos) % N) + N) % N;
@@ -39,11 +36,12 @@
     return { aberto: false, texto: `Fechado. Abre ${d === dia + DIA ? 'amanhã' : DIAS[new Date(d).getUTCDay()]} às ${hora(expediente(d)[0])}` };
   }
   // Próximos dias em que a casa abre. Hoje só entra se faltar mais de uma hora para fechar.
-  function proximosDias(agora, quantos = 4) {
+  // "ate" é o fim do atendimento quando ele acaba antes da casa (o estúdio de tattoo fecha às 18h no Google).
+  function proximosDias(agora, { quantos = 4, ate = 1440 } = {}) {
     const { dia, minuto } = emViamao(agora), saida = [];
     for (let d = dia; saida.length < quantos; d += DIA) {
       const ex = expediente(d); if (!ex) continue;
-      const hoje = d === dia; if (hoje && minuto > ex[1] - 60) continue;
+      const hoje = d === dia; if (hoje && minuto > Math.min(ex[1], ate) - 60) continue;
       const data = new Date(d), s = data.getUTCDay(), n = data.getUTCDate(), nome = DIAS[s];
       saida.push({
         rotulo: hoje ? 'Hoje' : d === dia + DIA ? 'Amanhã' : `${nome[0].toUpperCase()}${nome.slice(1, 3)} ${n}`,
@@ -53,15 +51,20 @@
     }
     return saida;
   }
-  function mensagem({ itens = [], com = '', dia = '', turno = '', tattoo = '', ceva = false } = {}) {
-    const partes = ['Oi, Haus!'];
-    partes.push(`Quero marcar ${itens.length ? lista(itens) : 'um horário'}${com ? ` ${com}` : ''}.`);
-    if (tattoo) partes.push(`Também quero conversar sobre ${tattoo}.`);
+  const fecho = ({ dia = '', turno = '', ceva = '' }, pergunta) => {
     const quando = [dia, turno].filter(Boolean).join(' ').replace(/,$/, '');
-    partes.push(`Tem vaga ${quando || 'nos próximos dias'}?`);
-    if (ceva) partes.push('E deixa uma ceva gelando.');
-    return partes.join(' ');
-  }
+    return [`${pergunta} ${quando || 'nos próximos dias'}?`, ceva === 'sim' ? 'E deixa uma ceva gelando.' : ''];
+  };
+  const MENSAGEM = {
+    barbearia: (v) => ['Oi, Haus!', `Quero marcar ${v.servico?.length ? lista(v.servico) : 'um horário'}${v.com ? ` ${v.com}` : ''}.`, ...fecho(v, 'Tem vaga')],
+    tattoo: (v) => {
+      const detalhe = [v.tamanho, v.lugar].filter(Boolean).join(', ');
+      return ['Oi, Haus!', `Quero ${v.ideia || 'fazer uma tatuagem'}${detalhe ? `: ${detalhe}` : ''}.`, v.desenho || '', ...fecho(v, 'Dá para conversar')];
+    },
+  };
+  const mensagem = (qual, valores = {}) => MENSAGEM[qual](valores).filter(Boolean).join(' ');
+  // Prévia: sem número, o WhatsApp abre com o texto pronto e a pessoa escolhe a conversa. O número da Haus entra só com autorização dela.
+  const linkWhats = (texto, numero = '') => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 
   // Geometria, com a largura da faixa valendo 1. PASSO é o que faz a palavra de cada faixa cair no meio da frente.
   const ANGULO = (17 * Math.PI) / 180, RAIO = 1.35;
@@ -85,7 +88,7 @@
   }
   // Metade do lobo da marca, redesenhada a partir do Instagram. A outra metade é o espelho.
   const LOBO = 'M-57 3L-43 28L-22 37L-37 42L-8 76V138L-14 144L-8 162L-26 152L-33 112L-48 118L-69 85L-63 55Z';
-  const api = { FAIXAS, indice, faixaEm, maisPerto, lista, situacao, proximosDias, mensagem, ANGULO, RAIO, PASSO, faixaNoPonto, criarNitidez, LOBO };
+  const api = { FAIXAS, indice, faixaEm, maisPerto, lista, situacao, proximosDias, mensagem, linkWhats, ANGULO, RAIO, PASSO, faixaNoPonto, criarNitidez, LOBO };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else raiz.Poste = api;
 })(globalThis);
