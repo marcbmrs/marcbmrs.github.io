@@ -17,5 +17,6 @@ window.RLScenes = {
 (function () {
   const STILL = id => ({ src: `assets/units/${id}.webp`, icon: `assets/units/${id}.webp`, fw: 256, fh: 256, still: true, anims: { idle: [0, 1, 1] } });
   window.RLSprites = {};
-  for (const id of ['medieval_tank', 'arcano_ranged', 'futurista_melee', 'morto_melee', 'fera_melee']) RLSprites[id] = STILL(id);
+  for (const id of ['medieval_tank', 'arcano_ranged', 'futurista_melee', 'morto_melee', 'fera_melee',
+    'reino_tank', 'reino_melee', 'reino_ranged', 'reino_special', 'reino_boss']) RLSprites[id] = STILL(id);
 })();
