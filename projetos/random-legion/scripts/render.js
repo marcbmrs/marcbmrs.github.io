@@ -85,13 +85,13 @@
     const im = sheets[sp.src]; return im.complete && im.naturalWidth ? im : null;
   }
 
-  function Renderer(canvas) {
+  function Renderer(canvas, top) {
     const c = canvas.getContext('2d'), vis = new Map(), fx = [];
     let W = 0, H = 0, dpr = 1, clock = 0, shake = 0;
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     function resize() { dpr = Math.min(2, devicePixelRatio || 1); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     new ResizeObserver(resize).observe(canvas); resize();
-    const X = x => x / RL.FIELD_W * W, Y = y => H * 0.5 + y / RL.FIELD_H * H * 0.42;
+    const X = x => x / RL.FIELD_W * W, Y = y => H * (top || 0.5) + y / RL.FIELD_H * H * (0.92 - (top || 0.5));
     const size = () => Math.min(W / 400, H / 210) * (W < 600 ? 1.5 : 1.25);
 
     function scenery(kind) {

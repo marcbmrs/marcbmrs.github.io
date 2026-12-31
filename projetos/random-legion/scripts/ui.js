@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s), panel = $('#panel'), dlg = $('#dialog');
   const seed = () => crypto.getRandomValues(new Uint32Array(1))[0];
   let game = load() || fresh(), acc = 0, last = 0, lastKey = '', saveT = 0, away = null, broken = false;
-  const view = new Renderer($('#field')), demoView = new Renderer($('#demo')), title = $('#title');
+  const view = new Renderer($('#field')), demoView = new Renderer($('#demo'), 0.66), title = $('#title');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let demo = null, demoAcc = 0;
 
@@ -99,7 +99,7 @@
     }
     if (run.phase === 'reward') {
       const l = run.last;
-      return `<h2>Vitória! Escolha uma recompensa</h2><div class="got"><span>${ic('gold')}+${l.gold} de ouro</span>${l.drops.map(id => `<span>${medal('relic', RL.REL[id])}${RL.REL[id].name}</span>`).join('')}${l.recruits.map(id => `<span>${face(id)}${D.UNITS[id].name} mudou de lado</span>`).join('')}</div>${autoNote()}<div class="cards">${run.options.map(rewardCard).join('')}</div><div class="row">${rollBtn('Rolar outras três')}</div>`;
+      return `<div class="rhead"><h2>Escolha uma recompensa</h2><div class="got"><span>${ic('gold')}+${l.gold} de ouro</span>${l.drops.map(id => `<span>${medal('relic', RL.REL[id])}${RL.REL[id].name}</span>`).join('')}${l.recruits.map(id => `<span>${face(id)}${D.UNITS[id].name} mudou de lado</span>`).join('')}</div></div>${autoNote()}<div class="cards trio">${run.options.map(rewardCard).join('')}</div><div class="row">${rollBtn('Rolar outras três')}</div>`;
     }
     if (run.phase === 'battle') {
       const o = run.battle.opt, E = D.ENEMIES[o.kind];
@@ -156,6 +156,7 @@
     $('#pause').textContent = game.paused ? 'Continuar' : 'Pausar'; $('#pause').setAttribute('aria-pressed', game.paused); $('#veil').hidden = !game.paused; $('#warn').hidden = !broken;
     if (force || key !== lastKey) {
       lastKey = key; const f = document.activeElement, at = f && panel.contains(f) && f.dataset.act ? `[data-act="${f.dataset.act}"][data-i="${f.dataset.i}"]` : '';
+      document.body.dataset.phase = r.phase;
       $('#wave').textContent = 'Batalha ' + r.wave; const p = (r.wave - 1) % 5;
       $('#steps').innerHTML = [0, 1, 2, 3].map(i => `<i class="${i < p ? 'done' : i === p ? 'now' : ''}"></i>`).join('') + `<span class="${p === 4 ? 'now' : ''}" title="Chefe">${ic('boss')}</span>`;
       $('#narmy').textContent = `${r.army.length}/${RL.capOf(r)}`; $('#nbonus').textContent = 1 + r.blessings.length + r.relics.length;
