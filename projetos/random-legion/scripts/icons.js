@@ -38,8 +38,14 @@
     nomusic: F('M8.500 5L20.500 2v14.500a3.700 3.700 0 1 1-2.600-3.500V7.600l-6.800 1.700v10a3.700 3.700 0 1 1-2.600-3.500z') + '<path stroke="#0a1516" stroke-width="6" d="M2 2l20 20"/>' + S('M2.500 2.500l19 19', 2.600),
     scout: S(O(12, 12, 9.500), 2.400) + F('M17 7l-3 7-7 3 3-7z'),
     book: F('M2 4.500c3.500-1.300 7-1 9.200.8v15C9 18.700 5.500 18.400 2 19.500zM22 4.500c-3.500-1.300-7-1-9.200.8v15c2.200-1.600 5.700-1.900 9.200-.8z'),
-    glory: F(star(5, 11, 5)), sword: F(SWORD), unknown: S('M7.500 8.500a4.500 4.500 0 1 1 6.500 4c-1.500.8-2 1.500-2 3', 3) + F(O(12, 20, 1.800)),
+    glory: F(star(5, 11, 5)), sword: F(SWORD), check: S('M4.500 12.500l5 5L19.500 7', 3.400), unknown: S('M7.500 8.500a4.500 4.500 0 1 1 6.500 4c-1.500.8-2 1.500-2 3', 3) + F(O(12, 20, 1.800)),
   };
-  window.RLIcon = name => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[name] || I.unknown}</svg>`;
+  // Bonus, funcoes, inimigos e faccoes tem desenho proprio (assets/icons/s_*.webp); o resto e simbolo de uma cor.
+  const ART = {}; for (const n of ('dmg aspd crit critd splash execute boss chaos greed solo slow weak hp armor dodge shield regen leech revive thorns gold luck recruit clones cap scout r_tank r_melee r_ranged r_special ' +
+    'e_reino e_monstro e_bandido e_mercenario e_cultista f_medieval f_futurista f_arcano f_morto f_fera f_pirata f_ninja f_demonio f_celestial f_slime f_renegado').split(' ')) ART[n] = `assets/icons/s_${n}.webp`;
+  ART.train = 'assets/ui/treino.webp'; ART.sword = ART.dmg;
+  const line = name => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[name] || I.unknown}</svg>`;
+  window.RLIcon = name => ART[name] ? `<img class="ic art" src="${ART[name]}" alt="">` : line(name);
+  RLIcon.line = line; RLIcon.art = ART;
   RLIcon.names = Object.keys(I);
 })();

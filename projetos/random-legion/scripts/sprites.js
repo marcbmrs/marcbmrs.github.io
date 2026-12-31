@@ -41,6 +41,10 @@ window.RLScenes = {
   TROOP('futurista_melee', 2, [0.1, 0.06, 0.09, 0.07, 0.1, 0.1, 0.08]); // dois cortes seguidos
   TROOP('futurista_ranged', 3, [0.1, 0.12, 0.12, 0.06, 0.1, 0.12, 0.08]);
   TROOP('futurista_special', 3, [0.12, 0.16, 0.14, 0.07, 0.12, 0.12, 0.08]);
+  TANK('arcano_tank', 3, [0.12, 0.13, 0.1, 0.12, 0.14, 0.12, 0.08]); // marretada com os dois punhos
+  TROOP('arcano_melee', 2, [0.12, 0.08, 0.1, 0.09, 0.1, 0.1, 0.08]); // giro com a espada
+  TROOP('arcano_ranged', 3, [0.1, 0.12, 0.1, 0.1, 0.1, 0.1, 0.08]);
+  TROOP('arcano_special', 3, [0.12, 0.14, 0.14, 0.1, 0.12, 0.1, 0.08]);
   RLSprites.reino_tank = SHEET('reino_tank', {
     corte: { f: [2, 3, 4, 5, 6, 7], d: [0.05, 0.1, 0.12, 0.1, 0.09, 0.08], push: 3 },
     flecha: { f: [1, 2, 1, 7], d: [0.05, 0.1, 0.08, 0.06], push: 1 },

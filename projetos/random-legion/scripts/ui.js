@@ -43,7 +43,9 @@
     if (k === 'scout') return 'inimigos a mais para ver e escolher antes de cada luta';
     return D.MODS[k].slice(2);
   }
-  const fxLi = (icn, cls, big, text) => `<li class="${cls}"><span class="fi">${ic(icn)}</span><span><b>${big}</b> ${text}</span></li>`;
+  // Frase curta para as tres cartas lado a lado no celular; a completa fica onde ha espaco.
+  const SHORT = { dmg: 'dano', hp: 'vida', aspd: 'velocidade de ataque', crit: 'chance de crítico', critd: 'dano crítico', armor: 'menos dano sofrido', dodge: 'esquiva', leech: 'roubo de vida', regen: 'cura por segundo', gold: 'ouro', splash: 'chance de explosão', revive: 'chance de reviver', thorns: 'dano devolvido', luck: 'sorte', boss: 'dano em chefes', recruit: 'chance de recrutar inimigo', execute: 'de vida ou menos: inimigo morre', chaos: 'dano por facção', shield: 'vida em escudo', slow: 'inimigo mais lento', weak: 'vida tirada do inimigo', greed: 'dano a cada 100 de ouro', solo: 'dano por vaga livre', scout: 'inimigos para escolher', r_tank: 'dano e vida: Defensores', r_melee: 'dano e vida: Guerreiros', r_ranged: 'dano e vida: Atiradores', r_special: 'dano e vida: Especia\u00adlistas' };
+  const fxLi = (icn, cls, big, text) => { const s = SHORT[icn]; return `<li class="${cls}"><span class="fi">${ic(icn)}</span><span><b>${big}</b> ${s ? `<span class="lg">${text}</span><span class="sm">${s}</span>` : text}</span></li>`; };
   const fx = (mods, q, extra) => { const l = Object.keys(mods).map(k => fxLi(k, mods[k] < 0 ? 'neg' : 't-' + toneOf(k), val(k, mods[k] * (q || 1)), modText(k, mods[k] * (q || 1)))).concat(extra || []); return l.length ? `<ul class="fx">${l.join('')}</ul>` : ''; };
   const pips = n => `<span class="pips" role="img" aria-label="${n} estrela${n > 1 ? 's' : ''}">${ic('glory').repeat(n)}</span>`;
   const btn = (act, html, cls, off, arg) => `<button class="${cls || ''}" data-act="${act}" data-i="${arg == null ? '' : arg}" ${off ? 'disabled' : ''}>${html}</button>`;
@@ -52,8 +54,7 @@
   const face = (id, star) => `<span class="face f-${facKey(id)}"><img src="${icon(id)}" alt="">${star ? pips(star) : ''}</span>`;
   const role = id => `<span class="role">${ic('r_' + D.UNITS[id].role)}${roleOf(id)}</span>`;
   // Forma diz o que e: origem = escudo, bencao = circulo, reliquia = losango. Cor diz a raridade.
-  const mainIcon = x => x.convert ? 'f_' + x.convert : Object.keys(x.mods || {})[0] || (x.gold ? 'gold' : 'solo');
-  const medal = (type, x) => type === 'origin' ? `<span class="medal origin"><img src="assets/origins/${x.id}.webp" alt=""></span>` : `<span class="medal ${type} r${x.r}"><span>${ic(mainIcon(x))}</span></span>`;
+  const medal = (type, x) => type === 'origin' ? `<span class="medal origin"><img src="assets/origins/${x.id}.webp" alt=""></span>` : `<span class="medal ${type}"><img src="assets/icons/${type[0]}_${x.id}.webp" alt=""></span>`;
   const dictOf = t => t === 'relic' ? RL.REL : t === 'origin' ? RL.ORI : RL.BLESS;
   const convertFx = x => x.convert ? [fxLi('f_' + x.convert, 't-spec', 'Metade', `das outras tropas vira ${D.FACTIONS[x.convert].name}`)] : [];
 
@@ -67,17 +68,34 @@
 
   function rewardCard(o, i) {
     if (o.type === 'unit') {
-      const f = facKey(o.id), n = RL.factionStrength(game.run)[f] || 0, add = o.n * Math.pow(3, o.star - 1), up = RL.tierOf(n + add) > RL.tierOf(n), merge = twins(o.id, o.star) + o.n >= 3;
-      return `<button class="card" data-act="choose" data-i="${i}"><span class="band f-${f}">${face(o.id, o.star)}<span><small>${o.n > 1 ? o.n + ' tropas' : 'Tropa'}, ${facOf(o.id)}</small><b>${o.n > 1 ? o.n + '× ' : ''}${D.UNITS[o.id].name}</b></span></span>
-        <span class="inner">${role(o.id)}<span class="syn-pre f-${f}">${ic('f_' + f)}<span>${facOf(o.id)}: força ${n} → <b>${n + add}</b>${tierBar(n, add)}</span></span>${up ? `<span class="tag">Sinergia sobe para ${RANK[RL.tierOf(n + add)]}</span>` : ''}${merge ? '<span class="tag">Vai fundir e ganhar estrela</span>' : ''}</span></button>`;
+      const f = facKey(o.id), n = RL.factionStrength(game.run)[f] || 0, add = o.n * Math.pow(3, o.star - 1), up = RL.tierOf(n + add) > RL.tierOf(n);
+      return `<button class="card" data-act="choose" data-i="${i}"><span class="band f-${f}">${face(o.id, o.star)}<span><small>${joins(o.id, o.star, o.n) ? 'Melhora tropa' : o.n > 1 ? `+${o.n} tropas` : '+1 tropa'}</small><b>${D.UNITS[o.id].name}</b></span></span>
+        <span class="inner">${role(o.id)}${outcome(o.id, o.star, o.n)}<span class="syn-pre f-${f}">${ic('f_' + f)}<span><span class="lg">${facOf(o.id)}: força</span><span class="sm">Força</span> ${n} → <b>${n + add}</b>${tierBar(n, add)}</span></span>${up ? `<span class="tag"><span class="lg">Sinergia sobe para</span><span class="sm">Sinergia</span> ${RANK[RL.tierOf(n + add)]}</span>` : ''}</span></button>`;
     }
     const x = dictOf(o.type)[o.id], hit = affected(x.mods);
-    return `<button class="card" data-act="choose" data-i="${i}"><span class="band r${o.r}">${medal(o.type, x)}<span><small>${o.type === 'relic' ? 'Relíquia' : 'Bênção'} ${FEM[o.r]}</small><b>${x.name}</b></span></span><span class="inner">${fx(x.mods, o.q, convertFx(x))}${hit >= 0 ? `<span class="tag ${hit ? '' : 'off'}">${hit ? `Afeta ${hit} de ${game.run.army.length} tropas suas` : 'Nenhuma tropa sua usa isso ainda'}</span>` : ''}</span></button>`;
+    return `<button class="card" data-act="choose" data-i="${i}"><span class="band r${o.r}">${medal(o.type, x)}<span><small>${o.type === 'relic' ? 'Relíquia' : 'Bênção'} ${FEM[o.r]}</small><b>${x.name}</b></span></span><span class="inner">${fx(x.mods, o.q, convertFx(x))}${hit >= 0 ? `<span class="tag ${hit ? '' : 'off'}">${hit ? `<span class="lg">Afeta ${hit} de ${game.run.army.length} tropas suas</span><span class="sm">${hit} de ${game.run.army.length} tropas</span>` : '<span class="lg">Nenhuma tropa sua usa isso ainda</span><span class="sm">Nenhuma tropa usa</span>'}</span>` : ''}</span></button>`;
   }
   const autoNote = () => game.auto ? '<p class="note">Automático ligado: a escolha sai em instantes, seguindo o seu estilo.</p>' : '';
-  const rollBtn = what => { const c = RL.rerollCost(game.run); return btn('reroll', `${ic('luck')}<span>${what}</span>${c ? coin(c) : `<span class="price">grátis (${game.run.freeRolls})</span>`}`, 'wide', game.run.gold < c); };
+  const pic = n => `<img class="pic" src="assets/ui/${n}.webp" alt="">`;
+  const pay = c => game.run.gold < c ? `<span class="lack">Faltam ${c - game.run.gold}${ic('gold')}</span>` : coin(c);
+  const rollBtn = (what, sub) => { const c = RL.rerollCost(game.run), f = game.run.freeRolls; return btn('reroll', `${pic('trocar')}<span><b>${what}</b><small>${sub}</small></span>${c ? pay(c) : `<span class="price">Grátis</span>`}`, 'deal', game.run.gold < c); };
+  // Diz o que a tropa faz pelo exercito: entra mais uma, ou junta com duas iguais e melhora.
+  const stars = n => `<span class="stars" role="img" aria-label="${n} estrela${n > 1 ? 's' : ''}">${ic('glory').repeat(n)}</span>`;
+  const joins = (id, star, n) => star < RL.MAX_STAR && twins(id, star) + n >= 3;
+  function outcome(id, star, n) {
+    const have = twins(id, star), top = star >= RL.MAX_STAR;
+    if (joins(id, star, n)) return `<span class="out up"><b>${stars(star)}<i>vira</i>${stars(star + 1)}</b><small>junta com ${have === 1 ? 'a sua' : have ? `suas ${have}` : 'as outras'}</small></span>`;
+    const slot = j => `<i class="${j < have ? 'has' : j < have + n ? 'add' : ''}">${j < have + n ? `<img src="${icon(id)}" alt="">` : ''}</i>`;
+    return `<span class="out"><span class="slots f-${facKey(id)}" aria-hidden="true">${top ? '' : slot(0) + slot(1) + slot(2)}</span><small>${top ? 'nível máximo' : `${have + n} de 3 para ${stars(star + 1)}`}</small></span>`;
+  }
+  function hireCard(s, i) {
+    const run = game.run, up = !s.sold && joins(s.id, s.star, 1), poor = !s.sold && run.gold < s.price, n = run.army.length;
+    return btn('buy', `<span class="what">${s.sold ? '' : pic(up ? 'melhoria' : 'tropa')}${s.sold ? 'Contratada' : up ? 'Melhora' : '+1 tropa'}</span><span class="pic-f">${face(s.id, s.star)}<span class="seal f-${facKey(s.id)}" title="${facOf(s.id)}">${ic('f_' + facKey(s.id))}</span></span><b class="nm">${D.UNITS[s.id].name}</b>${role(s.id)}${s.sold ? '<span class="out"><small>Já está no seu exército</small></span>' : outcome(s.id, s.star, 1)}<span class="buy">${s.sold ? ic('check') : poor ? `Faltam ${s.price - run.gold}${ic('gold')}` : `${ic('gold')}${s.price}`}</span>`, `hire ${s.sold ? 'sold' : up ? 'up' : ''} ${poor ? 'poor' : ''}`, s.sold || poor, i);
+  }
   const groupsOf = run => { const g = {}; for (const u of run.army) { const k = u.id + '|' + u.star; g[k] = (g[k] || 0) + 1; } return Object.keys(g).map(k => { const [id, star] = k.split('|'); return { id, star: +star, n: g[k] }; }).sort((a, b) => b.star - a.star || b.n - a.n); };
 
+  // O papel de cada tipo de tropa na formacao.
+  const JOBS = [['tank', 'Segura a luta', 'Linha de frente'], ['melee', 'Bate de perto', ''], ['special', 'Magia em grupo', 'Fundo'], ['ranged', 'Mira o mais forte', '']];
   function panelHtml() {
     const run = game.run;
     if (run.phase === 'origin') {
@@ -91,24 +109,26 @@
       const mine = RL.armyPower(run), full = run.army.length >= RL.capOf(run);
       const one = run.options.length === 1, boss = run.options[0].boss;
       // Sem batedores o inimigo e surpresa: so aparece quando a luta comeca.
-      const foes = one ? btn('choose', `${ic('sword')}Lutar`, 'main fight', false, 0) : `<div class="cards">${run.options.map((o, i) => {
+      const foes = one ? '' : `<div class="cards">${run.options.map((o, i) => {
         const E = D.ENEMIES[o.kind], p = RL.foePower(run, o), r = mine / p, c = r > 1.35 ? 'ok' : r > 0.95 ? 'mid' : 'bad';
         const body = `<span class="band e-${o.kind}"><span class="emblem">${ic('e_' + o.kind)}</span><span><small>${o.boss ? 'Chefe, ' : ''}${E.name}</small><b>${o.place}</b></span><img class="foe" src="${foeIcon(o.kind, o.boss ? 'melee' : 'tank')}" alt=""></span>
           <span class="inner"><span class="kv"><small>Como luta</small>${E.trait}</span><span class="kv"><small>Prêmio</small><b>${E.reward}</b></span>
           <span class="odds ${c}"><span><b>${c === 'ok' ? 'Você é favorito' : c === 'mid' ? 'Luta parelha' : 'Muito arriscado'}</b><small>${o.boss ? 'Relíquia garantida' : ['Prêmio menor', 'Prêmio normal', 'Prêmio maior'][o.danger]}</small></span><span class="duel"><i style="width:${Math.max(6, Math.min(94, mine / (mine + p) * 100))}%"></i></span><span><small>Você ${fmt(mine)}</small><small>Eles ${fmt(p)}</small></span></span></span>`;
         return `<button class="card" data-act="choose" data-i="${i}">${body}</button>`;
       }).join('')}</div>`;
-      return `<h2>${one ? (boss ? 'Batalha de chefe' : 'Próxima batalha') : boss ? 'Chefe à frente. Qual você encara?' : 'Seus batedores acharam três. Quem você ataca?'}</h2>${autoNote()}${foes}
-      <h3>Acampamento</h3><div class="shop">${run.shop.map((s, i) => btn('buy', `${face(s.id, s.star)}<span class="grow"><b>${D.UNITS[s.id].name}</b><span class="meta">${ic('f_' + facKey(s.id))}${facOf(s.id)}</span>${role(s.id)}${!s.sold && twins(s.id, s.star) >= 2 ? '<span class="tag">Vai fundir</span>' : ''}</span>${s.sold ? '<span class="price">comprado</span>' : coin(s.price)}`, 'offer', s.sold || run.gold < s.price, i)).join('')}</div>
-      <div class="row">${btn('train', `${ic('train')}<span>Treinar: +6% de dano e vida</span>${coin(RL.trainCost(run))}`, 'wide', run.gold < RL.trainCost(run))}${rollBtn('Trocar recrutas')}</div>${full ? '<p class="note">Exército cheio: ao receber mais tropas, a mais fraca vai embora por 6 de ouro.</p>' : ''}`;
+      const camp = `<section class="camp"><div class="chead"><h2>Acampamento</h2><p class="hint"><b>3 iguais</b> viram uma mais forte</p></div>
+        <div class="hires">${run.shop.map(hireCard).join('')}</div>
+        ${full ? '<p class="hint warn">Exército cheio: quem chega toma o lugar da tropa mais fraca.</p>' : ''}<div class="row deals">${btn('train', `${pic('treino')}<span><b>Treinar todos</b><small>+6% dano e vida</small></span>${pay(RL.trainCost(run))}`, 'deal', run.gold < RL.trainCost(run))}${rollBtn('Trocar tropas', 'Mostra outras três')}</div></section>`;
+      return one ? `${autoNote()}${camp}<div class="go">${btn('choose', `${pic(boss ? 'chefe' : 'lutar')}<span><b>${boss ? 'Enfrentar o chefe' : 'Lutar'}</b><small>Batalha ${run.wave}</small></span>`, `main fight ${boss ? 'boss' : ''}`, false, 0)}</div>`
+        : `<h2>${boss ? 'Chefe à frente. Qual você encara?' : 'Seus batedores acharam três. Quem você ataca?'}</h2>${autoNote()}${foes}${camp}`;
     }
     if (run.phase === 'reward') {
       const l = run.last;
-      return `<div class="rhead"><h2>Escolha uma recompensa</h2><div class="got"><span>${ic('gold')}+${l.gold} de ouro</span>${l.drops.map(id => `<span>${medal('relic', RL.REL[id])}${RL.REL[id].name}</span>`).join('')}${l.recruits.map(id => `<span>${face(id)}${D.UNITS[id].name} mudou de lado</span>`).join('')}</div></div>${autoNote()}<div class="cards trio">${run.options.map(rewardCard).join('')}</div><div class="row">${rollBtn('Rolar outras três')}</div>`;
+      return `<div class="rhead">${pic('vitoria')}<div class="won"><b>Vitória!</b><h2>Escolha 1 prêmio</h2></div><div class="got"><span>${pic('ouro')}+${l.gold}<span class="sr"> de ouro</span></span>${l.drops.map(id => `<span>${medal('relic', RL.REL[id])}${RL.REL[id].name}</span>`).join('')}${l.recruits.map(id => `<span>${face(id)}${D.UNITS[id].name} entrou</span>`).join('')}</div></div>${autoNote()}<div class="cards trio">${run.options.map(rewardCard).join('')}</div><div class="row deals">${rollBtn('Trocar prêmios', 'Mostra outros três')}</div>`;
     }
     if (run.phase === 'battle') {
       const o = run.battle.opt, E = D.ENEMIES[o.kind];
-      return `<div class="versus"><div class="mine"><span>${ic('sword')}Sua legião</span><b id="n0"></b><div class="bar"><i id="b0"></i></div></div><div class="theirs"><span>${ic('e_' + o.kind)}${o.place}</span><b id="n1"></b><div class="bar foe"><i id="b1"></i></div></div></div><p class="note" id="fury">${E.name}: ${E.trait.toLowerCase()}.</p>`;
+      return `<div class="versus"><div class="mine"><span>${ic('sword')}Sua legião</span><b id="n0"></b><div class="bar"><i id="b0"></i></div></div><div class="theirs"><span>${ic('e_' + o.kind)}${o.place}</span><b id="n1"></b><div class="bar foe"><i id="b1"></i></div></div></div><div class="ranks">${JOBS.map(([k, job, spot], i) => `${i % 2 ? '' : `<small>${spot}</small>`}<div class="rank" data-r="${k}"><b class="m"></b>${ic('r_' + k)}<span><b>${D.ROLES[k].name}</b><small>${job}</small></span><b class="t"></b></div>`).join('')}</div><p class="note" id="fury">${E.name}: ${E.trait.toLowerCase()}.</p>`;
     }
     const found = run.newFound || 0;
     return `<section class="hero"><div class="band r4"><span class="medal origin r4"><span>${ic('glory')}</span></span><span><small>Sua legião caiu na batalha ${run.wave}</small><h2>+${run.glory} de glória</h2></span></div><div class="inner"><ul class="fx">${fxLi('dmg', 't-atk', run.kills, 'inimigos derrotados')}${fxLi('boss', 't-luk', run.bosses, run.bosses === 1 ? 'chefe vencido' : 'chefes vencidos')}${fxLi('slow', 't-foe', Math.max(1, Math.round(run.time / 60)) + ' min', 'de marcha')}${fxLi('glory', 't-luk', game.meta.best, 'é a sua batalha recorde')}${found ? fxLi('luck', 't-spec', found, found === 1 ? 'descoberta nova no álbum' : 'descobertas novas no álbum') : ''}</ul><div class="row">${btn('restart', 'Nova partida', 'main')}${btn('glory', 'Gastar glória')}</div></div></section>`;
@@ -119,7 +139,7 @@
   function armyHtml() {
     const run = game.run, fs = RL.factionStrength(run), all = groupsOf(run), cap = RL.capOf(run);
     return `<div class="head"><h2>Seu exército</h2><span class="power">${ic('sword')}<b>${fmt(RL.armyPower(run))}</b> de força</span></div>
-      <div class="slots" role="img" aria-label="${run.army.length} de ${cap} vagas ocupadas">${Array.from({ length: cap }, (_, i) => `<i class="${i < run.army.length ? 'on f-' + facKey(run.army.slice().sort((a, b) => fs[facKey(b.id)] - fs[facKey(a.id)] || (facKey(a.id) < facKey(b.id) ? -1 : 1))[i].id) : ''}"></i>`).join('')}</div><p class="note">${run.army.length} de ${cap} vagas. Três tropas iguais se fundem em uma mais forte.</p>
+      <div class="slots" role="img" aria-label="${run.army.length} de ${cap} vagas ocupadas">${Array.from({ length: cap }, (_, i) => `<i class="${i < run.army.length ? 'on f-' + facKey(run.army.slice().sort((a, b) => fs[facKey(b.id)] - fs[facKey(a.id)] || (facKey(a.id) < facKey(b.id) ? -1 : 1))[i].id) : ''}"></i>`).join('')}</div><p class="note">${run.army.length} de ${cap} vagas. Três tropas iguais viram uma mais forte.</p><p class="note"><b>Bônus de facção:</b> junte tropas da mesma facção para somar força. Cada ${stars(1)} vale 1, ${stars(2)} vale 3 e ${stars(3)} vale 9.</p>
       ${Object.keys(fs).sort((a, b) => fs[b] - fs[a]).map(f => {
         const t = RL.tierOf(fs[f]), nx = RL.TIERS[t];
         return `<section class="fac f-${f} k${t} ${t ? 'on' : ''}"><header><span class="emblem">${ic('f_' + f)}</span><span><b>${D.FACTIONS[f].name}</b><small>Força ${fs[f]}</small></span><span class="lv">${t ? ic('glory') : ''}${RANK[t]}</span></header>${tierBar(fs[f])}
@@ -150,8 +170,10 @@
     open(label, `<div class="total t-${toneOf(k)}">${ic(k)}<b>${val(k, maxed(k, RL.mods(game.run)[k]) ? LIMIT[k] : RL.mods(game.run)[k])}</b><span>${/^[fr]_/.test(k) ? 'de dano e vida' : modText(k, RL.mods(game.run)[k])}</span></div>${maxed(k, RL.mods(game.run)[k]) ? '<p class="note">Este bônus já está no máximo: somar mais não muda nada.</p>' : ''}<h3>De onde vem</h3><ul class="items from">${rows}</ul>`);
   }
   function stripHtml() {
-    const fs = RL.factionStrength(game.run);
-    return `<button data-act="tab" data-i="army" aria-label="Ver exército e sinergias">${Object.keys(fs).sort((a, b) => fs[b] - fs[a]).map(f => { const t = RL.tierOf(fs[f]); return `<span class="chip f-${f} k${t} ${t ? 'on' : ''}">${ic('f_' + f)}<b>${fs[f]}${RL.TIERS[t] ? '/' + RL.TIERS[t] : ''}</b></span>`; }).join('')}</button>`;
+    const fs = RL.factionStrength(game.run), l = Object.keys(fs).sort((a, b) => fs[b] - fs[a]);
+    const chip = f => { const n = fs[f], t = RL.tierOf(n), nx = RL.TIERS[t], lo = t ? RL.TIERS[t - 1] : 0;
+      return `<span class="chip f-${f} k${t} ${t ? 'on' : ''}">${ic('f_' + f)}<span><b>${D.FACTIONS[f].name}</b><small>${nx ? `${nx - n} para ${RANK[t + 1]}` : 'No máximo'}</small></span><i style="width:${nx ? (n - lo) / (nx - lo) * 100 : 100}%"></i></span>`; };
+    return `<button data-act="tab" data-i="army" aria-label="Ver exército e bônus de facção">${l.slice(0, 3).map(chip).join('')}${l.length > 3 ? `<span class="more">+${l.length - 3}</span>` : ''}</button>`;
   }
   function draw(force) {
     const r = game.run, key = [r.seed, r.phase, r.wave, r.gold, r.rolls, r.freeRolls, r.train, r.army.length, r.blessings.length, r.relics.length, game.auto, r.shop.map(s => s.sold)].join();
@@ -163,14 +185,14 @@
       lastKey = key; const f = document.activeElement, at = f && panel.contains(f) && f.dataset.act ? `[data-act="${f.dataset.act}"][data-i="${f.dataset.i}"]` : '';
       document.body.dataset.phase = r.phase;
       $('#wave').textContent = 'Batalha ' + r.wave; const p = (r.wave - 1) % 5;
-      $('#steps').innerHTML = [0, 1, 2, 3].map(i => `<i class="${i < p ? 'done' : i === p ? 'now' : ''}"></i>`).join('') + `<span class="${p === 4 ? 'now' : ''}" title="Chefe">${ic('boss')}</span>`;
+      $('#steps').innerHTML = [0, 1, 2, 3].map(i => `<i class="${i < p ? 'done' : i === p ? 'now' : ''}"></i>`).join('') + `<span class="${p === 4 ? 'now' : ''}" title="Chefe">${ic.line('boss')}</span>`;
       $('#narmy').textContent = `${r.army.length}/${RL.capOf(r)}`; $('#nbonus').textContent = 1 + r.blessings.length + r.relics.length;
       panel.innerHTML = panelHtml(); $('#strip').innerHTML = stripHtml(); $('#army').innerHTML = armyHtml(); $('#bonus').innerHTML = bonusHtml(); save();
       if (at && panel.querySelector(at)) panel.querySelector(at).focus({ preventScroll: true });
     }
     if (r.phase === 'battle') {
       const b = r.battle;
-      for (const s of [0, 1]) { const l = b.units.filter(u => u.side === s), hp = l.reduce((a, u) => a + u.hp, 0), mx = l.reduce((a, u) => a + u.max, 0); $('#b' + s).style.transform = `scaleX(${hp / mx})`; $('#n' + s).textContent = `${l.filter(u => u.hp > 0).length} de pé`; }
+      for (const s of [0, 1]) { const l = b.units.filter(u => u.side === s), hp = l.reduce((a, u) => a + u.hp, 0), mx = l.reduce((a, u) => a + u.max, 0); $('#b' + s).style.transform = `scaleX(${hp / mx})`; $('#n' + s).textContent = `${l.filter(u => u.hp > 0).length} de pé`; document.querySelectorAll('.rank').forEach(e => { const n = l.filter(u => u.hp > 0 && u.role === e.dataset.r).length, x = e.querySelector(s ? '.t' : '.m'); if (x.textContent !== '' + n) { x.textContent = n; x.classList.toggle('zero', !n); } }); }
       if (b.t > RL.FURY_AT) $('#fury').textContent = 'Fúria! O dano de todos cresce até alguém cair.';
     }
   }
@@ -229,7 +251,7 @@
     open('Álbum', `<p>Tudo que já passou pela sua mão em partidas encerradas.</p>${sec('Origens', 'o:', 'origin', D.ORIGINS)}${sec('Bênçãos', 'b:', 'blessing', D.BLESSINGS)}${sec('Relíquias', 'r:', 'relic', D.RELICS)}<h3>Tropas <i>${count('u:', units)}</i></h3><ul class="album">${units.map(x => s['u:' + x.id] ? `<li>${face(x.id)}<b>${x.name}</b><span class="meta">${ic('f_' + x.faction)}${facOf(x.id)}</span>${role(x.id)}</li>` : `<li class="hid"><span class="medal relic r0"><span>${ic('unknown')}</span></span><b>Não encontrada</b><small>${D.FACTIONS[x.faction].name}</small></li>`).join('')}</ul>`);
   }
   function helpWin() {
-    open('Como jogar', `<ul class="help"><li><b>A luta é automática.</b> O inimigo é sorteado e só aparece na hora da luta; você prepara o exército e escolhe a recompensa.</li><li><b>Quer ver e escolher o inimigo antes?</b> Procure a bênção Batedores da Legião.</li><li><b>Círculo azul no chão</b> marca um clone: uma cópia extra que luta só naquela batalha.</li><li><b>Três tropas iguais se fundem</b> em uma mais forte, com uma estrela a mais.</li><li><b>Sinergias</b> crescem com a força de cada facção: Bronze com 3, Prata com 8, Ouro com 18 e Prisma com 40.</li><li><b>Cada inimigo paga diferente:</b> reinos dão tropas, monstros dão relíquias, bandidos dão ouro, mercenários dão elite e cultistas dão bênçãos raras.</li><li><b>A cada 5 batalhas</b> vem um chefe, com prêmio raro ou melhor.</li><li><b>Se a legião cair,</b> a partida acaba e vira glória, usada para liberar exércitos e melhorias.</li><li><b>As formas ajudam:</b> escudo é origem, círculo é bênção, losango é relíquia. A cor mostra a raridade.</li><li><b>Fora do jogo</b> a legião segue lutando por até 8 horas e escolhe pelo seu estilo. Partidas inteiras sem você rendem só 15% da glória. Pausado, nada acontece.</li></ul><h3>Dados</h3><div class="row">${btn('wipe', 'Apagar todo o progresso')}</div>`);
+    open('Como jogar', `<ul class="help"><li><b>A luta é automática.</b> O inimigo é sorteado e só aparece na hora da luta; você prepara o exército e escolhe a recompensa.</li><li><b>Formação:</b> defensores na frente, guerreiros logo atrás, especialistas e atiradores no fundo. Quem luta de perto só chega ao fundo quando a frente cai.</li><li><b>Atirador</b> mira no inimigo mais forte ao alcance. <b>Especialista</b> lança magia no maior grupo e atravessa armadura.</li><li><b>Quer ver e escolher o inimigo antes?</b> Procure a bênção Batedores da Legião.</li><li><b>Círculo azul no chão</b> marca um clone: uma cópia extra que luta só naquela batalha.</li><li><b>Três tropas iguais se fundem</b> em uma mais forte, com uma estrela a mais.</li><li><b>Sinergias</b> crescem com a força de cada facção: Bronze com 3, Prata com 8, Ouro com 18 e Prisma com 40.</li><li><b>Cada inimigo paga diferente:</b> reinos dão tropas, monstros dão relíquias, bandidos dão ouro, mercenários dão elite e cultistas dão bênçãos raras.</li><li><b>A cada 5 batalhas</b> vem um chefe, com prêmio raro ou melhor.</li><li><b>Se a legião cair,</b> a partida acaba e vira glória, usada para liberar exércitos e melhorias.</li><li><b>As formas ajudam:</b> escudo é origem, círculo é bênção, losango é relíquia. A cor mostra a raridade.</li><li><b>Fora do jogo</b> a legião segue lutando por até 8 horas e escolhe pelo seu estilo. Partidas inteiras sem você rendem só 15% da glória. Pausado, nada acontece.</li></ul><h3>Dados</h3><div class="row">${btn('wipe', 'Apagar todo o progresso')}</div>`);
   }
   function soundWin() {
     const row = (k, name) => `<label class="vol"><span>${name}</span><input type="range" min="0" max="100" step="5" value="${snd.on(k) ? Math.round(snd.cfg[k] * 100) : 0}" data-vol="${k}"></label>`;

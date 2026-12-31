@@ -92,7 +92,7 @@
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     function resize() { dpr = Math.min(2, devicePixelRatio || 1); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     for (const k in window.RLScenes) sheet(RLScenes[k]); // carrega antes, para o fundo nao piscar
-    new ResizeObserver(resize).observe(canvas); resize();
+    resize(); // depois, cada quadro confere o tamanho antes de desenhar; um observador limparia o campo ja desenhado
     const X = x => W * (box.left + x / RL.FIELD_W * (1 - box.left)), Y = y => H * (box.top + y / RL.FIELD_H * (box.bottom - box.top));
     const size = () => Math.min(W * (1 - box.left) / 400, H / 210) * (W < 600 ? 1.5 : 1.25);
 
@@ -242,14 +242,15 @@
       if (u.star > 1) { c.fillStyle = '#ffd34d'; for (let i = 0; i < u.star - 1; i++) { dot(c, X(v.x) + (i - (u.star - 2) / 2) * 5, top - 4, 1.9, '#5c3b00'); dot(c, X(v.x) + (i - (u.star - 2) / 2) * 5, top - 4, 1.4, '#ffd34d'); } }
     }
     function frame(run, dt, frozen) {
-      if (canvas.clientWidth !== W || canvas.clientHeight !== H) resize();
+      if (canvas.clientWidth !== W || canvas.clientHeight !== H || dpr !== Math.min(2, devicePixelRatio || 1)) resize();
       if (frozen) dt = 0;
       clock += dt; shake = Math.max(0, shake - dt);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       const b = run.battle, s = size() * (b ? Math.max(0.7, Math.min(1, Math.sqrt(26 / Math.max(...[0, 1].map(k => b.units.reduce((n, u) => n + (u.side === k && !u.boss ? u.size * u.size : 0), 1)))))) : 1); // batalha cheia: todos um pouco menores
       plain = !!(b && b.demo); scenery(b ? b.opt.kind : 'camp');
       if (shake) c.translate(Math.sin(clock * 70) * shake * 9, 0);
-      const list = b ? b.units : run.army.map((u, i) => ({ uid: 'c' + i + u.id, id: u.id, star: u.star, role: D.UNITS[u.id].role, side: 0, hp: 1, max: 1, size: 1 + (u.star - 1) * 0.13, x: 40 + (i * 0.618 % 1) * 320, y: 12 + (i * 37 % 85) }));
+      const list = b ? b.units : run.army.map((u, i) => ({ uid: 'c' + i + u.id, id: u.id, star: u.star, role: D.UNITS[u.id].role, side: 0, hp: 1, max: 1, size: 1 + (u.star - 1) * 0.13 }));
+      if (!b) RL.lineup(list, 300, 58, 250); // no acampamento, a mesma formacao da luta
       const live = new Set(), vs = []; let fresh = false;
       for (const u of list) {
         let v = vis.get(u.uid);

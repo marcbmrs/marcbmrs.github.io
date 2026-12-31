@@ -168,6 +168,18 @@
     for (let i = 0; i < n; i++) push(i % 4 === 0 ? 'tank' : i % 4 === 1 ? 'ranged' : i % 4 === 2 ? 'melee' : pick(run, ROLE_IDS), 1);
     return foes;
   }
+  // Formacao: defensores na frente, guerreiros logo atras, um vao, e no fundo especialistas e atiradores. Colunas de ate cinco.
+  const isFront = u => u.boss || u.role === 'tank' || u.role === 'melee';
+  function lineup(units, front, gap, depth) {
+    const lines = []; let back = 0;
+    for (const role of ['tank', 'melee', 'special', 'ranged']) {
+      const g = units.filter(u => u.role === role), n = Math.ceil(g.length / 5);
+      if (role === 'special') back = lines.length;
+      for (let i = 0; i < n; i++) lines.push(g.filter((u, j) => j % n === i));
+    }
+    const hole = back && back < lines.length ? 0.7 : 0, k = Math.min(gap, depth / Math.max(1, lines.length - 1 + hole));
+    lines.forEach((g, c) => g.forEach((u, j) => { u.x = front - (c + (c >= back ? hole : 0)) * k; u.y = (j + 0.5) / g.length * FIELD_H * 0.92 + (c % 2 ? 8 : 0); }));
+  }
   function startBattle(run, opt) {
     const m = mods(run), units = [];
     const spawn = (u, clone) => {
@@ -180,15 +192,10 @@
     run.army.forEach(u => spawn(u));
     for (let i = 0; i < m.clones && run.army.length; i++) spawn(pick(run, run.army), true);
     for (const f of makeFoes(run, opt)) units.push(Object.assign({ uid: run.uid++, side: 1, shield: 0 }, f));
-    // Formacao: escudos na frente, depois guerreiros, especialistas e atiradores, em colunas de ate cinco.
     for (const side of [0, 1]) {
-      const lines = [];
-      for (const role of ['tank', 'melee', 'special', 'ranged']) {
-        const g = units.filter(u => u.side === side && u.role === role && !u.boss), n = Math.ceil(g.length / 5);
-        for (let i = 0; i < n; i++) lines.push(g.filter((u, j) => j % n === i));
-      }
-      const gap = Math.min(28, 132 / lines.length), place = (u, back, y) => { u.x = side ? FIELD_W / 2 + 40 + back : FIELD_W / 2 - 40 - back; u.y = y; };
-      lines.forEach((g, c) => g.forEach((u, j) => place(u, 18 + c * gap, (j + 0.5) / g.length * FIELD_H * 0.92 + (c % 2 ? 8 : 0))));
+      const l = units.filter(u => u.side === side && !u.boss), at = v => side ? FIELD_W - v : v;
+      lineup(l, FIELD_W / 2 - 58, 28, 124); l.forEach(u => { u.x = at(u.x); });
+      const place = (u, back, y) => { u.x = at(FIELD_W / 2 - 40 - back); u.y = y; };
       for (const u of units) if (u.side === side) { if (u.boss) place(u, 18, FIELD_H / 2); u.cool = 0.3 + rnd(run) * 0.8; u.tgt = 0; u.used = false; }
     }
     run.battle = { opt, t: 0, units, end: 0, won: false, killed: 0, m, em: ENEMIES[opt.kind].mods };
@@ -203,7 +210,7 @@
     if (!extra && !d.boss && d.role === 'tank') { blk = rnd(run) < BLOCK; v *= blk ? 0.4 : (1 - BLOCK * 0.4) / (1 - BLOCK); } // escudo: bloqueia as vezes; na media o dano e o mesmo
     if (!extra && rnd(run) < (atk.crit || 0) + 0.03) { crit = true; v *= 1.6 + (atk.critd || 0); }
     if (d.boss) v *= 1 + (atk.boss || 0);
-    v *= 1 - clamp(def.armor || 0, 0, 0.7);
+    if (a.role !== 'special') v *= 1 - clamp(def.armor || 0, 0, 0.7); // magia atravessa armadura
     if (b.t > FURY_AT) v *= 1 + (b.t - FURY_AT) * 0.12;
     v = Math.max(1, Math.round(v));
     const s = Math.min(d.shield, v); d.shield -= s; d.hp -= v - s;
@@ -223,17 +230,30 @@
     if (b.end) { b.end -= dt; if (b.end <= 0) finishBattle(run); return; }
     const alive = [[], []], load = {}; // load: quantos ja lutam corpo a corpo contra cada um
     for (const u of b.units) if (u.hp > 0) { alive[u.side].push(u); if (ROLES[u.role].range < 60 && u.tgt) load[u.tgt] = (load[u.tgt] || 0) + 1; }
+    // Linha de frente de cada lado: quem luta de perto so passa para o fundo quando ela cai.
+    const front = alive.map(l => l.filter(isFront)), line = front.map(l => l.reduce((n, u) => n + u.x, 0) / l.length), tanks = front.map(l => l.some(u => u.role === 'tank'));
     for (const u of b.units) {
       if (u.hp <= 0) continue;
-      const own = u.side ? b.em : b.m, R = ROLES[u.role], foes = alive[1 - u.side];
+      const own = u.side ? b.em : b.m, R = ROLES[u.role], near = R.range < 60, foes = alive[1 - u.side], wall = near && front[1 - u.side].some(f => f.hp > 0);
       if (own.regen && b.t < FURY_AT) u.hp = clamp(u.hp + u.max * own.regen * dt, 1, u.max);
       // Fica no mesmo alvo e, no corpo a corpo, prefere quem ainda nao esta cercado: a luta se divide em duelos.
       let t = null, best = 1e9;
-      for (const f of foes) if (f.hp > 0) {
+      for (const f of foes) if (f.hp > 0 && (!wall || isFront(f))) {
         const dx = f.x - u.x, dy = f.y - u.y, mine = f.uid === u.tgt, busy = R.range < 60 && !f.boss ? (load[f.uid] || 0) - (mine ? 1 : 0) : 0;
         const d = (dx * dx + dy * dy * 2) * (1 + busy * 0.6) * (mine ? 0.6 : 1); if (d < best) { best = d; t = f; }
       }
       if (!t) { u.tgt = 0; continue; }
+      // De longe: o atirador mira no mais forte que alcanca; o especialista, no meio do maior grupo.
+      if (!near) {
+        let top = 0;
+        for (const f of foes) if (f.hp > 0) {
+          const dx = f.x - u.x, dy = f.y - u.y, reach = R.range + (f.size - 1) * 12; if (dx * dx + dy * dy * 2 > reach * reach) continue;
+          let v = f.max * f.dmg;
+          if (R.area) { v = 1; for (const o of foes) if (o !== f && o.hp > 0 && Math.hypot(o.x - f.x, o.y - f.y) < R.area) v++; }
+          if (f.uid === u.tgt) v *= 1.25;
+          if (v > top) { top = v; t = f; }
+        }
+      }
       u.tgt = t.uid;
       best = (t.x - u.x) * (t.x - u.x) + (t.y - u.y) * (t.y - u.y) * 2;
       // Afasta quem esta empilhado, dos dois lados, para a briga ficar legivel.
@@ -244,7 +264,10 @@
       const dist = Math.sqrt(best), reach = R.range + (t.size - 1) * 12;
       u.cool -= dt * (u.side ? 1 - clamp(b.m.slow || 0, 0, 0.6) : Math.max(0.3, 1 + (own.aspd || 0)));
       if (dist > reach) {
-        const s = R.speed * dt / dist; u.x += (t.x - u.x) * s; u.y += (t.y - u.y) * s;
+        // Marcha em formacao: o guerreiro nao passa do defensor, e quem atira nao passa da linha de frente.
+        const s = (near && dist > 60 && tanks[u.side] ? Math.min(R.speed, ROLES.tank.speed) : R.speed) * dt / dist, x = u.x + (t.x - u.x) * s, dir = u.side ? -1 : 1;
+        if (near || !front[u.side].length || (x - line[u.side]) * dir < -16) u.x = x;
+        u.y += (t.y - u.y) * s;
       } else if (u.cool <= 0) {
         u.cool += R.cd; if (u.cool < 0) u.cool = 0;
         if (ev) ev.push({ t: 'atk', uid: u.uid, to: t.uid, role: u.role, x: u.x, y: u.y, tx: t.x, ty: t.y, side: u.side });
@@ -450,7 +473,7 @@
     return true;
   }
 
-  const api = { DT, FIELD_W, FIELD_H, TIERS, DANGER, MAX_STAR, FURY_AT, AUTO_WAIT, BLESS, REL, ORI, newMeta, newRun, mods, sources, capOf, factionStrength, tierOf, addUnit, choose, buy, train, trainCost, reroll, rerollCost,
+  const api = { lineup, DT, FIELD_W, FIELD_H, TIERS, DANGER, MAX_STAR, FURY_AT, AUTO_WAIT, BLESS, REL, ORI, newMeta, newRun, mods, sources, capOf, factionStrength, tierOf, addUnit, choose, buy, train, trainCost, reroll, rerollCost,
     restart, bank, gloryOf, buyUpgrade, upgradeCost, unlockFaction, openFactions, autoAct, tick, startAway, stepAway, armyPower, foePower, level, makeMap, rnd, scoreOption, optionTags, applyReward };
   root.RL = api;
   if (typeof module !== 'undefined') module.exports = api;
