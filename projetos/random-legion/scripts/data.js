@@ -16,7 +16,7 @@
     special: { name: 'Especialista', hp: 195, dmg: 22, cd: 1.9, range: 105, speed: 34, price: 18, area: 30 },
   };
 
-  // trait: bonus por nivel de sinergia (niveis alcancados com 3, 8, 18 e 40 de forca).
+  // trait: bonus por nivel de sinergia (niveis alcancados com 2, 4, 6 e 8 tropas).
   const FACTIONS = {
     medieval: { name: 'Medieval', trait: { armor: 0.07 }, units: ['Escudeiro', 'Cavaleiro', 'Arqueira', 'Catapulteiro'] },
     futurista: { name: 'Futurista', trait: { aspd: 0.13 }, units: ['Androide de Escudo', 'Lâmina Laser', 'Fuzileiro de Plasma', 'Drone Orbital'] },
@@ -69,11 +69,11 @@
     B('labia', 'Lábia de General', 2, { recruit: 0.08 }), B('caos', 'Bandeira Remendada', 2, { chaos: 0.08 }),
     B('segunda', 'Segunda Chance', 2, { revive: 0.18 }), B('carrasco', 'Marca do Carrasco', 2, { execute: 0.09 }),
     B('bolha', 'Bolha Sagrada', 2, { shield: 0.25 }), B('maldicao', 'Maldição do Mapa', 2, { weak: 0.10 }),
-    B('avareza', 'Cofre Sussurrante', 2, { greed: 0.10, gold: 0.15 }), B('poucos', 'Poucos e Terríveis', 2, { solo: 0.04 }),
+    B('avareza', 'Cofre Sussurrante', 2, { greed: 0.10, gold: 0.15 }), B('poucos', 'Poucos e Terríveis', 2, { solo: 0.06 }),
     B('batedores', 'Batedores da Legião', 2, { scout: 2 }, { once: 1 }),
     B('gemeos', 'Espelho Rachado', 3, { clones: 2 }), B('tempestade', 'Tempestade Mental', 3, { aspd: 0.25, splash: 0.12 }),
     B('colosso', 'Sangue de Colosso', 3, { hp: 0.45, thorns: 0.12 }), B('assassino', 'Instinto Assassino', 3, { crit: 0.18, critd: 0.45 }),
-    B('quartel', 'Quartel Infinito', 3, { cap: 4, hp: 0.12 }),
+    B('quartel', 'Quartel Infinito', 3, { cap: 3, hp: 0.12 }),
     B('eclipse', 'Eclipse Total', 4, { dmg: 0.55, leech: 0.10 }), B('imortal', 'Contrato Imortal', 4, { revive: 0.45, regen: 0.012 }),
     B('milagre', 'Mil Exércitos', 4, { chaos: 0.20, clones: 2 }),
     B('dado', 'O Dado do Criador', 5, { dmg: 0.7, hp: 0.7, luck: 0.8, clones: 3 }),
@@ -94,7 +94,7 @@
   const R = (id, name, src, r, mods) => ({ id, name, src, r, mods, tags: Object.keys(mods) });
   const RELICS = [
     R('brasao', 'Brasão Amassado', 'reino', 0, { armor: 0.06 }), R('coroa', 'Coroa Emprestada', 'reino', 1, { hp: 0.18, gold: 0.1 }),
-    R('estandarte', 'Estandarte Real', 'reino', 2, { dmg: 0.15, hp: 0.15 }), R('trono', 'Trono Dobrável', 'reino', 3, { cap: 3, armor: 0.08 }),
+    R('estandarte', 'Estandarte Real', 'reino', 2, { dmg: 0.15, hp: 0.15 }), R('trono', 'Trono Dobrável', 'reino', 3, { cap: 2, armor: 0.08 }),
     R('excalibur', 'Espada na Pedra (com a pedra)', 'reino', 4, { r_melee: 0.9, crit: 0.12 }),
     R('presa', 'Presa Lascada', 'monstro', 0, { dmg: 0.13 }), R('escama', 'Escama Quente', 'monstro', 1, { thorns: 0.15, armor: 0.04 }),
     R('coracao', 'Coração Ainda Batendo', 'monstro', 2, { regen: 0.012, hp: 0.12 }), R('ovo', 'Ovo Suspeito', 'monstro', 3, { clones: 2, luck: 0.1 }),
@@ -126,12 +126,12 @@
     O('trevo', 'Trevo de Cinco Folhas', 1, 'O destino gosta de você.', { luck: 0.5 }),
     O('golpistas', 'Bando de Golpistas', 1, 'Convencem o inimigo a trocar de lado.', { recruit: 0.08, gold: 0.2 }),
     O('vampiros', 'Plantão Noturno', 1, 'Eles não bebem café.', { leech: 0.10 }),
-    O('dupla', 'Dupla Lendária', 2, 'Dois veteranos valem por muitos.', { solo: 0.03 }, { units: ['*:2'], star: 2 }),
+    O('dupla', 'Dupla Lendária', 2, 'Dois veteranos valem por muitos.', { solo: 0.05 }, { units: ['*:2'], star: 2 }),
     O('espelhos', 'Sala de Espelhos', 2, 'Qual deles é o verdadeiro?', { clones: 2 }),
     O('bomba', 'Manual de Explosivos', 2, 'A página de segurança foi arrancada.', { splash: 0.25 }),
     O('fenix', 'Pena de Fênix', 2, 'Morrer é só uma etapa.', { revive: 0.30 }),
     O('relicario', 'Mochila Misteriosa', 2, 'Começa com duas relíquias.', {}, { relics: 2 }),
-    O('general', 'General Invencível', 3, 'Um único herói de três estrelas.', { solo: 0.03, regen: 0.01 }, { units: ['*:1'], star: 3 }),
+    O('general', 'General Invencível', 3, 'Um único herói de três estrelas.', { solo: 0.05, regen: 0.01 }, { units: ['*:1'], star: 3 }),
     O('viajantes', 'Viajantes do Tempo', 3, 'Passado e futuro no mesmo pelotão.', { aspd: 0.2, armor: 0.1 }, { units: ['medieval:3', 'futurista:3'] }),
     O('tesouro', 'Dragão Falido', 3, 'Vendeu o tesouro para você.', { greed: 0.15 }, { gold: 160 }),
     O('escolhido', 'O Escolhido', 4, 'A profecia finalmente acertou.', { dmg: 0.4, hp: 0.4, luck: 0.3 }, { units: ['*:5'] }),

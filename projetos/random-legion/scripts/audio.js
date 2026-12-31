@@ -1,4 +1,5 @@
-// Som do jogo. Os efeitos sao sintetizados na hora (nada para baixar); as musicas vem de assets/music.js.
+// Som do jogo. Os efeitos gravados vem de assets/sfx.js; enquanto nao carregam (ou sem servidor), toca a versao sintetizada.
+// As musicas vem de assets/music.js.
 // Le os eventos do motor e nunca altera a partida.
 (function () {
   const KEY = 'random-legion-audio', AC = window.AudioContext || window.webkitAudioContext;
@@ -12,9 +13,22 @@
 
   // O navegador so libera som depois do primeiro toque.
   function unlock() {
-    if (AC && !ac) { ac = new AC(); wire(ac); }
+    if (AC && !ac) { ac = new AC(); wire(ac); fetchAll(); }
     if (ac && ac.state === 'suspended') ac.resume();
     prime(); start();
+  }
+  // Efeitos gravados: baixa e decodifica uma vez, depois do primeiro toque.
+  const clips = {}, lastV = {};
+  function fetchAll() {
+    const T = window.RLSfx || {};
+    for (const n in T) T[n].v.forEach(([at, gain], i) => fetch(`assets/sfx/${n}-${i + 1}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => ac.decodeAudioData(b)).then(buf => { (clips[n] = clips[n] || []).push({ buf, at, gain, d: T[n].d }); }).catch(() => { /* fica a versao sintetizada */ }));
+  }
+  function playClip(n, t, p, pan) {
+    const l = clips[n]; let i = Math.floor(Math.random() * l.length); if (l.length > 1 && i === lastV[n]) i = (i + 1) % l.length; lastV[n] = i; // nunca a mesma versao duas vezes seguidas
+    const c = l[i], s = ac.createBufferSource(), g = ac.createGain(); s.buffer = c.buf; s.playbackRate.value = p; s.connect(g);
+    g.gain.setValueAtTime(c.gain, t); g.gain.setValueAtTime(c.gain, t + c.d * 0.7); g.gain.linearRampToValueAtTime(0, t + c.d);
+    let end = g; if (ac.createStereoPanner && pan) { end = ac.createStereoPanner(); end.pan.value = pan; g.connect(end); } end.connect(out);
+    s.start(t, c.at); s.stop(t + c.d + 0.02);
   }
   function wire(ctx) {
     const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -16; lim.ratio.value = 10; lim.attack.value = 0.002; lim.release.value = 0.14;
@@ -73,9 +87,11 @@
   // Acerto de volume medido com render(): todos os golpes ficam em faixa parecida e os grandes momentos sobressaem.
   const LOUD = { aco: 1.7, garra: 2.4, laser: 2.6, osso: 2.8, magia: 3, gosma: 2.4, escudo: 1.9, arco: 3, tiro: 1.6, raio: 3.2, feitico: 3.2, critico: 1.7, explosao: 1.6, queda: 2.2, esquiva: 9, reviver: 1.8, toque: 3, moeda: 3.2, fundir: 1.9, dado: 3, premio: 2, premioRaro: 1.9, chefe: 1.6, vitoria: 2.4, derrota: 2, treino: 1.2 };
   let boost = 1;
-  const make = (n, t, p, x) => { boost = LOUD[n] || 1; S[n](t, p, x); boost = 1; };
+  // Sons que so existem gravados usam o parente mais proximo como reserva.
+  const NEAR = { garraLeve: 'garra', flecha: 'aco', dardo: 'arco', estrela: 'arco', fogo: 'feitico', bloqueio: 'escudo', ricochete: 'aco' };
+  const make = (n, t, p, x) => { n = S[n] ? n : NEAR[n]; boost = LOUD[n] || 1; S[n](t, p, x); boost = 1; };
   // Intervalo minimo entre repeticoes: com vinte soldados batendo, o ouvido precisa de espaco.
-  const GAP = { critico: 0.1, explosao: 0.16, queda: 0.09, esquiva: 0.14, reviver: 0.2, arco: 0.07, tiro: 0.08, raio: 0.07, feitico: 0.09 }, lastAt = {};
+  const GAP = { critico: 0.1, explosao: 0.16, queda: 0.09, esquiva: 0.14, reviver: 0.2, arco: 0.07, tiro: 0.08, raio: 0.07, feitico: 0.09, fogo: 0.12, dardo: 0.07, estrela: 0.07, bloqueio: 0.08, ricochete: 0.08 }, lastAt = {};
   let recent = [];
   function play(name, opt) {
     const o = opt || {};
@@ -84,11 +100,19 @@
     if (t - (lastAt[group] || -9) < gap && t >= (lastAt[group] || 0) - 0.5) return false;
     recent = recent.filter(x => x > ac.currentTime - 0.25); if (o.battle && recent.length >= 9) return false;
     recent.push(ac.currentTime); lastAt[group] = t;
-    make(name, t, 0.93 + Math.random() * 0.14, o.pan || 0); return true;
+    const p = name === 'vitoria' ? 1 : 0.93 + Math.random() * 0.14; if (clips[name]) playClip(name, t, p, o.pan || 0); else make(name, t, p, o.pan || 0); return true;
   }
 
   const MATERIAL = { futurista: 'laser', arcano: 'magia', cultista: 'magia', morto: 'osso', fera: 'garra', monstro: 'garra', demonio: 'garra', slime: 'gosma' };
-  const SHOT = { futurista: 'raio', arcano: 'feitico', cultista: 'feitico', celestial: 'feitico', slime: 'gosma', pirata: 'tiro', mercenario: 'tiro', demonio: 'feitico' };
+  const SHOT = { futurista: 'raio', arcano: 'feitico', cultista: 'feitico', celestial: 'feitico', slime: 'gosma', pirata: 'tiro', mercenario: 'tiro', demonio: 'fogo', fera_ranged: 'dardo', bandido: 'dardo', medieval_special: 'dardo', ninja_ranged: 'estrela', ninja_special: 'dardo' };
+  // Como o golpe chega: pancada de perto, projetil ou magia. Bloqueado soa no escudo de quem defende.
+  function landed(a, blk) {
+    if (blk) return a.role === 'special' ? 'escudo' : a.role === 'ranged' ? 'ricochete' : 'bloqueio';
+    if (a.role === 'special') return { futurista: 'laser', slime: 'gosma' }[a.look] || 'magia';
+    if (a.role === 'ranged') return { futurista: 'laser', slime: 'gosma', arcano: 'magia', cultista: 'magia', celestial: 'magia' }[a.look] || 'flecha';
+    if (a.look === 'fera') return a.role === 'tank' ? 'garra' : 'garraLeve';
+    return a.role === 'tank' && a.look !== 'monstro' && a.look !== 'demonio' ? 'escudo' : MATERIAL[a.look] || 'aco';
+  }
   let who = {}, battle = null, ended = false;
   function events(list, run) {
     const b = run.battle;
@@ -96,8 +120,8 @@
     if (!b) battle = null;
     for (const e of list) {
       const pan = Math.max(-0.7, Math.min(0.7, ((e.x || 200) / 200 - 1) * 0.7)), a = who[e.t === 'hit' ? e.from : e.uid] || {}, far = a.role === 'ranged' || a.role === 'special';
-      if (e.t === 'atk' && far) play(SHOT[a.look] || (a.role === 'special' ? 'feitico' : 'arco'), { battle: 1, pan });
-      if (e.t === 'hit') { const delay = far ? 0.2 : 0.06; if (e.crit) play('critico', { battle: 1, pan, delay }); else play(a.role === 'tank' ? 'escudo' : MATERIAL[a.look] || 'aco', { battle: 1, hit: 1, pan, delay }); }
+      if (e.t === 'atk' && far) play(SHOT[a.look + '_' + a.role] || SHOT[a.look] || (a.role === 'special' ? 'feitico' : 'arco'), { battle: 1, pan });
+      if (e.t === 'hit') { const delay = far ? 0.2 : 0.06; if (e.crit) play('critico', { battle: 1, pan, delay }); else play(landed(a, e.blk), { battle: 1, hit: 1, pan, delay }); }
       if (e.t === 'boom') play('explosao', { battle: 1, pan, delay: 0.2 });
       if (e.t === 'miss') play('esquiva', { battle: 1, pan });
       if (e.t === 'revive') play('reviver', { pan });
@@ -141,5 +165,5 @@
     const d = (await p).getChannelData(0); let peak = 0, end = 0, sum = 0; for (let i = 0; i < d.length; i++) { const v = Math.abs(d[i]); peak = Math.max(peak, v); sum += v * v; if (v > 0.003) end = i; }
     return { peak: +peak.toFixed(3), ms: Math.round(end / 44.1), energia: +Math.sqrt(sum / Math.max(1, end)).toFixed(3) };
   }
-  window.RLSound = { play, events, scene, set, mute, on: k => vol(k) > 0, cfg, render, names: Object.keys(S), hasMusic: () => Object.keys(window.RLMusic || {}).length > 0 };
+  window.RLSound = { play, events, scene, set, mute, on: k => vol(k) > 0, cfg, render, names: Object.keys(S), clips, hasMusic: () => Object.keys(window.RLMusic || {}).length > 0 };
 })();

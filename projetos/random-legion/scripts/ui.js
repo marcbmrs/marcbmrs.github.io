@@ -47,7 +47,7 @@
   const SHORT = { dmg: 'dano', hp: 'vida', aspd: 'velocidade de ataque', crit: 'chance de crítico', critd: 'dano crítico', armor: 'menos dano sofrido', dodge: 'esquiva', leech: 'roubo de vida', regen: 'cura por segundo', gold: 'ouro', splash: 'chance de explosão', revive: 'chance de reviver', thorns: 'dano devolvido', luck: 'sorte', boss: 'dano em chefes', recruit: 'chance de recrutar inimigo', execute: 'de vida ou menos: inimigo morre', chaos: 'dano por facção', shield: 'vida em escudo', slow: 'inimigo mais lento', weak: 'vida tirada do inimigo', greed: 'dano a cada 100 de ouro', solo: 'dano por vaga livre', scout: 'inimigos para escolher', r_tank: 'dano e vida: Defensores', r_melee: 'dano e vida: Guerreiros', r_ranged: 'dano e vida: Atiradores', r_special: 'dano e vida: Especia\u00adlistas' };
   const fxLi = (icn, cls, big, text) => { const s = SHORT[icn]; return `<li class="${cls}"><span class="fi">${ic(icn)}</span><span><b>${big}</b> ${s ? `<span class="lg">${text}</span><span class="sm">${s}</span>` : text}</span></li>`; };
   const fx = (mods, q, extra) => { const l = Object.keys(mods).map(k => fxLi(k, mods[k] < 0 ? 'neg' : 't-' + toneOf(k), val(k, mods[k] * (q || 1)), modText(k, mods[k] * (q || 1)))).concat(extra || []); return l.length ? `<ul class="fx">${l.join('')}</ul>` : ''; };
-  const pips = n => `<span class="pips" role="img" aria-label="${n} estrela${n > 1 ? 's' : ''}">${ic('glory').repeat(n)}</span>`;
+  const pips = n => `<span class="pips" role="img" aria-label="${n} estrela${n > 1 ? 's' : ''}">${ic.line('glory').repeat(n)}</span>`;
   const btn = (act, html, cls, off, arg) => `<button class="${cls || ''}" data-act="${act}" data-i="${arg == null ? '' : arg}" ${off ? 'disabled' : ''}>${html}</button>`;
   const coin = n => `<span class="price">${ic('gold')}${n}</span>`;
   const roleOf = id => D.ROLES[D.UNITS[id].role].name, facKey = id => D.UNITS[id].faction, facOf = id => D.FACTIONS[facKey(id)].name;
@@ -64,34 +64,56 @@
     return `<span class="tiers" aria-hidden="true">${RL.TIERS.map((t, j) => { const p = v => Math.max(0, Math.min(1, (v - lo) / (t - lo))) * 100, h = `<span class="k${j + 1} ${n >= t ? 'full' : ''}"><i style="width:${p(n + (plus || 0))}%" class="plus"></i><i style="width:${p(n)}%"></i><b>${t}</b></span>`; lo = t; return h; }).join('')}</span>`;
   }
   const affected = mods => { const k = Object.keys(mods).filter(x => /^[fr]_/.test(x)); if (!k.length) return -1; return game.run.army.filter(u => k.some(x => x === 'f_' + facKey(u.id) || x === 'r_' + D.UNITS[u.id].role)).length; };
-  const twins = (id, star) => game.run.army.filter(u => u.id === id && u.star === star).length;
+  const twins = (id, star) => RL.twins(game.run, id, star);
 
+  // Quantas tropas da faccao lutariam juntas depois da escolha (fundir tres em uma diminui a conta).
+  function synAfter(id, star, n) {
+    const run = game.run, f = facKey(id), t = Object.assign({}, run, { army: run.army.slice(), bench: RL.benchOf(run).slice(), seenNew: run.seenNew.slice() }), swap = RL.crowd(run, id, star, n);
+    if (swap) t.metaMods = Object.assign({}, run.metaMods, { cap: 99 });
+    for (let i = 0; i < n; i++) RL.addUnit(t, id, star);
+    const own = RL.factionStrength(t)[f] || 0, out = swap ? Math.max(0, t.army.length - Math.max(run.army.length, RL.capOf(run))) : 0;
+    return own - Math.max(0, out - run.army.filter(u => facKey(u.id) !== f).length);
+  }
+  const tropas = n => `${n} tropa${n === 1 ? '' : 's'}`;
+  const bondText = (f, t) => RL.BOND[t] ? `<span class="nb">${ic('dmg')}<b>+${Math.round(RL.BOND[t] * 100)}%</b> de dano e vida só para ${D.FACTIONS[f].name}</span>` : '';
   function rewardCard(o, i) {
     if (o.type === 'unit') {
-      const f = facKey(o.id), n = RL.factionStrength(game.run)[f] || 0, add = o.n * Math.pow(3, o.star - 1), up = RL.tierOf(n + add) > RL.tierOf(n);
+      const f = facKey(o.id), n = RL.factionStrength(game.run)[f] || 0, to = synAfter(o.id, o.star, o.n), a = RL.tierOf(n), b = RL.tierOf(to);
       return `<button class="card" data-act="choose" data-i="${i}"><span class="band f-${f}">${face(o.id, o.star)}<span><small>${joins(o.id, o.star, o.n) ? 'Melhora tropa' : o.n > 1 ? `+${o.n} tropas` : '+1 tropa'}</small><b>${D.UNITS[o.id].name}</b></span></span>
-        <span class="inner">${role(o.id)}${outcome(o.id, o.star, o.n)}<span class="syn-pre f-${f}">${ic('f_' + f)}<span><span class="lg">${facOf(o.id)}: força</span><span class="sm">Força</span> ${n} → <b>${n + add}</b>${tierBar(n, add)}</span></span>${up ? `<span class="tag"><span class="lg">Sinergia sobe para</span><span class="sm">Sinergia</span> ${RANK[RL.tierOf(n + add)]}</span>` : ''}</span></button>`;
+        <span class="inner">${role(o.id)}${outcome(o.id, o.star, o.n)}<span class="syn-pre f-${f}">${ic('f_' + f)}<span><span class="lg">${facOf(o.id)}: tropas</span><span class="sm">Tropas</span> ${n} → <b>${to}</b>${tierBar(n, Math.max(0, to - n))}</span></span>${b > a ? `<span class="tag"><span class="lg">Sinergia sobe para</span><span class="sm">Sinergia</span> ${RANK[b]}</span>` : b < a ? `<span class="tag bad"><span class="lg">Sinergia cai para</span><span class="sm">Cai para</span> ${RANK[b]}</span>` : ''}</span></button>`;
     }
-    const x = dictOf(o.type)[o.id], hit = affected(x.mods);
+    const x = dictOf(o.type)[o.id], hit = x.convert ? -1 : affected(x.mods); // o portal ja diz o que transforma
     return `<button class="card" data-act="choose" data-i="${i}"><span class="band r${o.r}">${medal(o.type, x)}<span><small>${o.type === 'relic' ? 'Relíquia' : 'Bênção'} ${FEM[o.r]}</small><b>${x.name}</b></span></span><span class="inner">${fx(x.mods, o.q, convertFx(x))}${hit >= 0 ? `<span class="tag ${hit ? '' : 'off'}">${hit ? `<span class="lg">Afeta ${hit} de ${game.run.army.length} tropas suas</span><span class="sm">${hit} de ${game.run.army.length} tropas</span>` : '<span class="lg">Nenhuma tropa sua usa isso ainda</span><span class="sm">Nenhuma tropa usa</span>'}</span>` : ''}</span></button>`;
   }
   const autoNote = () => game.auto ? '<p class="note">Automático ligado: a escolha sai em instantes, seguindo o seu estilo.</p>' : '';
   const pic = n => `<img class="pic" src="assets/ui/${n}.webp" alt="">`;
-  const pay = c => game.run.gold < c ? `<span class="lack">Faltam ${c - game.run.gold}${ic('gold')}</span>` : coin(c);
+  const lacks = c => { const n = c - game.run.gold; return `falta${n > 1 ? 'm' : ''} ${n}`; };
+  const pay = c => game.run.gold < c ? `<span class="lack">${ic('gold')}${c}<span class="sr">, ${lacks(c)}</span></span>` : coin(c);
   const rollBtn = (what, sub) => { const c = RL.rerollCost(game.run), f = game.run.freeRolls; return btn('reroll', `${pic('trocar')}<span><b>${what}</b><small>${sub}</small></span>${c ? pay(c) : `<span class="price">Grátis</span>`}`, 'deal', game.run.gold < c); };
   // Diz o que a tropa faz pelo exercito: entra mais uma, ou junta com duas iguais e melhora.
-  const stars = n => `<span class="stars" role="img" aria-label="${n} estrela${n > 1 ? 's' : ''}">${ic('glory').repeat(n)}</span>`;
+  const stars = n => `<span class="stars" role="img" aria-label="${n} estrela${n > 1 ? 's' : ''}">${ic.line('glory').repeat(n)}</span>`;
   const joins = (id, star, n) => star < RL.MAX_STAR && twins(id, star) + n >= 3;
+  // Cada estrela multiplica o ataque e a vida da tropa pelo mesmo valor.
+  const gain = () => { const v = Math.round((RL.STAR - 1) * 100); return `<span class="gain"><span>${ic('dmg')}<b>+${v}%</b> ataque</span><span>${ic('hp')}<b>+${v}%</b> vida</span></span>`; };
   function outcome(id, star, n) {
     const have = twins(id, star), top = star >= RL.MAX_STAR;
-    if (joins(id, star, n)) return `<span class="out up"><b>${stars(star)}<i>vira</i>${stars(star + 1)}</b><small>junta com ${have === 1 ? 'a sua' : have ? `suas ${have}` : 'as outras'}</small></span>`;
+    if (joins(id, star, n)) return `<span class="out up"><b>${stars(star)}<i>vira</i>${stars(star + 1)}</b>${gain()}<small>junta com ${have === 1 ? 'a sua' : have ? `suas ${have}` : 'as outras'}</small></span>`;
+    const out = RL.crowd(game.run, id, star, n);
     const slot = j => `<i class="${j < have ? 'has' : j < have + n ? 'add' : ''}">${j < have + n ? `<img src="${icon(id)}" alt="">` : ''}</i>`;
-    return `<span class="out"><span class="slots f-${facKey(id)}" aria-hidden="true">${top ? '' : slot(0) + slot(1) + slot(2)}</span><small>${top ? 'nível máximo' : `${have + n} de 3 para ${stars(star + 1)}`}</small></span>`;
+    return `<span class="out"><span class="slots f-${facKey(id)}" aria-hidden="true">${top ? '' : slot(0) + slot(1) + slot(2)}</span><small>${out ? 'você escolhe quem sai' : RL.isFull(game.run) ? `vai para o banco${top ? '' : `<br>${have + n} de 3 para ${stars(star + 1)}`}` : top ? 'nível máximo' : `${have + n} de 3 para ${stars(star + 1)}`}</small></span>`;
   }
   function hireCard(s, i) {
-    const run = game.run, up = !s.sold && joins(s.id, s.star, 1), poor = !s.sold && run.gold < s.price, n = run.army.length;
-    return btn('buy', `<span class="what">${s.sold ? '' : pic(up ? 'melhoria' : 'tropa')}${s.sold ? 'Contratada' : up ? 'Melhora' : '+1 tropa'}</span><span class="pic-f">${face(s.id, s.star)}<span class="seal f-${facKey(s.id)}" title="${facOf(s.id)}">${ic('f_' + facKey(s.id))}</span></span><b class="nm">${D.UNITS[s.id].name}</b>${role(s.id)}${s.sold ? '<span class="out"><small>Já está no seu exército</small></span>' : outcome(s.id, s.star, 1)}<span class="buy">${s.sold ? ic('check') : poor ? `Faltam ${s.price - run.gold}${ic('gold')}` : `${ic('gold')}${s.price}`}</span>`, `hire ${s.sold ? 'sold' : up ? 'up' : ''} ${poor ? 'poor' : ''}`, s.sold || poor, i);
+    const run = game.run, up = !s.sold && joins(s.id, s.star, 1), poor = !s.sold && run.gold < s.price, bye = !s.sold && RL.crowd(run, s.id, s.star, 1), keep = !s.sold && !up && !bye && RL.isFull(run);
+    return btn('buy', `<span class="what">${s.sold ? '' : pic(up ? 'melhoria' : bye ? 'trocar' : keep ? 'guardar' : 'tropa')}${s.sold ? 'Contratada' : up ? 'Melhora' : bye ? 'Trocar' : keep ? 'Guardar' : '+1 tropa'}</span><span class="pic-f">${face(s.id, s.star)}<span class="seal f-${facKey(s.id)}" title="${facOf(s.id)}">${ic('f_' + facKey(s.id))}</span></span><b class="nm">${D.UNITS[s.id].name}</b>${role(s.id)}${s.sold ? '<span class="out"><small>Já é sua</small></span>' : outcome(s.id, s.star, 1)}<span class="buy">${s.sold ? ic('check') : `${ic('gold')}${s.price}${poor ? `<span class="sr">, ${lacks(s.price)}</span>` : ''}`}</span>`, `hire ${s.sold ? 'sold' : up ? 'up' : bye ? 'swap' : keep ? 'keep' : ''} ${poor ? 'poor' : ''}`, s.sold || poor, i);
   }
+  // Banco de reserva. A seta verde avisa que a tropa guardada deixaria o exercito mais forte.
+  const withArmy = army => RL.armyPower(Object.assign({}, game.run, { army }));
+  function bestField(u) {
+    const run = game.run, now = RL.armyPower(run); if (!RL.isFull(run)) return withArmy(run.army.concat(u)) - now;
+    return Math.max(...groupsOf(run).map(g => withArmy(without(run.army, [g]).concat(u)) - now));
+  }
+  const benchSlots = () => { const b = RL.benchOf(game.run); return Array.from({ length: RL.BENCH }, (_, i) => b[i] ? `<i class="has f-${facKey(b[i].id)}"><img src="${icon(b[i].id)}" alt="">${b[i].star > 1 ? stars(b[i].star) : ''}${bestField(b[i]) > 0 ? '<u></u>' : ''}</i>` : '<i></i>').join(''); };
+  const benchBtn = () => `<button class="bbtn" data-act="bench" aria-label="Banco de reserva: ${RL.benchOf(game.run).length} de ${RL.BENCH} vagas">${pic('banco')}<b>Banco</b><span class="bslots">${benchSlots()}</span></button>`;
   const groupsOf = run => { const g = {}; for (const u of run.army) { const k = u.id + '|' + u.star; g[k] = (g[k] || 0) + 1; } return Object.keys(g).map(k => { const [id, star] = k.split('|'); return { id, star: +star, n: g[k] }; }).sort((a, b) => b.star - a.star || b.n - a.n); };
 
   // O papel de cada tipo de tropa na formacao.
@@ -116,9 +138,9 @@
           <span class="odds ${c}"><span><b>${c === 'ok' ? 'Você é favorito' : c === 'mid' ? 'Luta parelha' : 'Muito arriscado'}</b><small>${o.boss ? 'Relíquia garantida' : ['Prêmio menor', 'Prêmio normal', 'Prêmio maior'][o.danger]}</small></span><span class="duel"><i style="width:${Math.max(6, Math.min(94, mine / (mine + p) * 100))}%"></i></span><span><small>Você ${fmt(mine)}</small><small>Eles ${fmt(p)}</small></span></span></span>`;
         return `<button class="card" data-act="choose" data-i="${i}">${body}</button>`;
       }).join('')}</div>`;
-      const camp = `<section class="camp"><div class="chead"><h2>Acampamento</h2><p class="hint"><b>3 iguais</b> viram uma mais forte</p></div>
+      const camp = `<section class="camp"><div class="chead"><h2>Acampamento</h2>${benchBtn()}</div>
         <div class="hires">${run.shop.map(hireCard).join('')}</div>
-        ${full ? '<p class="hint warn">Exército cheio: quem chega toma o lugar da tropa mais fraca.</p>' : ''}<div class="row deals">${btn('train', `${pic('treino')}<span><b>Treinar todos</b><small>+6% dano e vida</small></span>${pay(RL.trainCost(run))}`, 'deal', run.gold < RL.trainCost(run))}${rollBtn('Trocar tropas', 'Mostra outras três')}</div></section>`;
+        <div class="row deals">${btn('train', `${pic('treino')}<span><b>Treinar todos</b><small>+6% dano e vida</small></span>${pay(RL.trainCost(run))}`, 'deal', run.gold < RL.trainCost(run))}${rollBtn('Trocar tropas', 'Mostra outras três')}</div></section>`;
       return one ? `${autoNote()}${camp}<div class="go">${btn('choose', `${pic(boss ? 'chefe' : 'lutar')}<span><b>${boss ? 'Enfrentar o chefe' : 'Lutar'}</b><small>Batalha ${run.wave}</small></span>`, `main fight ${boss ? 'boss' : ''}`, false, 0)}</div>`
         : `<h2>${boss ? 'Chefe à frente. Qual você encara?' : 'Seus batedores acharam três. Quem você ataca?'}</h2>${autoNote()}${foes}${camp}`;
     }
@@ -139,11 +161,11 @@
   function armyHtml() {
     const run = game.run, fs = RL.factionStrength(run), all = groupsOf(run), cap = RL.capOf(run);
     return `<div class="head"><h2>Seu exército</h2><span class="power">${ic('sword')}<b>${fmt(RL.armyPower(run))}</b> de força</span></div>
-      <div class="slots" role="img" aria-label="${run.army.length} de ${cap} vagas ocupadas">${Array.from({ length: cap }, (_, i) => `<i class="${i < run.army.length ? 'on f-' + facKey(run.army.slice().sort((a, b) => fs[facKey(b.id)] - fs[facKey(a.id)] || (facKey(a.id) < facKey(b.id) ? -1 : 1))[i].id) : ''}"></i>`).join('')}</div><p class="note">${run.army.length} de ${cap} vagas. Três tropas iguais viram uma mais forte.</p><p class="note"><b>Bônus de facção:</b> junte tropas da mesma facção para somar força. Cada ${stars(1)} vale 1, ${stars(2)} vale 3 e ${stars(3)} vale 9.</p>
+      <div class="slots" role="img" aria-label="${run.army.length} de ${cap} vagas ocupadas">${Array.from({ length: cap }, (_, i) => `<i class="${i < run.army.length ? 'on f-' + facKey(run.army.slice().sort((a, b) => fs[facKey(b.id)] - fs[facKey(a.id)] || (facKey(a.id) < facKey(b.id) ? -1 : 1))[i].id) : ''}"></i>`).join('')}</div><p class="note">${run.army.length} de ${cap} vagas. Três tropas iguais viram uma mais forte.</p>${benchBtn()}<p class="note"><b>Bônus de facção:</b> junte 2, 4, 6 ou 8 tropas da mesma facção. Com 6, o exército já muda de patamar.</p>
       ${Object.keys(fs).sort((a, b) => fs[b] - fs[a]).map(f => {
         const t = RL.tierOf(fs[f]), nx = RL.TIERS[t];
-        return `<section class="fac f-${f} k${t} ${t ? 'on' : ''}"><header><span class="emblem">${ic('f_' + f)}</span><span><b>${D.FACTIONS[f].name}</b><small>Força ${fs[f]}</small></span><span class="lv">${t ? ic('glory') : ''}${RANK[t]}</span></header>${tierBar(fs[f])}
-          <div class="trait">${t ? `<div class="now"><small>Bônus ativo</small>${traitText(f, t)}</div>` : ''}${nx ? `<div class="next"><small>${t ? 'Para chegar a ' + RANK[t + 1] : 'Para ativar'}: falta${nx - fs[f] > 1 ? 'm' : ''} ${nx - fs[f]} de força</small>${traitText(f, t + 1)}</div>` : ''}</div>
+        return `<section class="fac f-${f} k${t} ${t ? 'on' : ''}"><header><span class="emblem">${ic('f_' + f)}</span><span><b>${D.FACTIONS[f].name}</b><small>${tropas(fs[f])}</small></span><span class="lv">${t ? ic.line('glory') : ''}${RANK[t]}</span></header>${tierBar(fs[f])}
+          <div class="trait">${t ? `<div class="now"><small>Bônus ativo</small>${traitText(f, t)}${bondText(f, t)}</div>` : ''}${nx ? `<div class="next"><small>${t ? 'Para chegar a ' + RANK[t + 1] : 'Para ativar'}: falta${nx - fs[f] > 1 ? 'm' : ''} ${tropas(nx - fs[f])}</small>${traitText(f, t + 1)}${bondText(f, t + 1)}</div>` : ''}</div>
           <div class="troops">${all.filter(u => facKey(u.id) === f).map(u => `<div>${face(u.id, u.star)}<b>${u.n > 1 ? u.n + '× ' : ''}${D.UNITS[u.id].name}</b>${role(u.id)}${u.star < RL.MAX_STAR ? `<span class="fuse" role="img" aria-label="${u.n} de 3 para fundir">${[0, 1, 2].map(i => `<i class="${i < u.n ? 'on' : ''}"></i>`).join('')}</span>` : ''}</div>`).join('')}</div></section>`;
       }).join('')}`;
   }
@@ -172,11 +194,11 @@
   function stripHtml() {
     const fs = RL.factionStrength(game.run), l = Object.keys(fs).sort((a, b) => fs[b] - fs[a]);
     const chip = f => { const n = fs[f], t = RL.tierOf(n), nx = RL.TIERS[t], lo = t ? RL.TIERS[t - 1] : 0;
-      return `<span class="chip f-${f} k${t} ${t ? 'on' : ''}">${ic('f_' + f)}<span><b>${D.FACTIONS[f].name}</b><small>${nx ? `${nx - n} para ${RANK[t + 1]}` : 'No máximo'}</small></span><i style="width:${nx ? (n - lo) / (nx - lo) * 100 : 100}%"></i></span>`; };
+      return `<span class="chip f-${f} k${t} ${t ? 'on' : ''}">${ic('f_' + f)}<span><b>${D.FACTIONS[f].name}</b><small>${nx ? `+${nx - n} para ${RANK[t + 1]}` : 'No máximo'}</small></span><i style="width:${nx ? (n - lo) / (nx - lo) * 100 : 100}%"></i></span>`; };
     return `<button data-act="tab" data-i="army" aria-label="Ver exército e bônus de facção">${l.slice(0, 3).map(chip).join('')}${l.length > 3 ? `<span class="more">+${l.length - 3}</span>` : ''}</button>`;
   }
   function draw(force) {
-    const r = game.run, key = [r.seed, r.phase, r.wave, r.gold, r.rolls, r.freeRolls, r.train, r.army.length, r.blessings.length, r.relics.length, game.auto, r.shop.map(s => s.sold)].join();
+    const r = game.run, key = [r.seed, r.phase, r.wave, r.gold, r.rolls, r.freeRolls, r.train, r.army.length, RL.benchOf(r).length, r.blessings.length, r.relics.length, game.auto, r.shop.map(s => s.sold)].join();
     if (r.phase === 'over' && !r.banked) { r.newFound = r.seenNew.filter(k => !game.meta.seen[k]).length; RL.bank(game); save(); }
     $('#gold').textContent = fmt(r.gold); $('#glory').textContent = fmt(game.meta.glory);
     $('#auto').setAttribute('aria-pressed', game.auto); $('#speed').textContent = game.speed + '×';
@@ -184,8 +206,8 @@
     if (force || key !== lastKey) {
       lastKey = key; const f = document.activeElement, at = f && panel.contains(f) && f.dataset.act ? `[data-act="${f.dataset.act}"][data-i="${f.dataset.i}"]` : '';
       document.body.dataset.phase = r.phase;
-      $('#wave').textContent = 'Batalha ' + r.wave; const p = (r.wave - 1) % 5;
-      $('#steps').innerHTML = [0, 1, 2, 3].map(i => `<i class="${i < p ? 'done' : i === p ? 'now' : ''}"></i>`).join('') + `<span class="${p === 4 ? 'now' : ''}" title="Chefe">${ic.line('boss')}</span>`;
+      const p = (r.wave - 1) % 5; $('#wave').innerHTML = p === 4 ? `<small>Chefe</small> ${r.wave}` : `<small>Batalha</small> ${r.wave}`; $('.track').classList.toggle('boss', p === 4);
+      $('#steps').innerHTML = [0, 1, 2, 3].map(i => `<span class="${i === p ? 'now' : ''}">${pic(i < p ? 'vencida' : i === p ? 'atual' : 'futura')}</span>`).join('') + `<span class="chief ${p === 4 ? 'now' : ''}" title="Chefe">${pic('caveira')}</span>`;
       $('#narmy').textContent = `${r.army.length}/${RL.capOf(r)}`; $('#nbonus').textContent = 1 + r.blessings.length + r.relics.length;
       panel.innerHTML = panelHtml(); $('#strip').innerHTML = stripHtml(); $('#army').innerHTML = armyHtml(); $('#bonus').innerHTML = bonusHtml(); save();
       if (at && panel.querySelector(at)) panel.querySelector(at).focus({ preventScroll: true });
@@ -219,8 +241,8 @@
     return `<section class="legion">${on ? `<div class="now"><b>Sua partida</b><span>Batalha ${r.wave}${p === 4 ? ': chefe' : ''}</span></div>
       <h3>Seu exército <i>${r.army.length} ${r.army.length === 1 ? 'tropa' : 'tropas'}</i></h3>${faces}
       <div class="who">${medal('origin', RL.ORI[r.origin])}<span><small>Como seu exército começou</small><b>${RL.ORI[r.origin].name}</b><small class="why">${RL.ORI[r.origin].text}</small></span></div>${btn('continue', 'Continuar', 'main')}` : `<p>Nenhum exército começa igual.</p>${faces}${btn('newgame', 'Jogar', 'main')}`}</section>
-      ${on ? btn('newgame', 'Nova partida', 'again') : ''}
-      <nav class="dock">${btn('glory', `<b>${ic('glory')}${fmt(m.glory)}</b><span>Glória</span>${news ? '<i class="new">Novo</i>' : ''}`, 'gl')}${btn('album', `${ic('book')}<span>Álbum</span>`)}${btn('help', `${ic('unknown')}<span>Ajuda</span>`)}${btn('sound', `${ic(loud ? 'sound' : 'mute')}<span>Som</span>`)}</nav>${m.runs ? `<p class="record">Seu recorde: batalha ${m.best}</p>` : ''}`;
+      ${on || !installed() ? `<div class="pair">${on ? btn('newgame', 'Nova partida', 'again') : ''}${installed() ? '' : btn('install', '<img src="assets/icon-192.png" alt="">Instalar o jogo', 'again inst')}</div>` : ''}
+      <nav class="dock">${btn('glory', `<b>${ic('glory')}${fmt(m.glory)}</b><span>Glória</span>${news ? '<i class="new">Novo</i>' : ''}`, 'gl')}${btn('album', `${pic('album')}<span>Álbum</span>`)}${btn('help', `${pic('ajuda')}<span>Ajuda</span>`)}${btn('sound', `${ic(loud ? 'sound' : 'mute')}<span>Som</span>`)}</nav>${m.runs ? `<p class="record">Seu recorde: batalha ${m.best}</p>` : ''}`;
   }
   // Encaixa a luta de fundo no espaco livre: entre a logo e o menu no celular, ao lado do menu em telas largas.
   function placeDemo() {
@@ -239,10 +261,36 @@
     dlg.innerHTML = `<header><h2>${title}</h2>${btn('close', 'Fechar')}</header><div class="body">${html}</div>`;
     if (!dlg.open) dlg.showModal();
   }
-  function gloryWin() {
-    const m = game.meta;
-    open('Glória', `<div class="total t-luk">${ic('glory')}<b>${m.glory}</b><span>para gastar. Fica com você para sempre e vale a partir da próxima partida.</span></div><h3>Novos exércitos</h3><div class="shop">${Object.keys(D.FACTIONS).filter(f => D.FACTIONS[f].lock).map(f => { const F = D.FACTIONS[f], has = m.factions.includes(f); return btn('unlock', `${face(f + '_melee')}<span class="grow"><b class="meta big">${ic('f_' + f)}${F.name}</b>${fx(F.trait)}<small>a cada nível de sinergia</small></span><span class="price">${has ? 'liberado' : ic('glory') + F.lock}</span>`, 'offer', has || m.glory < F.lock, f); }).join('')}</div>
-      <h3>Melhorias permanentes</h3><div class="shop">${Object.keys(D.UPGRADES).map(id => { const U = D.UPGRADES[id], l = RL.level(m, id), c = RL.upgradeCost(m, id), mx = l >= U.max; return btn('upgrade', `<span class="emblem">${ic({ ouro: 'gold', sorte: 'luck', treino: 'train', vagas: 'cap', rerolar: 'luck', proibidas: 'execute' }[id])}</span><span class="grow"><b>${U.name}</b><small>${U.text}</small><span class="fuse">${Array.from({ length: U.max }, (_, i) => `<i class="${i < l ? 'on' : ''}"></i>`).join('')}</span></span><span class="price">${mx ? 'completo' : ic('glory') + c}</span>`, 'offer', mx || m.glory < c, id); }).join('')}</div>`);
+  // Gloria: duas abas, com cartoes que mostram quanto falta para comprar.
+  let gloryTab = 'army';
+  const GLORY_ART = { ouro: 'cofre', sorte: 'presagio', treino: 'quartel', vagas: 'vagas', rerolar: 'rolagem', proibidas: 'proibidas' };
+  function gloryWin(tab) {
+    const m = game.meta; if (tab) gloryTab = tab;
+    const cost = c => m.glory >= c ? `<span class="gbuy">${ic('glory')}${c}</span>` : `<span class="gbuy no"><i style="width:${m.glory / c * 100}%"></i><span>Faltam ${c - m.glory}${ic('glory')}</span></span>`;
+    const facs = Object.keys(D.FACTIONS).filter(f => D.FACTIONS[f].lock), ups = Object.keys(D.UPGRADES), can = l => l.filter(Boolean).length;
+    const nA = can(facs.map(f => !m.factions.includes(f) && m.glory >= D.FACTIONS[f].lock)), nU = can(ups.map(id => RL.level(m, id) < D.UPGRADES[id].max && m.glory >= RL.upgradeCost(m, id)));
+    const tabs = [['army', 'Exércitos', nA], ['up', 'Melhorias', nU]].map(([k, n, c]) => `<button data-act="gtab" data-i="${k}" aria-pressed="${gloryTab === k}">${n}${c ? `<i>${c}</i>` : ''}</button>`).join('');
+    const cards = gloryTab === 'army' ? facs.map(f => { const F = D.FACTIONS[f], has = m.factions.includes(f);
+      return btn('unlock', `<span class="gsquad">${['ranged', 'tank', 'melee'].map(k => `<img src="${icon(f + '_' + k)}" alt="">`).join('')}</span><b class="gn">${ic('f_' + f)}${F.name}</b>${fx(F.trait)}${has ? '<span class="gbuy ok">Liberado</span>' : cost(F.lock)}`, `gcard f-${f}${has ? ' has' : ''}`, has || m.glory < F.lock, f); }).join('')
+      : ups.map(id => { const U = D.UPGRADES[id], l = RL.level(m, id), mx = l >= U.max;
+        return btn('upgrade', `${pic(GLORY_ART[id])}<b class="gn">${U.name}</b><small>${U.text}</small><span class="fuse" role="img" aria-label="Nível ${l} de ${U.max}">${Array.from({ length: U.max }, (_, i) => `<i class="${i < l ? 'on' : ''}"></i>`).join('')}</span>${mx ? '<span class="gbuy ok">Completo</span>' : cost(RL.upgradeCost(m, id))}`, `gcard g-${id}${mx ? ' has' : ''}`, mx || m.glory < RL.upgradeCost(m, id), id); }).join('');
+    open('Glória', `<div class="glory"><div class="gtop">${pic('trofeu')}<span><small>Sua glória</small><b>${ic('glory')}${fmt(m.glory)}</b></span></div><nav class="gtabs">${tabs}</nav><p>${gloryTab === 'army' ? 'Exércitos novos que passam a aparecer nas partidas. O bônus sobe a cada nível de sinergia.' : 'Ficam com você para sempre e valem a partir da próxima partida.'}</p><div class="gcards">${cards}</div></div>`);
+  }
+
+  // ---------- instalar ----------
+  let installer = null; // pedido de instalacao que o navegador entrega (Chrome, Edge)
+  const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const redoMenu = () => { if (!title.hidden) { $('#menu').innerHTML = menuHtml(); placeDemo(); } };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; });
+  addEventListener('appinstalled', () => { installer = null; dlg.close(); redoMenu(); });
+  matchMedia('(display-mode: standalone)').addEventListener('change', redoMenu);
+  function install() {
+    if (installer) { const e = installer; installer = null; e.prompt(); return; }
+    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const steps = ios ? ['Abra esta página no <b>Safari</b>.', 'Toque no botão <b>Compartilhar</b> (quadrado com seta para cima).', 'Escolha <b>Adicionar à Tela de Início</b>.']
+      : /Android/.test(ua) ? ['Abra esta página no <b>Chrome</b>.', 'Toque nos <b>três pontinhos</b>, no canto de cima.', 'Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.']
+      : ['Abra esta página no <b>Chrome</b> ou no <b>Edge</b>.', 'Clique no ícone de <b>instalar</b>, no fim da barra de endereço.', 'Confirme em <b>Instalar</b>.'];
+    open('Instalar o jogo', `<div class="inst"><img src="assets/icon-192.png" alt=""><p>O jogo fica na tela inicial e abre em tela cheia, como um aplicativo.</p></div><ol class="steps3">${steps.map(t => `<li><span>${t}</span></li>`).join('')}</ol>${ios ? '<p class="note">No iPhone, o jogo instalado começa do zero: o progresso do Safari não passa para ele.</p>' : ''}`);
   }
   function albumWin() {
     const s = game.meta.seen, count = (p, a) => `${a.filter(x => s[p + x.id]).length} de ${a.length}`;
@@ -251,16 +299,59 @@
     open('Álbum', `<p>Tudo que já passou pela sua mão em partidas encerradas.</p>${sec('Origens', 'o:', 'origin', D.ORIGINS)}${sec('Bênçãos', 'b:', 'blessing', D.BLESSINGS)}${sec('Relíquias', 'r:', 'relic', D.RELICS)}<h3>Tropas <i>${count('u:', units)}</i></h3><ul class="album">${units.map(x => s['u:' + x.id] ? `<li>${face(x.id)}<b>${x.name}</b><span class="meta">${ic('f_' + x.faction)}${facOf(x.id)}</span>${role(x.id)}</li>` : `<li class="hid"><span class="medal relic r0"><span>${ic('unknown')}</span></span><b>Não encontrada</b><small>${D.FACTIONS[x.faction].name}</small></li>`).join('')}</ul>`);
   }
   function helpWin() {
-    open('Como jogar', `<ul class="help"><li><b>A luta é automática.</b> O inimigo é sorteado e só aparece na hora da luta; você prepara o exército e escolhe a recompensa.</li><li><b>Formação:</b> defensores na frente, guerreiros logo atrás, especialistas e atiradores no fundo. Quem luta de perto só chega ao fundo quando a frente cai.</li><li><b>Atirador</b> mira no inimigo mais forte ao alcance. <b>Especialista</b> lança magia no maior grupo e atravessa armadura.</li><li><b>Quer ver e escolher o inimigo antes?</b> Procure a bênção Batedores da Legião.</li><li><b>Círculo azul no chão</b> marca um clone: uma cópia extra que luta só naquela batalha.</li><li><b>Três tropas iguais se fundem</b> em uma mais forte, com uma estrela a mais.</li><li><b>Sinergias</b> crescem com a força de cada facção: Bronze com 3, Prata com 8, Ouro com 18 e Prisma com 40.</li><li><b>Cada inimigo paga diferente:</b> reinos dão tropas, monstros dão relíquias, bandidos dão ouro, mercenários dão elite e cultistas dão bênçãos raras.</li><li><b>A cada 5 batalhas</b> vem um chefe, com prêmio raro ou melhor.</li><li><b>Se a legião cair,</b> a partida acaba e vira glória, usada para liberar exércitos e melhorias.</li><li><b>As formas ajudam:</b> escudo é origem, círculo é bênção, losango é relíquia. A cor mostra a raridade.</li><li><b>Fora do jogo</b> a legião segue lutando por até 8 horas e escolhe pelo seu estilo. Partidas inteiras sem você rendem só 15% da glória. Pausado, nada acontece.</li></ul><h3>Dados</h3><div class="row">${btn('wipe', 'Apagar todo o progresso')}</div>`);
+    open('Como jogar', `<ul class="help"><li><b>A luta é automática.</b> O inimigo é sorteado e só aparece na hora da luta; você prepara o exército e escolhe a recompensa.</li><li><b>Formação:</b> defensores na frente, guerreiros logo atrás, especialistas e atiradores no fundo. Quem luta de perto só chega ao fundo quando a frente cai.</li><li><b>Estrelas sobre a tropa:</b> são o nível dela. Sem estrela é nível 1.</li><li><b>Atirador</b> mira no inimigo mais forte ao alcance. <b>Especialista</b> lança magia no maior grupo e atravessa armadura.</li><li><b>Quer ver e escolher o inimigo antes?</b> Procure a bênção Batedores da Legião.</li><li><b>Círculo azul no chão</b> marca um clone: uma cópia extra que luta só naquela batalha.</li><li><b>Três tropas iguais se fundem</b> em uma mais forte, com uma estrela a mais.</li><li><b>As vagas são poucas.</b> Bênçãos, relíquias e a Glória dão mais.</li><li><b>Banco de reserva:</b> com o exército cheio, a tropa nova espera em uma das três vagas do banco. Ela não luta nem conta na sinergia, mas conta para juntar três iguais. Toque no banco para trocar quem luta.</li><li><b>Sinergias</b> contam quantas tropas da mesma facção lutam juntas: Bronze com 2, Prata com 4, Ouro com 6 e Prisma com 8. Com Ouro e Prisma, essas tropas também ganham muito dano e vida. Fundir três tropas em uma diminui a conta.</li><li><b>Efeitos fortes têm teto,</b> como esquiva, defesa e chance de reviver. Só uma bênção ou relíquia lendária que dê o mesmo efeito tira o teto.</li><li><b>Cada inimigo paga diferente:</b> reinos dão tropas, monstros dão relíquias, bandidos dão ouro, mercenários dão elite e cultistas dão bênçãos raras.</li><li><b>A cada 5 batalhas</b> vem um chefe, com prêmio raro ou melhor.</li><li><b>Se a legião cair,</b> a partida acaba e vira glória, usada para liberar exércitos e melhorias.</li><li><b>As formas ajudam:</b> escudo é origem, círculo é bênção, losango é relíquia. A cor mostra a raridade.</li><li><b>Fora do jogo</b> a legião segue lutando por até 8 horas e escolhe pelo seu estilo. Partidas inteiras sem você rendem só 15% da glória. Pausado, nada acontece.</li></ul><h3>Dados</h3><div class="row">${btn('wipe', 'Apagar todo o progresso')}</div>`);
   }
   function soundWin() {
-    const row = (k, name) => `<label class="vol"><span>${name}</span><input type="range" min="0" max="100" step="5" value="${snd.on(k) ? Math.round(snd.cfg[k] * 100) : 0}" data-vol="${k}"></label>`;
-    open('Som', `${row('fx', 'Efeitos')}${snd.hasMusic() ? row('music', 'Música') : ''}<p class="note">Arraste até o começo para desligar.</p>`);
+    const row = (k, name) => `<section class="vol" data-k="${k}"><button data-act="mute" data-i="${k}" class="vm"></button><b>${name}</b><output></output><button data-act="vol" data-i="${k}:-10" class="step" aria-label="Diminuir ${name}">−</button><input type="range" min="0" max="100" step="5" data-vol="${k}" aria-label="Volume: ${name}"><button data-act="vol" data-i="${k}:10" class="step" aria-label="Aumentar ${name}">+</button></section>`;
+    open('Som', `${snd.hasMusic() ? row('music', 'Música') : ''}${row('fx', 'Efeitos')}<p class="note">Toque no desenho para deixar mudo ou voltar ao volume de antes.</p>`); drawVol();
   }
-  dlg.addEventListener('input', e => { if (e.target.dataset.vol) { snd.set(e.target.dataset.vol, e.target.value / 100); drawMutes(); } });
+  const volOf = k => snd.on(k) ? Math.round(snd.cfg[k] * 100) : 0;
+  function drawVol() {
+    for (const el of dlg.querySelectorAll('.vol')) {
+      const k = el.dataset.k, v = volOf(k), b = el.querySelector('.vm'), inp = el.querySelector('input'), name = k === 'music' ? 'Música' : 'Efeitos';
+      el.classList.toggle('off', !v); el.querySelector('output').textContent = v ? v + '%' : 'Mudo'; if (+inp.value !== v) inp.value = v; inp.style.setProperty('--v', v + '%');
+      b.innerHTML = pic((k === 'music' ? 'alaude' : 'trompa') + (v ? '' : 'off')); b.setAttribute('aria-pressed', !v); b.setAttribute('aria-label', `${name}: ${v ? 'deixar mudo' : 'ligar'}`);
+    }
+  }
+  function volStep(k, d) { snd.set(k, (volOf(k) + d) / 100); drawMutes(); drawVol(); if (k === 'fx') snd.play('aco'); }
+  dlg.addEventListener('input', e => { if (e.target.dataset.vol) { snd.set(e.target.dataset.vol, e.target.value / 100); drawMutes(); drawVol(); } });
   dlg.addEventListener('change', e => { if (e.target.dataset.vol === 'fx') snd.play('aco'); if (!title.hidden) $('#menu').innerHTML = menuHtml(); });
   dlg.addEventListener('close', () => { if (!title.hidden && !away) $('#menu').innerHTML = menuHtml(); });
   let onYes = null;
+  // ---------- banco e troca ----------
+  let swap = null; // { act, i, u: tropa que entra, n, outs }; act 'field' poe em luta quem estava no banco
+  function swapWin(act, i, u, n) { if (!RL.crowd(game.run, u.id, u.star, n)) return false; swap = { act, i, u, n, outs: [] }; swapDraw(); return true; }
+  const without = (army, outs) => { const l = army.slice(); for (const o of outs) { const at = l.findIndex(u => u.id === o.id && u.star === o.star); if (at >= 0) l.splice(at, 1); } return l; };
+  function swapPick(k) {
+    if (!swap || !dlg.open) return;
+    const [id, star, bench] = k.split('|'), run = game.run; swap.outs.push({ id, star: +star, bench: !!bench });
+    if (swap.act === 'field') { const s = swap; swap = null; RL.field(run, s.i, s.outs[0]); return benchWin(); }
+    if (swap.outs.length < RL.crowd(run, swap.u.id, swap.u.star, swap.n)) return swapDraw();
+    const s = swap; swap = null; dlg.close(); RL[s.act](game, s.i, false, s.outs);
+  }
+  // O que muda nas sinergias se o exercito passar a ser este.
+  function changes(army) {
+    const now = RL.factionStrength(game.run), fs = RL.factionStrength({ army });
+    return [...new Set(Object.keys(now).concat(Object.keys(fs)))].map(f => { const a = RL.tierOf(now[f] || 0), b = RL.tierOf(fs[f] || 0); if (a === b) return '';
+      const T = D.FACTIONS[f].trait, txt = Object.keys(T).map(k => `${val(k, T[k] * (b - a))} ${k === 'armor' ? 'de defesa' : SHORT[k] || ''}`).join(', '); return `<small class="${b > a ? 'pos' : 'neg'}">${ic('f_' + f)}<span>${b ? D.FACTIONS[f].name + ': ' + RANK[b] : D.FACTIONS[f].name + ' sem bônus'}<br>${txt}</span></small>`; }).join('');
+  }
+  const copies = u => { const n = twins(u.id, u.star); return n > 1 && u.star < RL.MAX_STAR ? `<span class="nw">${n} de 3 ${stars(u.star + 1)}</span>` : ''; };
+  function swapDraw() {
+    const run = game.run, { u, n, outs } = swap, toField = swap.act === 'field', F = facKey(u.id), T = D.FACTIONS[F].trait;
+    const army = without(run.army, outs.filter(o => !o.bench)), power = RL.armyPower(run), more = toField ? 1 : RL.crowd(run, u.id, u.star, n) - outs.length;
+    const same = g => g.id === u.id && g.star === u.star, row = (g, bench) => {
+      const next = bench ? army : without(army, [g]).concat({ id: u.id, star: u.star }), dp = withArmy(next) - power, c = copies(g);
+      return { dp, ok: dp > 0 && (toField || !c), html: best => `<button class="outc f-${facKey(g.id)} ${best ? 'best' : ''}" data-act="out" data-i="${g.id}|${g.star}${bench ? '|b' : ''}">${face(g.id, g.star)}<span class="grow"><b>${D.UNITS[g.id].name}</b><span class="meta">${ic('f_' + facKey(g.id))}${facOf(g.id)}${g.n > 1 ? `, sai 1 de ${g.n}` : ''}</span>${c ? `<span class="meta">${c}</span>` : ''}${best ? '<span class="tag">Melhor troca</span>' : ''}${bench ? '' : changes(next)}</span><span class="dp ${dp < 0 ? 'neg' : 'pos'}">${bench ? '<small>Força<br>não muda</small>' : `<small>Força</small>${dp < 0 ? '' : '+'}${fmt(dp)}`}</span></button>` }; };
+    const rows = groupsOf({ army }).filter(g => !same(g)).map(g => row(g)).sort((a, b) => b.dp - a.dp);
+    const rest = toField ? [] : groupsOf({ army: without(RL.benchOf(run), outs.filter(o => o.bench)) }).filter(g => !same(g)).map(g => row(g, true));
+    open(toField ? 'Quem vai para o banco?' : 'Quem vai embora?', `<div class="swin f-${F}">${face(u.id, u.star)}<span class="grow"><small>${toField ? 'Entra na luta' : `Chega${n > 1 ? `m ${n}` : ''}`}</small><b>${D.UNITS[u.id].name}</b><span class="meta">${ic('f_' + F)}${facOf(u.id)}: ${Object.keys(T).map(k => SHORT[k] || '').join(' e ')}</span></span></div><p>${toField ? 'Toque em quem dá o lugar. A tropa fica guardada no banco.' : `Exército e banco cheios. ${more > 1 ? `Escolha ${more} tropas` : 'Escolha uma tropa'} para ir embora. Você recebe 6 de ouro por ela.`}</p>${rest.length ? `<h3>No banco</h3><div class="outs">${rest.map(x => x.html(false)).join('')}</div><h3>Na luta</h3>` : ''}<div class="outs">${rows.map(x => x.html(x === rows.find(y => y.ok))).join('')}</div>`);
+  }
+  function benchWin() {
+    const run = game.run, b = RL.benchOf(run), can = RL.canMove(run), full = RL.isFull(run), room = b.length < RL.BENCH && run.army.length > 1;
+    const who = u => `${face(u.id, u.star)}<span class="grow"><b>${u.n > 1 ? u.n + '× ' : ''}${D.UNITS[u.id].name}</b><span class="meta">${ic('f_' + facKey(u.id))}${facOf(u.id)}</span>${copies(u) ? `<span class="meta">${copies(u)}</span>` : ''}</span>`;
+    const res = b.map((u, i) => { const up = bestField(u); return `<div class="outc f-${facKey(u.id)}">${who(u)}<span class="bacts">${btn('field', `${pic('subir')}${full ? 'Trocar' : 'Lutar'}${up > 0 ? `<em>+${fmt(up)}</em>` : ''}`, up > 0 ? 'good' : '', !can, i)}${btn('dismiss', `${pic('dispensar')}Vender +6`, '', !can, i).replace('<button', '<button aria-label="Vender por 6 de ouro"')}</span></div>`; }).join('') + Array.from({ length: RL.BENCH - b.length }, () => '<div class="outc free">Vaga livre</div>').join('');
+    open('Banco de reserva', `<p>Quem está no banco não luta nem conta na sinergia, mas conta para juntar três iguais.</p>${can ? '' : '<p class="note">Durante a batalha não dá para trocar.</p>'}<div class="outs">${res}</div><h3>Na luta <i>${run.army.length} de ${RL.capOf(run)}</i></h3><div class="outs">${groupsOf(run).map(u => `<div class="outc f-${facKey(u.id)}">${who(u)}<span class="bacts">${btn('store', `${pic('guardar')}Guardar`, '', !can || !room, `${u.id}|${u.star}`)}</span></div>`).join('')}</div>`);
+  }
   function ask(title, text, yes, fn) { onYes = fn; open(title, `<p>${text}</p><div class="row">${btn('yes', yes, 'main')}${btn('close', 'Cancelar')}</div>`); }
   function awaySummary(j) {
     const time = j.total >= 3600 ? (j.total / 3600).toFixed(1).replace('.', ',') + ' h' : Math.max(1, Math.round(j.total / 60)) + ' min';
@@ -270,30 +361,35 @@
 
   // ---------- acoes ----------
   const acts = {
-    choose: i => RL.choose(game, +i), buy: i => RL.buy(game, +i), train: () => RL.train(game.run), reroll: () => RL.reroll(game.run),
+    choose: i => { const o = game.run.phase === 'reward' && game.run.options[+i]; if (!o || o.type !== 'unit' || !swapWin('choose', +i, o, o.n)) RL.choose(game, +i); },
+    buy: i => { if (!swapWin('buy', +i, game.run.shop[+i], 1)) RL.buy(game, +i); }, out: k => swapPick(k), bench: benchWin,
+    field: i => { const u = RL.benchOf(game.run)[+i]; if (!u) return; if (RL.isFull(game.run)) { swap = { act: 'field', i: +i, u, n: 1, outs: [] }; swapDraw(); } else { RL.field(game.run, +i); benchWin(); } },
+    store: k => { const [id, star] = k.split('|'); RL.store(game.run, { id, star: +star }); benchWin(); },
+    dismiss: i => { const u = RL.benchOf(game.run)[+i], go = () => { RL.dismiss(game.run, +i); draw(true); benchWin(); }; if (!u) return; if (u.star > 1) ask(`Vender ${D.UNITS[u.id].name}?`, 'A tropa vai embora e você recebe 6 de ouro.', 'Vender', go); else go(); },
+    train: () => RL.train(game.run), reroll: () => RL.reroll(game.run),
     menu: () => { save(); showTitle(true); },
     continue: () => showTitle(false),
     newgame: () => {
       const r = game.run, go = () => { if (game.started !== false) RL.restart(game, seed()); game.started = true; game.paused = false; setTab('play'); save(); showTitle(false); };
       if (game.started !== false && r.phase !== 'over' && r.wave > 1) ask('Começar outra partida?', `A partida atual termina na batalha ${r.wave} e você recebe ${RL.gloryOf(r)} de glória.`, 'Começar outra', go); else go();
     },
-    restart: () => RL.restart(game, seed()), tab: t => { setTab(t); if (t !== 'play') scrollTo({ top: $('.stage').offsetHeight }); }, stat: statWin, glory: gloryWin, sound: soundWin, mute: k => { snd.mute(k); drawMutes(); const b = $(`#mutes [data-i=${k}]`); if (b) b.focus({ preventScroll: true }); }, album: albumWin, help: helpWin, close: () => dlg.close(),
+    restart: () => RL.restart(game, seed()), tab: t => { setTab(t); if (t !== 'play') scrollTo({ top: $('.stage').offsetHeight }); }, stat: statWin, glory: () => gloryWin(), gtab: k => gloryWin(k), install, sound: soundWin, vol: v => { const [k, d] = v.split(':'); volStep(k, +d); }, mute: k => { snd.mute(k); drawMutes(); if (dlg.open) { drawVol(); return; } const b = $(`#mutes [data-i=${k}]`); if (b) b.focus({ preventScroll: true }); }, album: albumWin, help: helpWin, close: () => dlg.close(),
     unlock: f => { RL.unlockFaction(game.meta, f); gloryWin(); save(); }, upgrade: id => { RL.buyUpgrade(game.meta, id); gloryWin(); save(); },
     auto: () => { game.auto = !game.auto; game.run.wait = 0; }, pause: () => { game.paused = !game.paused; save(); },
     speed: () => { game.speed = game.speed % 3 + 1; save(); },
     wipe: () => ask('Apagar tudo?', 'Você perde a partida, a glória e o álbum. Não dá para desfazer.', 'Apagar tudo', () => { game = fresh(); showTitle(true); }),
     yes: () => { dlg.close(); const f = onYes; onYes = null; if (f) f(); },
   };
-  const mutesHtml = () => [['music', 'Música', 'music', 'nomusic'], ['fx', 'Efeitos sonoros', 'sound', 'mute']].map(([k, n, a, b]) => `<button data-act="mute" data-i="${k}" class="${snd.on(k) ? '' : 'off'}" aria-pressed="${snd.on(k)}" aria-label="${n}" title="${n}: ${snd.on(k) ? 'ligado' : 'mudo'}">${ic(snd.on(k) ? a : b)}</button>`).join('');
+  const mutesHtml = () => [['music', 'Música', 'alaude', 'alaudeoff'], ['fx', 'Efeitos sonoros', 'trompa', 'trompaoff']].map(([k, n, a, b]) => `<button data-act="mute" data-i="${k}" class="${snd.on(k) ? '' : 'off'}" aria-pressed="${snd.on(k)}" aria-label="${n}" title="${n}: ${snd.on(k) ? 'ligado' : 'mudo'}">${pic(snd.on(k) ? a : b)}</button>`).join('') + `<button data-act="sound" aria-label="Ajustar o volume" title="Ajustar o volume">${ic('sound')}</button>`;
   const drawMutes = () => { $('#mutes').innerHTML = mutesHtml(); };
-  const starsOf = r => r.army.reduce((a, u) => Math.max(a, u.star), 0) * 100 + r.army.filter(u => u.star > 1).length;
+  const starsOf = r => RL.everyone(r).reduce((a, u) => Math.max(a, u.star), 0) * 100 + RL.everyone(r).filter(u => u.star > 1).length;
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b || b.disabled || away) return;
     const before = game.run.phase, was = game.run, gold = was.gold, trained = was.train, top = starsOf(was), offer = b.dataset.act === 'choose' && before === 'reward' ? was.options[+b.dataset.i] : null;
     acts[b.dataset.act](b.dataset.i);
     if (game.run === was) {
       if (starsOf(was) > top) snd.play('fundir');
-      else if (offer) snd.play(offer.r >= 3 ? 'premioRaro' : 'premio');
+      else if (offer && was.phase !== 'reward') snd.play(offer.r >= 3 ? 'premioRaro' : 'premio');
       else if (was.train > trained) snd.play('treino');
       else if (b.dataset.act === 'reroll') snd.play('dado');
       else if (was.gold < gold) snd.play('moeda');
@@ -306,7 +402,7 @@
   });
   addEventListener('keydown', e => {
     if (e.target.closest('button') && e.key === ' ' || dlg.open || away || !title.hidden) return;
-    if (/^[1-3]$/.test(e.key) && ['map', 'reward', 'origin'].includes(game.run.phase) && !game.paused) { RL.choose(game, +e.key - 1); draw(true); }
+    if (/^[1-3]$/.test(e.key) && ['map', 'reward', 'origin'].includes(game.run.phase) && !game.paused) { acts.choose(+e.key - 1); draw(true); }
     if (e.key === ' ') { e.preventDefault(); acts.pause(); draw(); }
   });
 

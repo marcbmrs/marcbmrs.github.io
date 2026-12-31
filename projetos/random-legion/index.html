@@ -17,7 +17,7 @@
   <div class="cover"><h1><img src="assets/images/logo.webp" width="1100" height="646" alt="Random Legion" fetchpriority="high"></h1><div id="menu"></div></div>
 </section>
 <header class="hud">
-  <button data-act="menu">Menu</button>
+  <button data-act="menu" class="home"><img class="pic" src="assets/ui/torre.webp" alt=""><span>Menu</span></button>
   <div class="track"><b id="wave"></b><span id="steps"></span></div>
   <span class="coin" title="Ouro"><span id="icgold"></span><b id="gold"></b><span class="sr">de ouro</span></span>
   <button data-act="glory" class="glorybtn" title="Glória"><span id="icglory"></span><b id="glory"></b><span class="sr">de glória</span></button>
@@ -35,7 +35,7 @@
     <div id="panel"></div>
   </div>
   <aside id="side">
-    <nav id="tabs" aria-label="Painéis"><button data-act="tab" data-i="play"><img class="pic" src="assets/ui/lutar.webp" alt="">Jogar</button><button data-act="tab" data-i="army"><img class="pic" src="assets/ui/exercito.webp" alt=""><span>Exército <i id="narmy"></i></span></button><button data-act="tab" data-i="bonus"><img class="pic" src="assets/ui/bonus.webp" alt=""><span>Bônus <i id="nbonus"></i></span></button></nav>
+    <nav id="tabs" aria-label="Painéis"><button data-act="tab" data-i="army"><img class="pic" src="assets/ui/exercito.webp" alt=""><span>Exército <i id="narmy"></i></span></button><button data-act="tab" data-i="play"><img class="pic" src="assets/ui/lutar.webp" alt="">Jogar</button><button data-act="tab" data-i="bonus"><img class="pic" src="assets/ui/bonus.webp" alt=""><span>Bônus <i id="nbonus"></i></span></button></nav>
     <div id="army"></div>
     <div id="bonus"></div>
   </aside>
@@ -44,6 +44,7 @@
 <div id="sim" hidden><p>Sua legião está contando o que aconteceu…</p><div class="bar"><i id="simbar"></i></div></div>
 <script src="scripts/sprites.js"></script>
 <script src="scripts/music.js"></script>
+<script src="scripts/sfx.js"></script>
 <script src="scripts/data.js"></script>
 <script src="scripts/engine.js"></script>
 <script src="scripts/icons.js"></script>

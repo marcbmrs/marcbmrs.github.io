@@ -2,9 +2,12 @@
 (function (root) {
   const D = root.RLData || require('./data.js');
   const { RARITIES, ROLES, FACTIONS, UNITS, BLESSINGS, RELICS, ORIGINS, ENEMIES, UPGRADES, ROLE_IDS } = D;
-  const DT = 0.1, FIELD_W = 400, FIELD_H = 100, BASE_CAP = 16, MAX_STAR = 6, FURY_AT = 40, AUTO_WAIT = 2.5, BLOCK = 0.3;
-  const TIERS = [3, 8, 18, 40];
-  const GROWTH = 1.2;
+  const DT = 0.1, FIELD_W = 400, FIELD_H = 100, BASE_CAP = 9, BENCH = 3, MAX_STAR = 6, FURY_AT = 40, AUTO_WAIT = 2.5, BLOCK = 0.3;
+  // Sinergia: conta quantas tropas da faccao lutam juntas. LACO e o bonus de dano e vida que so elas recebem.
+  const TIERS = [2, 4, 6, 8], BOND = [0, 0, 0.1, 0.6, 1.3], STAR = 2.3;
+  // Teto dos efeitos que ficariam apelativos. So uma bencao ou reliquia lendaria (ou melhor) que de o mesmo efeito tira o teto.
+  const LIMIT = { armor: 0.45, dodge: 0.35, revive: 0.5, leech: 0.25, regen: 0.04, crit: 0.6, critd: 1, splash: 0.5, shield: 0.5, slow: 0.25, weak: 0.25, execute: 0.18, recruit: 0.2, thorns: 0.6 };
+  const GROWTH = 1.205;
   const byId = list => Object.fromEntries(list.map(x => [x.id, x]));
   const BLESS = byId(BLESSINGS), REL = byId(RELICS), ORI = byId(ORIGINS);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -55,10 +58,9 @@
   const openFactions = meta => Object.keys(FACTIONS).filter(f => !FACTIONS[f].hidden && (!FACTIONS[f].lock || meta.factions.includes(f)));
 
   // ---------- exercito e bonus ----------
-  const unitStrength = u => Math.pow(3, u.star - 1);
   function factionStrength(run) {
     const c = {};
-    for (const u of run.army) { const f = UNITS[u.id].faction; c[f] = (c[f] || 0) + unitStrength(u); }
+    for (const u of run.army) { const f = UNITS[u.id].faction; c[f] = (c[f] || 0) + 1; }
     return c;
   }
   const tierOf = n => TIERS.filter(t => n >= t).length;
@@ -78,33 +80,82 @@
     add('derived', 'chaos', { dmg: chaos }, 1); add('derived', 'greed', { dmg: greed }, 1); add('derived', 'solo', { dmg: solo }, 1);
     return out;
   }
+  function unlocked(run) {
+    const k = {};
+    for (const [list, T] of [[run.blessings, BLESS], [run.relics, REL]]) for (const x of list) if (T[x.id].r >= 4) for (const m in T[x.id].mods) k[m] = 1;
+    return k;
+  }
+  const strength = (u, fs) => Math.pow(STAR, u.star - 1) * (1 + BOND[tierOf(fs[UNITS[u.id].faction] || 0)]);
   function mods(run) {
     const m = {};
     for (const x of sources(run)) for (const k in x.mods) m[k] = (m[k] || 0) + x.mods[k];
+    const open = unlocked(run); for (const k in LIMIT) if (m[k] > LIMIT[k] && !open[k]) m[k] = LIMIT[k];
     m.clones = Math.round(m.clones || 0); m.cap = Math.round(m.cap || 0); m.scout = Math.round(m.scout || 0);
     return m;
   }
   const capOf = run => BASE_CAP + (mods(run).cap || 0);
-  function addUnit(run, id, star) {
-    run.army.push({ id, star: star || 1 });
+  // Banco de reserva: quem esta nele nao luta nem conta na sinergia, mas conta para juntar tres iguais.
+  const benchOf = run => run.bench || (run.bench = []);
+  const everyone = run => run.army.concat(benchOf(run));
+  const roomOf = run => Math.max(capOf(run), run.army.length); // partida antiga com mais tropas que o limite novo nao perde ninguem
+  const isFull = run => run.army.length >= capOf(run);
+  // Entra na luta se houver vaga; senao vai para o banco. Com os dois cheios sai alguem: quem o jogador
+  // escolheu em outs ({ id, star, bench }) ou, sem escolha, a mais fraca.
+  function addUnit(run, id, star, outs) {
+    const bench = benchOf(run), room = roomOf(run), u = { id, star: star || 1 };
     see(run, 'u:' + id);
-    for (let merged = true; merged;) {
-      merged = false;
-      for (const u of run.army) {
-        const same = run.army.filter(x => x.id === u.id && x.star === u.star);
-        if (same.length >= 3 && u.star < MAX_STAR) {
-          let n = 3;
-          run.army = run.army.filter(x => !(n > 0 && x.id === u.id && x.star === u.star && n--));
-          run.army.push({ id: u.id, star: u.star + 1 });
-          merged = true; break;
-        }
-      }
+    if (!fuses(run, id, u.star) && run.army.length >= room && bench.length >= BENCH) {
+      const o = outs && outs.shift(), from = o && (o.bench ? bench : run.army), out = o ? from.find(x => x.id === o.id && x.star === o.star) : weakest(everyone(run).concat(u));
+      run.gold += 6; if (out === u) return;
+      const list = from || (run.army.includes(out) ? run.army : bench); list.splice(list.indexOf(out), 1);
     }
-    while (run.army.length > capOf(run)) {
-      let worst = 0;
-      run.army.forEach((u, i) => { if (u.star < run.army[worst].star) worst = i; });
-      run.army.splice(worst, 1); run.gold += 6;
+    (run.army.length < room ? run.army : bench).push(u);
+    fuse(run, room);
+  }
+  function fuse(run, room) {
+    const bench = benchOf(run);
+    for (let u; (u = everyone(run).find(x => x.star < MAX_STAR && everyone(run).filter(y => y.id === x.id && y.star === x.star).length >= 3));) {
+      const three = everyone(run).filter(y => y.id === u.id && y.star === u.star).slice(0, 3), fought = three.some(y => run.army.includes(y));
+      for (const y of three) { const l = run.army.includes(y) ? run.army : bench; l.splice(l.indexOf(y), 1); }
+      (fought || run.army.length < room ? run.army : bench).push({ id: u.id, star: u.star + 1 });
     }
+  }
+  // Troca entre a luta e o banco. O jogador so mexe fora da batalha.
+  const canMove = run => run.phase === 'map' || run.phase === 'reward';
+  function field(run, i, out) {
+    const bench = benchOf(run), u = bench[i]; if (!u || !canMove(run)) return false;
+    if (!isFull(run)) { bench.splice(i, 1); run.army.push(u); return true; }
+    const at = out ? run.army.findIndex(x => x.id === out.id && x.star === out.star) : -1; if (at < 0) return false;
+    bench[i] = run.army[at]; run.army[at] = u; return true;
+  }
+  function store(run, o) {
+    const bench = benchOf(run), at = run.army.findIndex(x => x.id === o.id && x.star === o.star);
+    if (at < 0 || !canMove(run) || bench.length >= BENCH || run.army.length < 2) return false;
+    bench.push(run.army.splice(at, 1)[0]); return true;
+  }
+  function dismiss(run, i) { if (!benchOf(run)[i] || !canMove(run)) return false; run.bench.splice(i, 1); run.gold += 6; return true; }
+  // O automatico ocupa as vagas livres e poe em luta quem tem mais estrelas.
+  function arrange(run) {
+    const bench = benchOf(run), best = () => bench.reduce((a, u, i) => a < 0 || u.star > bench[a].star ? i : a, -1);
+    while (bench.length && !isFull(run)) if (!field(run, best())) return;
+    while (bench.length && bench[best()].star > weakest(run.army).star) if (!field(run, best(), weakest(run.army))) return;
+  }
+  // A mais fraca; no empate, a que nao tem par.
+  function weakest(army) {
+    const pairs = u => army.filter(x => x.id === u.id && x.star === u.star).length;
+    return army.reduce((w, u) => u.star < w.star || (u.star === w.star && pairs(u) < pairs(w)) ? u : w);
+  }
+  const twins = (run, id, star) => everyone(run).filter(u => u.id === id && u.star === star).length;
+  const fuses = (run, id, star) => star < MAX_STAR && twins(run, id, star) >= 2;
+  // Quantas tropas precisam ir embora para estas n entrarem.
+  function crowd(run, id, star, n) {
+    const made = star < MAX_STAR ? Math.floor((twins(run, id, star) + n) / 3) : 0;
+    return Math.max(0, everyone(run).length + n - made * 2 - roomOf(run) - BENCH);
+  }
+  // Quem sai se esta tropa entrar: null (ninguem), uma tropa sua, ou 'nova' (ela propria, fraca demais para entrar).
+  function leaves(run, id, star) {
+    if (!crowd(run, id, star, 1)) return null;
+    const u = { id, star }, w = weakest(everyone(run).concat(u)); return w === u ? 'nova' : w;
   }
   const see = (run, key) => { if (!run.seenNew.includes(key)) run.seenNew.push(key); };
   const quality = run => Math.round((0.8 + rnd(run) * 0.5) * 100) / 100;
@@ -112,7 +163,7 @@
   // ---------- partida ----------
   function newRun(meta, seed) {
     const run = {
-      seed: seed >>> 0, rng: seed | 0, phase: 'origin', wave: 1, gold: 15 + level(meta, 'ouro') * 12, train: 0, army: [],
+      seed: seed >>> 0, rng: seed | 0, phase: 'origin', wave: 1, gold: 15 + level(meta, 'ouro') * 12, train: 0, army: [], bench: [],
       blessings: [], relics: [], factions: openFactions(meta), pack: level(meta, 'proibidas'), metaMods: {}, freeRolls: 1 + level(meta, 'rerolar'),
       rolls: 0, time: 0, wait: 0, kills: 0, bosses: 0, seenNew: [], options: [], shop: [], battle: null, last: null, log: [], uid: 1,
     };
@@ -136,7 +187,7 @@
       const f = mine.length && rnd(run) < 0.5 ? pick(run, mine) : pick(run, run.factions);
       const role = pick(run, ROLE_IDS);
       const star = rnd(run) < Math.min(0.75, run.wave * 0.025) ? (rnd(run) < Math.min(0.4, run.wave * 0.008) ? 3 : 2) : 1;
-      return { id: f + '_' + role, star, price: Math.round(ROLES[role].price * Math.pow(2.6, star - 1)), sold: false };
+      return { id: f + '_' + role, star, price: Math.round(ROLES[role].price * 1.7 * Math.pow(2.6, star - 1)), sold: false };
     });
   }
   const isBoss = wave => wave % 5 === 0;
@@ -157,8 +208,9 @@
   const DANGER = [{ name: 'Tranquilo', w: 35, pow: 0.82, gold: 0.75, luck: -0.1 }, { name: 'Equilibrado', w: 45, pow: 1, gold: 1, luck: 0.25 }, { name: 'Perigoso', w: 20, pow: 1.24, gold: 1.45, luck: 0.9 }];
   function makeFoes(run, opt) {
     const E = ENEMIES[opt.kind], w = run.wave, weak = clamp(mods(run).weak || 0, 0, 0.6);
-    const pow = 0.8 * Math.pow(GROWTH, w - 1) * DANGER[opt.danger].pow;
-    const n = Math.max(1, Math.round((3 + Math.min(11, w * 0.4)) * E.n * (opt.boss ? 0.6 : 1)));
+    // O inimigo cresce em numero e em forca; as primeiras dez batalhas sao mais leves.
+    const pow = Math.min(0.68, 0.46 + w * 0.016) * Math.pow(GROWTH, w - 1) * DANGER[opt.danger].pow;
+    const n = Math.max(1, Math.round(Math.min(14, 3 + w * 0.6) * E.n * (opt.boss ? 0.6 : 1)));
     const foes = [];
     const push = (role, k, boss) => {
       const R = ROLES[role], hp = Math.round(R.hp * E.hp * pow * k * (1 - weak));
@@ -178,12 +230,12 @@
       for (let i = 0; i < n; i++) lines.push(g.filter((u, j) => j % n === i));
     }
     const hole = back && back < lines.length ? 0.7 : 0, k = Math.min(gap, depth / Math.max(1, lines.length - 1 + hole));
-    lines.forEach((g, c) => g.forEach((u, j) => { u.x = front - (c + (c >= back ? hole : 0)) * k; u.y = (j + 0.5) / g.length * FIELD_H * 0.92 + (c % 2 ? 8 : 0); }));
+    lines.forEach((g, c) => g.forEach((u, j) => { u.x = front - (c + (c >= back ? hole : 0) + (g.length > 3 ? (j % 2 ? 0.24 : -0.24) : 0)) * k; u.y = (j + 0.5) / g.length * FIELD_H * 0.92 + (c % 2 ? 8 : 0); }));
   }
   function startBattle(run, opt) {
-    const m = mods(run), units = [];
+    const m = mods(run), units = [], fs = factionStrength(run);
     const spawn = (u, clone) => {
-      const U = UNITS[u.id], R = ROLES[U.role], k = Math.pow(2.6, u.star - 1);
+      const U = UNITS[u.id], R = ROLES[U.role], k = strength(u, fs);
       const own = (m['f_' + U.faction] || 0) + (m['r_' + U.role] || 0);
       const hp = Math.round(R.hp * k * Math.max(0.2, 1 + (m.hp || 0) + own));
       units.push({ uid: run.uid++, side: 0, id: u.id, name: U.name, role: U.role, star: u.star, clone: !!clone, hp, max: hp, shield: Math.round(hp * (m.shield || 0)),
@@ -312,7 +364,7 @@
         const r = rollRarity(run, luck, Math.min(min, 2)), mine = Object.keys(factionStrength(run)).filter(f => run.factions.includes(f));
         const f = mine.length && rnd(run) < 0.45 ? pick(run, mine) : pick(run, run.factions);
         const base = (run.wave >= 22 ? 3 : run.wave >= 9 ? 2 : 1) + (r >= 3 ? 1 : 0) + (kind === 'mercenario' && rnd(run) < 0.3 ? 1 : 0);
-        o = { type, r, id: f + '_' + pick(run, ROLE_IDS), star: Math.min(MAX_STAR, base), n: r === 0 ? 2 : r >= 4 ? 4 : r === 3 ? 2 : r + 1 };
+        o = { type, r, id: f + '_' + pick(run, ROLE_IDS), star: Math.min(MAX_STAR, base), n: r >= 4 ? 3 : r === 2 ? 2 : 1 };
       } else if (type === 'blessing') {
         const pool = BLESSINGS.filter(x => (!x.pack || run.pack) && (!x.faction || run.factions.includes(x.faction)) && (x.r < 3 && !x.once || !run.blessings.some(y => y.id === x.id)));
         const x = pickByRarity(run, pool, luck + (kind === 'cultista' ? 0.6 : 0), min); o = { type, r: x.r, id: x.id, q: x.once ? 1 : quality(run) };
@@ -324,8 +376,8 @@
     run.options = out; run.phase = 'reward'; run.wait = 0;
   }
   const optionTags = o => o.type === 'unit' ? [UNITS[o.id].faction, UNITS[o.id].role] : (o.type === 'relic' ? REL : BLESS)[o.id].tags.map(t => t.replace(/^[fr]_/, ''));
-  function applyReward(run, o) {
-    if (o.type === 'unit') for (let i = 0; i < o.n; i++) addUnit(run, o.id, o.star);
+  function applyReward(run, o, outs) {
+    if (o.type === 'unit') for (let i = 0; i < o.n; i++) addUnit(run, o.id, o.star, outs);
     else if (o.type === 'relic') gainRelic(run, REL[o.id], o.q);
     else {
       run.blessings.push({ id: o.id, q: o.q }); see(run, 'b:' + o.id);
@@ -347,14 +399,14 @@
     for (const k in meta.style) meta.style[k] *= 0.97;
     for (const t of tags) meta.style[t] = (meta.style[t] || 0) + 1;
   }
-  function choose(game, i, auto) {
+  function choose(game, i, auto, outs) {
     const { run, meta } = game;
     if (run.phase === 'origin') { makeMap(run); return true; }
     const o = run.options[i];
     if (!o) return false;
     if (run.phase === 'reward') {
       if (!auto) learn(meta, optionTags(o));
-      applyReward(run, o);
+      applyReward(run, o, outs);
       if (auto) run.log.push({ wave: run.wave, o });
       run.wave++; makeMap(run); return true;
     }
@@ -365,11 +417,11 @@
     }
     return false;
   }
-  function buy(game, i, auto) {
+  function buy(game, i, auto, outs) {
     const { run, meta } = game, s = run.shop[i];
-    if (run.phase !== 'map' || !s || s.sold || run.gold < s.price) return false;
+    if (run.phase !== 'map' || !s || s.sold || run.gold < s.price || (!outs && leaves(run, s.id, s.star) === 'nova')) return false;
     if (!auto) learn(meta, [UNITS[s.id].faction, UNITS[s.id].role]);
-    run.gold -= s.price; s.sold = true; addUnit(run, s.id, s.star); return true;
+    run.gold -= s.price; s.sold = true; addUnit(run, s.id, s.star, outs); return true;
   }
   const trainCost = run => Math.round(18 * Math.pow(1.17, run.train));
   function train(run) {
@@ -400,15 +452,15 @@
     const { run, meta } = game, fs = factionStrength(run);
     const total = Object.values(meta.style).reduce((a, b) => a + b, 0) || 1;
     let s = 1 + o.r * 0.8 + (o.q || 1) * 0.3;
-    for (const t of optionTags(o)) s += 6 * (meta.style[t] || 0) / total + (fs[t] ? 0.5 + Math.min(1.5, fs[t] / 12) : 0);
-    if (o.type === 'unit') s += (run.army.length < capOf(run) ? 0.9 : 0) + (run.army.some(u => u.id === o.id && u.star === o.star) ? 0.8 : 0);
+    for (const t of optionTags(o)) s += 6 * (meta.style[t] || 0) / total + (fs[t] ? 0.5 + Math.min(1.5, fs[t] / 5) : 0);
+    if (o.type === 'unit') s += (run.army.length < capOf(run) ? 0.9 : 0) + (twins(run, o.id, o.star) ? 0.8 : 0);
     return s;
   }
   function power(list) { return Math.sqrt(list.reduce((a, u) => a + u.hp, 0) * list.reduce((a, u) => a + u.dmg / ROLES[u.role].cd, 0)); }
   function armyPower(run) {
-    const m = mods(run);
+    const m = mods(run), fs = factionStrength(run);
     const list = run.army.map(u => {
-      const U = UNITS[u.id], R = ROLES[U.role], k = Math.pow(2.6, u.star - 1), own = (m['f_' + U.faction] || 0) + (m['r_' + U.role] || 0);
+      const U = UNITS[u.id], R = ROLES[U.role], k = strength(u, fs), own = (m['f_' + U.faction] || 0) + (m['r_' + U.role] || 0);
       return { role: U.role, hp: R.hp * k * Math.max(0.2, 1 + (m.hp || 0) + own) / (1 - clamp(m.armor || 0, 0, 0.7)) / (1 - clamp(m.dodge || 0, 0, 0.6)), dmg: R.dmg * k * Math.max(0.2, 1 + (m.dmg || 0) + own) * Math.max(0.3, 1 + (m.aspd || 0)) * (1 + (m.crit || 0) * (0.6 + (m.critd || 0))) };
     });
     return Math.round(power(list));
@@ -427,10 +479,11 @@
     if (run.phase === 'map') {
       for (let guard = 0; guard < 30; guard++) {
         const offers = run.shop.map((s, i) => ({ i, s, v: scoreOption(game, { type: 'unit', r: s.star - 1, id: s.id, star: s.star }) }))
-          .filter(x => !x.s.sold && x.s.price <= run.gold && (run.army.length < capOf(run) || run.army.some(u => u.id === x.s.id && u.star === x.s.star))).sort((a, b) => b.v - a.v);
+          .filter(x => !x.s.sold && leaves(run, x.s.id, x.s.star) !== 'nova' && x.s.price <= run.gold && (!isFull(run) || twins(run, x.s.id, x.s.star))).sort((a, b) => b.v - a.v);
         if (offers.length && (offers[0].s.price <= trainCost(run) * 1.3)) buy(game, offers[0].i, true);
         else if (!train(run)) break;
       }
+      arrange(run);
       const mine = armyPower(run);
       let bi = 0, bs = -1e9;
       run.options.forEach((o, i) => {
@@ -473,7 +526,7 @@
     return true;
   }
 
-  const api = { lineup, DT, FIELD_W, FIELD_H, TIERS, DANGER, MAX_STAR, FURY_AT, AUTO_WAIT, BLESS, REL, ORI, newMeta, newRun, mods, sources, capOf, factionStrength, tierOf, addUnit, choose, buy, train, trainCost, reroll, rerollCost,
+  const api = { BOND, STAR, LIMIT, unlocked, lineup, leaves, crowd, BENCH, benchOf, everyone, isFull, twins, field, store, dismiss, arrange, canMove, DT, FIELD_W, FIELD_H, TIERS, DANGER, MAX_STAR, FURY_AT, AUTO_WAIT, BLESS, REL, ORI, newMeta, newRun, mods, sources, capOf, factionStrength, tierOf, addUnit, choose, buy, train, trainCost, reroll, rerollCost,
     restart, bank, gloryOf, buyUpgrade, upgradeCost, unlockFaction, openFactions, autoAct, tick, startAway, stepAway, armyPower, foePower, level, makeMap, rnd, scoreOption, optionTags, applyReward };
   root.RL = api;
   if (typeof module !== 'undefined') module.exports = api;

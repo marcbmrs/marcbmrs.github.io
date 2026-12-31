@@ -86,14 +86,16 @@
   const spriteOf = u => u.kind ? u.kind + '_' + (u.boss ? 'boss' : u.role) : u.id;
   // box: onde a luta fica dentro do quadro (fracoes); a tela inicial muda para caber entre a logo e o menu.
   function Renderer(canvas, box) {
-    box = Object.assign({ left: 0, top: 0.5, bottom: 0.92, hz: 0.42 }, box);
+    box = Object.assign({ left: 0, top: 0.5, bottom: 0.96, hz: 0.42 }, box);
     const c = canvas.getContext('2d'), vis = new Map(), fx = [];
-    let W = 0, H = 0, dpr = 1, clock = 0, shake = 0, plain = false; // plain: sem barras nem numeros
+    let W = 0, H = 0, dpr = 1, clock = 0, shake = 0, plain = false, field = false; // plain: sem barras nem numeros
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     function resize() { dpr = Math.min(2, devicePixelRatio || 1); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     for (const k in window.RLScenes) sheet(RLScenes[k]); // carrega antes, para o fundo nao piscar
     resize(); // depois, cada quadro confere o tamanho antes de desenhar; um observador limparia o campo ja desenhado
     const X = x => W * (box.left + x / RL.FIELD_W * (1 - box.left)), Y = y => H * (box.top + y / RL.FIELD_H * (box.bottom - box.top));
+    // Quanto mais cheio o lado maior, menores ficam todos (ate 68%), para golpes e desvios continuarem visiveis. Vale para a luta inteira.
+    const fit = units => Math.max(0.68, Math.min(1, Math.sqrt(14 / Math.max(1, ...[0, 1].map(k => units.reduce((n, u) => n + (u.side === k && !u.boss ? u.size * u.size : 0), 0))))));
     const size = () => Math.min(W * (1 - box.left) / 400, H / 210) * (W < 600 ? 1.5 : 1.25);
 
     // Ceu e chao se encaixam no horizonte. Em telas largas o ceu achata um pouco, para nao cortar castelos e tendas.
@@ -215,6 +217,9 @@
       const dead = v.anim === 'die', p = dead ? Math.min(1, v.at / 0.5) : 0;
       c.save(); c.translate(X(v.x), Y(v.y)); c.globalAlpha = dead ? 1 - Math.max(0, v.at - 0.5) / 0.5 : 1;
       c.fillStyle = '#0003'; c.beginPath(); c.ellipse(0, 0, 8 * k, 2.6 * k, 0, 0, TAU); c.fill();
+      if (field && !plain && !dead) { // marca de cada lado no chao: verde e seu, vermelho e do inimigo
+        c.beginPath(); c.ellipse(0, 0, 9 * k, 3.1 * k, 0, 0, TAU); c.fillStyle = u.side ? '#e2402a66' : '#3fe06a55'; c.fill(); c.strokeStyle = u.side ? '#ff5a40' : '#a6ff8f'; c.lineWidth = Math.max(1, 1.1 * s); c.stroke();
+      }
       if (u.clone) { // clone: corpo solido, com um circulo magico no chao
         for (const [w, col] of [[3.4, '#022025'], [1.7, '#5ff0ff']]) { c.strokeStyle = col; c.lineWidth = w * s; c.beginPath(); c.ellipse(0, 0, 10.5 * k, 3.6 * k, 0, 0, TAU); c.stroke(); }
       }
@@ -239,15 +244,20 @@
         c.fillStyle = '#16211fcc'; c.fillRect(x - 1, top - 1, bw + 2, 5); c.fillStyle = u.side ? '#e2604a' : '#7fd069'; c.fillRect(x, top, bw * u.hp / u.max, 3);
         if (u.shield) { c.fillStyle = '#bfe6ff'; c.fillRect(x, top, bw * Math.min(1, u.shield / u.max), 1.5); }
       }
-      if (u.star > 1) { c.fillStyle = '#ffd34d'; for (let i = 0; i < u.star - 1; i++) { dot(c, X(v.x) + (i - (u.star - 2) / 2) * 5, top - 4, 1.9, '#5c3b00'); dot(c, X(v.x) + (i - (u.star - 2) / 2) * 5, top - 4, 1.4, '#ffd34d'); } }
+      if (u.star > 1) for (let i = 0; i < u.star; i++) { // nivel da tropa: a quantidade exata de estrelas (nivel 1 fica sem)
+        const x = X(v.x) + (i - (u.star - 1) / 2) * 6.4, y = top - 5; c.beginPath();
+        for (let q = 0; q < 10; q++) { const a = q * Math.PI / 5 - Math.PI / 2, r = q % 2 ? 1.7 : 3.7; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+        c.closePath(); c.lineJoin = 'round'; c.lineWidth = 2; c.strokeStyle = '#3a2300'; c.stroke(); c.fillStyle = '#ffd34d'; c.fill();
+      }
     }
     function frame(run, dt, frozen) {
       if (canvas.clientWidth !== W || canvas.clientHeight !== H || dpr !== Math.min(2, devicePixelRatio || 1)) resize();
+      if (!W || !H) return; // campo escondido em tela baixa: sem tamanho, as posicoes virariam lixo
       if (frozen) dt = 0;
       clock += dt; shake = Math.max(0, shake - dt);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const b = run.battle, s = size() * (b ? Math.max(0.7, Math.min(1, Math.sqrt(26 / Math.max(...[0, 1].map(k => b.units.reduce((n, u) => n + (u.side === k && !u.boss ? u.size * u.size : 0), 1)))))) : 1); // batalha cheia: todos um pouco menores
-      plain = !!(b && b.demo); scenery(b ? b.opt.kind : 'camp');
+      const b = run.battle, s = size() * (b ? b.fit || (b.fit = fit(b.units)) : 1);
+      field = !!b; plain = !!(b && b.demo); scenery(b ? b.opt.kind : 'camp');
       if (shake) c.translate(Math.sin(clock * 70) * shake * 9, 0);
       const list = b ? b.units : run.army.map((u, i) => ({ uid: 'c' + i + u.id, id: u.id, star: u.star, role: D.UNITS[u.id].role, side: 0, hp: 1, max: 1, size: 1 + (u.star - 1) * 0.13 }));
       if (!b) RL.lineup(list, 300, 58, 250); // no acampamento, a mesma formacao da luta
