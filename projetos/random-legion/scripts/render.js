@@ -1,0 +1,194 @@
+// Desenho da batalha. Le o estado e os eventos do motor; nunca altera a partida.
+(function () {
+  const D = RLData, TAU = Math.PI * 2;
+  const LOOK = {
+    medieval: ['#4f78b8', '#c9d1d6', 'helm'], futurista: ['#2fb5b0', '#e9f7f5', 'visor'], arcano: ['#7a5bc4', '#f2c14e', 'wizard'],
+    morto: ['#6d7f6a', '#e8e6d0', 'skull'], fera: ['#a9683a', '#e8c08f', 'ears'], pirata: ['#b23a3a', '#2b2b33', 'tricorn'],
+    ninja: ['#34384a', '#e0555a', 'band'], demonio: ['#c1392f', '#ffb14a', 'horns'], celestial: ['#f1e2b0', '#ffffff', 'halo'],
+    slime: ['#5fc96f', '#c9f5b9', 'slime'], renegado: ['#a08a4f', '#5c4d2c', 'hood'],
+    reino: ['#8c2f45', '#e3c15c', 'crown'], monstro: ['#7c4a7e', '#d9a5c9', 'monster'], bandido: ['#5b4a3a', '#c94f3d', 'mask'],
+    mercenario: ['#59663f', '#d0a64a', 'beret'], cultista: ['#3d2a55', '#9fe04f', 'hood'],
+  };
+  const SKIN = { morto: '#e8e6d0', demonio: '#e2604f', fera: '#c98a55', slime: '#5fc96f', monstro: '#9a6299', futurista: '#d5e4e4' };
+  const PLACES = { reino: ['#f0c98b', '#cf8d62', '#8fa65a', '#7d934c'], monstro: ['#8fb0a4', '#57796f', '#5e7a4a', '#50693f'], bandido: ['#f3d9a0', '#c79558', '#c9a561', '#b8934f'],
+    mercenario: ['#c4d3d9', '#7f97a3', '#9a9a6a', '#87875b'], cultista: ['#5b4a7a', '#3a2f55', '#5a5570', '#4c4861'], camp: ['#f4c78e', '#b9775a', '#7f9a55', '#6f884a'] };
+
+  function limb(c, x1, y1, x2, y2, w, col) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+  function dot(c, x, y, r, col) { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+  function poly(c, col, ...p) { c.fillStyle = col; c.beginPath(); c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.fill(); }
+
+  // Figura com pes na origem, virada para a direita, cerca de 24 unidades de altura.
+  function figure(c, look, role, anim, t, boss) {
+    const [body, trim, hat] = LOOK[look], skin = SKIN[look] || '#eebf94', dark = '#23262e';
+    const step = anim === 'walk' ? Math.sin(t * 12) : 0, bob = anim === 'walk' ? Math.abs(Math.cos(t * 12)) : Math.sin(t * 3) * 0.4;
+    const hit = anim === 'attack' || anim === 'special' ? Math.sin(Math.min(1, t / 0.3) * Math.PI) : 0;
+    c.save(); c.translate(anim === 'hurt' ? -1.5 : hit * 2, -bob);
+    const blob = hat === 'slime' || hat === 'monster';
+    if (blob) {
+      const sq = 1 + Math.sin(t * (anim === 'walk' ? 12 : 4)) * 0.07;
+      c.save(); c.scale(1 / sq, sq); c.fillStyle = body; c.beginPath(); c.moveTo(-9, 0); c.bezierCurveTo(-11, -20, 11, -20, 9, 0); c.closePath(); c.fill();
+      c.globalAlpha *= 0.5; dot(c, -3.5, -10.5, 1.8, trim); c.restore();
+      if (hat === 'monster') { poly(c, trim, -6, -12, -8, -20, -2, -14); poly(c, trim, 3, -14, 8, -20, 7, -11); poly(c, '#fff', 1, -3, 3, -6, 5, -3); poly(c, '#fff', 5, -3, 6.5, -6, 8, -3); }
+      dot(c, 2, -8.5, 2.1, '#fff'); dot(c, 6.4, -8.5, 1.9, '#fff'); dot(c, 2.7, -8.4, 1, dark); dot(c, 7, -8.4, 1, dark);
+    } else {
+      limb(c, -2, -7, -2 + step * 3.5, 0, 3, dark); limb(c, 2, -7, 2 - step * 3.5, 0, 3, dark);
+      c.fillStyle = body; c.beginPath(); c.roundRect(-4.8, -15, 9.6, 9.5, 3); c.fill();
+      c.fillStyle = trim; c.fillRect(-4.8, -8.4, 9.6, 1.6);
+      dot(c, 0.6, -19, 4.6, skin);
+      if (hat !== 'visor') { dot(c, 2.2, -19, 0.75, dark); dot(c, 4.4, -19, 0.7, dark); }
+      if (hat === 'helm') { c.fillStyle = trim; c.beginPath(); c.arc(0.4, -19.6, 5.1, Math.PI, 0); c.fill(); c.fillRect(-4.7, -20, 3, 4); poly(c, '#d9533b', -1, -24, -6, -28, 1.5, -26.5); }
+      if (hat === 'visor') { c.fillStyle = body; c.beginPath(); c.arc(0.4, -19.8, 5, Math.PI, 0); c.fill(); c.fillStyle = '#123'; c.fillRect(-0.5, -20.6, 6, 2.8); c.fillStyle = '#6ff'; c.fillRect(1, -19.9, 4, 1.2); }
+      if (hat === 'wizard') { poly(c, body, -6.5, -21.5, 7, -21.5, -1.5, -33); c.fillStyle = trim; c.fillRect(-4.4, -23.2, 9, 1.5); }
+      if (hat === 'skull') { dot(c, 2.2, -19, 1.5, dark); dot(c, 4.7, -19, 1.2, dark); limb(c, 1, -15.7, 4, -15.7, 0.8, dark); }
+      if (hat === 'ears') { poly(c, body, -4, -21, -4.6, -27, 0, -23); poly(c, body, 1.5, -23, 4.6, -27, 5, -21); dot(c, 5, -17.8, 1.7, trim); limb(c, -5, -8, -9, -11 + step, 2.2, body); }
+      if (hat === 'tricorn') { poly(c, trim, -7.5, -22, 8.5, -22, 5, -26.5, 0, -25, -5, -27); dot(c, 1, -23.8, 1, '#fff'); }
+      if (hat === 'band') { dot(c, 0.4, -19.2, 4.9, body); c.fillStyle = skin; c.fillRect(0, -20.4, 5, 2.6); dot(c, 2.2, -19, 0.7, dark); dot(c, 4.3, -19, 0.7, dark); limb(c, -4, -21, -9, -20 + step, 1.4, trim); }
+      if (hat === 'horns') { poly(c, trim, -4, -21, -7, -28, -1, -23); poly(c, trim, 2, -23, 6.5, -28, 5, -21); }
+      if (hat === 'halo') { c.strokeStyle = '#ffd34d'; c.lineWidth = 1.3; c.beginPath(); c.ellipse(0.4, -26, 4.6, 1.6, 0, 0, TAU); c.stroke(); c.fillStyle = trim; c.beginPath(); c.ellipse(-7, -13, 5, 2.4, 0.7, 0, TAU); c.fill(); }
+      if (hat === 'crown') { poly(c, trim, -4.4, -21.5, -4.8, -27, -1.6, -24, 0.6, -28, 2.8, -24, 6, -27, 5.6, -21.5); }
+      if (hat === 'mask') { c.fillStyle = trim; c.fillRect(-3.6, -18, 8.8, 3.6); c.fillStyle = body; c.beginPath(); c.arc(0.4, -20, 4.9, Math.PI, 0); c.fill(); }
+      if (hat === 'beret') { c.fillStyle = body; c.beginPath(); c.ellipse(-0.8, -23, 6, 2.6, -0.15, 0, TAU); c.fill(); dot(c, 3, -23.2, 1, trim); }
+      if (hat === 'hood') { c.fillStyle = body; c.beginPath(); c.moveTo(-5.5, -14); c.quadraticCurveTo(-6, -27, 1, -26); c.quadraticCurveTo(6, -25, 4, -21.5); c.lineTo(0, -21); c.lineTo(-1, -14.5); c.fill(); if (look === 'cultista') { dot(c, 2.4, -19, 1, trim); dot(c, 4.6, -19, 0.9, trim); } }
+    }
+    const steel = look === 'futurista' ? '#6ff' : look === 'demonio' ? '#ffb14a' : '#dfe5e8', wood = '#7b5434';
+    c.save(); c.translate(5, -10.5);
+    if (role === 'tank') { limb(c, 0, 0, 5 + hit * 5, -1, 2.4, body); c.fillStyle = look === 'futurista' ? '#6ff9' : trim; c.beginPath(); c.roundRect(3 + hit * 5, -6.5, 5, 13, 2.2); c.fill(); c.fillStyle = body; c.fillRect(4.6 + hit * 5, -4, 1.7, 8); }
+    if (role === 'melee') { c.rotate(-0.9 + hit * 1.7); limb(c, 0, 0, 4, 0, 2.4, body); limb(c, 4, 0, 14, 0, 2.1, steel); limb(c, 4.8, -2.4, 4.8, 2.4, 1.6, wood); }
+    if (role === 'ranged') {
+      limb(c, 0, 0, 4, 0, 2.4, body);
+      if (['futurista', 'pirata', 'mercenario'].includes(look)) { limb(c, 2 - hit * 2, -0.5, 12 - hit * 2, -0.5, 2.4, dark); if (hit > 0.7) dot(c, 14, -0.5, 2.2, look === 'futurista' ? '#6ff' : '#ffd34d'); }
+      else { c.strokeStyle = wood; c.lineWidth = 1.6; c.beginPath(); c.arc(2, 0, 7, -1.2, 1.2); c.stroke(); limb(c, 4.5, -6.5, 4.5 - hit * 4, 0, 0.6, '#fff'); limb(c, 4.5 - hit * 4, 0, 4.5, 6.5, 0.6, '#fff'); }
+    }
+    if (role === 'special') { limb(c, 0, 0, 4, -1, 2.4, body); limb(c, 4, 8, 4, -10 - hit * 3, 1.6, wood); dot(c, 4, -12 - hit * 3, 2.8 + hit * 1.8, look === 'cultista' ? '#9fe04f' : '#ffd34d'); }
+    c.restore();
+    if (boss) { c.fillStyle = '#d9533b'; poly(c, '#d9533b', -5, -14, -13, -2 + step, -5, -4); }
+    c.restore();
+  }
+
+  const icons = {};
+  function portrait(key, look, role) {
+    const sp = RLSprites[key];
+    if (!icons[key]) {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d');
+      if (sp && sheet(sp)) { const S = Math.min(128 / sp.fw, 128 / sp.fh); c.drawImage(sheet(sp), 0, 0, sp.fw, sp.fh, 0, 0, sp.fw * S, sp.fh * S); }
+      else { c.scale(3.6, 3.6); c.translate(LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 15 : 14, 34.5); figure(c, look, role, 'idle', 0); }
+      if (sp && !sheet(sp)) return cv.toDataURL();
+      icons[key] = cv.toDataURL();
+    }
+    return icons[key];
+  }
+  const icon = id => portrait(id, D.UNITS[id].faction, D.UNITS[id].role);
+  const foeIcon = (kind, role) => portrait(kind + '_' + role, kind, role);
+  const sheets = {};
+  function sheet(sp) {
+    if (!sheets[sp.src]) { const im = new Image(); im.src = sp.src; sheets[sp.src] = im; }
+    const im = sheets[sp.src]; return im.complete && im.naturalWidth ? im : null;
+  }
+
+  function Renderer(canvas) {
+    const c = canvas.getContext('2d'), vis = new Map(), fx = [];
+    let W = 0, H = 0, dpr = 1, clock = 0, shake = 0;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    function resize() { dpr = Math.min(2, devicePixelRatio || 1); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
+    new ResizeObserver(resize).observe(canvas); resize();
+    const X = x => x / RL.FIELD_W * W, Y = y => H * 0.5 + y / RL.FIELD_H * H * 0.42;
+    const size = () => Math.min(W / 400, H / 210) * (W < 600 ? 1.5 : 1.25);
+
+    function scenery(kind) {
+      const p = PLACES[kind] || PLACES.camp, hz = H * 0.42;
+      c.fillStyle = p[0]; c.fillRect(0, 0, W, H);
+      dot(c, W * 0.78, H * 0.16, H * 0.07, '#fff6');
+      c.fillStyle = p[1];
+      if (kind === 'reino') { c.fillRect(W * 0.62, hz - H * 0.2, W * 0.26, H * 0.22); for (const k of [0.6, 0.72, 0.85]) { c.fillRect(W * k, hz - H * 0.3, W * 0.055, H * 0.32); poly(c, p[1], W * (k - 0.01), hz - H * 0.3, W * (k + 0.0275), hz - H * 0.4, W * (k + 0.065), hz - H * 0.3); } }
+      else if (kind === 'monstro') for (let i = 0; i < 9; i++) { const x = W * (i / 8), h = H * (0.18 + (i * 7 % 5) * 0.035); poly(c, p[1], x - W * 0.07, hz + 2, x, hz - h, x + W * 0.07, hz + 2); }
+      else if (kind === 'cultista') for (let i = 0; i < 6; i++) { const x = W * (0.08 + i * 0.17); c.fillStyle = p[1]; c.fillRect(x, hz - H * (0.16 + i % 3 * 0.05), W * 0.045, H * 0.3); dot(c, x + W * 0.022, hz - H * (0.19 + i % 3 * 0.05), 3, '#c6f27a'); }
+      else if (kind === 'camp') for (const k of [0.16, 0.36, 0.84]) { poly(c, p[1], W * (k - 0.09), hz + 3, W * k, hz - H * 0.17, W * (k + 0.09), hz + 3); poly(c, '#0003', W * (k - 0.02), hz + 3, W * k, hz - H * 0.11, W * (k + 0.02), hz + 3); }
+      else { c.beginPath(); c.moveTo(0, hz); for (let i = 0; i <= 8; i++) c.lineTo(W * i / 8, hz - H * (0.06 + (i * 5 % 4) * 0.045)); c.lineTo(W, hz + 2); c.lineTo(0, hz + 2); c.fill(); }
+      c.fillStyle = p[2]; c.fillRect(0, hz, W, H - hz);
+      c.fillStyle = p[3]; for (let i = 0; i < 26; i++) { const x = (i * 97 % 100) / 100 * W, y = hz + 8 + (i * 53 % 100) / 100 * (H - hz - 10); c.fillRect(x, y, 9 + i % 4 * 5, 2); }
+    }
+
+    function events(list) {
+      for (const e of list) {
+        const v = vis.get(e.uid);
+        if (e.t === 'atk') {
+          if (v) { v.anim = e.role === 'special' ? 'special' : 'attack'; v.at = 0; }
+          if (e.role === 'ranged' || e.role === 'special') fx.push({ k: 'shot', x: e.x, y: e.y, tx: e.tx, ty: e.ty, t: 0, d: 0.22, big: e.role === 'special', side: e.side });
+        }
+        if (e.t === 'hit') {
+          if (v) { v.flash = 0.12; if (v.anim === 'idle' || v.anim === 'walk') { v.anim = 'hurt'; v.at = 0; } }
+          if (fx.reduce((n, f) => n + (f.k === 'num'), 0) < (e.crit ? 9 : 6) && (e.crit || Math.random() < 0.45)) fx.push({ k: 'num', x: e.x + Math.random() * 26 - 13, y: e.y, s: fmt(e.v), t: 0, d: 0.7, crit: e.crit, side: e.side });
+        }
+        if (e.t === 'miss' && fx.length < 8) fx.push({ k: 'num', x: e.x, y: e.y, s: 'errou', t: 0, d: 0.6, miss: true });
+        if (e.t === 'boom') fx.push({ k: 'boom', x: e.x, y: e.y, r: e.r, t: 0, d: 0.3 });
+        if (e.t === 'revive') fx.push({ k: 'num', x: e.x, y: e.y, s: 'reviveu!', t: 0, d: 1, heal: true });
+        if (e.t === 'die' && v && v.u.boss && !calm.matches) shake = 0.4;
+      }
+    }
+    function drawUnit(v, s) {
+      const u = v.u, look = u.kind || D.UNITS[u.id].faction, k = s * u.size, key = u.kind ? u.kind + '_' + (u.boss ? 'boss' : u.role) : u.id;
+      const dead = v.anim === 'die', p = dead ? Math.min(1, v.at / 0.5) : 0;
+      c.save(); c.translate(X(v.x), Y(v.y)); c.globalAlpha = (u.clone ? 0.6 : 1) * (dead ? 1 - Math.max(0, v.at - 0.5) / 0.5 : 1);
+      c.fillStyle = '#0003'; c.beginPath(); c.ellipse(0, 0, 8 * k, 2.6 * k, 0, 0, TAU); c.fill();
+      if (u.side) c.scale(-1, 1);
+      const sp = RLSprites[key], im = sp && sheet(sp);
+      if (im) {
+        const [row, n, fps] = sp.anims[v.anim] || sp.anims.idle, once = dead || v.anim === 'attack' || v.anim === 'special', f = Math.floor(v.at * fps), h = 32 * k, w = h * sp.fw / sp.fh;
+        c.drawImage(im, (once ? Math.min(n - 1, f) : f % n) * sp.fw, row * sp.fh, sp.fw, sp.fh, -w / 2, -h, w, h);
+      } else {
+        c.scale(k, k); if (dead) c.rotate(-p * 1.5);
+        if (v.flash > 0 && !dead) c.filter = 'brightness(1.9)';
+        figure(c, look, u.role, v.anim, v.at + (v.anim === 'idle' ? u.uid : 0), u.boss);
+      }
+      c.restore();
+      if (dead) return;
+      const top = Y(v.y) - (LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 23 : 30) * k, bw = (u.boss ? 34 : 15) * s, x = X(v.x) - bw / 2;
+      if (u.hp < u.max || u.boss || u.shield) {
+        c.fillStyle = '#16211fcc'; c.fillRect(x - 1, top - 1, bw + 2, 5); c.fillStyle = u.side ? '#e2604a' : '#7fd069'; c.fillRect(x, top, bw * u.hp / u.max, 3);
+        if (u.shield) { c.fillStyle = '#bfe6ff'; c.fillRect(x, top, bw * Math.min(1, u.shield / u.max), 1.5); }
+      }
+      if (u.star > 1) { c.fillStyle = '#ffd34d'; for (let i = 0; i < u.star - 1; i++) { dot(c, X(v.x) + (i - (u.star - 2) / 2) * 5, top - 4, 1.9, '#5c3b00'); dot(c, X(v.x) + (i - (u.star - 2) / 2) * 5, top - 4, 1.4, '#ffd34d'); } }
+    }
+    function frame(run, dt, frozen) {
+      if (canvas.clientWidth !== W || canvas.clientHeight !== H) resize();
+      if (frozen) dt = 0;
+      clock += dt; shake = Math.max(0, shake - dt);
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const b = run.battle, s = size();
+      scenery(b ? b.opt.kind : 'camp');
+      if (shake) c.translate(Math.sin(clock * 70) * shake * 9, 0);
+      const list = b ? b.units : run.army.map((u, i) => ({ uid: 'c' + i + u.id, id: u.id, star: u.star, role: D.UNITS[u.id].role, side: 0, hp: 1, max: 1, size: 1 + (u.star - 1) * 0.13, x: 40 + (i * 0.618 % 1) * 320, y: 12 + (i * 37 % 85) }));
+      const live = new Set();
+      for (const u of list) {
+        let v = vis.get(u.uid);
+        if (!v) { if (u.hp <= 0) continue; v = { x: u.x, y: u.y, anim: 'idle', at: 0, flash: 0 }; vis.set(u.uid, v); }
+        live.add(u.uid); v.u = u; v.at += dt; v.flash -= dt;
+        const k = Math.min(1, dt * 12), dx = u.x - v.x, dy = u.y - v.y; v.x += dx * k; v.y += dy * k;
+        if (u.hp <= 0) { if (v.anim !== 'die') { v.anim = 'die'; v.at = 0; } continue; }
+        if (v.anim === 'die') { v.anim = 'idle'; v.at = 0; }
+        const busy = (v.anim === 'attack' || v.anim === 'special') && v.at < 0.32 || v.anim === 'hurt' && v.at < 0.14;
+        if (!busy) { const a = Math.hypot(dx, dy) > 0.8 ? 'walk' : 'idle'; if (a !== v.anim) { v.anim = a; v.at = 0; } }
+      }
+      for (const id of vis.keys()) if (!live.has(id)) vis.delete(id);
+      [...vis.values()].filter(v => v.anim !== 'die' || v.at < 1).sort((a, z) => a.y - z.y).forEach(v => drawUnit(v, s));
+      for (let i = fx.length - 1; i >= 0; i--) {
+        const f = fx[i]; f.t += dt; const p = f.t / f.d;
+        if (p >= 1 || !b) { fx.splice(i, 1); continue; }
+        if (f.k === 'shot') { const x = f.x + (f.tx - f.x) * p, y = f.y + (f.ty - f.y) * p; dot(c, X(x), Y(y) - 11 * s - Math.sin(p * Math.PI) * (f.big ? 22 : 6), (f.big ? 4 : 2) * s, f.big ? '#ffb14a' : f.side ? '#ffd9d0' : '#fff'); }
+        if (f.k === 'boom') { c.globalAlpha = 1 - p; c.strokeStyle = '#ffcf5a'; c.lineWidth = 3; c.beginPath(); c.ellipse(X(f.x), Y(f.y) - 5 * s, X(f.r) * p, X(f.r) * p * 0.5, 0, 0, TAU); c.stroke(); c.globalAlpha = 1; }
+        if (f.k === 'num') {
+          c.globalAlpha = Math.min(1, (1 - p) * 2); c.font = `700 ${Math.round((f.crit ? 17 : 12) * Math.max(0.85, s * 0.8))}px "Bahnschrift","Roboto Condensed","Avenir Next Condensed","Arial Narrow",sans-serif`; c.textAlign = 'center';
+          c.lineWidth = 3; c.strokeStyle = '#16211f'; c.fillStyle = f.heal ? '#a8f08f' : f.miss ? '#d5ddd8' : f.crit ? '#ffd34d' : f.side ? '#fff' : '#ff9d8a';
+          const x = X(f.x), y = Y(f.y) - 26 * s - p * 20; c.strokeText(f.s, x, y); c.fillText(f.s, x, y); c.globalAlpha = 1;
+        }
+      }
+      if (b && b.end && !b.demo) {
+        c.font = `700 ${Math.round(Math.min(44, W * 0.09))}px "Bahnschrift","Roboto Condensed","Avenir Next Condensed","Arial Narrow",sans-serif`; c.textAlign = 'center'; c.lineWidth = 7; c.strokeStyle = '#16211f'; c.fillStyle = b.won ? '#ffd34d' : '#ff8a73';
+        const m = b.won ? 'Vitória!' : 'A legião caiu'; c.strokeText(m, W / 2, H * 0.32); c.fillText(m, W / 2, H * 0.32);
+      }
+    }
+    return { frame, events };
+  }
+  function fmt(n) { n = Math.round(n); return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' mi' : n >= 1e4 ? (n / 1e3).toFixed(1).replace('.', ',') + ' mil' : String(n); }
+  window.RLRender = { Renderer, icon, foeIcon, fmt };
+})();

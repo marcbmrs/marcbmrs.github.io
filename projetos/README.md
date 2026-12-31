@@ -35,3 +35,4 @@ Cada projeto deve manter seu próprio `README.md` com a rota concreta, finalidad
 - [Espaço Kids Viamão](espaco-kids-viamao/README.md) — prévia conceitual "Missão Contraturno" (noindex) em https://marcosdevweb.com.br/projetos/espaco-kids-viamao/
 - [Casa Tradição Goulart](casa-tradicao-goulart/README.md) — conceito de site (noindex) em https://marcosdevweb.com.br/projetos/casa-tradicao-goulart/
 - [AKVA Solutions](akva-solutions/README.md) — conceito de loja sob encomenda (noindex) em https://marcosdevweb.com.br/projetos/akva-solutions/
+- [Random Legion](random-legion/README.md) — protótipo de jogo próprio (noindex) em https://marcosdevweb.com.br/projetos/random-legion/

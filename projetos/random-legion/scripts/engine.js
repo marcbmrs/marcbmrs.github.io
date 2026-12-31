@@ -1,0 +1,447 @@
+// Regras do jogo, sem tela. Todo o estado e JSON puro: da para salvar, carregar e simular.
+(function (root) {
+  const D = root.RLData || require('./data.js');
+  const { RARITIES, ROLES, FACTIONS, UNITS, BLESSINGS, RELICS, ORIGINS, ENEMIES, UPGRADES, ROLE_IDS } = D;
+  const DT = 0.1, FIELD_W = 400, FIELD_H = 100, BASE_CAP = 16, MAX_STAR = 6, FURY_AT = 40, AUTO_WAIT = 2.5;
+  const TIERS = [3, 8, 18, 40];
+  const GROWTH = 1.2;
+  const byId = list => Object.fromEntries(list.map(x => [x.id, x]));
+  const BLESS = byId(BLESSINGS), REL = byId(RELICS), ORI = byId(ORIGINS);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // ---------- sorteio ----------
+  function rnd(run) {
+    run.rng = (run.rng + 0x6D2B79F5) | 0;
+    let t = Math.imul(run.rng ^ (run.rng >>> 15), 1 | run.rng);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const pick = (run, list) => list[Math.floor(rnd(run) * list.length)];
+  function weighted(run, list, weight) {
+    const ws = list.map(weight), total = ws.reduce((a, b) => a + b, 0);
+    let x = rnd(run) * total;
+    for (let i = 0; i < list.length; i++) if ((x -= ws[i]) < 0) return list[i];
+    return list[list.length - 1];
+  }
+  function rollRarity(run, luck, min) {
+    const l = Math.max(-0.7, luck);
+    const idx = RARITIES.map((_, i) => i).filter(i => i >= (min || 0));
+    return weighted(run, idx, i => RARITIES[i].w * Math.max(0.05, 1 + l * i * 0.6));
+  }
+  // Sorteia da raridade pedida ou, se nao houver nada, da mais proxima abaixo.
+  function pickByRarity(run, list, luck, min) {
+    if (!list.length) return null;
+    const r = rollRarity(run, luck, min);
+    for (let i = r; i >= 0; i--) { const c = list.filter(x => x.r === i); if (c.length) return pick(run, c); }
+    return pick(run, list);
+  }
+
+  // ---------- progresso permanente ----------
+  function newMeta() {
+    return { v: 1, glory: 0, factions: [], upgrades: {}, seen: {}, runs: 0, best: 0, style: {}, risk: 1 };
+  }
+  const level = (meta, id) => meta.upgrades[id] || 0;
+  const upgradeCost = (meta, id) => Math.round(UPGRADES[id].cost * Math.pow(1.6, level(meta, id)));
+  function buyUpgrade(meta, id) {
+    const c = upgradeCost(meta, id);
+    if (level(meta, id) >= UPGRADES[id].max || meta.glory < c) return false;
+    meta.glory -= c; meta.upgrades[id] = level(meta, id) + 1; return true;
+  }
+  function unlockFaction(meta, f) {
+    const c = FACTIONS[f] && FACTIONS[f].lock;
+    if (!c || meta.factions.includes(f) || meta.glory < c) return false;
+    meta.glory -= c; meta.factions.push(f); return true;
+  }
+  const openFactions = meta => Object.keys(FACTIONS).filter(f => !FACTIONS[f].hidden && (!FACTIONS[f].lock || meta.factions.includes(f)));
+
+  // ---------- exercito e bonus ----------
+  const unitStrength = u => Math.pow(3, u.star - 1);
+  function factionStrength(run) {
+    const c = {};
+    for (const u of run.army) { const f = UNITS[u.id].faction; c[f] = (c[f] || 0) + unitStrength(u); }
+    return c;
+  }
+  const tierOf = n => TIERS.filter(t => n >= t).length;
+  // Cada bonus com a sua procedencia. mods() e sempre a soma desta lista.
+  function sources(run) {
+    const out = [], fs = factionStrength(run);
+    const add = (type, id, src, k) => { const m = {}; for (const x in src) if (src[x] * k) m[x] = src[x] * k; if (Object.keys(m).length) out.push({ type, id, mods: m }); };
+    add('origin', run.origin, ORI[run.origin].mods, 1);
+    for (const f in fs) add('synergy', f, FACTIONS[f].trait, tierOf(fs[f]));
+    for (const b of run.blessings) add('blessing', b.id, BLESS[b.id].mods, b.q);
+    for (const r of run.relics) add('relic', r.id, REL[r.id].mods, r.q);
+    add('train', 'train', { dmg: 0.06, hp: 0.06 }, run.train);
+    add('upgrade', 'upgrade', run.metaMods, 1);
+    const sum = k => out.reduce((a, x) => a + (x.mods[k] || 0), 0);
+    const chaos = sum('chaos') * Object.keys(fs).length, greed = sum('greed') * Math.min(5, run.gold / 100);
+    const solo = sum('solo') * Math.max(0, BASE_CAP + Math.round(sum('cap')) - run.army.length);
+    add('derived', 'chaos', { dmg: chaos }, 1); add('derived', 'greed', { dmg: greed }, 1); add('derived', 'solo', { dmg: solo }, 1);
+    return out;
+  }
+  function mods(run) {
+    const m = {};
+    for (const x of sources(run)) for (const k in x.mods) m[k] = (m[k] || 0) + x.mods[k];
+    m.clones = Math.round(m.clones || 0); m.cap = Math.round(m.cap || 0);
+    return m;
+  }
+  const capOf = run => BASE_CAP + (mods(run).cap || 0);
+  function addUnit(run, id, star) {
+    run.army.push({ id, star: star || 1 });
+    see(run, 'u:' + id);
+    for (let merged = true; merged;) {
+      merged = false;
+      for (const u of run.army) {
+        const same = run.army.filter(x => x.id === u.id && x.star === u.star);
+        if (same.length >= 3 && u.star < MAX_STAR) {
+          let n = 3;
+          run.army = run.army.filter(x => !(n > 0 && x.id === u.id && x.star === u.star && n--));
+          run.army.push({ id: u.id, star: u.star + 1 });
+          merged = true; break;
+        }
+      }
+    }
+    while (run.army.length > capOf(run)) {
+      let worst = 0;
+      run.army.forEach((u, i) => { if (u.star < run.army[worst].star) worst = i; });
+      run.army.splice(worst, 1); run.gold += 6;
+    }
+  }
+  const see = (run, key) => { if (!run.seenNew.includes(key)) run.seenNew.push(key); };
+  const quality = run => Math.round((0.8 + rnd(run) * 0.5) * 100) / 100;
+
+  // ---------- partida ----------
+  function newRun(meta, seed) {
+    const run = {
+      seed: seed >>> 0, rng: seed | 0, phase: 'origin', wave: 1, gold: 15 + level(meta, 'ouro') * 12, train: 0, army: [],
+      blessings: [], relics: [], factions: openFactions(meta), pack: level(meta, 'proibidas'), metaMods: {}, freeRolls: 1 + level(meta, 'rerolar'),
+      rolls: 0, time: 0, wait: 0, kills: 0, bosses: 0, seenNew: [], options: [], shop: [], battle: null, last: null, log: [], uid: 1,
+    };
+    for (const id in UPGRADES) if (UPGRADES[id].mods) for (const k in UPGRADES[id].mods) run.metaMods[k] = (run.metaMods[k] || 0) + UPGRADES[id].mods[k] * level(meta, id);
+    const o = pickByRarity(run, ORIGINS, 0.6 + (run.metaMods.luck || 0));
+    run.origin = o.id; see(run, 'o:' + o.id);
+    run.gold += o.gold || 0;
+    for (const spec of o.units) {
+      const [f0, n] = spec.split(':');
+      const f = f0 === '*' ? pick(run, run.factions) : f0;
+      for (let i = 0; i < +n; i++) addUnit(run, f + '_' + (o.role || (+n >= 3 && i < 3 ? ['tank', 'melee', 'ranged'][i] : pick(run, ROLE_IDS))), o.star);
+    }
+    for (let i = 0; i < (o.relics || 0); i++) gainRelic(run, pickByRarity(run, RELICS.filter(r => r.src !== 'chefe'), 0.5));
+    return run;
+  }
+  function gainRelic(run, r, q) { if (r) { run.relics.push({ id: r.id, q: q || quality(run) }); see(run, 'r:' + r.id); } }
+
+  function makeShop(run) {
+    const mine = Object.keys(factionStrength(run)).filter(f => run.factions.includes(f));
+    run.shop = [0, 1, 2].map(() => {
+      const f = mine.length && rnd(run) < 0.5 ? pick(run, mine) : pick(run, run.factions);
+      const role = pick(run, ROLE_IDS);
+      const star = rnd(run) < Math.min(0.75, run.wave * 0.025) ? (rnd(run) < Math.min(0.4, run.wave * 0.008) ? 3 : 2) : 1;
+      return { id: f + '_' + role, star, price: Math.round(ROLES[role].price * Math.pow(2.6, star - 1)), sold: false };
+    });
+  }
+  const isBoss = wave => wave % 5 === 0;
+  function makeMap(run) {
+    run.phase = 'map'; run.wait = 0;
+    const kinds = Object.keys(ENEMIES);
+    run.options = [];
+    const n = isBoss(run.wave) ? 2 : 3;
+    for (let i = 0; i < n; i++) {
+      const kind = kinds.splice(Math.floor(rnd(run) * kinds.length), 1)[0];
+      const danger = isBoss(run.wave) ? 1 : [0, 1, 2][i];
+      run.options.push({ kind, danger, boss: isBoss(run.wave), place: isBoss(run.wave) ? ENEMIES[kind].boss : pick(run, ENEMIES[kind].places) });
+    }
+    makeShop(run);
+  }
+
+  const DANGER = [{ name: 'Tranquilo', pow: 0.82, gold: 0.75, luck: -0.1 }, { name: 'Equilibrado', pow: 1, gold: 1, luck: 0.25 }, { name: 'Perigoso', pow: 1.24, gold: 1.45, luck: 0.9 }];
+  function makeFoes(run, opt) {
+    const E = ENEMIES[opt.kind], w = run.wave, weak = clamp(mods(run).weak || 0, 0, 0.6);
+    const pow = 0.8 * Math.pow(GROWTH, w - 1) * DANGER[opt.danger].pow;
+    const n = Math.max(1, Math.round((3 + Math.min(11, w * 0.4)) * E.n * (opt.boss ? 0.6 : 1)));
+    const foes = [];
+    const push = (role, k, boss) => {
+      const R = ROLES[role], hp = Math.round(R.hp * E.hp * pow * k * (1 - weak));
+      foes.push({ kind: opt.kind, role, boss: !!boss, name: boss ? E.boss : E.units[ROLE_IDS.indexOf(role)], hp, max: hp, dmg: R.dmg * E.dmg * pow * (boss ? 2.1 : 1), size: boss ? 2.3 : E.hp > 1.5 ? 1.4 : 1 });
+    };
+    if (opt.boss) push('melee', 7 / E.hp, true);
+    for (let i = 0; i < n; i++) push(i % 4 === 0 ? 'tank' : i % 4 === 1 ? 'ranged' : i % 4 === 2 ? 'melee' : pick(run, ROLE_IDS), 1);
+    return foes;
+  }
+  function startBattle(run, opt) {
+    const m = mods(run), units = [];
+    const spawn = (u, clone) => {
+      const U = UNITS[u.id], R = ROLES[U.role], k = Math.pow(2.6, u.star - 1);
+      const own = (m['f_' + U.faction] || 0) + (m['r_' + U.role] || 0);
+      const hp = Math.round(R.hp * k * Math.max(0.2, 1 + (m.hp || 0) + own));
+      units.push({ uid: run.uid++, side: 0, id: u.id, name: U.name, role: U.role, star: u.star, clone: !!clone, hp, max: hp, shield: Math.round(hp * (m.shield || 0)),
+        dmg: R.dmg * k * Math.max(0.2, 1 + (m.dmg || 0) + own), size: 1 + (u.star - 1) * 0.13 });
+    };
+    run.army.forEach(u => spawn(u));
+    for (let i = 0; i < m.clones && run.army.length; i++) spawn(pick(run, run.army), true);
+    for (const f of makeFoes(run, opt)) units.push(Object.assign({ uid: run.uid++, side: 1, shield: 0 }, f));
+    const rows = { tank: 0, melee: 1, special: 2, ranged: 3 };
+    for (const side of [0, 1]) {
+      const list = units.filter(u => u.side === side);
+      list.forEach((u, i) => {
+        const back = 18 + rows[u.role] * 26 + rnd(run) * 10;
+        u.x = side ? FIELD_W / 2 + 40 + back : FIELD_W / 2 - 40 - back;
+        u.y = u.boss ? FIELD_H / 2 : ((i * 37) % 90) + 5 + rnd(run) * 4;
+        u.cool = 0.3 + rnd(run) * 0.8; u.tgt = 0; u.used = false;
+      });
+    }
+    run.battle = { opt, t: 0, units, end: 0, won: false, killed: 0, m, em: ENEMIES[opt.kind].mods };
+    run.phase = 'battle'; run.wait = 0;
+  }
+
+  function hurt(run, b, a, d, raw, ev, extra) {
+    if (d.hp <= 0) return;
+    const def = d.side ? b.em : b.m, atk = a.side ? b.em : b.m;
+    if (!extra && rnd(run) < clamp(def.dodge || 0, 0, 0.6)) { if (ev) ev.push({ t: 'miss', x: d.x, y: d.y, uid: d.uid }); return; }
+    let v = raw * (0.9 + rnd(run) * 0.2), crit = false;
+    if (!extra && rnd(run) < (atk.crit || 0) + 0.03) { crit = true; v *= 1.6 + (atk.critd || 0); }
+    if (d.boss) v *= 1 + (atk.boss || 0);
+    v *= 1 - clamp(def.armor || 0, 0, 0.7);
+    if (b.t > FURY_AT) v *= 1 + (b.t - FURY_AT) * 0.12;
+    v = Math.max(1, Math.round(v));
+    const s = Math.min(d.shield, v); d.shield -= s; d.hp -= v - s;
+    if (!d.boss && d.hp > 0 && d.hp < d.max * clamp(atk.execute || 0, 0, 0.35)) d.hp = 0;
+    if (ev) ev.push({ t: 'hit', from: a.uid, uid: d.uid, x: d.x, y: d.y, v, crit, side: d.side });
+    if (a.hp > 0 && atk.leech) a.hp = Math.min(a.max, a.hp + v * atk.leech);
+    if (!extra && def.thorns && a.hp > 0) hurt(run, b, d, a, v * def.thorns, ev, true);
+    if (d.hp <= 0) {
+      if (!d.used && !d.boss && rnd(run) < (def.revive || 0)) { d.used = true; d.hp = Math.round(d.max * 0.5); if (ev) ev.push({ t: 'revive', x: d.x, y: d.y }); return; }
+      d.hp = 0;
+      if (d.side) { b.killed++; run.kills++; }
+      if (ev) ev.push({ t: 'die', uid: d.uid, x: d.x, y: d.y, side: d.side });
+    }
+  }
+  function stepBattle(run, dt, ev) {
+    const b = run.battle; b.t += dt;
+    if (b.end) { b.end -= dt; if (b.end <= 0) finishBattle(run); return; }
+    const alive = [[], []];
+    for (const u of b.units) if (u.hp > 0) alive[u.side].push(u);
+    for (const u of b.units) {
+      if (u.hp <= 0) continue;
+      const own = u.side ? b.em : b.m, R = ROLES[u.role], foes = alive[1 - u.side];
+      if (own.regen && b.t < FURY_AT) u.hp = clamp(u.hp + u.max * own.regen * dt, 1, u.max);
+      let t = null, best = 1e9;
+      for (const f of foes) if (f.hp > 0) { const dx = f.x - u.x, dy = f.y - u.y, d = dx * dx + dy * dy * 2; if (d < best) { best = d; t = f; } }
+      if (!t) continue;
+      // Afasta quem esta empilhado, dos dois lados, para a briga ficar legivel.
+      for (const o of b.units) if (o !== u && o.hp > 0 && Math.abs(o.x - u.x) < 13 && Math.abs(o.y - u.y) < 11) {
+        u.y = clamp(u.y + (u.y > o.y || (u.y === o.y && u.uid > o.uid) ? 1 : -1) * 16 * dt, 0, FIELD_H);
+        if (o.side === u.side) u.x = clamp(u.x + (u.x > o.x ? 1 : -1) * 6 * dt, 8, FIELD_W - 8);
+      }
+      const dist = Math.sqrt(best), reach = R.range + (t.size - 1) * 12;
+      u.cool -= dt * (u.side ? 1 - clamp(b.m.slow || 0, 0, 0.6) : Math.max(0.3, 1 + (own.aspd || 0)));
+      if (dist > reach) {
+        const s = R.speed * dt / dist; u.x += (t.x - u.x) * s; u.y += (t.y - u.y) * s;
+      } else if (u.cool <= 0) {
+        u.cool += R.cd; if (u.cool < 0) u.cool = 0;
+        if (ev) ev.push({ t: 'atk', uid: u.uid, to: t.uid, role: u.role, x: u.x, y: u.y, tx: t.x, ty: t.y, side: u.side });
+        const area = R.area || (rnd(run) < (own.splash || 0) ? 34 : 0), tx = t.x, ty = t.y;
+        hurt(run, b, u, t, u.dmg, ev);
+        if (area) {
+          if (ev) ev.push({ t: 'boom', x: tx, y: ty, r: area });
+          for (const f of foes) if (f !== t && f.hp > 0 && Math.hypot(f.x - tx, f.y - ty) < area) hurt(run, b, u, f, u.dmg * 0.5, ev, true);
+        }
+      }
+    }
+    const a = b.units.some(u => u.side === 0 && u.hp > 0), e = b.units.some(u => u.side === 1 && u.hp > 0);
+    if (!a || !e) { b.won = a; b.end = 1.4; }
+  }
+
+  function finishBattle(run) {
+    const b = run.battle, opt = b.opt, E = ENEMIES[opt.kind], m = b.m, dg = DANGER[opt.danger];
+    run.last = { won: b.won, place: opt.place, gold: 0, drops: [], recruits: [] };
+    run.battle = null;
+    if (!b.won) { run.phase = 'over'; run.wait = 0; run.glory = gloryOf(run); return; }
+    const gold = Math.round((9 + run.wave * 2.2) * E.gold * dg.gold * (opt.boss ? 2 : 1) * Math.max(0.1, 1 + (m.gold || 0)));
+    run.gold += gold; run.last.gold = gold;
+    if (opt.boss) run.bosses++;
+    const luck = (m.luck || 0) + dg.luck + (opt.boss ? 1.2 : 0);
+    if (opt.boss || rnd(run) < 0.12 + Math.max(0, luck) * 0.08) {
+      const src = opt.boss && rnd(run) < 0.5 ? 'chefe' : opt.kind;
+      const r = pickByRarity(run, RELICS.filter(x => x.src === src), luck);
+      gainRelic(run, r); run.last.drops.push(r.id);
+    }
+    for (let i = 0; i < b.killed && run.last.recruits.length < 2; i++) if (rnd(run) < clamp(m.recruit || 0, 0, 0.5)) {
+      const id = 'renegado_' + pick(run, ROLE_IDS); addUnit(run, id, run.wave > 12 ? 2 : 1); run.last.recruits.push(id);
+    }
+    makeRewards(run, opt.kind, luck, opt.boss ? 2 : 0);
+  }
+  function makeRewards(run, kind, luck, min) {
+    run.rewardCtx = { kind, luck, min };
+    const E = ENEMIES[kind], types = Object.keys(E.pick), out = [];
+    for (let guard = 0; out.length < 3 && guard < 60; guard++) {
+      const type = weighted(run, types, t => E.pick[t]);
+      let o;
+      if (type === 'unit') {
+        const r = rollRarity(run, luck, Math.min(min, 2)), mine = Object.keys(factionStrength(run)).filter(f => run.factions.includes(f));
+        const f = mine.length && rnd(run) < 0.45 ? pick(run, mine) : pick(run, run.factions);
+        const base = (run.wave >= 22 ? 3 : run.wave >= 9 ? 2 : 1) + (r >= 3 ? 1 : 0) + (kind === 'mercenario' && rnd(run) < 0.3 ? 1 : 0);
+        o = { type, r, id: f + '_' + pick(run, ROLE_IDS), star: Math.min(MAX_STAR, base), n: r === 0 ? 2 : r >= 4 ? 4 : r === 3 ? 2 : r + 1 };
+      } else if (type === 'blessing') {
+        const pool = BLESSINGS.filter(x => (!x.pack || run.pack) && (!x.faction || run.factions.includes(x.faction)) && (x.r < 3 || !run.blessings.some(y => y.id === x.id)));
+        const x = pickByRarity(run, pool, luck + (kind === 'cultista' ? 0.6 : 0), min); o = { type, r: x.r, id: x.id, q: quality(run) };
+      } else {
+        const x = pickByRarity(run, RELICS.filter(y => y.src === kind), luck, min); o = { type, r: x.r, id: x.id, q: quality(run) };
+      }
+      if (!out.some(y => y.type === o.type && y.id === o.id)) out.push(o);
+    }
+    run.options = out; run.phase = 'reward'; run.wait = 0;
+  }
+  const optionTags = o => o.type === 'unit' ? [UNITS[o.id].faction, UNITS[o.id].role] : (o.type === 'relic' ? REL : BLESS)[o.id].tags.map(t => t.replace(/^[fr]_/, ''));
+  function applyReward(run, o) {
+    if (o.type === 'unit') for (let i = 0; i < o.n; i++) addUnit(run, o.id, o.star);
+    else if (o.type === 'relic') gainRelic(run, REL[o.id], o.q);
+    else {
+      run.blessings.push({ id: o.id, q: o.q }); see(run, 'b:' + o.id);
+      const to = BLESS[o.id].convert;
+      if (to) { // metade das outras faccoes atravessa o portal
+        const others = run.army.filter(u => UNITS[u.id].faction !== to).sort((a, b) => b.star - a.star);
+        const move = others.slice(0, Math.ceil(others.length / 2));
+        run.army = run.army.filter(u => !move.includes(u));
+        for (const u of move) addUnit(run, to + '_' + UNITS[u.id].role, u.star);
+      }
+    }
+  }
+  // Partida comecada e terminada sem o jogador vale 15%, para nao liberar tudo dormindo.
+  const gloryOf = run => Math.round(((run.wave - 1) + run.bosses * 4) * (run.alone ? 0.15 : 1));
+
+  // ---------- acoes do jogador ----------
+  // Escolhas manuais ensinam o estilo; as automaticas nunca mudam o que foi aprendido.
+  function learn(meta, tags) {
+    for (const k in meta.style) meta.style[k] *= 0.97;
+    for (const t of tags) meta.style[t] = (meta.style[t] || 0) + 1;
+  }
+  function choose(game, i, auto) {
+    const { run, meta } = game;
+    if (run.phase === 'origin') { makeMap(run); return true; }
+    const o = run.options[i];
+    if (!o) return false;
+    if (run.phase === 'reward') {
+      if (!auto) learn(meta, optionTags(o));
+      applyReward(run, o);
+      if (auto) run.log.push({ wave: run.wave, o });
+      run.wave++; makeMap(run); return true;
+    }
+    if (run.phase === 'map') {
+      if (!auto && !o.boss) { meta.risk = meta.risk * 0.85 + o.danger * 0.15; learn(meta, ['e_' + o.kind]); }
+      startBattle(run, o); return true;
+    }
+    return false;
+  }
+  function buy(game, i, auto) {
+    const { run, meta } = game, s = run.shop[i];
+    if (run.phase !== 'map' || !s || s.sold || run.gold < s.price) return false;
+    if (!auto) learn(meta, [UNITS[s.id].faction, UNITS[s.id].role]);
+    run.gold -= s.price; s.sold = true; addUnit(run, s.id, s.star); return true;
+  }
+  const trainCost = run => Math.round(18 * Math.pow(1.17, run.train));
+  function train(run) {
+    if (run.phase !== 'map' || run.gold < trainCost(run)) return false;
+    run.gold -= trainCost(run); run.train++; return true;
+  }
+  const rerollCost = run => run.freeRolls > 0 ? 0 : 8 + run.rolls * 4;
+  function reroll(run) {
+    const c = rerollCost(run);
+    if ((run.phase !== 'reward' && run.phase !== 'map') || run.gold < c) return false;
+    run.gold -= c; if (run.freeRolls > 0) run.freeRolls--; else run.rolls++;
+    if (run.phase === 'map') makeShop(run); else makeRewards(run, run.rewardCtx.kind, run.rewardCtx.luck, run.rewardCtx.min);
+    return true;
+  }
+  // Entrega a gloria e as descobertas uma unica vez.
+  function bank(game) {
+    const { run, meta } = game;
+    if (run.banked) return 0;
+    const g = gloryOf(run);
+    run.banked = true; meta.glory += g; meta.runs++; meta.best = Math.max(meta.best, run.wave);
+    for (const k of run.seenNew) meta.seen[k] = (meta.seen[k] || 0) + 1;
+    return g;
+  }
+  function restart(game, seed) { bank(game); game.run = newRun(game.meta, seed); }
+
+  // ---------- escolha automatica ----------
+  function scoreOption(game, o) {
+    const { run, meta } = game, fs = factionStrength(run);
+    const total = Object.values(meta.style).reduce((a, b) => a + b, 0) || 1;
+    let s = 1 + o.r * 0.8 + (o.q || 1) * 0.3;
+    for (const t of optionTags(o)) s += 6 * (meta.style[t] || 0) / total + (fs[t] ? 0.5 + Math.min(1.5, fs[t] / 12) : 0);
+    if (o.type === 'unit') s += (run.army.length < capOf(run) ? 0.9 : 0) + (run.army.some(u => u.id === o.id && u.star === o.star) ? 0.8 : 0);
+    return s;
+  }
+  function power(list) { return Math.sqrt(list.reduce((a, u) => a + u.hp, 0) * list.reduce((a, u) => a + u.dmg / ROLES[u.role].cd, 0)); }
+  function armyPower(run) {
+    const m = mods(run);
+    const list = run.army.map(u => {
+      const U = UNITS[u.id], R = ROLES[U.role], k = Math.pow(2.6, u.star - 1), own = (m['f_' + U.faction] || 0) + (m['r_' + U.role] || 0);
+      return { role: U.role, hp: R.hp * k * Math.max(0.2, 1 + (m.hp || 0) + own) / (1 - clamp(m.armor || 0, 0, 0.7)) / (1 - clamp(m.dodge || 0, 0, 0.6)), dmg: R.dmg * k * Math.max(0.2, 1 + (m.dmg || 0) + own) * Math.max(0.3, 1 + (m.aspd || 0)) * (1 + (m.crit || 0) * (0.6 + (m.critd || 0))) };
+    });
+    return Math.round(power(list));
+  }
+  function foePower(run, opt) { // usa uma copia do sorteio para nao alterar a partida
+    const save = run.rng, p = power(makeFoes(run, opt)); run.rng = save; return Math.round(p);
+  }
+  function autoAct(game) {
+    const { run, meta } = game;
+    if (run.phase === 'origin') return choose(game, 0, true);
+    if (run.phase === 'reward') {
+      let bi = 0, bs = -1;
+      run.options.forEach((o, i) => { const s = scoreOption(game, o); if (s > bs) { bs = s; bi = i; } });
+      return choose(game, bi, true);
+    }
+    if (run.phase === 'map') {
+      for (let guard = 0; guard < 30; guard++) {
+        const offers = run.shop.map((s, i) => ({ i, s, v: scoreOption(game, { type: 'unit', r: s.star - 1, id: s.id, star: s.star }) }))
+          .filter(x => !x.s.sold && x.s.price <= run.gold && (run.army.length < capOf(run) || run.army.some(u => u.id === x.s.id && u.star === x.s.star))).sort((a, b) => b.v - a.v);
+        if (offers.length && (offers[0].s.price <= trainCost(run) * 1.3)) buy(game, offers[0].i, true);
+        else if (!train(run)) break;
+      }
+      const mine = armyPower(run);
+      let bi = 0, bs = -1e9;
+      run.options.forEach((o, i) => {
+        const ratio = mine / foePower(run, o);
+        const s = -Math.abs(o.danger - meta.risk) + (meta.style['e_' + o.kind] || 0) * 0.05 - (ratio < 1.25 ? (1.25 - ratio) * 8 : 0);
+        if (s > bs) { bs = s; bi = i; }
+      });
+      return choose(game, bi, true);
+    }
+    return false;
+  }
+
+  // Avanca o jogo em um passo fixo.
+  function tick(game, auto, ev) {
+    const run = game.run;
+    if (run.phase === 'over') return;
+    run.time += DT;
+    if (run.phase === 'battle') stepBattle(run, DT, ev);
+    else if (auto && (run.wait += DT) >= AUTO_WAIT) autoAct(game);
+  }
+  // Retoma o tempo ausente em pedacos, para a tela nao travar.
+  function startAway(game, seconds) {
+    const cap = 8 * 3600;
+    return { left: Math.min(seconds, cap), total: Math.min(seconds, cap), from: game.run.wave, runs: [], battles: 0, picks: [], glory: 0 };
+  }
+  function stepAway(game, job, maxTicks) {
+    for (let i = 0; i < maxTicks && job.left > 0; i++) {
+      if (game.run.phase === 'over') {
+        const g = bank(game); job.glory += g; job.runs.push({ wave: game.run.wave, origin: game.run.origin, glory: g }); job.picks = [];
+        game.run = newRun(game.meta, (game.run.seed * 48271 + 11) >>> 0);
+        game.run.alone = true;
+      }
+      const n = game.run.log.length, w = game.run.wave;
+      tick(game, true); job.left -= DT;
+      if (game.run.log.length > n) job.picks.push(game.run.log[n]);
+      if (game.run.wave > w) job.battles++;
+    }
+    if (job.left > 0) return false;
+    if (game.run.phase !== 'over') game.run.alone = false; // o jogador voltou e assume a partida
+    return true;
+  }
+
+  const api = { DT, FIELD_W, FIELD_H, TIERS, DANGER, MAX_STAR, FURY_AT, AUTO_WAIT, BLESS, REL, ORI, newMeta, newRun, mods, sources, capOf, factionStrength, tierOf, addUnit, choose, buy, train, trainCost, reroll, rerollCost,
+    restart, bank, gloryOf, buyUpgrade, upgradeCost, unlockFaction, openFactions, autoAct, tick, startAway, stepAway, armyPower, foePower, level, makeMap, rnd, scoreOption, optionTags, applyReward };
+  root.RL = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
