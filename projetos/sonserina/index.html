@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07110f">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Sonserina · A terceira batida | conceito de fã da Marcos Dev</title>
+    <meta name="description" content="A parede bate um ritmo. Repete sem errar três vezes e ela se abre. Conceito independente de fã, criado pela Marcos Dev.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Marcos Dev">
+    <meta property="og:title" content="Sonserina · A terceira batida">
+    <meta property="og:description" content="A parede bate um ritmo. Repete sem errar três vezes e ela se abre. Conceito independente de fã, criado pela Marcos Dev.">
+    <meta property="og:url" content="https://marcosdevweb.com.br/projetos/sonserina/">
+    <meta property="og:image" content="https://marcosdevweb.com.br/projetos/sonserina/assets/images/og-sonserina.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Uma serpente de prata sobre uma porta de pedra escura, com luz verde de água">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/titulo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/casa.css">
+    <script src="scripts/base.js" defer></script>
+    <script src="scripts/jogo.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+</head>
+<body data-fase="entrada">
+<div class="trilho">
+    <main class="lugar">
+        <div class="extensao" aria-hidden="true"></div>
+        <div class="palco">
+            <picture class="cena cena--porta"><source type="image/avif" srcset="assets/images/porta-540w.avif 540w, assets/images/porta-900w.avif 900w" sizes="57vh"><img src="assets/images/porta-900w.webp" srcset="assets/images/porta-540w.webp 540w, assets/images/porta-900w.webp 900w" sizes="57vh" width="900" height="1600" alt="Porta de pedra com uma serpente de prata enrolada em volta de uma gema verde" fetchpriority="high"></picture>
+            <video class="passagem" src="assets/media/porta-720.mp4" preload="auto" playsinline tabindex="-1" aria-hidden="true"></video>
+            <picture class="cena cena--sala"><source type="image/avif" srcset="assets/images/sala-540w.avif 540w, assets/images/sala-900w.avif 900w" sizes="57vh"><img src="assets/images/sala-900w.webp" srcset="assets/images/sala-540w.webp 540w, assets/images/sala-900w.webp 900w" sizes="57vh" width="900" height="1600" alt="Sala de pedra embaixo do lago, com lareira, sofás verdes e uma janela alta que dá para a água"></picture>
+            <canvas class="particulas" aria-hidden="true"></canvas>
+            <button class="gema" type="button" id="gema" aria-label="Bater na pedra" aria-disabled="true"><span></span></button>
+        </div>
+        <header class="topo">
+            <p class="topo__nome">Sonserina</p>
+            <button class="redondo" type="button" id="som" aria-pressed="true" aria-label="Desligar o som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6L7.5 10z"/><path id="som-ondas" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M17.8 7a7 7 0 0 1 0 10"/></svg></button>
+            <button class="redondo" type="button" id="abrir-sobre" aria-label="Quem criou este lugar?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6M12 7.2v.1"/><circle cx="12" cy="12" r="9"/></svg></button>
+        </header>
+        <div class="painel">
+            <section class="bloco" id="entrada">
+                <h1 tabindex="-1">Tem alguém do outro lado</h1>
+                <p>A parede bate um ritmo. Tu escuta e repete na gema. Acerta três e ela abre.</p>
+                <div class="botoes"><button class="botao botao--forte" type="button" id="comecar">Encostar o ouvido</button></div>
+            </section>
+            <section class="bloco" id="jogo" hidden>
+                <h2 class="so-leitor" tabindex="-1">Repete o ritmo</h2>
+                <ul class="marcas" id="marcas" aria-hidden="true"><li></li><li></li><li></li></ul>
+                <p class="fala" id="fala" role="status" aria-live="polite"></p>
+                <div class="ritmo" id="ritmo" aria-hidden="true"></div>
+                <div class="botoes"><button class="botao" type="button" id="repetir">Ouvir de novo</button><button class="botao botao--texto" type="button" id="pular" hidden>Entrar assim mesmo</button></div>
+            </section>
+            <section class="bloco" id="fim" hidden>
+                <h2 tabindex="-1">Tu tá embaixo do lago</h2>
+                <p>Os outros teriam derrubado a porta. Tu escutou primeiro. Isso é astúcia.</p>
+                <div class="botoes"><button class="botao botao--forte" type="button" id="desafiar">Desafiar alguém</button><button class="botao" type="button" id="de-novo">Jogar de novo</button></div>
+                <p id="aviso" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+    </main>
+</div>
+
+<dialog id="sobre" aria-labelledby="t-sobre">
+    <div class="sobre">
+        <div class="sobre__topo"><h2 id="t-sobre">Quem criou este lugar?</h2><button class="redondo" type="button" id="fechar-sobre" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+        <p>A <strong>Marcos Dev</strong>, que faz sites interativos sob medida. Aqui uma parede te ouviu bater. A tua marca também pode ter um lugar que as pessoas lembram.</p>
+        <a class="botao botao--forte" href="https://wa.me/5551980109047" target="_blank" rel="noopener">Conversar com a Marcos Dev</a>
+        <p>Visita outra casa</p>
+        <ul class="casas"><li><a href="../lufa-lufa/">Lufa-Lufa</a></li></ul>
+        <small>Projeto independente de fã, sem vínculo com a HBO ou a Warner Bros. Imagens criadas com IA. Nada do que tu faz aqui é gravado ou enviado.</small>
+    </div>
+</dialog>
+</body>
+</html>

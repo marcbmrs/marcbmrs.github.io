@@ -1,0 +1,52 @@
+/* Base das casas (Sonserina, Corvinal e Grifinória). As cores e detalhes de cada uma ficam em casa.css. */
+@font-face { font-family: "Figtree"; src: url("../assets/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--fundo); color: var(--texto); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1rem/1.5 "Figtree", system-ui, sans-serif; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+h1:focus, h2:focus { outline: none; }
+
+.lugar { position: sticky; top: 0; height: 100vh; height: 100dvh; min-height: 440px; overflow: hidden; isolation: isolate; background: var(--fundo); }
+.extensao { position: absolute; inset: -6%; background: center / cover no-repeat; filter: blur(34px) brightness(.42); z-index: -2; }
+.palco { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 9 / 16; transform: translateX(-50%); }
+.cena, .cena img, .passagem, .particulas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.particulas { pointer-events: none; }
+.passagem { opacity: 0; pointer-events: none; }
+.passagem.tocando { opacity: 1; }
+.lugar::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--sombra) 72%); pointer-events: none; }
+
+.topo { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: .5rem; padding: calc(.75rem + env(safe-area-inset-top)) 1rem .75rem; max-width: 60rem; margin: auto; }
+.topo__nome { margin: 0 auto 0 0; font: 500 1.25rem/1.1 var(--titulo); text-shadow: 0 1px 10px #000; }
+.redondo { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--linha); background: var(--vidro); cursor: pointer; }
+.redondo svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.painel { position: absolute; z-index: 4; left: 50%; bottom: 0; width: min(100%, 31rem); transform: translateX(-50%); padding: 0 1.25rem calc(1.4rem + env(safe-area-inset-bottom)); text-align: center; }
+.bloco { animation: surge .5s ease-out both; }
+.bloco h1, .bloco h2 { margin: 0 0 .5rem; font: 500 clamp(1.75rem, 7.4vw, 2.6rem)/1.08 var(--titulo); text-wrap: balance; text-shadow: 0 2px 18px #000; }
+.bloco p { margin: 0 auto .9rem; max-width: 27rem; text-wrap: pretty; text-shadow: 0 1px 10px #000; }
+.fala { min-height: 3em; display: grid; place-items: center; font: 500 clamp(1.3rem, 5.6vw, 1.7rem)/1.25 var(--titulo); }
+.botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.botao { min-height: 50px; padding: .75rem 1.4rem; border-radius: var(--raio); border: 1px solid var(--linha); background: var(--vidro); color: var(--texto); font-weight: 600; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform .14s ease-out, background-color .2s; }
+.botao:active { transform: scale(.97); }
+.botao--forte { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.botao--texto { border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
+.marcas { display: flex; justify-content: center; gap: .6rem; margin: 0 0 .8rem; padding: 0; list-style: none; }
+.marcas li { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--acento); transition: background-color .3s, box-shadow .3s; }
+.marcas li.cheia { background: var(--acento); box-shadow: 0 0 14px var(--acento); }
+
+dialog { border: 0; padding: 0; color: var(--texto); background: var(--papel); width: min(100% - 1.5rem, 30rem); max-height: calc(100dvh - 2rem); border-radius: 18px; overflow: auto; }
+dialog::backdrop { background: rgb(0 0 0 / .66); }
+.sobre { padding: 1.3rem 1.3rem 1.5rem; }
+.sobre__topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.sobre h2 { margin: 0; font: 500 1.6rem/1.15 var(--titulo); }
+.sobre p { margin: .8rem 0; }
+.sobre .casas { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 1rem; padding: 0; list-style: none; }
+.sobre .casas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--linha); border-radius: var(--raio); color: inherit; text-decoration: none; }
+.sobre small { display: block; opacity: .82; font-size: .86rem; }
+
+@keyframes surge { from { opacity: 0; transform: translateY(10px); } }
+@media (max-height: 600px) { .bloco p { margin-bottom: .6rem; } .bloco h1, .bloco h2 { font-size: 1.6rem; } .fala { font-size: 1.2rem; } .painel { padding-bottom: .9rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
