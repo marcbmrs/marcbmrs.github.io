@@ -180,15 +180,16 @@
     run.army.forEach(u => spawn(u));
     for (let i = 0; i < m.clones && run.army.length; i++) spawn(pick(run, run.army), true);
     for (const f of makeFoes(run, opt)) units.push(Object.assign({ uid: run.uid++, side: 1, shield: 0 }, f));
-    const rows = { tank: 0, melee: 1, special: 2, ranged: 3 };
+    // Formacao: escudos na frente, depois guerreiros, especialistas e atiradores, em colunas de ate cinco.
     for (const side of [0, 1]) {
-      const list = units.filter(u => u.side === side);
-      list.forEach((u, i) => {
-        const back = 18 + rows[u.role] * 26 + rnd(run) * 10;
-        u.x = side ? FIELD_W / 2 + 40 + back : FIELD_W / 2 - 40 - back;
-        u.y = u.boss ? FIELD_H / 2 : ((i * 37) % 90) + 5 + rnd(run) * 4;
-        u.cool = 0.3 + rnd(run) * 0.8; u.tgt = 0; u.used = false;
-      });
+      const lines = [];
+      for (const role of ['tank', 'melee', 'special', 'ranged']) {
+        const g = units.filter(u => u.side === side && u.role === role && !u.boss), n = Math.ceil(g.length / 5);
+        for (let i = 0; i < n; i++) lines.push(g.filter((u, j) => j % n === i));
+      }
+      const gap = Math.min(28, 132 / lines.length), place = (u, back, y) => { u.x = side ? FIELD_W / 2 + 40 + back : FIELD_W / 2 - 40 - back; u.y = y; };
+      lines.forEach((g, c) => g.forEach((u, j) => place(u, 18 + c * gap, (j + 0.5) / g.length * FIELD_H * 0.92 + (c % 2 ? 8 : 0))));
+      for (const u of units) if (u.side === side) { if (u.boss) place(u, 18, FIELD_H / 2); u.cool = 0.3 + rnd(run) * 0.8; u.tgt = 0; u.used = false; }
     }
     run.battle = { opt, t: 0, units, end: 0, won: false, killed: 0, m, em: ENEMIES[opt.kind].mods };
     run.phase = 'battle'; run.wait = 0;
@@ -210,7 +211,7 @@
     if (a.hp > 0 && atk.leech) a.hp = Math.min(a.max, a.hp + v * atk.leech);
     if (!extra && def.thorns && a.hp > 0) hurt(run, b, d, a, v * def.thorns, ev, true);
     if (d.hp <= 0) {
-      if (!d.used && !d.boss && rnd(run) < (def.revive || 0)) { d.used = true; d.hp = Math.round(d.max * 0.5); if (ev) ev.push({ t: 'revive', x: d.x, y: d.y }); return; }
+      if (!d.used && !d.boss && rnd(run) < (def.revive || 0)) { d.used = true; d.hp = Math.round(d.max * 0.5); if (ev) ev.push({ t: 'revive', uid: d.uid, x: d.x, y: d.y }); return; }
       d.hp = 0;
       if (d.side) { b.killed++; run.kills++; }
       if (ev) ev.push({ t: 'die', uid: d.uid, x: d.x, y: d.y, side: d.side });
@@ -219,15 +220,21 @@
   function stepBattle(run, dt, ev) {
     const b = run.battle; b.t += dt;
     if (b.end) { b.end -= dt; if (b.end <= 0) finishBattle(run); return; }
-    const alive = [[], []];
-    for (const u of b.units) if (u.hp > 0) alive[u.side].push(u);
+    const alive = [[], []], load = {}; // load: quantos ja lutam corpo a corpo contra cada um
+    for (const u of b.units) if (u.hp > 0) { alive[u.side].push(u); if (ROLES[u.role].range < 60 && u.tgt) load[u.tgt] = (load[u.tgt] || 0) + 1; }
     for (const u of b.units) {
       if (u.hp <= 0) continue;
       const own = u.side ? b.em : b.m, R = ROLES[u.role], foes = alive[1 - u.side];
       if (own.regen && b.t < FURY_AT) u.hp = clamp(u.hp + u.max * own.regen * dt, 1, u.max);
+      // Fica no mesmo alvo e, no corpo a corpo, prefere quem ainda nao esta cercado: a luta se divide em duelos.
       let t = null, best = 1e9;
-      for (const f of foes) if (f.hp > 0) { const dx = f.x - u.x, dy = f.y - u.y, d = dx * dx + dy * dy * 2; if (d < best) { best = d; t = f; } }
-      if (!t) continue;
+      for (const f of foes) if (f.hp > 0) {
+        const dx = f.x - u.x, dy = f.y - u.y, mine = f.uid === u.tgt, busy = R.range < 60 && !f.boss ? (load[f.uid] || 0) - (mine ? 1 : 0) : 0;
+        const d = (dx * dx + dy * dy * 2) * (1 + busy * 0.6) * (mine ? 0.6 : 1); if (d < best) { best = d; t = f; }
+      }
+      if (!t) { u.tgt = 0; continue; }
+      u.tgt = t.uid;
+      best = (t.x - u.x) * (t.x - u.x) + (t.y - u.y) * (t.y - u.y) * 2;
       // Afasta quem esta empilhado, dos dois lados, para a briga ficar legivel.
       for (const o of b.units) if (o !== u && o.hp > 0 && Math.abs(o.x - u.x) < 13 && Math.abs(o.y - u.y) < 11) {
         u.y = clamp(u.y + (u.y > o.y || (u.y === o.y && u.uid > o.uid) ? 1 : -1) * 16 * dt, 0, FIELD_H);

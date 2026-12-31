@@ -122,3 +122,4 @@ dialog header{position:sticky;top:0;z-index:2;background:var(--panel);display:fl
 @media(max-width:759px){:is([data-phase=reward],[data-phase=map])[data-tab=play] #field{height:12vh}:is([data-phase=reward],[data-phase=map]) #panel{padding-top:10px}:is([data-phase=reward],[data-phase=map]) #panel h2{font-size:1.25rem}.trio{margin-top:8px}.trio .medal.blessing,.trio .face{width:48px;height:48px}.trio .band{padding-top:8px}.trio .band>.medal{height:50px}}
 @media(max-width:759px) and (max-height:700px){:is([data-phase=reward],[data-phase=map])[data-tab=play] :is(#field,#strip,#mutes){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:759px) and (min-height:640px){[data-phase=battle][data-tab=play] #field{height:clamp(220px,37vh,340px)}}

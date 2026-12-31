@@ -83,6 +83,7 @@
     const im = sheets[sp.src]; return im.complete && im.naturalWidth ? im : null;
   }
 
+  const spriteOf = u => u.kind ? u.kind + '_' + (u.boss ? 'boss' : u.role) : u.id;
   function Renderer(canvas, top) {
     const c = canvas.getContext('2d'), vis = new Map(), fx = [];
     let W = 0, H = 0, dpr = 1, clock = 0, shake = 0;
@@ -115,15 +116,45 @@
       c.fillStyle = p[3]; for (let i = 0; i < 26; i++) { const x = (i * 97 % 100) / 100 * W, y = hz + 8 + (i * 53 % 100) / 100 * (H - hz - 10); c.fillRect(x, y, 9 + i % 4 * 5, 2); }
     }
 
+    // Espalha so o desenho: quem esta colado se afasta na tela, e as contas da luta continuam iguais.
+    function spread(vs, s, gain) {
+      const ex = W / RL.FIELD_W, ey = Y(1) - Y(0), edge = 12 * s / ex;
+      for (let i = 0; i < vs.length; i++) for (let j = i + 1; j < vs.length; j++) {
+        const a = vs[i], b = vs[j], ka = a.u.size, kb = b.u.size, r = (ka + kb) / 2 * s, duel = a.u.side !== b.u.side, rx = (duel ? 38 : 25) * r, ry = (duel ? 11 : 16) * r; // entre inimigos, espaco para a arma
+        let dx = (b.u.x + b.ox - a.u.x - a.ox) * ex / rx, dy = (b.u.y + b.oy - a.u.y - a.oy) * ey / ry, d = Math.hypot(dx, dy);
+        if (d >= 1) continue;
+        if (d < 0.01) { dx = i % 2 ? 0.6 : -0.6; dy = 0.8; d = 1e-3; } else { dx /= d; dy /= d; }
+        const f = (1 - d) * gain, fa = f * kb / (ka + kb), fb = f - fa;
+        a.ox -= dx * fa * rx / ex; a.oy -= dy * fa * ry / ey; b.ox += dx * fb * rx / ex; b.oy += dy * fb * ry / ey;
+      }
+      for (const v of vs) {
+        v.ox = Math.max(edge, Math.min(RL.FIELD_W - edge, v.u.x + v.ox * (1 - gain * 0.04))) - v.u.x;
+        v.oy = Math.max(0, Math.min(RL.FIELD_H, v.u.y + v.oy * (1 - gain * 0.04))) - v.u.y;
+      }
+    }
+    let aim = null;
+    const drawn = u => RLSprites[spriteOf(u)] ? RLSprites[spriteOf(u)].anims : {};
+    const span = (A, n) => A.d.slice(0, n).reduce((x, y) => x + y, 0); // duracao, inteira ou ate o quadro n
     function events(list) {
-      for (const e of list) {
+      for (let e of list) {
         const v = vis.get(e.uid);
+        if (e.t === 'atk') aim = vis.get(e.to);
+        if (v) e = Object.assign({}, e, { x: v.x, y: v.y }, e.t === 'atk' && aim ? { tx: aim.x, ty: aim.y } : 0);
+        else if (e.t === 'boom' && aim) e = Object.assign({}, e, { x: aim.x, y: aim.y });
         if (e.t === 'atk') {
-          if (v) { v.anim = e.role === 'special' ? 'special' : 'attack'; v.at = 0; }
+          if (v) { // quem tem golpe desenhado ja comecou antes; aqui so acerta o relogio no quadro do impacto
+            const A = drawn(v.u).attack; v.gap = Math.min(2, clock - (v.last || -9)); v.last = clock;
+            if (A) { v.anim = 'attack'; v.at = span(A, A.hit); v.rate = Math.max(1, span(A) / (v.gap * 0.95)); }
+            else { v.anim = e.role === 'special' ? 'special' : 'attack'; v.at = 0; }
+          }
           if (e.role === 'ranged' || e.role === 'special') fx.push({ k: 'shot', x: e.x, y: e.y, tx: e.tx, ty: e.ty, t: 0, d: 0.22, big: e.role === 'special', side: e.side });
         }
         if (e.t === 'hit') {
-          if (v) { v.flash = 0.12; if (v.anim === 'idle' || v.anim === 'walk') { v.anim = 'hurt'; v.at = 0; } }
+          if (v) { v.flash = 0.12;
+            const by = vis.get(e.from), how = by && by.u.role === 'special' ? 'explosao' : by && by.u.role === 'ranged' ? 'flecha' : 'corte', B = drawn(v.u)[how], cur = drawn(v.u)[v.anim];
+            if (B) { if (v.anim === 'idle' || v.anim === 'walk' || (cur && v.anim !== 'attack' && v.at > span(cur) * 0.6)) { v.anim = how; v.at = 0; v.rate = 1; } }
+            else if (v.anim === 'idle' || v.anim === 'walk') { v.anim = 'hurt'; v.at = 0; }
+          }
           if (fx.reduce((n, f) => n + (f.k === 'num'), 0) < (e.crit ? 9 : 6) && (e.crit || Math.random() < 0.45)) fx.push({ k: 'num', x: e.x + Math.random() * 26 - 13, y: e.y, s: fmt(e.v), t: 0, d: 0.7, crit: e.crit, side: e.side });
         }
         if (e.t === 'miss' && fx.length < 8) fx.push({ k: 'num', x: e.x, y: e.y, s: 'errou', t: 0, d: 0.6, miss: true });
@@ -142,7 +173,7 @@
       if (!calm.matches) { const b = Math.sin((clock + (parseInt(String(v.u.uid).replace(/\D/g, ''), 10) || 0) * 0.7) * 3) * 0.015; c.scale(1 - b, 1 + b); }
     }
     function drawUnit(v, s) {
-      const u = v.u, look = u.kind || D.UNITS[u.id].faction, k = s * u.size, key = u.kind ? u.kind + '_' + (u.boss ? 'boss' : u.role) : u.id;
+      const u = v.u, look = u.kind || D.UNITS[u.id].faction, k = s * u.size, key = spriteOf(u);
       const dead = v.anim === 'die', p = dead ? Math.min(1, v.at / 0.5) : 0;
       c.save(); c.translate(X(v.x), Y(v.y)); c.globalAlpha = dead ? 1 - Math.max(0, v.at - 0.5) / 0.5 : 1;
       c.fillStyle = '#0003'; c.beginPath(); c.ellipse(0, 0, 8 * k, 2.6 * k, 0, 0, TAU); c.fill();
@@ -152,11 +183,12 @@
       if (u.side) c.scale(-1, 1);
       const sp = RLSprites[key], im = sp && sheet(sp);
       if (im) {
-        const [row, n, fps] = sp.anims[v.anim] || sp.anims.idle, once = dead || v.anim === 'attack' || v.anim === 'special', f = Math.floor(v.at * fps), h = TALL * k, w = h * sp.fw / sp.fh;
-        if (sp.still) pose(v, k, p);
-        if (v.flash > 0 && !dead) c.filter = 'brightness(1.5)';
+        const own = v.anim !== 'idle' && sp.anims[v.anim], A = own || sp.anims.idle, px = TALL * k * 250 / 256 / sp.tall, w = sp.fw * px, h = sp.fh * px, cols = im.naturalWidth / sp.fw;
+        let i = 0; for (let t = v.at - A.d[0]; own && t > 0 && i < A.f.length - 1; t -= A.d[i]) i++;
+        if (!own) pose(v, k, p); else if (A.push) c.translate(-A.push * k * Math.sin(Math.min(1, v.at / span(A)) * Math.PI), 0);
+        if (v.flash > 0 && !dead) c.filter = 'brightness(1.25)';
         c.imageSmoothingQuality = 'high';
-        c.drawImage(im, (once ? Math.min(n - 1, f) : f % n) * sp.fw, row * sp.fh, sp.fw, sp.fh, -w / 2, -h, w, h);
+        c.drawImage(im, A.f[i] % cols * sp.fw, Math.floor(A.f[i] / cols) * sp.fh, sp.fw, sp.fh, -w / 2, -h, w, h);
       } else {
         c.scale(k, k); if (dead) c.rotate(-p * 1.5);
         if (v.flash > 0 && !dead) c.filter = 'brightness(1.9)';
@@ -176,19 +208,30 @@
       if (frozen) dt = 0;
       clock += dt; shake = Math.max(0, shake - dt);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const b = run.battle, s = size();
+      const b = run.battle, s = size() * (b ? Math.max(0.7, Math.min(1, Math.sqrt(26 / Math.max(...[0, 1].map(k => b.units.reduce((n, u) => n + (u.side === k && !u.boss ? u.size * u.size : 0), 1)))))) : 1); // batalha cheia: todos um pouco menores
       scenery(b ? b.opt.kind : 'camp');
       if (shake) c.translate(Math.sin(clock * 70) * shake * 9, 0);
       const list = b ? b.units : run.army.map((u, i) => ({ uid: 'c' + i + u.id, id: u.id, star: u.star, role: D.UNITS[u.id].role, side: 0, hp: 1, max: 1, size: 1 + (u.star - 1) * 0.13, x: 40 + (i * 0.618 % 1) * 320, y: 12 + (i * 37 % 85) }));
-      const live = new Set();
+      const live = new Set(), vs = []; let fresh = false;
       for (const u of list) {
         let v = vis.get(u.uid);
-        if (!v) { if (u.hp <= 0) continue; v = { x: u.x, y: u.y, anim: 'idle', at: 0, flash: 0 }; vis.set(u.uid, v); }
-        live.add(u.uid); v.u = u; v.at += dt; v.flash -= dt;
-        const k = Math.min(1, dt * 12), dx = u.x - v.x, dy = u.y - v.y; v.x += dx * k; v.y += dy * k;
+        if (!v) { if (u.hp <= 0) continue; v = { x: u.x, y: u.y, ox: 0, oy: 0, anim: 'idle', at: 0, flash: 0, fresh: true }; vis.set(u.uid, v); fresh = true; }
+        live.add(u.uid); v.u = u; if (u.hp > 0) vs.push(v);
+      }
+      if (fresh) for (let i = 0; i < 60; i++) spread(vs, s, 0.5); else if (dt) spread(vs, s, Math.min(0.5, dt * 5));
+      for (const u of list) {
+        const v = vis.get(u.uid); if (!v) continue;
+        if (v.fresh) { v.fresh = false; v.x = u.x + v.ox; v.y = u.y + v.oy; }
+        const A = drawn(u)[v.anim];
+        v.at += dt * (A && v.anim !== 'idle' ? v.rate || 1 : 1); v.flash -= dt;
+        if (b && !b.end && u.hp > 0 && v.anim !== 'attack' && drawn(u).attack && clock - (v.last || -9) < 2.5) { // prepara o golpe para acertar junto com o dano
+          const G = drawn(u).attack, r = Math.max(1, span(G) / ((v.gap || 2) * 0.95)), left = u.cool / Math.max(0.3, 1 + ((u.side ? b.em : b.m).aspd || 0));
+          if (left > 0 && left <= span(G, G.hit) / r) { v.anim = 'attack'; v.at = span(G, G.hit) - left * r; v.rate = r; }
+        }
+        const k = Math.min(1, dt * 12), dx = u.x + v.ox - v.x, dy = u.y + v.oy - v.y; v.x += dx * k; v.y += dy * k;
         if (u.hp <= 0) { if (v.anim !== 'die') { v.anim = 'die'; v.at = 0; } continue; }
         if (v.anim === 'die') { v.anim = 'idle'; v.at = 0; }
-        const busy = (v.anim === 'attack' || v.anim === 'special') && v.at < 0.32 || v.anim === 'hurt' && v.at < 0.14;
+        const M = v.anim !== 'idle' && drawn(u)[v.anim], busy = M ? v.at < span(M) : (v.anim === 'attack' || v.anim === 'special') && v.at < 0.32 || v.anim === 'hurt' && v.at < 0.14;
         if (!busy) { const a = Math.hypot(dx, dy) > 0.8 ? 'walk' : 'idle'; if (a !== v.anim) { v.anim = a; v.at = 0; } }
       }
       for (const id of vis.keys()) if (!live.has(id)) vis.delete(id);
