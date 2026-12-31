@@ -81,7 +81,7 @@
   function mods(run) {
     const m = {};
     for (const x of sources(run)) for (const k in x.mods) m[k] = (m[k] || 0) + x.mods[k];
-    m.clones = Math.round(m.clones || 0); m.cap = Math.round(m.cap || 0);
+    m.clones = Math.round(m.clones || 0); m.cap = Math.round(m.cap || 0); m.scout = Math.round(m.scout || 0);
     return m;
   }
   const capOf = run => BASE_CAP + (mods(run).cap || 0);
@@ -144,16 +144,17 @@
     run.phase = 'map'; run.wait = 0;
     const kinds = Object.keys(ENEMIES);
     run.options = [];
-    const n = isBoss(run.wave) ? 2 : 3;
+    // O inimigo vem sorteado. So o bonus scout (bencao, reliquia ou origem) da opcoes para escolher.
+    const n = clamp(1 + mods(run).scout, 1, 3);
     for (let i = 0; i < n; i++) {
       const kind = kinds.splice(Math.floor(rnd(run) * kinds.length), 1)[0];
-      const danger = isBoss(run.wave) ? 1 : [0, 1, 2][i];
+      const danger = isBoss(run.wave) ? 1 : n === 3 ? i : weighted(run, run.wave < 3 ? [0, 1] : [0, 1, 2], d => DANGER[d].w);
       run.options.push({ kind, danger, boss: isBoss(run.wave), place: isBoss(run.wave) ? ENEMIES[kind].boss : pick(run, ENEMIES[kind].places) });
     }
     makeShop(run);
   }
 
-  const DANGER = [{ name: 'Tranquilo', pow: 0.82, gold: 0.75, luck: -0.1 }, { name: 'Equilibrado', pow: 1, gold: 1, luck: 0.25 }, { name: 'Perigoso', pow: 1.24, gold: 1.45, luck: 0.9 }];
+  const DANGER = [{ name: 'Tranquilo', w: 35, pow: 0.82, gold: 0.75, luck: -0.1 }, { name: 'Equilibrado', w: 45, pow: 1, gold: 1, luck: 0.25 }, { name: 'Perigoso', w: 20, pow: 1.24, gold: 1.45, luck: 0.9 }];
   function makeFoes(run, opt) {
     const E = ENEMIES[opt.kind], w = run.wave, weak = clamp(mods(run).weak || 0, 0, 0.6);
     const pow = 0.8 * Math.pow(GROWTH, w - 1) * DANGER[opt.danger].pow;
@@ -282,8 +283,8 @@
         const base = (run.wave >= 22 ? 3 : run.wave >= 9 ? 2 : 1) + (r >= 3 ? 1 : 0) + (kind === 'mercenario' && rnd(run) < 0.3 ? 1 : 0);
         o = { type, r, id: f + '_' + pick(run, ROLE_IDS), star: Math.min(MAX_STAR, base), n: r === 0 ? 2 : r >= 4 ? 4 : r === 3 ? 2 : r + 1 };
       } else if (type === 'blessing') {
-        const pool = BLESSINGS.filter(x => (!x.pack || run.pack) && (!x.faction || run.factions.includes(x.faction)) && (x.r < 3 || !run.blessings.some(y => y.id === x.id)));
-        const x = pickByRarity(run, pool, luck + (kind === 'cultista' ? 0.6 : 0), min); o = { type, r: x.r, id: x.id, q: quality(run) };
+        const pool = BLESSINGS.filter(x => (!x.pack || run.pack) && (!x.faction || run.factions.includes(x.faction)) && (x.r < 3 && !x.once || !run.blessings.some(y => y.id === x.id)));
+        const x = pickByRarity(run, pool, luck + (kind === 'cultista' ? 0.6 : 0), min); o = { type, r: x.r, id: x.id, q: x.once ? 1 : quality(run) };
       } else {
         const x = pickByRarity(run, RELICS.filter(y => y.src === kind), luck, min); o = { type, r: x.r, id: x.id, q: quality(run) };
       }
@@ -327,7 +328,8 @@
       run.wave++; makeMap(run); return true;
     }
     if (run.phase === 'map') {
-      if (!auto && !o.boss) { meta.risk = meta.risk * 0.85 + o.danger * 0.15; learn(meta, ['e_' + o.kind]); }
+      if (!auto && !o.boss && run.options.length > 1) { // inimigo sorteado nao ensina estilo
+         meta.risk = meta.risk * 0.85 + o.danger * 0.15; learn(meta, ['e_' + o.kind]); }
       startBattle(run, o); return true;
     }
     return false;

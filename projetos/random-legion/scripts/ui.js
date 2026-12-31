@@ -25,7 +25,7 @@
   const STATS = [
     ['Ataque', 'atk', { dmg: 'Dano', aspd: 'Velocidade', crit: 'Chance de crítico', critd: 'Dano crítico', splash: 'Explosão', execute: 'Execução', boss: 'Contra chefes' }],
     ['Defesa', 'def', { hp: 'Vida', armor: 'Armadura', dodge: 'Esquiva', shield: 'Escudo inicial', regen: 'Cura por segundo', leech: 'Roubo de vida', revive: 'Reviver', thorns: 'Dano devolvido' }],
-    ['Fortuna', 'luk', { gold: 'Ouro', luck: 'Sorte', recruit: 'Recrutar inimigo', clones: 'Clones', cap: 'Vagas extras' }],
+    ['Fortuna', 'luk', { gold: 'Ouro', luck: 'Sorte', recruit: 'Recrutar inimigo', clones: 'Clones', cap: 'Vagas extras', scout: 'Escolher inimigo' }],
     ['Inimigos mais fracos', 'foe', { slow: 'Lentidão', weak: 'Vida retirada' }],
   ];
   const RANK = ['Inativa', 'Bronze', 'Prata', 'Ouro', 'Prisma'];
@@ -40,6 +40,7 @@
     if (k === 'execute') return 'de vida ou menos: executa o inimigo';
     if (k === 'clones') return Math.round(v) === 1 ? 'clone no início da luta' : 'clones no início da luta';
     if (k === 'cap') return Math.round(v) === 1 ? 'vaga no exército' : 'vagas no exército';
+    if (k === 'scout') return 'inimigos a mais para escolher antes de cada luta';
     return D.MODS[k].slice(2);
   }
   const fxLi = (icn, cls, big, text) => `<li class="${cls}"><span class="fi">${ic(icn)}</span><span><b>${big}</b> ${text}</span></li>`;
@@ -88,11 +89,13 @@
     }
     if (run.phase === 'map') {
       const mine = RL.armyPower(run), full = run.army.length >= RL.capOf(run);
-      return `<h2>${run.options[0].boss ? 'Chefe à frente. Qual você encara?' : 'Quem você ataca agora?'}</h2>${autoNote()}<div class="cards">${run.options.map((o, i) => {
+      const one = run.options.length === 1, boss = run.options[0].boss;
+      return `<h2>${one ? (boss ? 'Um chefe apareceu!' : 'Um inimigo apareceu!') : boss ? 'Chefe à frente. Qual você encara?' : 'Seus batedores acharam três. Quem você ataca?'}</h2>${autoNote()}<div class="cards ${one ? 'solo' : ''}">${run.options.map((o, i) => {
         const E = D.ENEMIES[o.kind], p = RL.foePower(run, o), r = mine / p, c = r > 1.35 ? 'ok' : r > 0.95 ? 'mid' : 'bad';
-        return `<button class="card" data-act="choose" data-i="${i}"><span class="band e-${o.kind}"><span class="emblem">${ic('e_' + o.kind)}</span><span><small>${o.boss ? 'Chefe, ' : ''}${E.name}</small><b>${o.place}</b></span><img class="foe" src="${foeIcon(o.kind, o.boss ? 'melee' : 'tank')}" alt=""></span>
+        const body = `<span class="band e-${o.kind}"><span class="emblem">${ic('e_' + o.kind)}</span><span><small>${o.boss ? 'Chefe, ' : ''}${E.name}</small><b>${o.place}</b></span><img class="foe" src="${foeIcon(o.kind, o.boss ? 'melee' : 'tank')}" alt=""></span>
           <span class="inner"><span class="kv"><small>Como luta</small>${E.trait}</span><span class="kv"><small>Prêmio</small><b>${E.reward}</b></span>
-          <span class="odds ${c}"><span><b>${c === 'ok' ? 'Você é favorito' : c === 'mid' ? 'Luta parelha' : 'Muito arriscado'}</b><small>${o.boss ? '' : RL.DANGER[o.danger].name}</small></span><span class="duel"><i style="width:${Math.max(6, Math.min(94, mine / (mine + p) * 100))}%"></i></span><span><small>Você ${fmt(mine)}</small><small>Eles ${fmt(p)}</small></span></span></span></button>`;
+          <span class="odds ${c}"><span><b>${c === 'ok' ? 'Você é favorito' : c === 'mid' ? 'Luta parelha' : 'Muito arriscado'}</b><small>${o.boss ? 'Relíquia garantida' : ['Prêmio menor', 'Prêmio normal', 'Prêmio maior'][o.danger]}</small></span><span class="duel"><i style="width:${Math.max(6, Math.min(94, mine / (mine + p) * 100))}%"></i></span><span><small>Você ${fmt(mine)}</small><small>Eles ${fmt(p)}</small></span></span>${one ? btn('choose', 'Lutar', 'main', false, 0) : ''}</span>`;
+        return one ? `<section class="card">${body}</section>` : `<button class="card" data-act="choose" data-i="${i}">${body}</button>`;
       }).join('')}</div>
       <h3>Acampamento</h3><div class="shop">${run.shop.map((s, i) => btn('buy', `${face(s.id, s.star)}<span class="grow"><b>${D.UNITS[s.id].name}</b><span class="meta">${ic('f_' + facKey(s.id))}${facOf(s.id)}</span>${role(s.id)}${!s.sold && twins(s.id, s.star) >= 2 ? '<span class="tag">Vai fundir</span>' : ''}</span>${s.sold ? '<span class="price">comprado</span>' : coin(s.price)}`, 'offer', s.sold || run.gold < s.price, i)).join('')}</div>
       <div class="row">${btn('train', `${ic('train')}<span>Treinar: +6% de dano e vida</span>${coin(RL.trainCost(run))}`, 'wide', run.gold < RL.trainCost(run))}${rollBtn('Trocar recrutas')}</div>${full ? '<p class="note">Exército cheio: ao receber mais tropas, a mais fraca vai embora por 6 de ouro.</p>' : ''}`;
@@ -181,7 +184,7 @@
     const meta = RL.newMeta(); meta.factions = Object.keys(D.FACTIONS).filter(f => D.FACTIONS[f].lock);
     const run = RL.newRun(meta, seed()), ids = Object.keys(D.UNITS);
     run.wave = 11; run.army = Array.from({ length: 9 }, () => ({ id: ids[Math.floor(Math.random() * ids.length)], star: 2 }));
-    RL.makeMap(run); demo = { meta, run }; RL.choose(demo, 1, true); run.battle.demo = true;
+    RL.makeMap(run); demo = { meta, run }; RL.choose(demo, 0, true); run.battle.demo = true;
   }
   function menuHtml() {
     const m = game.meta, r = game.run, on = game.started !== false && r.phase !== 'over';
@@ -210,7 +213,7 @@
     open('Álbum', `<p>Tudo que já passou pela sua mão em partidas encerradas.</p>${sec('Origens', 'o:', 'origin', D.ORIGINS)}${sec('Bênçãos', 'b:', 'blessing', D.BLESSINGS)}${sec('Relíquias', 'r:', 'relic', D.RELICS)}<h3>Tropas <i>${count('u:', units)}</i></h3><ul class="album">${units.map(x => s['u:' + x.id] ? `<li>${face(x.id)}<b>${x.name}</b><span class="meta">${ic('f_' + x.faction)}${facOf(x.id)}</span>${role(x.id)}</li>` : `<li class="hid"><span class="medal relic r0"><span>${ic('unknown')}</span></span><b>Não encontrada</b><small>${D.FACTIONS[x.faction].name}</small></li>`).join('')}</ul>`);
   }
   function helpWin() {
-    open('Como jogar', `<ul class="help"><li><b>A luta é automática.</b> Você escolhe quem atacar e qual recompensa levar.</li><li><b>Três tropas iguais se fundem</b> em uma mais forte, com uma estrela a mais.</li><li><b>Sinergias</b> crescem com a força de cada facção: Bronze com 3, Prata com 8, Ouro com 18 e Prisma com 40.</li><li><b>Cada inimigo paga diferente:</b> reinos dão tropas, monstros dão relíquias, bandidos dão ouro, mercenários dão elite e cultistas dão bênçãos raras.</li><li><b>A cada 5 batalhas</b> vem um chefe, com prêmio raro ou melhor.</li><li><b>Se a legião cair,</b> a partida acaba e vira glória, usada para liberar exércitos e melhorias.</li><li><b>As formas ajudam:</b> escudo é origem, círculo é bênção, losango é relíquia. A cor mostra a raridade.</li><li><b>Fora do jogo</b> a legião segue lutando por até 8 horas e escolhe pelo seu estilo. Partidas inteiras sem você rendem só 15% da glória. Pausado, nada acontece.</li></ul><h3>Dados</h3><div class="row">${btn('wipe', 'Apagar todo o progresso')}</div>`);
+    open('Como jogar', `<ul class="help"><li><b>A luta é automática.</b> O inimigo vem sorteado; você prepara o exército e escolhe a recompensa.</li><li><b>Quer escolher o inimigo?</b> Procure a bênção Batedores da Legião.</li><li><b>Três tropas iguais se fundem</b> em uma mais forte, com uma estrela a mais.</li><li><b>Sinergias</b> crescem com a força de cada facção: Bronze com 3, Prata com 8, Ouro com 18 e Prisma com 40.</li><li><b>Cada inimigo paga diferente:</b> reinos dão tropas, monstros dão relíquias, bandidos dão ouro, mercenários dão elite e cultistas dão bênçãos raras.</li><li><b>A cada 5 batalhas</b> vem um chefe, com prêmio raro ou melhor.</li><li><b>Se a legião cair,</b> a partida acaba e vira glória, usada para liberar exércitos e melhorias.</li><li><b>As formas ajudam:</b> escudo é origem, círculo é bênção, losango é relíquia. A cor mostra a raridade.</li><li><b>Fora do jogo</b> a legião segue lutando por até 8 horas e escolhe pelo seu estilo. Partidas inteiras sem você rendem só 15% da glória. Pausado, nada acontece.</li></ul><h3>Dados</h3><div class="row">${btn('wipe', 'Apagar todo o progresso')}</div>`);
   }
   let onYes = null;
   function ask(title, text, yes, fn) { onYes = fn; open(title, `<p>${text}</p><div class="row">${btn('yes', yes, 'main')}${btn('close', 'Cancelar')}</div>`); }

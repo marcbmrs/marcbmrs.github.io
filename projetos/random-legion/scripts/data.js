@@ -49,6 +49,7 @@
     shield: '% de vida como escudo inicial', slow: '% de lentidão nos inimigos', weak: '% de vida retirada dos inimigos',
     greed: '% de dano a cada 100 de ouro guardado', solo: '% de dano por vaga livre no exército',
     clones: ' clone(s) no início da batalha', cap: ' vaga(s) no exército',
+    scout: ' inimigo(s) a mais para escolher antes de cada luta',
     r_tank: '% de dano e vida dos Defensores', r_melee: '% de dano e vida dos Guerreiros',
     r_ranged: '% de dano e vida dos Atiradores', r_special: '% de dano e vida dos Especialistas',
   };
@@ -69,6 +70,7 @@
     B('segunda', 'Segunda Chance', 2, { revive: 0.18 }), B('carrasco', 'Marca do Carrasco', 2, { execute: 0.09 }),
     B('bolha', 'Bolha Sagrada', 2, { shield: 0.25 }), B('maldicao', 'Maldição do Mapa', 2, { weak: 0.10 }),
     B('avareza', 'Cofre Sussurrante', 2, { greed: 0.10, gold: 0.15 }), B('poucos', 'Poucos e Terríveis', 2, { solo: 0.04 }),
+    B('batedores', 'Batedores da Legião', 2, { scout: 2 }, { once: 1 }),
     B('gemeos', 'Espelho Rachado', 3, { clones: 2 }), B('tempestade', 'Tempestade Mental', 3, { aspd: 0.25, splash: 0.12 }),
     B('colosso', 'Sangue de Colosso', 3, { hp: 0.45, thorns: 0.12 }), B('assassino', 'Instinto Assassino', 3, { crit: 0.18, critd: 0.45 }),
     B('quartel', 'Quartel Infinito', 3, { cap: 4, hp: 0.12 }),
