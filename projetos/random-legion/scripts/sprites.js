@@ -21,10 +21,31 @@ window.RLScenes = {
   window.RLSprites = {};
   for (const faction of ['medieval', 'futurista', 'arcano', 'morto', 'fera', 'pirata', 'ninja', 'demonio', 'celestial', 'slime', 'renegado']) for (const role of ['tank', 'melee', 'ranged', 'special']) RLSprites[faction + '_' + role] = STILL(faction + '_' + role);
   for (const army of ['reino', 'monstro', 'bandido', 'mercenario', 'cultista']) for (const role of ['tank', 'melee', 'ranged', 'special', 'boss']) RLSprites[army + '_' + role] = STILL(army + '_' + role);
-  RLSprites.medieval_melee = SHEET('medieval_melee', { attack: { f: [1, 2, 3, 4, 5, 6, 7], d: [0.09, 0.12, 0.05, 0.1, 0.1, 0.09, 0.08], hit: 3 } });
+  // Reacoes em folhas de 3 linhas por 4 quadros. MORE('reacao', linha) usa a folha <id>_reacao.webp.
+  const MORE = (id, file, row, d, push) => ({ src: `assets/units/${id}_${file}.webp`, f: [0, 1, 2, 3].map(n => row * 4 + n), d, push });
+  const HIT = [0.05, 0.12, 0.12, 0.1], FLY = [0.06, 0.18, 0.24, 0.16], HOP = [0.05, 0.13, 0.14, 0.1], HOLD = [0.06, 0.16, 0.13, 0.1];
+  const REACT = id => ({ dano: MORE(id, 'reacao', 0, HIT, 3), dano_explosao: MORE(id, 'reacao', 1, FLY, 8), desvio: MORE(id, 'reacao', 2, HOP, 6) });
+  RLSprites.medieval_melee = SHEET('medieval_melee', Object.assign(REACT('medieval_melee'), { attack: { f: [1, 2, 3, 4, 5, 6, 7], d: [0.09, 0.12, 0.05, 0.1, 0.1, 0.09, 0.08], hit: 3 } }));
+  RLSprites.medieval_ranged = SHEET('medieval_ranged', Object.assign(REACT('medieval_ranged'), { attack: { f: [1, 2, 3, 4, 5, 6, 7], d: [0.11, 0.1, 0.1, 0.16, 0.1, 0.1, 0.08], hit: 4 } }));
+  RLSprites.medieval_special = SHEET('medieval_special', Object.assign(REACT('medieval_special'), { attack: { f: [1, 2, 3, 4, 5, 6, 7], d: [0.12, 0.18, 0.06, 0.1, 0.12, 0.12, 0.14], hit: 3 } }));
+  const T = 'medieval_tank', three = (out, file, d, push) => Object.fromEntries(['corte', 'flecha', 'explosao'].map((h, r) => [out + '_' + h, MORE(T, file, r, d[r], push[r])]));
+  RLSprites[T] = SHEET(T, Object.assign({ attack: { f: [1, 2, 3, 4, 5, 6, 7], d: [0.08, 0.13, 0.06, 0.1, 0.08, 0.13, 0.08], hit: 3 } },
+    three('dano', 'dano', [HIT, HIT, FLY], [3, 1, 8]), three('bloqueio', 'bloqueio', [HOLD, HOLD, [0.06, 0.2, 0.2, 0.12]], [0, 0, 2]), three('desvio', 'desvio', [HOP, HOP, [0.05, 0.16, 0.18, 0.14]], [6, 0, 12])));
   RLSprites.reino_tank = SHEET('reino_tank', {
     corte: { f: [2, 3, 4, 5, 6, 7], d: [0.05, 0.1, 0.12, 0.1, 0.09, 0.08], push: 3 },
     flecha: { f: [1, 2, 1, 7], d: [0.05, 0.1, 0.08, 0.06], push: 1 },
     explosao: { f: [2, 3, 3, 4, 4, 5, 6, 7], d: [0.04, 0.08, 0.08, 0.1, 0.1, 0.1, 0.09, 0.08], push: 7 },
   });
+  // Projeteis: folha de 4 por 3 (saida, voo x3, acerto x4, bloqueio x2, erro no chao x2). size = tamanho na tela, arc = altura do arco, spin = giros, area = tamanho da explosao, on = altura de saida.
+  const S = (name, size, arc, spin, on, area) => ({ src: `assets/fx/${name}.webp`, size, arc, spin, on, area });
+  const flecha = S('flecha', 22, 7, 0, 13, 22), pedra = S('pedra', 24, 34, 0, 26, 46), raio = S('raio', 22, 0, 0, 13, 24), estrela = S('estrela', 18, 3, 3, 13, 20);
+  const bomba = S('bomba', 22, 28, 0, 14, 54), magia = S('magia', 22, 5, 1, 18, 44), fogo = S('fogo', 24, 4, 0, 14, 42), acido = S('acido', 36, 12, 0, 13, 56);
+  estrela.fly = [2, 3];
+  flecha.quiet = true; // a flecha nao solta fumaca ao sair
+  window.RLShots = {
+    medieval_ranged: flecha, medieval_special: pedra, futurista_ranged: raio, futurista_special: raio, arcano_ranged: magia, arcano_special: magia, morto_ranged: flecha, morto_special: magia,
+    fera_ranged: flecha, fera_special: magia, pirata_ranged: raio, pirata_special: bomba, ninja_ranged: estrela, ninja_special: bomba, demonio_ranged: fogo, demonio_special: fogo,
+    celestial_ranged: flecha, celestial_special: magia, slime_ranged: acido, slime_special: acido, renegado_ranged: flecha, renegado_special: magia,
+    reino_ranged: flecha, reino_special: magia, monstro_ranged: flecha, monstro_special: raio, bandido_ranged: pedra, bandido_special: bomba, mercenario_ranged: raio, mercenario_special: bomba, cultista_ranged: fogo, cultista_special: magia,
+  };
 })();

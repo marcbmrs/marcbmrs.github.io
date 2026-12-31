@@ -2,7 +2,7 @@
 (function (root) {
   const D = root.RLData || require('./data.js');
   const { RARITIES, ROLES, FACTIONS, UNITS, BLESSINGS, RELICS, ORIGINS, ENEMIES, UPGRADES, ROLE_IDS } = D;
-  const DT = 0.1, FIELD_W = 400, FIELD_H = 100, BASE_CAP = 16, MAX_STAR = 6, FURY_AT = 40, AUTO_WAIT = 2.5;
+  const DT = 0.1, FIELD_W = 400, FIELD_H = 100, BASE_CAP = 16, MAX_STAR = 6, FURY_AT = 40, AUTO_WAIT = 2.5, BLOCK = 0.3;
   const TIERS = [3, 8, 18, 40];
   const GROWTH = 1.2;
   const byId = list => Object.fromEntries(list.map(x => [x.id, x]));
@@ -198,8 +198,9 @@
   function hurt(run, b, a, d, raw, ev, extra) {
     if (d.hp <= 0) return;
     const def = d.side ? b.em : b.m, atk = a.side ? b.em : b.m;
-    if (!extra && rnd(run) < clamp(def.dodge || 0, 0, 0.6)) { if (ev) ev.push({ t: 'miss', x: d.x, y: d.y, uid: d.uid }); return; }
-    let v = raw * (0.9 + rnd(run) * 0.2), crit = false;
+    if (!extra && rnd(run) < clamp(def.dodge || 0, 0, 0.6)) { if (ev) ev.push({ t: 'miss', from: a.uid, x: d.x, y: d.y, uid: d.uid }); return; }
+    let v = raw * (0.9 + rnd(run) * 0.2), crit = false, blk = false;
+    if (!extra && !d.boss && d.role === 'tank') { blk = rnd(run) < BLOCK; v *= blk ? 0.4 : (1 - BLOCK * 0.4) / (1 - BLOCK); } // escudo: bloqueia as vezes; na media o dano e o mesmo
     if (!extra && rnd(run) < (atk.crit || 0) + 0.03) { crit = true; v *= 1.6 + (atk.critd || 0); }
     if (d.boss) v *= 1 + (atk.boss || 0);
     v *= 1 - clamp(def.armor || 0, 0, 0.7);
@@ -207,7 +208,7 @@
     v = Math.max(1, Math.round(v));
     const s = Math.min(d.shield, v); d.shield -= s; d.hp -= v - s;
     if (!d.boss && d.hp > 0 && d.hp < d.max * clamp(atk.execute || 0, 0, 0.35)) d.hp = 0;
-    if (ev) ev.push({ t: 'hit', from: a.uid, uid: d.uid, x: d.x, y: d.y, v, crit, side: d.side });
+    if (ev) ev.push({ t: 'hit', from: a.uid, uid: d.uid, x: d.x, y: d.y, v, crit, blk, side: d.side });
     if (a.hp > 0 && atk.leech) a.hp = Math.min(a.max, a.hp + v * atk.leech);
     if (!extra && def.thorns && a.hp > 0) hurt(run, b, d, a, v * def.thorns, ev, true);
     if (d.hp <= 0) {

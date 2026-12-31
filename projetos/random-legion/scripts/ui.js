@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s), panel = $('#panel'), dlg = $('#dialog');
   const seed = () => crypto.getRandomValues(new Uint32Array(1))[0];
   let game = load() || fresh(), acc = 0, last = 0, lastKey = '', saveT = 0, away = null, broken = false;
-  const view = new Renderer($('#field')), demoView = new Renderer($('#demo'), 0.66), title = $('#title');
+  const view = new Renderer($('#field')), demoView = new Renderer($('#demo')), title = $('#title');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let demo = null, demoAcc = 0;
 
@@ -189,13 +189,25 @@
     RL.makeMap(run); demo = { meta, run }; RL.choose(demo, 0, true); run.battle.demo = true;
   }
   function menuHtml() {
-    const m = game.meta, r = game.run, on = game.started !== false && r.phase !== 'over';
-    return `${on ? btn('continue', `Continuar <small>Batalha ${r.wave}, ${RL.ORI[r.origin].name}</small>`, 'main') : ''}${btn('newgame', 'Nova partida', on ? '' : 'main')}
-      <div class="row">${btn('glory', `${ic('glory')}Glória ${fmt(m.glory)}`)}${btn('album', 'Álbum')}${btn('help', 'Ajuda')}<button class="ico" data-act="sound" aria-label="Som">${ic(snd.on('fx') || (snd.on('music') && snd.hasMusic()) ? 'sound' : 'mute')}</button></div>${m.runs ? `<p class="record">${m.runs} partida(s) encerrada(s). Recorde: batalha ${m.best}</p>` : ''}`;
+    const m = game.meta, r = game.run, on = game.started !== false && r.phase !== 'over', p = (r.wave - 1) % 5;
+    const ids = on ? [...r.army].sort((a, b) => b.star - a.star).filter((u, i, l) => l.findIndex(x => x.id === u.id) === i) : ['medieval_melee', 'arcano_special', 'fera_tank', 'pirata_ranged', 'ninja_melee'].map(id => ({ id }));
+    const faces = `<span class="faces">${ids.slice(0, 5).map(u => face(u.id, u.star > 1 ? u.star : 0)).join('')}${ids.length > 5 ? `<b>+${ids.length - 5}</b>` : ''}</span>`;
+    const news = Object.keys(D.FACTIONS).some(f => D.FACTIONS[f].lock && !m.factions.includes(f) && m.glory >= D.FACTIONS[f].lock) || Object.keys(D.UPGRADES).some(id => RL.level(m, id) < D.UPGRADES[id].max && m.glory >= RL.upgradeCost(m, id));
+    const loud = snd.on('fx') || (snd.on('music') && snd.hasMusic());
+    return `<section class="legion">${on ? `<div class="who">${medal('origin', RL.ORI[r.origin])}<span><b>${RL.ORI[r.origin].name}</b><small>Batalha ${r.wave}${p === 4 ? ', chefe' : ''}</small></span></div>${faces}${btn('continue', 'Continuar', 'main')}` : `<p>Nenhum exército começa igual.</p>${faces}${btn('newgame', 'Jogar', 'main')}`}</section>
+      ${on ? btn('newgame', 'Nova partida', 'again') : ''}
+      <nav class="dock">${btn('glory', `<b>${ic('glory')}${fmt(m.glory)}</b><span>Glória</span>${news ? '<i class="new">Novo</i>' : ''}`, 'gl')}${btn('album', `${ic('book')}<span>Álbum</span>`)}${btn('help', `${ic('unknown')}<span>Ajuda</span>`)}${btn('sound', `${ic(loud ? 'sound' : 'mute')}<span>Som</span>`)}</nav>${m.runs ? `<p class="record">Seu recorde: batalha ${m.best}</p>` : ''}`;
   }
+  // Encaixa a luta de fundo no espaco livre: entre a logo e o menu no celular, ao lado do menu em telas largas.
+  function placeDemo() {
+    if (title.hidden) return;
+    const H = title.clientHeight, W = title.clientWidth, logo = $('.cover h1').getBoundingClientRect(), menu = $('#menu').getBoundingClientRect(), wide = menu.left > 20 && menu.right < W * 0.6;
+    Object.assign(demoView.box, wide ? { left: menu.right / W, hz: 0.42, top: 0.58, bottom: 0.9 } : { left: 0, hz: logo.bottom / H - 0.02, top: Math.min((logo.bottom + 84) / H, (menu.top - 40) / H), bottom: (menu.top - 14) / H });
+  }
+  new ResizeObserver(placeDemo).observe(title); $('.cover img').addEventListener('load', placeDemo);
   function showTitle(on) {
     title.hidden = !on; $('.hud').inert = $('main').inert = on; document.body.classList.toggle('titled', on);
-    if (on) { $('#menu').innerHTML = menuHtml(); if (!demo) newDemo(); } else { demo = null; scrollTo({ top: 0 }); }
+    if (on) { $('#menu').innerHTML = menuHtml(); placeDemo(); if (!demo) newDemo(); } else { demo = null; scrollTo({ top: 0 }); }
   }
 
   // ---------- janelas ----------
@@ -223,6 +235,7 @@
   }
   dlg.addEventListener('input', e => { if (e.target.dataset.vol) { snd.set(e.target.dataset.vol, e.target.value / 100); drawMutes(); } });
   dlg.addEventListener('change', e => { if (e.target.dataset.vol === 'fx') snd.play('aco'); if (!title.hidden) $('#menu').innerHTML = menuHtml(); });
+  dlg.addEventListener('close', () => { if (!title.hidden && !away) $('#menu').innerHTML = menuHtml(); });
   let onYes = null;
   function ask(title, text, yes, fn) { onYes = fn; open(title, `<p>${text}</p><div class="row">${btn('yes', yes, 'main')}${btn('close', 'Cancelar')}</div>`); }
   function awaySummary(j) {

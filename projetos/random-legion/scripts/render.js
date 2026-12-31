@@ -84,26 +84,28 @@
   }
 
   const spriteOf = u => u.kind ? u.kind + '_' + (u.boss ? 'boss' : u.role) : u.id;
-  function Renderer(canvas, top) {
+  // box: onde a luta fica dentro do quadro (fracoes); a tela inicial muda para caber entre a logo e o menu.
+  function Renderer(canvas, box) {
+    box = Object.assign({ left: 0, top: 0.5, bottom: 0.92, hz: 0.42 }, box);
     const c = canvas.getContext('2d'), vis = new Map(), fx = [];
-    let W = 0, H = 0, dpr = 1, clock = 0, shake = 0;
+    let W = 0, H = 0, dpr = 1, clock = 0, shake = 0, plain = false; // plain: sem barras nem numeros
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     function resize() { dpr = Math.min(2, devicePixelRatio || 1); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     for (const k in window.RLScenes) sheet(RLScenes[k]); // carrega antes, para o fundo nao piscar
     new ResizeObserver(resize).observe(canvas); resize();
-    const X = x => x / RL.FIELD_W * W, Y = y => H * (top || 0.5) + y / RL.FIELD_H * H * (0.92 - (top || 0.5));
-    const size = () => Math.min(W / 400, H / 210) * (W < 600 ? 1.5 : 1.25);
+    const X = x => W * (box.left + x / RL.FIELD_W * (1 - box.left)), Y = y => H * (box.top + y / RL.FIELD_H * (box.bottom - box.top));
+    const size = () => Math.min(W * (1 - box.left) / 400, H / 210) * (W < 600 ? 1.5 : 1.25);
 
     // Ceu e chao se encaixam no horizonte. Em telas largas o ceu achata um pouco, para nao cortar castelos e tendas.
     function photo(im, line) {
-      const hz = Math.round(H * 0.42), iw = im.naturalWidth, ih = im.naturalHeight, sky = ih * line, land = ih - sky, s = Math.max(W / iw, (H - hz) / land), sw = W / s, sx = (iw - sw) / 2;
+      const hz = Math.round(H * box.hz), iw = im.naturalWidth, ih = im.naturalHeight, sky = ih * line, land = ih - sky, s = Math.max(W / iw, (H - hz) / land), sw = W / s, sx = (iw - sw) / 2;
       const v = Math.max(s * 0.65, Math.min(s, hz / sky)), cut = Math.min(sky, hz / v);
       c.drawImage(im, sx, sky - cut, sw, cut, 0, 0, W, hz + 0.5); c.drawImage(im, sx, sky, sw, (H - hz) / s, 0, hz, W, H - hz);
     }
     function scenery(kind) {
       const sc = window.RLScenes && (RLScenes[kind] || RLScenes.camp), im = sc && sheet(sc);
       if (im) return photo(im, sc.hz);
-      const p = PLACES[kind] || PLACES.camp, hz = H * 0.42;
+      const p = PLACES[kind] || PLACES.camp, hz = H * box.hz;
       c.fillStyle = p[0]; c.fillRect(0, 0, W, H);
       dot(c, W * 0.78, H * 0.16, H * 0.07, '#fff6');
       c.fillStyle = p[1];
@@ -118,7 +120,7 @@
 
     // Espalha so o desenho: quem esta colado se afasta na tela, e as contas da luta continuam iguais.
     function spread(vs, s, gain) {
-      const ex = W / RL.FIELD_W, ey = Y(1) - Y(0), edge = 12 * s / ex;
+      const ex = W * (1 - box.left) / RL.FIELD_W, ey = Y(1) - Y(0), edge = 12 * s / ex;
       for (let i = 0; i < vs.length; i++) for (let j = i + 1; j < vs.length; j++) {
         const a = vs[i], b = vs[j], ka = a.u.size, kb = b.u.size, r = (ka + kb) / 2 * s, duel = a.u.side !== b.u.side, rx = (duel ? 38 : 25) * r, ry = (duel ? 11 : 16) * r; // entre inimigos, espaco para a arma
         let dx = (b.u.x + b.ox - a.u.x - a.ox) * ex / rx, dy = (b.u.y + b.oy - a.u.y - a.oy) * ey / ry, d = Math.hypot(dx, dy);
@@ -132,10 +134,43 @@
         v.oy = Math.max(0, Math.min(RL.FIELD_H, v.u.y + v.oy * (1 - gain * 0.04))) - v.u.y;
       }
     }
-    let aim = null;
+    let aim = null, shot = null;
+    // O que acontece quando o golpe chega: leva o dano, bloqueia ou desvia, conforme o tipo (corte, flecha ou explosao).
+    function react(v, out, by) {
+      const type = by && by.u.role === 'special' ? 'explosao' : by && by.u.role === 'ranged' ? 'flecha' : 'corte', all = drawn(v.u), cur = all[v.anim];
+      const name = [out + '_' + type, out, out === 'desvio' ? '' : type].find(n => all[n]), free = v.anim === 'idle' || v.anim === 'walk';
+      if (v.u.hp <= 0) return;
+      if (name) { if (free || (cur && v.anim !== 'attack' && v.at > span(cur) * 0.6)) { v.anim = name; v.at = 0; v.rate = 1; } }
+      else if (free && out === 'dano') { v.anim = 'hurt'; v.at = 0; }
+    }
+    // Fim do voo: estoura no alvo, ricocheteia no escudo ou passa reto e fica no chao.
+    function arrive(f) {
+      const x = f.to ? f.to.x : f.tx, y = f.to ? f.to.y : f.ty, dir = f.side ? -1 : 1, q = f.kind;
+      for (const g of f.then) g();
+      if (!q) return;
+      const put = o => fx.push(Object.assign({ k: 'burst', kind: q, x, y, dir, t: 0 }, o));
+      if (f.out === 'erro') put({ f: [10, 11, 11, 11], x: x + dir * 26, y: y + 4, up: q.size * 0.45, size: q.size * 1.35, d: 0.9 });
+      else if (f.out === 'bloqueio') put({ f: [8, 9], up: 12 * f.kb, ahead: -7 * f.kb, size: Math.max(26, q.size * 1.3), d: 0.24 });
+      else put({ f: [4, 5, 6, 7], up: (f.out === 'area' ? 10 : 12) * f.kb, ahead: f.block ? -9 * f.kb : 0, size: q.area, d: f.out === 'area' ? 0.4 : 0.26 });
+    }
+    function land(e, v, by, drawnShot, early) {
+      const say = (s, o) => fx.push(Object.assign({ k: 'num', x: v ? v.x : e.x, y: v ? v.y : e.y, s, t: 0, d: 0.6, up: v ? v.u.size : 1 }, o));
+      if (e.t === 'boom') { if (!drawnShot) fx.push({ k: 'boom', x: e.x, y: e.y, r: e.r, t: 0, d: 0.3 }); }
+      else if (e.t === 'miss') { if (v && !early) react(v, 'desvio', by); if (fx.length < 12) say('desviou', { miss: true }); }
+      else {
+        if (v) { if (!e.blk) v.flash = 0.12; if (!early) react(v, e.blk ? 'bloqueio' : 'dano', by); }
+        if (e.blk) { if (fx.length < 12) say('bloqueou', { miss: true }); }
+        else if (fx.reduce((n, f) => n + (f.k === 'num'), 0) < (e.crit ? 9 : 6) && (e.crit || Math.random() < 0.45)) say(fmt(e.v), { x: (v ? v.x : e.x) + Math.random() * 26 - 13, d: 0.7, crit: e.crit, side: e.side });
+      }
+    }
+    function cell(q, i, x, y, w, dir, turn, alpha) {
+      const im = sheet(q); if (!im) return;
+      c.save(); c.globalAlpha = Math.max(0, alpha); c.translate(x, y); c.scale(dir, 1); c.rotate(turn); c.imageSmoothingQuality = 'high'; c.drawImage(im, i % 4 * 128, Math.floor(i / 4) * 128, 128, 128, -w / 2, -w / 2, w, w); c.restore();
+    }
     const drawn = u => RLSprites[spriteOf(u)] ? RLSprites[spriteOf(u)].anims : {};
     const span = (A, n) => A.d.slice(0, n).reduce((x, y) => x + y, 0); // duracao, inteira ou ate o quadro n
     function events(list) {
+      shot = null;
       for (let e of list) {
         const v = vis.get(e.uid);
         if (e.t === 'atk') aim = vis.get(e.to);
@@ -147,18 +182,21 @@
             if (A) { v.anim = 'attack'; v.at = span(A, A.hit); v.rate = Math.max(1, span(A) / (v.gap * 0.95)); }
             else { v.anim = e.role === 'special' ? 'special' : 'attack'; v.at = 0; }
           }
-          if (e.role === 'ranged' || e.role === 'special') fx.push({ k: 'shot', x: e.x, y: e.y, tx: e.tx, ty: e.ty, t: 0, d: 0.22, big: e.role === 'special', side: e.side });
-        }
-        if (e.t === 'hit') {
-          if (v) { v.flash = 0.12;
-            const by = vis.get(e.from), how = by && by.u.role === 'special' ? 'explosao' : by && by.u.role === 'ranged' ? 'flecha' : 'corte', B = drawn(v.u)[how], cur = drawn(v.u)[v.anim];
-            if (B) { if (v.anim === 'idle' || v.anim === 'walk' || (cur && v.anim !== 'attack' && v.at > span(cur) * 0.6)) { v.anim = how; v.at = 0; v.rate = 1; } }
-            else if (v.anim === 'idle' || v.anim === 'walk') { v.anim = 'hurt'; v.at = 0; }
+          shot = null; // golpe a distancia: tudo que ele causa espera o projetil chegar
+          if (e.role === 'ranged' || e.role === 'special') {
+            const kind = v && window.RLShots && RLShots[spriteOf(v.u)], far = Math.hypot(e.tx - e.x, e.ty - e.y);
+            shot = { k: 'shot', x: e.x, y: e.y, tx: e.tx, ty: e.ty, to: aim, from: e.uid, t: 0, d: 0.16 + Math.min(0.26, far / 1000 + (kind ? kind.arc / 250 : 0)), big: e.role === 'special', side: e.side, kind, out: 'erro', then: [], ka: v ? v.u.size : 1, kb: aim ? aim.u.size : 1 }; fx.push(shot);
+            if (kind && !kind.quiet) fx.push({ k: 'burst', kind, f: [0], x: e.x, y: e.y, up: kind.on * shot.ka, ahead: 9 * shot.ka, dir: e.side ? -1 : 1, size: kind.size, t: 0, d: 0.1 });
           }
-          if (fx.reduce((n, f) => n + (f.k === 'num'), 0) < (e.crit ? 9 : 6) && (e.crit || Math.random() < 0.45)) fx.push({ k: 'num', x: e.x + Math.random() * 26 - 13, y: e.y, s: fmt(e.v), t: 0, d: 0.7, crit: e.crit, side: e.side });
         }
-        if (e.t === 'miss' && fx.length < 8) fx.push({ k: 'num', x: e.x, y: e.y, s: 'errou', t: 0, d: 0.6, miss: true });
-        if (e.t === 'boom') fx.push({ k: 'boom', x: e.x, y: e.y, r: e.r, t: 0, d: 0.3 });
+        if (e.t === 'hit' || e.t === 'miss' || e.t === 'boom') {
+          const now = e, by = vis.get(e.from), mine = shot && (e.t === 'boom' || shot.from === e.from) ? shot : null;
+          if (mine) {
+            const early = v && v === mine.to && (e.t === 'miss' || e.blk); if (early) { mine.block = !!e.blk; mine.early = () => react(v, e.blk ? 'bloqueio' : 'desvio', by); } // desvia ou ergue o escudo antes de o tiro chegar
+            mine.then.push(() => land(now, v, by, !!mine.kind, early)); if (e.t === 'boom') mine.out = 'area'; else if (mine.out === 'erro') mine.out = e.t === 'miss' ? 'erro' : e.blk && v === mine.to ? 'bloqueio' : 'acerto';
+          }
+          else land(now, v, by);
+        }
         if (e.t === 'revive') fx.push({ k: 'num', x: e.x, y: e.y, s: 'reviveu!', t: 0, d: 1, heal: true });
         if (e.t === 'die' && v && v.u.boss && !calm.matches) shake = 0.4;
       }
@@ -181,9 +219,9 @@
         for (const [w, col] of [[3.4, '#022025'], [1.7, '#5ff0ff']]) { c.strokeStyle = col; c.lineWidth = w * s; c.beginPath(); c.ellipse(0, 0, 10.5 * k, 3.6 * k, 0, 0, TAU); c.stroke(); }
       }
       if (u.side) c.scale(-1, 1);
-      const sp = RLSprites[key], im = sp && sheet(sp);
+      const sp = RLSprites[key], act = sp && v.anim !== 'idle' && sp.anims[v.anim], im = sp && (act && act.src && sheet(act) || sheet(sp));
       if (im) {
-        const own = v.anim !== 'idle' && sp.anims[v.anim], A = own || sp.anims.idle, px = TALL * k * 250 / 256 / sp.tall, w = sp.fw * px, h = sp.fh * px, cols = im.naturalWidth / sp.fw;
+        const own = act && (!act.src || sheet(act)) ? act : null, A = own || sp.anims.idle, px = TALL * k * 250 / 256 / sp.tall, w = sp.fw * px, h = sp.fh * px, cols = im.naturalWidth / sp.fw;
         let i = 0; for (let t = v.at - A.d[0]; own && t > 0 && i < A.f.length - 1; t -= A.d[i]) i++;
         if (!own) pose(v, k, p); else if (A.push) c.translate(-A.push * k * Math.sin(Math.min(1, v.at / span(A)) * Math.PI), 0);
         if (v.flash > 0 && !dead) c.filter = 'brightness(1.25)';
@@ -195,7 +233,7 @@
         figure(c, look, u.role, v.anim, v.at + (v.anim === 'idle' ? u.uid : 0), u.boss);
       }
       c.restore();
-      if (dead) return;
+      if (dead || plain) return;
       const top = Y(v.y) - (im ? TALL + 1 : LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 23 : 30) * k, bw = (u.boss ? 34 : 15) * s, x = X(v.x) - bw / 2;
       if (u.hp < u.max || u.boss || u.shield) {
         c.fillStyle = '#16211fcc'; c.fillRect(x - 1, top - 1, bw + 2, 5); c.fillStyle = u.side ? '#e2604a' : '#7fd069'; c.fillRect(x, top, bw * u.hp / u.max, 3);
@@ -209,13 +247,13 @@
       clock += dt; shake = Math.max(0, shake - dt);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       const b = run.battle, s = size() * (b ? Math.max(0.7, Math.min(1, Math.sqrt(26 / Math.max(...[0, 1].map(k => b.units.reduce((n, u) => n + (u.side === k && !u.boss ? u.size * u.size : 0), 1)))))) : 1); // batalha cheia: todos um pouco menores
-      scenery(b ? b.opt.kind : 'camp');
+      plain = !!(b && b.demo); scenery(b ? b.opt.kind : 'camp');
       if (shake) c.translate(Math.sin(clock * 70) * shake * 9, 0);
       const list = b ? b.units : run.army.map((u, i) => ({ uid: 'c' + i + u.id, id: u.id, star: u.star, role: D.UNITS[u.id].role, side: 0, hp: 1, max: 1, size: 1 + (u.star - 1) * 0.13, x: 40 + (i * 0.618 % 1) * 320, y: 12 + (i * 37 % 85) }));
       const live = new Set(), vs = []; let fresh = false;
       for (const u of list) {
         let v = vis.get(u.uid);
-        if (!v) { if (u.hp <= 0) continue; v = { x: u.x, y: u.y, ox: 0, oy: 0, anim: 'idle', at: 0, flash: 0, fresh: true }; vis.set(u.uid, v); fresh = true; }
+        if (!v) { if (u.hp <= 0) continue; v = { x: u.x, y: u.y, ox: 0, oy: 0, anim: 'idle', at: 0, flash: 0, fresh: true }; vis.set(u.uid, v); fresh = true; for (const A of Object.values(drawn(u))) if (A.src) sheet(A); const q = window.RLShots && RLShots[spriteOf(u)]; if (q) sheet(q); }
         live.add(u.uid); v.u = u; if (u.hp > 0) vs.push(v);
       }
       if (fresh) for (let i = 0; i < 60; i++) spread(vs, s, 0.5); else if (dt) spread(vs, s, Math.min(0.5, dt * 5));
@@ -238,13 +276,19 @@
       [...vis.values()].filter(v => v.anim !== 'die' || v.at < 1).sort((a, z) => a.y - z.y).forEach(v => drawUnit(v, s));
       for (let i = fx.length - 1; i >= 0; i--) {
         const f = fx[i]; f.t += dt; const p = f.t / f.d;
-        if (p >= 1 || !b) { fx.splice(i, 1); continue; }
-        if (f.k === 'shot') { const x = f.x + (f.tx - f.x) * p, y = f.y + (f.ty - f.y) * p; dot(c, X(x), Y(y) - 11 * s - Math.sin(p * Math.PI) * (f.big ? 22 : 6), (f.big ? 4 : 2) * s, f.big ? '#ffb14a' : f.side ? '#ffd9d0' : '#fff'); }
-        if (f.k === 'boom') { c.globalAlpha = 1 - p; c.strokeStyle = '#ffcf5a'; c.lineWidth = 3; c.beginPath(); c.ellipse(X(f.x), Y(f.y) - 5 * s, X(f.r) * p, X(f.r) * p * 0.5, 0, 0, TAU); c.stroke(); c.globalAlpha = 1; }
-        if (f.k === 'num') {
+        if (f.early && b && f.d - f.t < 0.13) { f.early(); f.early = null; }
+        if (p >= 1 || !b) { fx.splice(i, 1); if (f.k === 'shot' && b) arrive(f); continue; }
+        if (f.k === 'burst') { cell(f.kind, f.f[Math.min(f.f.length - 1, Math.floor(p * f.f.length))], X(f.x) + (f.ahead || 0) * f.dir * s, Y(f.y) - f.up * s, f.size * s, f.dir, 0, p > 0.75 ? (1 - p) * 4 : 1); continue; }
+        if (f.k === 'shot' && f.kind && sheet(f.kind)) {
+          const q = f.kind, miss = f.out === 'erro', dir = f.side ? -1 : 1, tx = (f.to ? f.to.x : f.tx) + (miss ? dir * 26 : 0), ty = f.to ? f.to.y : f.ty, x0 = X(f.x) + 9 * f.ka * dir * s, x1 = X(tx), y0 = Y(f.y) - q.on * f.ka * s, y1 = Y(ty) - (miss ? 4 : 12 * f.kb) * s;
+          const slope = Math.atan2(y1 - y0 - Math.cos(p * Math.PI) * Math.PI * q.arc * s, Math.abs(x1 - x0) || 1);
+          cell(q, q.fly ? q.fly[Math.floor(f.t * 18) % q.fly.length] : 1 + Math.floor(f.t * 18) % 3, x0 + (x1 - x0) * p, y0 + (y1 - y0) * p - Math.sin(p * Math.PI) * q.arc * s, q.size * s, dir, q.spin ? p * q.spin * TAU : slope, 1);
+        } else if (f.k === 'shot') { const x = f.x + (f.tx - f.x) * p, y = f.y + (f.ty - f.y) * p; dot(c, X(x), Y(y) - 11 * s - Math.sin(p * Math.PI) * (f.big ? 22 : 6), (f.big ? 4 : 2) * s, f.big ? '#ffb14a' : f.side ? '#ffd9d0' : '#fff'); }
+        if (f.k === 'boom') { c.globalAlpha = 1 - p; c.strokeStyle = '#ffcf5a'; c.lineWidth = 3; c.beginPath(); c.ellipse(X(f.x), Y(f.y) - 5 * s, (X(f.r) - X(0)) * p, (X(f.r) - X(0)) * p * 0.5, 0, 0, TAU); c.stroke(); c.globalAlpha = 1; }
+        if (f.k === 'num' && !b.demo) {
           c.globalAlpha = Math.min(1, (1 - p) * 2); c.font = `700 ${Math.round((f.crit ? 17 : 12) * Math.max(0.85, s * 0.8))}px "Bahnschrift","Roboto Condensed","Avenir Next Condensed","Arial Narrow",sans-serif`; c.textAlign = 'center';
           c.lineWidth = 3; c.strokeStyle = '#16211f'; c.fillStyle = f.heal ? '#a8f08f' : f.miss ? '#d5ddd8' : f.crit ? '#ffd34d' : f.side ? '#fff' : '#ff9d8a';
-          const x = X(f.x), y = Y(f.y) - 26 * s - p * 20; c.strokeText(f.s, x, y); c.fillText(f.s, x, y); c.globalAlpha = 1;
+          const x = X(f.x), y = Y(f.y) - 27 * s * (f.up || 1) - p * 20; c.strokeText(f.s, x, y); c.fillText(f.s, x, y); c.globalAlpha = 1;
         }
       }
       if (b && b.end && !b.demo) {
@@ -252,7 +296,7 @@
         const m = b.won ? 'Vitória!' : 'A legião caiu'; c.strokeText(m, W / 2, H * 0.32); c.fillText(m, W / 2, H * 0.32);
       }
     }
-    return { frame, events };
+    return { frame, events, box };
   }
   function fmt(n) { n = Math.round(n); return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' mi' : n >= 1e4 ? (n / 1e3).toFixed(1).replace('.', ',') + ' mil' : String(n); }
   window.RLRender = { Renderer, icon, foeIcon, fmt };
