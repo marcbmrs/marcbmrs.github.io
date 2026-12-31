@@ -57,6 +57,15 @@ window.RLScenes = {
   TROOP('pirata_melee', 3, [0.1, 0.08, 0.1, 0.09, 0.11, 0.1, 0.08]); // dois cortes de sabre
   TROOP('pirata_ranged', 3, [0.11, 0.13, 0.1, 0.12, 0.13, 0.13, 0.08]); // tiro e recarga
   TROOP('pirata_special', 4, [0.12, 0.13, 0.12, 0.12, 0.12, 0.12, 0.08]);
+  // Ninjas: correm inclinados, somem e reaparecem na fumaca. Ao desviar, deixam um tronco no lugar (trick, desenhado por src/render.js).
+  const NINJA = (id, run) => { const sp = RLSprites[id]; for (const k in sp.anims) if (k.startsWith('desvio')) delete sp.anims[k]; sp.anims.walk = run; sp.trick = { src: 'assets/fx/tronco.webp' }; };
+  const RUN = [0.08, 0.07, 0.08, 0.07];
+  TANK('ninja_tank', 3, [0.1, 0.08, 0.1, 0.1, 0.11, 0.11, 0.08]); // giro do escudo e soco
+  TROOP('ninja_melee', 3, [0.09, 0.1, 0.1, 0.08, 0.1, 0.12, 0.08]); // salto, dois cortes e mortal para tras
+  TROOP('ninja_ranged', 4, [0.1, 0.1, 0.1, 0.1, 0.12, 0.11, 0.08]); // arremesso no ar
+  TROOP('ninja_special', 4, [0.13, 0.13, 0.12, 0.1, 0.12, 0.12, 0.08]);
+  NINJA('ninja_tank', { src: 'assets/units/ninja_tank_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: [0.07, 0.06, 0.06, 0.07, 0.06, 0.06] });
+  for (const role of ['melee', 'ranged', 'special']) NINJA('ninja_' + role, MORE('ninja_' + role, 'reacao', 2, RUN));
   RLSprites.reino_tank = SHEET('reino_tank', {
     corte: { f: [2, 3, 4, 5, 6, 7], d: [0.05, 0.1, 0.12, 0.1, 0.09, 0.08], push: 3 },
     flecha: { f: [1, 2, 1, 7], d: [0.05, 0.1, 0.08, 0.06], push: 1 },

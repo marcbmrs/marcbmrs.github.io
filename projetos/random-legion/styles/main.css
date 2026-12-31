@@ -212,7 +212,7 @@ dialog:has(.glory){background:#2a1117;border-color:#0f0407}dialog:has(.glory) he
 .gain{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.8rem;line-height:1.2;color:var(--paper)}.gain>span{display:flex;align-items:center;gap:3px;white-space:nowrap}.gain b{color:var(--green,#8fdc7a)}.gain .ic{width:16px;height:16px}
 .hire.keep{--a:#b9a5e6}.poor .buy{font-size:1.25rem}.lack{display:inline-flex;align-items:center;gap:3px}
 /* banco de reserva */
-.chead{align-items:center}.bbtn{display:flex;align-items:center;gap:7px;padding:3px 8px;min-height:44px}.bbtn .pic{width:30px;height:30px}.bbtn b{font:650 1.02rem var(--display)}#army .bbtn{margin:10px 0}
+.chead{align-items:center}.bbtn{display:flex;align-items:center;gap:7px;padding:3px 8px;min-height:44px}.bbtn .pic{width:30px;height:30px}.bbtn b{font:650 1.02rem var(--display)}
 .bslots{display:flex;gap:4px}.bslots i{position:relative;width:34px;height:34px;border-radius:7px;border:2px dashed #56787a}.bslots i.has{border:2px solid #0a1516;background:color-mix(in srgb,var(--f),#fbf3df 68%)}.bslots img{width:100%;height:100%;display:block}
 .bslots .stars{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;background:#0a1516;border-radius:5px;padding:0 2px}.bslots .stars .ic{width:9px;height:9px}
 .bslots u{position:absolute;right:-6px;top:-6px;width:15px;height:15px;border-radius:50%;background:#8fdc7a;border:2px solid #0a1516}.bslots u:after{content:'';position:absolute;left:2px;top:2px;border:3.5px solid transparent;border-top:0;border-bottom:5px solid #0a1516}
@@ -221,7 +221,7 @@ dialog:has(.glory){background:#2a1117;border-color:#0f0407}dialog:has(.glory) he
 @media(max-width:380px){.chead h2{font-size:1.25rem}.chead .bslots i{width:29px;height:29px}}
 @media(max-width:759px){.chead{margin-bottom:5px}.hire .face{width:60px;height:60px;margin-bottom:4px}.row.deals{margin-top:7px}}
 @media(max-width:380px){.hire .gain{font-size:.72rem}.hire .gain .ic{width:13px;height:13px}.deals .pic{display:none}.deal b{font-size:.98rem}}
-@media(min-width:760px){[data-phase=map] #army .bbtn{display:none}}
+@media(min-width:760px){[data-tab]:not([data-tab=bonus]) .chead .bbtn{display:none}}
 /* fim de partida: toma a tela e pergunta o que fazer */
 .ended{overflow:hidden}#end{position:fixed;inset:0;z-index:4;overflow:auto;display:grid;padding:14px 14px max(14px,env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 22%,#6b1f1ce6,#1a1012f2 58%,#0a0b0df7)}#end[hidden]{display:none}
 .fin{margin:auto;width:min(620px,100%);display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}.fimg{width:min(400px,88%);height:auto;max-height:32vh;object-fit:contain}
@@ -252,3 +252,8 @@ dialog:has(.glory){background:#2a1117;border-color:#0f0407}dialog:has(.glory) he
 @media(max-width:759px){[data-phase=origin] #strip{display:none}.hero .band{padding:8px 12px}.hero h2{font-size:1.45rem}.hero .inner{padding:8px 12px 12px}.hero h3{margin:6px 0 0}.line{flex-wrap:nowrap;gap:6px;margin-bottom:4px}.line>span{flex:1 1 0;width:auto;min-width:0;max-width:92px;font-size:.82rem}.line .face{width:54px;height:54px;margin-bottom:8px}.sinfo{font-size:.95rem;line-height:1.3;margin:6px 0;min-height:2.6em}.line:has(>:nth-child(5))>span>b{display:none}.hero{overflow:clip}.hero .main{position:sticky;bottom:calc(96px + env(safe-area-inset-bottom));z-index:2}[data-phase=origin] #panel{padding-bottom:8px}}
 /* o banco no acampamento tambem e de madeira */
 .bbtn{background:linear-gradient(#a9713c 0 46%,#8a5729 46%);border:2px solid #0a1516;color:#fff}.bbtn b{text-shadow:0 1px 0 #3b2109}.bslots i{background:#4b2c12;border:2px solid #2d1907}
+/* painel do exercito: cada vaga mostra a tropa, e o banco e a mesma tabua */
+.board{background:#0a1516;border-radius:14px;padding:12px;border:2px solid #0a1516}.board h2 i{font:650 1.1rem var(--display);font-style:normal;color:var(--mute);margin-left:4px}
+.men{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px 7px;margin:12px 0 0}.man{position:relative;aspect-ratio:1;min-height:0;padding:0;border:2px solid #0a1516;border-radius:10px;background:color-mix(in srgb,var(--f),#fbf3df 55%);box-shadow:0 0 0 2px var(--f)}.man img{width:100%;height:100%;display:block;object-fit:contain}.man .stars{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);display:flex;background:#0a1516;border-radius:6px;padding:1px 3px}.man .stars .ic{width:12px;height:12px}.man.free{background:none;border:2px dashed #3d5a5c;box-shadow:none}
+.rest{position:relative;display:block;width:100%;margin-top:20px;padding:8px 12px 10px;background:#1b2f31;border:2px solid #2d4a4c;border-radius:12px;text-align:left}.rhd{display:flex;justify-content:space-between;font:650 1.02rem var(--display)}.rhd i{font-style:normal;color:var(--mute)}.rest .seats{padding:18px 6% 0;max-width:330px;margin:auto}.rest .seat{aspect-ratio:1.15}.rest .seat>img{width:100%;height:100%}.rest .wood{max-width:330px;margin:-5.5% auto 0}.rest .seat .stars{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);display:flex;background:#0a1516;border-radius:6px;padding:1px 3px;z-index:1}.rest .stars .ic{width:12px;height:12px}.rest .void{padding:9px 10px;font-size:.85rem}.rest .gup{top:-15px;font-size:.82rem;padding:2px 6px}
+@media(min-width:760px){.men{max-width:460px}}

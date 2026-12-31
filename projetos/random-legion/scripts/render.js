@@ -142,9 +142,31 @@
       const type = by && by.u.role === 'special' ? 'explosao' : by && by.u.role === 'ranged' ? 'flecha' : 'corte', all = drawn(v.u), cur = all[v.anim];
       const name = [out + '_' + type, out, out === 'desvio' ? '' : type].find(n => all[n]), free = v.anim === 'idle' || v.anim === 'walk';
       if (v.u.hp <= 0) return;
+      if (out === 'desvio' && trickOf(v.u)) return vanish(v);
       if (name) { if (free || (cur && v.anim !== 'attack' && v.at > span(cur) * 0.6)) { v.anim = name; v.at = 0; v.rate = 1; } }
       else if (free && out === 'dano') { v.anim = 'hurt'; v.at = 0; }
     }
+    // Ninja: some na fumaca, deixa um tronco levar o golpe e reaparece um pouco atras.
+    const trickOf = u => { const q = RLSprites[spriteOf(u)] && RLSprites[spriteOf(u)].trick; return q && sheet(q) ? q : null; };
+    const puff = (v, x, y, f, d, size, o) => fx.push(Object.assign({ k: 'burst', kind: trickOf(v.u), f, x, y, up: 13 * v.u.size, dir: v.u.side ? -1 : 1, size: size * v.u.size, t: 0, d }, o));
+    function vanish(v) {
+      if (v.trick || v.anim === 'attack' && v.at < 0.25) return;
+      const back = v.u.side ? 17 : -17, x = v.x + v.lx, y = v.y + v.ly;
+      puff(v, x, y, [0, 1, 2, 3, 8, 9, 10, 11], 0.5, 40); // a primeira da lista fica por cima do tronco
+      puff(v, x, y, [4, 4, 4, 5, 5, 6, 7, 7], 0.62, 25, { up: 10 * v.u.size });
+      v.trick = { t: 0, back, x: x + back, y }; v.anim = 'idle'; v.at = 0;
+    }
+    // Corrida ninja: o desenho fica para tras e, de tempos em tempos, some e aparece ja na frente.
+    function dash(v, mx, my, dt) {
+      if (v.trick) { const q = v.trick; q.t += dt; if (q.t >= 0.32 && !q.seen) { q.seen = true; v.lx = q.back; v.ly = 0; puff(v, v.x + v.lx, v.y, [1, 2, 8, 9, 11], 0.32, 32); } if (q.t >= 0.7) v.trick = null; }
+      if (v.anim === 'walk' && trickOf(v.u) && !v.trick) {
+        v.lx -= mx * 0.6; v.ly -= my * 0.6;
+        v.hop = v.hop || 8 + Math.random() * 9; // cada um some na sua hora
+        if (Math.hypot(v.lx, v.ly) > v.hop) { v.hop = 0; puff(v, v.x + v.lx, v.y + v.ly, [1, 2, 8, 9, 11], 0.34, 32); v.lx = v.ly = 0; v.gone = 0.1; puff(v, v.x, v.y, [0, 1, 8, 10], 0.3, 26); }
+      } else { const k = Math.max(0, 1 - dt * 9); v.lx *= k; v.ly *= k; }
+      v.gone = Math.max(0, (v.gone || 0) - dt);
+    }
+    const hidden = v => v.u.hp > 0 && (v.gone > 0 || v.trick && !v.trick.seen);
     // Fim do voo: estoura no alvo, ricocheteia no escudo ou passa reto e fica no chao.
     function arrive(f) {
       const x = f.to ? f.to.x : f.tx, y = f.to ? f.to.y : f.ty, dir = f.side ? -1 : 1, q = f.kind;
@@ -213,9 +235,11 @@
       if (!calm.matches) { const b = Math.sin((clock + (parseInt(String(v.u.uid).replace(/\D/g, ''), 10) || 0) * 0.7) * 3) * 0.015; c.scale(1 - b, 1 + b); }
     }
     function drawUnit(v, s) {
+      if (hidden(v)) return;
+      const vx = v.x + v.lx, vy = v.y + v.ly;
       const u = v.u, look = u.kind || D.UNITS[u.id].faction, k = s * u.size, key = spriteOf(u);
       const dead = v.anim === 'die', p = dead ? Math.min(1, v.at / 0.5) : 0;
-      c.save(); c.translate(X(v.x), Y(v.y)); c.globalAlpha = dead ? 1 - Math.max(0, v.at - 0.5) / 0.5 : 1;
+      c.save(); c.translate(X(vx), Y(vy)); c.globalAlpha = dead ? 1 - Math.max(0, v.at - 0.5) / 0.5 : 1;
       c.fillStyle = '#0003'; c.beginPath(); c.ellipse(0, 0, 8 * k, 2.6 * k, 0, 0, TAU); c.fill();
       if (field && !plain && !dead) { // marca de cada lado no chao: verde e seu, vermelho e do inimigo
         c.beginPath(); c.ellipse(0, 0, 9 * k, 3.1 * k, 0, 0, TAU); c.fillStyle = u.side ? '#e2402a66' : '#3fe06a55'; c.fill(); c.strokeStyle = u.side ? '#ff5a40' : '#a6ff8f'; c.lineWidth = Math.max(1, 1.1 * s); c.stroke();
@@ -227,7 +251,7 @@
       const sp = RLSprites[key], act = sp && v.anim !== 'idle' && sp.anims[v.anim], im = sp && (act && act.src && sheet(act) || sheet(sp));
       if (im) {
         const own = act && (!act.src || sheet(act)) ? act : null, A = own || sp.anims.idle, px = TALL * k * 250 / 256 / sp.tall, w = sp.fw * px, h = sp.fh * px, cols = im.naturalWidth / sp.fw;
-        let i = 0; for (let t = v.at - A.d[0]; own && t > 0 && i < A.f.length - 1; t -= A.d[i]) i++;
+        let i = 0; for (let t = (v.anim === 'walk' ? v.at % span(A) : v.at) - A.d[0]; own && t > 0 && i < A.f.length - 1; t -= A.d[i]) i++;
         if (!own) pose(v, k, p); else if (A.push) c.translate(-A.push * k * Math.sin(Math.min(1, v.at / span(A)) * Math.PI), 0);
         if (v.flash > 0 && !dead) c.filter = 'brightness(1.25)';
         c.imageSmoothingQuality = 'high';
@@ -239,13 +263,13 @@
       }
       c.restore();
       if (dead || plain) return;
-      const top = Y(v.y) - (im ? TALL + 1 : LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 23 : 30) * k, bw = (u.boss ? 34 : 15) * s, x = X(v.x) - bw / 2;
+      const top = Y(vy) - (im ? TALL + 1 : LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 23 : 30) * k, bw = (u.boss ? 34 : 15) * s, x = X(vx) - bw / 2;
       if (u.hp < u.max || u.boss || u.shield) {
         c.fillStyle = '#16211fcc'; c.fillRect(x - 1, top - 1, bw + 2, 5); c.fillStyle = u.side ? '#e2604a' : '#7fd069'; c.fillRect(x, top, bw * u.hp / u.max, 3);
         if (u.shield) { c.fillStyle = '#bfe6ff'; c.fillRect(x, top, bw * Math.min(1, u.shield / u.max), 1.5); }
       }
       if (u.star > 1) for (let i = 0; i < u.star; i++) { // nivel da tropa: a quantidade exata de estrelas (nivel 1 fica sem)
-        const x = X(v.x) + (i - (u.star - 1) / 2) * 6.4, y = top - 5; c.beginPath();
+        const x = X(vx) + (i - (u.star - 1) / 2) * 6.4, y = top - 5; c.beginPath();
         for (let q = 0; q < 10; q++) { const a = q * Math.PI / 5 - Math.PI / 2, r = q % 2 ? 1.7 : 3.7; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
         c.closePath(); c.lineJoin = 'round'; c.lineWidth = 2; c.strokeStyle = '#3a2300'; c.stroke(); c.fillStyle = '#ffd34d'; c.fill();
       }
@@ -264,7 +288,7 @@
       const live = new Set(), vs = []; let fresh = false;
       for (const u of list) {
         let v = vis.get(u.uid);
-        if (!v) { if (u.hp <= 0) continue; v = { x: u.x, y: u.y, ox: 0, oy: 0, anim: 'idle', at: 0, flash: 0, fresh: true }; vis.set(u.uid, v); fresh = true; for (const A of Object.values(drawn(u))) if (A.src) sheet(A); const q = window.RLShots && RLShots[spriteOf(u)]; if (q) sheet(q); }
+        if (!v) { if (u.hp <= 0) continue; v = { x: u.x, y: u.y, ox: 0, oy: 0, lx: 0, ly: 0, anim: 'idle', at: 0, flash: 0, fresh: true }; vis.set(u.uid, v); fresh = true; for (const A of Object.values(drawn(u))) if (A.src) sheet(A); const q = window.RLShots && RLShots[spriteOf(u)]; if (q) sheet(q); trickOf(u); }
         live.add(u.uid); v.u = u; if (u.hp > 0) vs.push(v);
       }
       if (fresh) for (let i = 0; i < 60; i++) spread(vs, s, 0.5); else if (dt) spread(vs, s, Math.min(0.5, dt * 5));
@@ -277,10 +301,10 @@
           const G = drawn(u).attack, r = Math.max(1, span(G) / ((v.gap || 2) * 0.95)), left = u.cool / Math.max(0.3, 1 + ((u.side ? b.em : b.m).aspd || 0));
           if (left > 0 && left <= span(G, G.hit) / r) { v.anim = 'attack'; v.at = span(G, G.hit) - left * r; v.rate = r; }
         }
-        const k = Math.min(1, dt * 12), dx = u.x + v.ox - v.x, dy = u.y + v.oy - v.y; v.x += dx * k; v.y += dy * k;
+        const k = Math.min(1, dt * 12), dx = u.x + v.ox - v.x, dy = u.y + v.oy - v.y; v.x += dx * k; v.y += dy * k; dash(v, dx * k, dy * k, dt);
         if (u.hp <= 0) { if (v.anim !== 'die') { v.anim = 'die'; v.at = 0; } continue; }
         if (v.anim === 'die') { v.anim = 'idle'; v.at = 0; }
-        const M = v.anim !== 'idle' && drawn(u)[v.anim], busy = M ? v.at < span(M) : (v.anim === 'attack' || v.anim === 'special') && v.at < 0.32 || v.anim === 'hurt' && v.at < 0.14;
+        const M = v.anim !== 'idle' && v.anim !== 'walk' && drawn(u)[v.anim], busy = M ? v.at < span(M) : (v.anim === 'attack' || v.anim === 'special') && v.at < 0.32 || v.anim === 'hurt' && v.at < 0.14;
         if (!busy) { const a = Math.hypot(dx, dy) > 0.8 ? 'walk' : 'idle'; if (a !== v.anim) { v.anim = a; v.at = 0; } }
       }
       for (const id of vis.keys()) if (!live.has(id)) vis.delete(id);

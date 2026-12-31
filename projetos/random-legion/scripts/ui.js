@@ -185,8 +185,11 @@
   const traitText = (f, k) => Object.entries(D.FACTIONS[f].trait).map(([m, v]) => `<span class="nb">${ic(m)}<b>${val(m, v * k)}</b> ${modText(m, v * k)}</span>`).join('');
   function armyHtml() {
     const run = game.run, fs = RL.factionStrength(run), all = groupsOf(run), cap = RL.capOf(run);
-    return `<div class="head"><h2>Seu exército</h2><span class="power">${ic('sword')}<b>${fmt(RL.armyPower(run))}</b> de força</span></div>
-      <div class="slots" role="img" aria-label="${run.army.length} de ${cap} vagas ocupadas">${Array.from({ length: cap }, (_, i) => `<i class="${i < run.army.length ? 'on f-' + facKey(run.army.slice().sort((a, b) => fs[facKey(b.id)] - fs[facKey(a.id)] || (facKey(a.id) < facKey(b.id) ? -1 : 1))[i].id) : ''}"></i>`).join('')}</div><p class="note">${run.army.length} de ${cap} vagas. Três tropas iguais viram uma mais forte.</p>${benchBtn()}<p class="note"><b>Bônus de facção:</b> junte 2, 4, 6 ou 8 tropas da mesma facção. Com 6, o exército já muda de patamar.</p>
+    const men = run.army.slice().sort((a, b) => fs[facKey(b.id)] - fs[facKey(a.id)] || (facKey(a.id) < facKey(b.id) ? -1 : facKey(a.id) > facKey(b.id) ? 1 : b.star - a.star || (a.id < b.id ? -1 : 1))), b = RL.benchOf(run);
+    return `<section class="board"><div class="head"><h2>Seu exército <i>${run.army.length}/${cap}</i></h2><span class="power">${ic('sword')}<b>${fmt(RL.armyPower(run))}</b> de força</span></div>
+      <div class="men" style="--n:${Math.ceil(cap / 2)}">${Array.from({ length: cap }, (_, i) => men[i] ? `<button class="man f-${facKey(men[i].id)}" data-act="lift" data-i="${men[i].id}|${men[i].star}" title="${D.UNITS[men[i].id].name}" aria-label="${D.UNITS[men[i].id].name}, ${men[i].star} estrela${men[i].star > 1 ? 's' : ''}"><img src="${icon(men[i].id)}" alt="">${stars(men[i].star)}</button>` : '<i class="man free" aria-hidden="true"></i>').join('')}</div>
+      <button class="rest" data-act="bench" aria-label="Banco de reserva: ${b.length} de ${RL.BENCH} vagas"><span class="rhd"><b>Banco de reserva</b><i>${b.length}/${RL.BENCH}</i></span><span class="seats">${Array.from({ length: RL.BENCH }, (_, i) => b[i] ? `<span class="seat">${bestField(b[i]) > 0 ? `<em class="gup">+${fmt(bestField(b[i]))}</em>` : ''}<img src="${icon(b[i].id)}" alt="${D.UNITS[b[i].id].name}">${b[i].star > 1 ? stars(b[i].star) : ''}</span>` : '<span class="seat"><span class="void">Vaga</span></span>').join('')}</span><img class="wood" src="assets/ui/tabua.webp" alt=""></button></section>
+      <p class="note">Três tropas iguais viram uma mais forte. Com 2, 4, 6 ou 8 da mesma facção, todas ganham bônus.</p>
       ${Object.keys(fs).sort((a, b) => fs[b] - fs[a]).map(f => {
         const t = RL.tierOf(fs[f]), nx = RL.TIERS[t];
         return `<section class="fac f-${f} k${t} ${t ? 'on' : ''}"><header><span class="emblem">${ic('f_' + f)}</span><span><b>${D.FACTIONS[f].name}</b><small>${tropas(fs[f])}</small></span><span class="lv">${t ? ic.line('glory') : ''}${RANK[t]}</span></header>${tierBar(fs[f])}
@@ -411,7 +414,7 @@
     from: w => { game.meta.from = +w; draw(true); },
     choose: i => { if (game.run.phase === 'origin') i = fromOf(); const o = game.run.phase === 'reward' && game.run.options[+i]; if (!o || o.type !== 'unit' || !swapWin('choose', +i, o, o.n)) RL.choose(game, +i); },
     buy: i => { if (!swapWin('buy', +i, game.run.shop[+i], 1)) RL.buy(game, +i); }, out: k => swapPick(k), bench: () => benchWin(),
-    seat: i => seat(+i), man: k => manPick(k), enter: () => { if (hand && hand.bench != null) RL.field(game.run, hand.bench); benchWin(); },
+    seat: i => seat(+i), lift: k => { hand = { army: k }; benchWin(true); }, man: k => manPick(k), enter: () => { if (hand && hand.bench != null) RL.field(game.run, hand.bench); benchWin(); },
     dismiss: i => { const u = RL.benchOf(game.run)[+i], go = () => { RL.dismiss(game.run, +i); draw(true); benchWin(); }; if (!u) return; if (u.star > 1) ask(`Vender ${D.UNITS[u.id].name}?`, 'A tropa vai embora e você recebe 6 de ouro.', 'Vender', go); else go(); },
     train: () => RL.train(game.run), reroll: () => RL.reroll(game.run),
     menu: () => { save(); showTitle(true); },
