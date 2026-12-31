@@ -1,6 +1,6 @@
 // Tela, salvamento e tempo. As regras ficam em engine.js.
 (function () {
-  const D = RLData, ic = RLIcon, { fmt, icon, foeIcon, Renderer } = RLRender, KEY = 'random-legion-v1', AWAY_MIN = 30;
+  const D = RLData, ic = RLIcon, snd = RLSound, { fmt, icon, foeIcon, Renderer } = RLRender, KEY = 'random-legion-v1', AWAY_MIN = 30;
   const $ = s => document.querySelector(s), panel = $('#panel'), dlg = $('#dialog');
   const seed = () => crypto.getRandomValues(new Uint32Array(1))[0];
   let game = load() || fresh(), acc = 0, last = 0, lastKey = '', saveT = 0, away = null, broken = false;
@@ -189,7 +189,7 @@
   function menuHtml() {
     const m = game.meta, r = game.run, on = game.started !== false && r.phase !== 'over';
     return `${on ? btn('continue', `Continuar <small>Batalha ${r.wave}, ${RL.ORI[r.origin].name}</small>`, 'main') : ''}${btn('newgame', 'Nova partida', on ? '' : 'main')}
-      <div class="row">${btn('glory', `${ic('glory')}Glória ${fmt(m.glory)}`)}${btn('album', 'Álbum')}${btn('help', 'Ajuda')}</div>${m.runs ? `<p class="record">${m.runs} partida(s) encerrada(s). Recorde: batalha ${m.best}</p>` : ''}`;
+      <div class="row">${btn('glory', `${ic('glory')}Glória ${fmt(m.glory)}`)}${btn('album', 'Álbum')}${btn('help', 'Ajuda')}<button class="ico" data-act="sound" aria-label="Som">${ic(snd.cfg.fx || (snd.cfg.music && snd.hasMusic()) ? 'sound' : 'mute')}</button></div>${m.runs ? `<p class="record">${m.runs} partida(s) encerrada(s). Recorde: batalha ${m.best}</p>` : ''}`;
   }
   function showTitle(on) {
     title.hidden = !on; $('.hud').inert = $('main').inert = on; document.body.classList.toggle('titled', on);
@@ -213,8 +213,14 @@
     open('Álbum', `<p>Tudo que já passou pela sua mão em partidas encerradas.</p>${sec('Origens', 'o:', 'origin', D.ORIGINS)}${sec('Bênçãos', 'b:', 'blessing', D.BLESSINGS)}${sec('Relíquias', 'r:', 'relic', D.RELICS)}<h3>Tropas <i>${count('u:', units)}</i></h3><ul class="album">${units.map(x => s['u:' + x.id] ? `<li>${face(x.id)}<b>${x.name}</b><span class="meta">${ic('f_' + x.faction)}${facOf(x.id)}</span>${role(x.id)}</li>` : `<li class="hid"><span class="medal relic r0"><span>${ic('unknown')}</span></span><b>Não encontrada</b><small>${D.FACTIONS[x.faction].name}</small></li>`).join('')}</ul>`);
   }
   function helpWin() {
-    open('Como jogar', `<ul class="help"><li><b>A luta é automática.</b> O inimigo vem sorteado; você prepara o exército e escolhe a recompensa.</li><li><b>Quer escolher o inimigo?</b> Procure a bênção Batedores da Legião.</li><li><b>Três tropas iguais se fundem</b> em uma mais forte, com uma estrela a mais.</li><li><b>Sinergias</b> crescem com a força de cada facção: Bronze com 3, Prata com 8, Ouro com 18 e Prisma com 40.</li><li><b>Cada inimigo paga diferente:</b> reinos dão tropas, monstros dão relíquias, bandidos dão ouro, mercenários dão elite e cultistas dão bênçãos raras.</li><li><b>A cada 5 batalhas</b> vem um chefe, com prêmio raro ou melhor.</li><li><b>Se a legião cair,</b> a partida acaba e vira glória, usada para liberar exércitos e melhorias.</li><li><b>As formas ajudam:</b> escudo é origem, círculo é bênção, losango é relíquia. A cor mostra a raridade.</li><li><b>Fora do jogo</b> a legião segue lutando por até 8 horas e escolhe pelo seu estilo. Partidas inteiras sem você rendem só 15% da glória. Pausado, nada acontece.</li></ul><h3>Dados</h3><div class="row">${btn('wipe', 'Apagar todo o progresso')}</div>`);
+    open('Como jogar', `<ul class="help"><li><b>A luta é automática.</b> O inimigo vem sorteado; você prepara o exército e escolhe a recompensa.</li><li><b>Quer escolher o inimigo?</b> Procure a bênção Batedores da Legião.</li><li><b>Círculo azul no chão</b> marca um clone: uma cópia extra que luta só naquela batalha.</li><li><b>Três tropas iguais se fundem</b> em uma mais forte, com uma estrela a mais.</li><li><b>Sinergias</b> crescem com a força de cada facção: Bronze com 3, Prata com 8, Ouro com 18 e Prisma com 40.</li><li><b>Cada inimigo paga diferente:</b> reinos dão tropas, monstros dão relíquias, bandidos dão ouro, mercenários dão elite e cultistas dão bênçãos raras.</li><li><b>A cada 5 batalhas</b> vem um chefe, com prêmio raro ou melhor.</li><li><b>Se a legião cair,</b> a partida acaba e vira glória, usada para liberar exércitos e melhorias.</li><li><b>As formas ajudam:</b> escudo é origem, círculo é bênção, losango é relíquia. A cor mostra a raridade.</li><li><b>Fora do jogo</b> a legião segue lutando por até 8 horas e escolhe pelo seu estilo. Partidas inteiras sem você rendem só 15% da glória. Pausado, nada acontece.</li></ul><h3>Dados</h3><div class="row">${btn('wipe', 'Apagar todo o progresso')}</div>`);
   }
+  function soundWin() {
+    const row = (k, name) => `<label class="vol"><span>${name}</span><input type="range" min="0" max="100" step="5" value="${Math.round(snd.cfg[k] * 100)}" data-vol="${k}"></label>`;
+    open('Som', `${row('fx', 'Efeitos')}${snd.hasMusic() ? row('music', 'Música') : ''}<p class="note">Arraste até o começo para desligar.</p>`);
+  }
+  dlg.addEventListener('input', e => { if (e.target.dataset.vol) snd.set(e.target.dataset.vol, e.target.value / 100); });
+  dlg.addEventListener('change', e => { if (e.target.dataset.vol === 'fx') snd.play('aco'); if (!title.hidden) $('#menu').innerHTML = menuHtml(); });
   let onYes = null;
   function ask(title, text, yes, fn) { onYes = fn; open(title, `<p>${text}</p><div class="row">${btn('yes', yes, 'main')}${btn('close', 'Cancelar')}</div>`); }
   function awaySummary(j) {
@@ -232,16 +238,27 @@
       const r = game.run, go = () => { if (game.started !== false) RL.restart(game, seed()); game.started = true; game.paused = false; setTab('play'); save(); showTitle(false); };
       if (game.started !== false && r.phase !== 'over' && r.wave > 1) ask('Começar outra partida?', `A partida atual termina na batalha ${r.wave} e você recebe ${RL.gloryOf(r)} de glória.`, 'Começar outra', go); else go();
     },
-    restart: () => RL.restart(game, seed()), tab: t => { setTab(t); if (t !== 'play') scrollTo({ top: $('.stage').offsetHeight }); }, stat: statWin, glory: gloryWin, album: albumWin, help: helpWin, close: () => dlg.close(),
+    restart: () => RL.restart(game, seed()), tab: t => { setTab(t); if (t !== 'play') scrollTo({ top: $('.stage').offsetHeight }); }, stat: statWin, glory: gloryWin, sound: soundWin, album: albumWin, help: helpWin, close: () => dlg.close(),
     unlock: f => { RL.unlockFaction(game.meta, f); gloryWin(); save(); }, upgrade: id => { RL.buyUpgrade(game.meta, id); gloryWin(); save(); },
     auto: () => { game.auto = !game.auto; game.run.wait = 0; }, pause: () => { game.paused = !game.paused; save(); },
     speed: () => { game.speed = game.speed % 3 + 1; save(); },
     wipe: () => ask('Apagar tudo?', 'Você perde a partida, a glória e o álbum. Não dá para desfazer.', 'Apagar tudo', () => { game = fresh(); showTitle(true); }),
     yes: () => { dlg.close(); const f = onYes; onYes = null; if (f) f(); },
   };
+  const starsOf = r => r.army.reduce((a, u) => Math.max(a, u.star), 0) * 100 + r.army.filter(u => u.star > 1).length;
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b || b.disabled || away) return;
-    const before = game.run.phase; acts[b.dataset.act](b.dataset.i);
+    const before = game.run.phase, was = game.run, gold = was.gold, trained = was.train, top = starsOf(was), offer = b.dataset.act === 'choose' && before === 'reward' ? was.options[+b.dataset.i] : null;
+    acts[b.dataset.act](b.dataset.i);
+    if (game.run === was) {
+      if (starsOf(was) > top) snd.play('fundir');
+      else if (offer) snd.play(offer.r >= 3 ? 'premioRaro' : 'premio');
+      else if (was.train > trained) snd.play('treino');
+      else if (b.dataset.act === 'reroll') snd.play('dado');
+      else if (was.gold < gold) snd.play('moeda');
+      else if (was.phase === 'battle' && before !== 'battle') snd.play(was.battle.opt.boss ? 'chefe' : 'marcha');
+      else snd.play('toque');
+    } else snd.play('dado');
     if (b.dataset.act !== 'tab' && b.dataset.act !== 'stat') draw(true);
     if (!title.hidden) $('#menu').innerHTML = menuHtml();
     if (before !== game.run.phase && matchMedia('(max-width: 759px)').matches) scrollTo({ top: 0 });
@@ -270,7 +287,8 @@
       if (done) { const j = away; away = null; $('#sim').hidden = true; draw(true); if (!title.hidden) showTitle(true); awaySummary(j); }
       return;
     }
-    const ev = [];
+    const ev = [], r0 = game.run;
+    snd.scene(!title.hidden ? 'titulo' : r0.phase === 'battle' ? (r0.battle.opt.boss ? 'chefe' : r0.battle.opt.kind) : 'camp', title.hidden && game.paused);
     if (!title.hidden) {
       if (!dlg.open && !calm.matches) for (demoAcc += dt; demoAcc >= RL.DT; demoAcc -= RL.DT) { RL.tick(demo, false, ev); if (demo.run.phase !== 'battle') newDemo(); }
       demoView.events(ev); demoView.frame(demo.run, dt, dlg.open); return;
@@ -280,7 +298,7 @@
       while (acc >= RL.DT) { acc -= RL.DT; RL.tick(game, game.auto, ev); }
       if ((saveT += dt) > 4) { saveT = 0; save(); }
     }
-    view.events(ev); view.frame(game.run, dt * (game.run.phase === 'battle' ? game.speed : 1), game.paused || dlg.open); draw();
+    snd.events(ev, game.run); view.events(ev); view.frame(game.run, dt * (game.run.phase === 'battle' ? game.speed : 1), game.paused || dlg.open); draw();
   }
   matchMedia('(min-width: 760px)').addEventListener('change', () => setTab(document.body.dataset.tab));
   let hiddenByUs = false;

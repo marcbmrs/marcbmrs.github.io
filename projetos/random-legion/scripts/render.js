@@ -88,11 +88,20 @@
     let W = 0, H = 0, dpr = 1, clock = 0, shake = 0;
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     function resize() { dpr = Math.min(2, devicePixelRatio || 1); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
+    for (const k in window.RLScenes) sheet(RLScenes[k]); // carrega antes, para o fundo nao piscar
     new ResizeObserver(resize).observe(canvas); resize();
     const X = x => x / RL.FIELD_W * W, Y = y => H * (top || 0.5) + y / RL.FIELD_H * H * (0.92 - (top || 0.5));
     const size = () => Math.min(W / 400, H / 210) * (W < 600 ? 1.5 : 1.25);
 
+    // Ceu e chao se encaixam no horizonte. Em telas largas o ceu achata um pouco, para nao cortar castelos e tendas.
+    function photo(im, line) {
+      const hz = Math.round(H * 0.42), iw = im.naturalWidth, ih = im.naturalHeight, sky = ih * line, land = ih - sky, s = Math.max(W / iw, (H - hz) / land), sw = W / s, sx = (iw - sw) / 2;
+      const v = Math.max(s * 0.65, Math.min(s, hz / sky)), cut = Math.min(sky, hz / v);
+      c.drawImage(im, sx, sky - cut, sw, cut, 0, 0, W, hz + 0.5); c.drawImage(im, sx, sky, sw, (H - hz) / s, 0, hz, W, H - hz);
+    }
     function scenery(kind) {
+      const sc = window.RLScenes && (RLScenes[kind] || RLScenes.camp), im = sc && sheet(sc);
+      if (im) return photo(im, sc.hz);
       const p = PLACES[kind] || PLACES.camp, hz = H * 0.42;
       c.fillStyle = p[0]; c.fillRect(0, 0, W, H);
       dot(c, W * 0.78, H * 0.16, H * 0.07, '#fff6');
@@ -135,8 +144,11 @@
     function drawUnit(v, s) {
       const u = v.u, look = u.kind || D.UNITS[u.id].faction, k = s * u.size, key = u.kind ? u.kind + '_' + (u.boss ? 'boss' : u.role) : u.id;
       const dead = v.anim === 'die', p = dead ? Math.min(1, v.at / 0.5) : 0;
-      c.save(); c.translate(X(v.x), Y(v.y)); c.globalAlpha = (u.clone ? 0.6 : 1) * (dead ? 1 - Math.max(0, v.at - 0.5) / 0.5 : 1);
+      c.save(); c.translate(X(v.x), Y(v.y)); c.globalAlpha = dead ? 1 - Math.max(0, v.at - 0.5) / 0.5 : 1;
       c.fillStyle = '#0003'; c.beginPath(); c.ellipse(0, 0, 8 * k, 2.6 * k, 0, 0, TAU); c.fill();
+      if (u.clone) { // clone: corpo solido, com um circulo magico no chao
+        for (const [w, col] of [[3.4, '#022025'], [1.7, '#5ff0ff']]) { c.strokeStyle = col; c.lineWidth = w * s; c.beginPath(); c.ellipse(0, 0, 10.5 * k, 3.6 * k, 0, 0, TAU); c.stroke(); }
+      }
       if (u.side) c.scale(-1, 1);
       const sp = RLSprites[key], im = sp && sheet(sp);
       if (im) {
