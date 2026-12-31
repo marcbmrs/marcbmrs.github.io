@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR" data-bicho="cao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ração acabou? · Armazém Pet, Santa Rosa (prévia)</title>
+<meta name="description" content="Descobre até quando dura a ração e pede no WhatsApp. Armazém Pet, rações e acessórios no Centro de Santa Rosa, RS. Prévia de site feita pela Marcos Dev.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5E0F96">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Ração acabou? · Armazém Pet">
+<meta property="og:description" content="Descobre até quando dura e pede no WhatsApp. Prévia de site feita pela Marcos Dev.">
+<meta property="og:url" content="https://marcosdevweb.com.br/projetos/armazem-pet/">
+<meta property="og:image" content="https://marcosdevweb.com.br/projetos/armazem-pet/assets/images/compartilhar-armazem-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cachorro caramelo com olhar pidão atrás de um pote laranja vazio e a pergunta Ração acabou?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<a class="pular" href="#racoes">Pular para as rações</a>
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Armazém Pet, início"><span>Armazém</span> <b>Pet</b></a>
+  <p class="agora" data-agora></p>
+  <nav class="links" aria-label="Seções"><a href="#racoes">Rações</a><a href="#guia">Ajuda para escolher</a><a href="#conta">Até quando dura</a><a href="#loja">A loja</a><a class="meu" href="#pedido" data-meu>Meu pote</a></nav>
+</header>
+
+<main>
+<section class="pista" id="inicio" data-pista>
+  <div class="cena" data-cena>
+    <h1 class="grito"><span class="so-leitor">Ração acabou? Armazém Pet, rações e acessórios em Santa Rosa</span><span class="fala vazia" aria-hidden="true"><i>Ração</i> <i>acabou?</i></span><span class="fala cheia" aria-hidden="true"><i>Pote</i> <i>cheio!</i></span></h1>
+    <div class="mesa" aria-hidden="true"></div>
+    <div class="bicho" aria-hidden="true">
+      <img class="cao pidao" src="assets/images/cao-pidao.webp" width="800" height="1200" alt="" draggable="false">
+      <img class="cao feliz" src="assets/images/cao-feliz.webp" width="800" height="1200" alt="" draggable="false">
+      <img class="gato pidao" data-src="assets/images/gato-pidao.webp" width="800" height="1200" alt="" draggable="false">
+      <img class="gato feliz" data-src="assets/images/gato-feliz.webp" width="800" height="1200" alt="" draggable="false">
+    </div>
+    <canvas class="tela" data-tela aria-hidden="true"></canvas>
+    <div class="lugar" data-lugar aria-hidden="true"><i class="reserva"><b></b></i></div>
+    <div class="acoes">
+      <p class="onde">Loja em Santa Rosa, com entrega</p>
+      <div class="caminhos"><a class="botao" href="#racoes" data-pedir-ja>Ver rações</a><a class="botao claro" href="#guia">Me ajuda a escolher</a></div>
+      <div class="miudos"><div class="troca" role="group" aria-label="Quem come?"><button type="button" data-bicho-botao="cao" aria-pressed="true">Cachorro</button><button type="button" data-bicho-botao="gato" aria-pressed="false">Gato</button></div><a class="encher" href="#conta" data-encher><span class="qv">Encher o pote</span><span class="qc">Até quando dura?</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="racoes" id="racoes" aria-labelledby="t-racoes">
+  <div class="cabeca">
+    <h2 id="t-racoes">Escolhe a ração</h2>
+    <p class="aviso" data-aviso hidden>Preços de exemplo, na média do mercado.</p>
+    <p class="para-ele" data-para-ele hidden></p>
+  </div>
+  <div class="filtros" role="group" aria-label="Quem come e ordem">
+    <div class="quem"><button type="button" data-bicho-botao="cao">Cachorro</button><button type="button" data-bicho-botao="gato">Gato</button></div>
+    <button type="button" class="ordem" data-ordem aria-pressed="false">Menor preço por kg</button>
+  </div>
+  <div class="fases" data-filtro role="group" aria-label="Fase do pet"></div>
+  <p class="so-leitor" data-contagem aria-live="polite"></p>
+  <div class="prateleira" data-prateleira></div>
+</section>
+
+<section class="guia" id="guia" aria-labelledby="t-guia" data-guia>
+  <div class="miolo">
+    <div class="perguntas">
+      <h2 id="t-guia">Ajuda para escolher a ração</h2>
+      <fieldset><legend>Quem come?</legend><div class="fichas"><button type="button" data-bicho-botao="cao">Cachorro</button><button type="button" data-bicho-botao="gato">Gato</button></div></fieldset>
+      <fieldset><legend>Em que fase está?</legend><div class="fichas" data-fase></div></fieldset>
+      <fieldset><legend data-pergunta-corpo>Que porte ele tem quando adulto?</legend><div class="fichas" data-corpo></div></fieldset>
+      <fieldset><legend>Tem algo para cuidar?</legend><div class="fichas" data-olho></div></fieldset>
+    </div>
+    <div class="achado">
+      <div class="saco-guia" aria-live="polite"><p>Procura no saco</p><ul data-saco data-item="li"></ul><p data-falta></p></div>
+      <div class="porques">
+        <div data-porques data-item="p"></div>
+        <p data-vet hidden><strong>Fala com o veterinário antes de trocar.</strong> Barriga, coceira, peso e falta de apetite podem ter outra causa.</p>
+        <p>Troca aos poucos: mistura a nova com a antiga por uma semana.</p>
+        <div class="saidas"><a class="botao" href="#racoes" data-ver>Ver as rações</a><a class="botao claro" href="#recado" data-perguntar>Perguntar para a loja</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pedido" id="pedido" aria-labelledby="t-pedido">
+  <div class="miolo">
+    <form data-pedido>
+      <h2 id="t-pedido">Meu pote</h2>
+      <div class="vazio" data-vazio><p>O pote está vazio. Escolhe uma ração ou manda mensagem que a loja ajuda.</p><a class="botao" href="#racoes">Ver rações</a></div>
+      <ul class="itens" data-itens></ul>
+      <p class="total" data-total aria-live="polite"></p>
+      <fieldset aria-describedby="extras-como"><legend>Quer pedir mais alguma coisa?</legend><p class="extras-como" id="extras-como">É vendido à parte. A loja te mostra as opções e o preço no WhatsApp.</p><div class="fichas" data-extras></div><p class="extras-aviso" data-extras-aviso role="status"></p></fieldset>
+      <fieldset><legend>Como chega?</legend><div class="fichas"><label><input type="radio" name="entrega" value="entregar" checked><span>Entregar em casa</span></label><label><input type="radio" name="entrega" value="retirar"><span>Busco na loja</span></label></div>
+        <label class="outro bairro" data-bairro><span>Bairro</span><input name="bairro" type="text" maxlength="24" autocomplete="off" placeholder="Para saber a taxa"></label></fieldset>
+      <fieldset><legend>Tem pressa?</legend><div class="fichas"><button type="button" data-urgente aria-pressed="false">Preciso até amanhã</button></div></fieldset>
+    </form>
+    <div class="recado" id="recado">
+      <p class="balao" data-balao>Oi, Armazém Pet! Quero pedir ração.</p>
+      <a class="botao zap" data-zap href="https://wa.me/5555996227644?text=Oi%2C%20Armaz%C3%A9m%20Pet!%20Quero%20pedir%20ra%C3%A7%C3%A3o." target="_blank" rel="noopener">Mandar no WhatsApp</a>
+      <p class="dica">Preço, estoque e entrega a loja confirma na conversa.</p>
+      <p class="dica" data-guardado hidden>O pedido fica salvo só neste aparelho. <button type="button" class="limpar" data-limpar="tudo">Apagar tudo</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="conta" id="conta" aria-labelledby="t-conta">
+  <div class="miolo">
+    <div class="placar" data-cena2>
+      <h2 id="t-conta">Até quando dura?</h2>
+      <div class="resposta" aria-live="polite"><p class="dias" data-dias>?</p><p class="frase" data-frase>Diz quanto vai no pote por dia.</p></div>
+      <div class="mini" aria-hidden="true"><div class="bicho"><img class="cao pidao" src="assets/images/cao-pidao.webp" width="800" height="1200" alt="" loading="lazy"><img class="cao feliz" src="assets/images/cao-feliz.webp" width="800" height="1200" alt="" loading="lazy"><img class="gato pidao" data-src="assets/images/gato-pidao.webp" width="800" height="1200" alt=""><img class="gato feliz" data-src="assets/images/gato-feliz.webp" width="800" height="1200" alt=""></div><div class="mesa"></div></div>
+      <canvas class="tela" data-tela2 aria-hidden="true"></canvas>
+      <div class="lugar" data-lugar2 aria-hidden="true"><i class="reserva"><b></b></i></div>
+    </div>
+    <form class="ficha" data-ficha novalidate>
+      <label class="campo"><span>Nome do pet</span><input name="nome" type="text" maxlength="24" autocomplete="off" placeholder="Thor, Mimi..."></label>
+      <fieldset><legend>Tamanho do pacote</legend><div class="fichas" data-tamanhos></div>
+        <label class="outro"><span>Outro tamanho</span><input name="kg" type="text" inputmode="decimal" maxlength="5" autocomplete="off" aria-describedby="erro"><span>kg</span></label></fieldset>
+      <div class="campo"><label for="gramas">Quanto vai no pote por dia</label>
+        <div class="passos"><button type="button" data-passo="-10" aria-label="Tirar 10 gramas">−</button><input id="gramas" name="gramas" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="gramas" aria-describedby="dica erro"><button type="button" data-passo="10" aria-label="Pôr 10 gramas">+</button></div>
+        <p class="dica" id="dica">A porção está na tabela do pacote, pelo peso do pet. Se mais de um come, soma as porções.</p></div>
+      <fieldset><legend>Quando abriu o pacote</legend><div class="fichas" data-quando><button type="button" data-atras="0">Hoje</button><button type="button" data-atras="7">Faz 1 semana</button><button type="button" data-atras="14">Faz 2 semanas</button></div>
+        <label class="outro"><span>Outro dia</span><input name="aberto" type="date" aria-describedby="erro"></label></fieldset>
+      <p class="erro" id="erro" data-erro role="alert"></p>
+      <div class="depois" data-depois hidden>
+        <p>Pede <strong data-pedir></strong> e o pote não fica vazio.</p>
+        <div><button class="botao" type="button" data-lembrar>Me lembrar no dia</button><a class="botao claro" href="#racoes">Escolher a ração</a></div>
+        <p class="dica">Fica salvo só neste aparelho. <button type="button" class="limpar" data-limpar="conta">Apagar a conta</button></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="loja" id="loja" aria-labelledby="t-loja">
+  <div class="miolo">
+    <picture class="frente"><source srcset="assets/images/fachada.avif" type="image/avif"><img src="assets/images/fachada.webp" width="680" height="560" loading="lazy" alt="Fachada do Armazém Pet na esquina da Avenida Tuparendi, com letreiro laranja e roxo"></picture>
+    <div class="visita">
+      <h2 id="t-loja">Av. Tuparendi,&nbsp;237</h2>
+      <p>Centro de Santa Rosa, RS. <strong data-agora="longo"></strong>.</p>
+      <p>WhatsApp <a class="fone" href="https://wa.me/5555996227644" target="_blank" rel="noopener">(55) 99622-7644</a></p>
+      <dl><div data-dia="util"><dt>Segunda a sexta</dt><dd>8h às 12h e 13h às 18h30</dd></div><div data-dia="6"><dt>Sábado</dt><dd>8h às 12h</dd></div><div data-dia="0"><dt>Domingo</dt><dd>Fechada</dd></div><div data-dia="feriado"><dt>Feriado</dt><dd>Confirma no WhatsApp</dd></div></dl>
+      <a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Armaz%C3%A9m+Pet+Av.+Tuparendi+237+Santa+Rosa+RS" target="_blank" rel="noopener">Como chegar</a>
+    </div>
+    <figure><picture><source srcset="assets/images/granel.avif" type="image/avif"><img src="assets/images/granel.webp" width="630" height="560" loading="lazy" alt="Parede de dispensadores de ração a granel com a marca do Armazém Pet"></picture><figcaption>Ração a granel: leva só o quanto precisa.</figcaption></figure>
+    <figure><picture><source srcset="assets/images/interior.avif" type="image/avif"><img src="assets/images/interior.webp" width="940" height="615" loading="lazy" alt="Interior da loja com pilhas de pacotes de ração, casinhas e prateleiras cheias"></picture><figcaption>Pacotes de 1 a 20 kg, caminhas, casinhas e petiscos.</figcaption></figure>
+    <blockquote><p>“Ótimo atendimento, rações super em conta e uma grande variedade!”</p><footer>Avaliação no Google. Nota 5,0 com 10 avaliações em 30/12/2026.</footer></blockquote>
+  </div>
+</section>
+</main>
+
+<footer class="rodape"><p><a href="https://www.instagram.com/armazempet.sr/" target="_blank" rel="noopener">@armazempet.sr</a></p><p>Prévia de proposta feita pela Marcos Dev. Cachorro e gato gerados com IA. Fotos da loja: perfil no Google, dezembro de 2023. Marca recriada para a prévia.</p></footer>
+<nav class="abas" data-abas aria-label="Atalhos"><a href="#racoes">Rações</a><a class="meio" href="#pedido" data-meu>Meu pote</a><a href="#guia">Ajuda</a><a href="#loja">Loja</a></nav>
+<script src="scripts/catalogo.js"></script><script src="scripts/logica.js"></script><script src="scripts/pote.js"></script><script src="scripts/main.js"></script>
+</body>
+</html>
