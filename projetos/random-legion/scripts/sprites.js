@@ -17,6 +17,6 @@ window.RLScenes = {
 (function () {
   const STILL = id => ({ src: `assets/units/${id}.webp`, icon: `assets/units/${id}.webp`, fw: 256, fh: 256, still: true, anims: { idle: [0, 1, 1] } });
   window.RLSprites = {};
-  for (const faction of ['medieval', 'futurista', 'arcano', 'morto', 'fera']) for (const role of ['tank', 'melee', 'ranged', 'special']) RLSprites[faction + '_' + role] = STILL(faction + '_' + role);
+  for (const faction of ['medieval', 'futurista', 'arcano', 'morto', 'fera', 'pirata', 'ninja', 'demonio', 'celestial', 'slime', 'renegado']) for (const role of ['tank', 'melee', 'ranged', 'special']) RLSprites[faction + '_' + role] = STILL(faction + '_' + role);
   for (const army of ['reino', 'monstro', 'bandido', 'mercenario', 'cultista']) for (const role of ['tank', 'melee', 'ranged', 'special', 'boss']) RLSprites[army + '_' + role] = STILL(army + '_' + role);
 })();

@@ -23,13 +23,13 @@
     arcano: { name: 'Arcano', trait: { splash: 0.10 }, units: ['Golem Rúnico', 'Espadachim Arcano', 'Aprendiz de Mago', 'Arquimago'] },
     morto: { name: 'Mortos-vivos', trait: { revive: 0.12 }, units: ['Zumbi Couraçado', 'Esqueleto', 'Arqueiro de Ossos', 'Necromante'] },
     fera: { name: 'Feras', trait: { crit: 0.09, critd: 0.1 }, units: ['Urso Blindado', 'Lobo Alfa', 'Porco-espinho', 'Xamã Coruja'] },
-    pirata: { name: 'Piratas', lock: 25, trait: { gold: 0.18, dmg: 0.05 }, units: ['Contramestre', 'Bucaneiro', 'Mosqueteiro', 'Canhoneiro'] },
+    pirata: { name: 'Piratas', lock: 25, trait: { gold: 0.18, dmg: 0.05 }, units: ['Contramestre', 'Bucaneira', 'Mosqueteiro', 'Canhoneiro'] },
     ninja: { name: 'Ninjas', lock: 40, trait: { dodge: 0.09 }, units: ['Guardião de Fumaça', 'Ninja da Lua', 'Lançador de Shuriken', 'Mestre das Bombas'] },
     demonio: { name: 'Demônios', lock: 60, trait: { leech: 0.06, dmg: 0.05 }, units: ['Bruto Infernal', 'Diabrete', 'Cuspidor de Fogo', 'Súcubo de Guerra'] },
     celestial: { name: 'Celestiais', lock: 80, trait: { regen: 0.007, shield: 0.05 }, units: ['Guardião Solar', 'Anjo de Lança', 'Querubim Arqueiro', 'Serafim'] },
     slime: { name: 'Slimes', lock: 100, trait: { clones: 1, hp: 0.05 }, units: ['Slime Gigante', 'Slime Dentuço', 'Slime Cuspidor', 'Slime Prisma'] },
     // So entra no exercito quando um inimigo muda de lado.
-    renegado: { name: 'Renegados', hidden: true, trait: { dmg: 0.10, gold: 0.05 }, units: ['Desertor do Reino', 'Bandido Arrependido', 'Mercenário Leal', 'Cultista Confuso'] },
+    renegado: { name: 'Renegados', hidden: true, trait: { dmg: 0.10, gold: 0.05 }, units: ['Desertor do Reino', 'Bandido Arrependido', 'Mercenária Leal', 'Cultista Confuso'] },
   };
   const ROLE_IDS = Object.keys(ROLES);
   const UNITS = {};
