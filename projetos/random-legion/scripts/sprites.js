@@ -1,6 +1,12 @@
-// Troca os bonequinhos desenhados por codigo por folhas de sprites.
+// Troca os bonequinhos desenhados por codigo por imagens, sempre no estilo de docs/ESTILO-VISUAL.md.
 // A chave e o id da unidade (ex.: medieval_tank) ou, nos inimigos, tipo_funcao (ex.: bandido_ranged, reino_boss).
-// Personagem virado para a DIREITA, uma animacao por linha: [linha, quadros, quadros por segundo].
-// medieval_tank: { src: 'assets/units/medieval_tank.png', fw: 64, fh: 64,
+// Personagem virado para a DIREITA, pes na base da imagem. Dois formatos:
+//   Parado:  STILL('medieval_tank'). Uma imagem quadrada; o jogo balanca, avanca e derruba por codigo.
+//   Animado: uma animacao por linha, [linha, quadros, quadros por segundo]. 'icon' e a imagem parada usada nos paineis.
+// medieval_tank: { src: 'assets/units/medieval_tank_anim.webp', icon: 'assets/units/medieval_tank.webp', fw: 256, fh: 256,
 //   anims: { idle: [0, 4, 6], walk: [1, 6, 10], attack: [2, 6, 14], hurt: [3, 2, 10], die: [4, 6, 10], special: [5, 6, 12] } },
-window.RLSprites = {};
+(function () {
+  const STILL = id => ({ src: `assets/units/${id}.webp`, icon: `assets/units/${id}.webp`, fw: 256, fh: 256, still: true, anims: { idle: [0, 1, 1] } });
+  window.RLSprites = {};
+  for (const id of ['medieval_tank', 'arcano_ranged', 'futurista_melee', 'morto_melee', 'fera_melee']) RLSprites[id] = STILL(id);
+})();

@@ -1,6 +1,6 @@
 // Desenho da batalha. Le o estado e os eventos do motor; nunca altera a partida.
 (function () {
-  const D = RLData, TAU = Math.PI * 2;
+  const D = RLData, TAU = Math.PI * 2, TALL = 36; // altura das imagens, em unidades do campo
   const LOOK = {
     medieval: ['#4f78b8', '#c9d1d6', 'helm'], futurista: ['#2fb5b0', '#e9f7f5', 'visor'], arcano: ['#7a5bc4', '#f2c14e', 'wizard'],
     morto: ['#6d7f6a', '#e8e6d0', 'skull'], fera: ['#a9683a', '#e8c08f', 'ears'], pirata: ['#b23a3a', '#2b2b33', 'tricorn'],
@@ -67,12 +67,10 @@
 
   const icons = {};
   function portrait(key, look, role) {
-    const sp = RLSprites[key];
+    if (RLSprites[key]) return RLSprites[key].icon; // direto do arquivo: ler um canvas com imagem falha ao abrir do disco
     if (!icons[key]) {
       const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d');
-      if (sp && sheet(sp)) { const S = Math.min(128 / sp.fw, 128 / sp.fh); c.drawImage(sheet(sp), 0, 0, sp.fw, sp.fh, 0, 0, sp.fw * S, sp.fh * S); }
-      else { c.scale(3.6, 3.6); c.translate(LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 15 : 14, 34.5); figure(c, look, role, 'idle', 0); }
-      if (sp && !sheet(sp)) return cv.toDataURL();
+      c.scale(3.6, 3.6); c.translate(LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 15 : 14, 34.5); figure(c, look, role, 'idle', 0);
       icons[key] = cv.toDataURL();
     }
     return icons[key];
@@ -125,6 +123,15 @@
         if (e.t === 'die' && v && v.u.boss && !calm.matches) shake = 0.4;
       }
     }
+    // Movimento por codigo das imagens paradas: respira, anda, avanca no golpe, recua no dano e tomba.
+    function pose(v, k, fall) {
+      const t = v.at, hit = v.anim === 'attack' || v.anim === 'special' ? Math.sin(Math.min(1, t / 0.3) * Math.PI) : 0;
+      if (v.anim === 'die') { c.rotate(-fall * 1.5); return; }
+      if (v.anim === 'walk') { c.translate(0, -Math.abs(Math.sin(t * 11)) * 1.6 * k); c.rotate(Math.sin(t * 11) * 0.06); return; }
+      if (v.anim === 'hurt') { c.translate(-1.5 * k, 0); c.rotate(-0.08); return; }
+      if (hit) { c.translate(hit * 4 * k, 0); c.rotate(hit * 0.2); return; }
+      if (!calm.matches) { const b = Math.sin((clock + (parseInt(String(v.u.uid).replace(/\D/g, ''), 10) || 0) * 0.7) * 3) * 0.015; c.scale(1 - b, 1 + b); }
+    }
     function drawUnit(v, s) {
       const u = v.u, look = u.kind || D.UNITS[u.id].faction, k = s * u.size, key = u.kind ? u.kind + '_' + (u.boss ? 'boss' : u.role) : u.id;
       const dead = v.anim === 'die', p = dead ? Math.min(1, v.at / 0.5) : 0;
@@ -133,7 +140,10 @@
       if (u.side) c.scale(-1, 1);
       const sp = RLSprites[key], im = sp && sheet(sp);
       if (im) {
-        const [row, n, fps] = sp.anims[v.anim] || sp.anims.idle, once = dead || v.anim === 'attack' || v.anim === 'special', f = Math.floor(v.at * fps), h = 32 * k, w = h * sp.fw / sp.fh;
+        const [row, n, fps] = sp.anims[v.anim] || sp.anims.idle, once = dead || v.anim === 'attack' || v.anim === 'special', f = Math.floor(v.at * fps), h = TALL * k, w = h * sp.fw / sp.fh;
+        if (sp.still) pose(v, k, p);
+        if (v.flash > 0 && !dead) c.filter = 'brightness(1.5)';
+        c.imageSmoothingQuality = 'high';
         c.drawImage(im, (once ? Math.min(n - 1, f) : f % n) * sp.fw, row * sp.fh, sp.fw, sp.fh, -w / 2, -h, w, h);
       } else {
         c.scale(k, k); if (dead) c.rotate(-p * 1.5);
@@ -142,7 +152,7 @@
       }
       c.restore();
       if (dead) return;
-      const top = Y(v.y) - (LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 23 : 30) * k, bw = (u.boss ? 34 : 15) * s, x = X(v.x) - bw / 2;
+      const top = Y(v.y) - (LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 23 : im ? TALL + 1 : 30) * k, bw = (u.boss ? 34 : 15) * s, x = X(v.x) - bw / 2;
       if (u.hp < u.max || u.boss || u.shield) {
         c.fillStyle = '#16211fcc'; c.fillRect(x - 1, top - 1, bw + 2, 5); c.fillStyle = u.side ? '#e2604a' : '#7fd069'; c.fillRect(x, top, bw * u.hp / u.max, 3);
         if (u.shield) { c.fillStyle = '#bfe6ff'; c.fillRect(x, top, bw * Math.min(1, u.shield / u.max), 1.5); }
