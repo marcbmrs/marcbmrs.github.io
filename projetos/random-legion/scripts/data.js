@@ -49,7 +49,7 @@
     shield: '% de vida como escudo inicial', slow: '% de lentidão nos inimigos', weak: '% de vida retirada dos inimigos',
     greed: '% de dano a cada 100 de ouro guardado', solo: '% de dano por vaga livre no exército',
     clones: ' clone(s) no início da batalha', cap: ' vaga(s) no exército',
-    scout: ' inimigo(s) a mais para escolher antes de cada luta',
+    scout: ' inimigo(s) a mais para ver e escolher antes de cada luta',
     r_tank: '% de dano e vida dos Defensores', r_melee: '% de dano e vida dos Guerreiros',
     r_ranged: '% de dano e vida dos Atiradores', r_special: '% de dano e vida dos Especialistas',
   };

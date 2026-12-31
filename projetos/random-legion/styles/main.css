@@ -110,8 +110,8 @@ dialog header{position:sticky;top:0;z-index:2;background:var(--panel);display:fl
 .vol{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:12px;min-height:48px;font-weight:650}.vol input{width:100%;height:32px;accent-color:var(--gold)}
 /* mudo rapido, por cima do canto da batalha */
 .stage{position:relative}#mutes{position:absolute;top:6px;right:6px;z-index:3;display:flex;gap:6px}#mutes button{width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;background:#122022cc;color:var(--paper)}#mutes button.off{color:var(--red)}#mutes .ic{width:22px;height:22px}
-/* inimigo sorteado: um cartao so, que tambem existe fora de botao */
-section.card{border:2px solid #0a1516;border-radius:12px}.cards.solo{grid-template-columns:1fr}.solo .inner{display:grid;grid-template-columns:1fr 1fr}.solo :is(.odds,.main){grid-column:1/-1}.solo .main{margin-top:4px}
+/* inimigo surpresa: so o botao de lutar */
+.fight{width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.2rem;min-height:56px}
 /* recompensas: tres cartas em pe, sempre lado a lado, com as faixas alinhadas */
 @media(max-width:1050px){.cards.trio{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr;gap:0 8px}
 .trio .card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;text-align:center;hyphens:auto}

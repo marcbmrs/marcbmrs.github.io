@@ -164,7 +164,7 @@
       }
       c.restore();
       if (dead) return;
-      const top = Y(v.y) - (LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 23 : im ? TALL + 1 : 30) * k, bw = (u.boss ? 34 : 15) * s, x = X(v.x) - bw / 2;
+      const top = Y(v.y) - (im ? TALL + 1 : LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 23 : 30) * k, bw = (u.boss ? 34 : 15) * s, x = X(v.x) - bw / 2;
       if (u.hp < u.max || u.boss || u.shield) {
         c.fillStyle = '#16211fcc'; c.fillRect(x - 1, top - 1, bw + 2, 5); c.fillStyle = u.side ? '#e2604a' : '#7fd069'; c.fillRect(x, top, bw * u.hp / u.max, 3);
         if (u.shield) { c.fillStyle = '#bfe6ff'; c.fillRect(x, top, bw * Math.min(1, u.shield / u.max), 1.5); }
