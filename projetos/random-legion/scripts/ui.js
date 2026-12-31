@@ -194,7 +194,9 @@
     const faces = `<span class="faces">${ids.slice(0, 5).map(u => face(u.id, u.star > 1 ? u.star : 0)).join('')}${ids.length > 5 ? `<b>+${ids.length - 5}</b>` : ''}</span>`;
     const news = Object.keys(D.FACTIONS).some(f => D.FACTIONS[f].lock && !m.factions.includes(f) && m.glory >= D.FACTIONS[f].lock) || Object.keys(D.UPGRADES).some(id => RL.level(m, id) < D.UPGRADES[id].max && m.glory >= RL.upgradeCost(m, id));
     const loud = snd.on('fx') || (snd.on('music') && snd.hasMusic());
-    return `<section class="legion">${on ? `<div class="who">${medal('origin', RL.ORI[r.origin])}<span><b>${RL.ORI[r.origin].name}</b><small>Batalha ${r.wave}${p === 4 ? ', chefe' : ''}</small></span></div>${faces}${btn('continue', 'Continuar', 'main')}` : `<p>Nenhum exército começa igual.</p>${faces}${btn('newgame', 'Jogar', 'main')}`}</section>
+    return `<section class="legion">${on ? `<div class="now"><b>Sua partida</b><span>Batalha ${r.wave}${p === 4 ? ': chefe' : ''}</span></div>
+      <h3>Seu exército <i>${r.army.length} ${r.army.length === 1 ? 'tropa' : 'tropas'}</i></h3>${faces}
+      <div class="who">${medal('origin', RL.ORI[r.origin])}<span><small>Como seu exército começou</small><b>${RL.ORI[r.origin].name}</b><small class="why">${RL.ORI[r.origin].text}</small></span></div>${btn('continue', 'Continuar', 'main')}` : `<p>Nenhum exército começa igual.</p>${faces}${btn('newgame', 'Jogar', 'main')}`}</section>
       ${on ? btn('newgame', 'Nova partida', 'again') : ''}
       <nav class="dock">${btn('glory', `<b>${ic('glory')}${fmt(m.glory)}</b><span>Glória</span>${news ? '<i class="new">Novo</i>' : ''}`, 'gl')}${btn('album', `${ic('book')}<span>Álbum</span>`)}${btn('help', `${ic('unknown')}<span>Ajuda</span>`)}${btn('sound', `${ic(loud ? 'sound' : 'mute')}<span>Som</span>`)}</nav>${m.runs ? `<p class="record">Seu recorde: batalha ${m.best}</p>` : ''}`;
   }
