@@ -18,7 +18,7 @@
 
   // trait: bonus por nivel de sinergia (niveis alcancados com 3, 8, 18 e 40 de forca).
   const FACTIONS = {
-    medieval: { name: 'Medieval', trait: { armor: 0.07 }, units: ['Escudeiro', 'Cavaleiro', 'Arqueiro', 'Catapulteiro'] },
+    medieval: { name: 'Medieval', trait: { armor: 0.07 }, units: ['Escudeiro', 'Cavaleiro', 'Arqueira', 'Catapulteiro'] },
     futurista: { name: 'Futurista', trait: { aspd: 0.13 }, units: ['Androide de Escudo', 'Lâmina Laser', 'Fuzileiro de Plasma', 'Drone Orbital'] },
     arcano: { name: 'Arcano', trait: { splash: 0.10 }, units: ['Golem Rúnico', 'Espadachim Arcano', 'Aprendiz de Mago', 'Arquimago'] },
     morto: { name: 'Mortos-vivos', trait: { revive: 0.12 }, units: ['Zumbi Couraçado', 'Esqueleto', 'Arqueiro de Ossos', 'Necromante'] },
