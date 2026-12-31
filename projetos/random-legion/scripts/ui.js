@@ -189,7 +189,7 @@
   function menuHtml() {
     const m = game.meta, r = game.run, on = game.started !== false && r.phase !== 'over';
     return `${on ? btn('continue', `Continuar <small>Batalha ${r.wave}, ${RL.ORI[r.origin].name}</small>`, 'main') : ''}${btn('newgame', 'Nova partida', on ? '' : 'main')}
-      <div class="row">${btn('glory', `${ic('glory')}Glória ${fmt(m.glory)}`)}${btn('album', 'Álbum')}${btn('help', 'Ajuda')}<button class="ico" data-act="sound" aria-label="Som">${ic(snd.cfg.fx || (snd.cfg.music && snd.hasMusic()) ? 'sound' : 'mute')}</button></div>${m.runs ? `<p class="record">${m.runs} partida(s) encerrada(s). Recorde: batalha ${m.best}</p>` : ''}`;
+      <div class="row">${btn('glory', `${ic('glory')}Glória ${fmt(m.glory)}`)}${btn('album', 'Álbum')}${btn('help', 'Ajuda')}<button class="ico" data-act="sound" aria-label="Som">${ic(snd.on('fx') || (snd.on('music') && snd.hasMusic()) ? 'sound' : 'mute')}</button></div>${m.runs ? `<p class="record">${m.runs} partida(s) encerrada(s). Recorde: batalha ${m.best}</p>` : ''}`;
   }
   function showTitle(on) {
     title.hidden = !on; $('.hud').inert = $('main').inert = on; document.body.classList.toggle('titled', on);
@@ -216,10 +216,10 @@
     open('Como jogar', `<ul class="help"><li><b>A luta é automática.</b> O inimigo vem sorteado; você prepara o exército e escolhe a recompensa.</li><li><b>Quer escolher o inimigo?</b> Procure a bênção Batedores da Legião.</li><li><b>Círculo azul no chão</b> marca um clone: uma cópia extra que luta só naquela batalha.</li><li><b>Três tropas iguais se fundem</b> em uma mais forte, com uma estrela a mais.</li><li><b>Sinergias</b> crescem com a força de cada facção: Bronze com 3, Prata com 8, Ouro com 18 e Prisma com 40.</li><li><b>Cada inimigo paga diferente:</b> reinos dão tropas, monstros dão relíquias, bandidos dão ouro, mercenários dão elite e cultistas dão bênçãos raras.</li><li><b>A cada 5 batalhas</b> vem um chefe, com prêmio raro ou melhor.</li><li><b>Se a legião cair,</b> a partida acaba e vira glória, usada para liberar exércitos e melhorias.</li><li><b>As formas ajudam:</b> escudo é origem, círculo é bênção, losango é relíquia. A cor mostra a raridade.</li><li><b>Fora do jogo</b> a legião segue lutando por até 8 horas e escolhe pelo seu estilo. Partidas inteiras sem você rendem só 15% da glória. Pausado, nada acontece.</li></ul><h3>Dados</h3><div class="row">${btn('wipe', 'Apagar todo o progresso')}</div>`);
   }
   function soundWin() {
-    const row = (k, name) => `<label class="vol"><span>${name}</span><input type="range" min="0" max="100" step="5" value="${Math.round(snd.cfg[k] * 100)}" data-vol="${k}"></label>`;
+    const row = (k, name) => `<label class="vol"><span>${name}</span><input type="range" min="0" max="100" step="5" value="${snd.on(k) ? Math.round(snd.cfg[k] * 100) : 0}" data-vol="${k}"></label>`;
     open('Som', `${row('fx', 'Efeitos')}${snd.hasMusic() ? row('music', 'Música') : ''}<p class="note">Arraste até o começo para desligar.</p>`);
   }
-  dlg.addEventListener('input', e => { if (e.target.dataset.vol) snd.set(e.target.dataset.vol, e.target.value / 100); });
+  dlg.addEventListener('input', e => { if (e.target.dataset.vol) { snd.set(e.target.dataset.vol, e.target.value / 100); drawMutes(); } });
   dlg.addEventListener('change', e => { if (e.target.dataset.vol === 'fx') snd.play('aco'); if (!title.hidden) $('#menu').innerHTML = menuHtml(); });
   let onYes = null;
   function ask(title, text, yes, fn) { onYes = fn; open(title, `<p>${text}</p><div class="row">${btn('yes', yes, 'main')}${btn('close', 'Cancelar')}</div>`); }
@@ -238,13 +238,15 @@
       const r = game.run, go = () => { if (game.started !== false) RL.restart(game, seed()); game.started = true; game.paused = false; setTab('play'); save(); showTitle(false); };
       if (game.started !== false && r.phase !== 'over' && r.wave > 1) ask('Começar outra partida?', `A partida atual termina na batalha ${r.wave} e você recebe ${RL.gloryOf(r)} de glória.`, 'Começar outra', go); else go();
     },
-    restart: () => RL.restart(game, seed()), tab: t => { setTab(t); if (t !== 'play') scrollTo({ top: $('.stage').offsetHeight }); }, stat: statWin, glory: gloryWin, sound: soundWin, album: albumWin, help: helpWin, close: () => dlg.close(),
+    restart: () => RL.restart(game, seed()), tab: t => { setTab(t); if (t !== 'play') scrollTo({ top: $('.stage').offsetHeight }); }, stat: statWin, glory: gloryWin, sound: soundWin, mute: k => { snd.mute(k); drawMutes(); const b = $(`#mutes [data-i=${k}]`); if (b) b.focus({ preventScroll: true }); }, album: albumWin, help: helpWin, close: () => dlg.close(),
     unlock: f => { RL.unlockFaction(game.meta, f); gloryWin(); save(); }, upgrade: id => { RL.buyUpgrade(game.meta, id); gloryWin(); save(); },
     auto: () => { game.auto = !game.auto; game.run.wait = 0; }, pause: () => { game.paused = !game.paused; save(); },
     speed: () => { game.speed = game.speed % 3 + 1; save(); },
     wipe: () => ask('Apagar tudo?', 'Você perde a partida, a glória e o álbum. Não dá para desfazer.', 'Apagar tudo', () => { game = fresh(); showTitle(true); }),
     yes: () => { dlg.close(); const f = onYes; onYes = null; if (f) f(); },
   };
+  const mutesHtml = () => [['music', 'Música', 'music', 'nomusic'], ['fx', 'Efeitos sonoros', 'sound', 'mute']].map(([k, n, a, b]) => `<button data-act="mute" data-i="${k}" class="${snd.on(k) ? '' : 'off'}" aria-pressed="${snd.on(k)}" aria-label="${n}" title="${n}: ${snd.on(k) ? 'ligado' : 'mudo'}">${ic(snd.on(k) ? a : b)}</button>`).join('');
+  const drawMutes = () => { $('#mutes').innerHTML = mutesHtml(); };
   const starsOf = r => r.army.reduce((a, u) => Math.max(a, u.star), 0) * 100 + r.army.filter(u => u.star > 1).length;
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b || b.disabled || away) return;
@@ -304,7 +306,7 @@
   let hiddenByUs = false;
   document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); hiddenByUs = true; } else if (hiddenByUs) { hiddenByUs = false; if (!away) comeBack(); } });
   addEventListener('pagehide', save);
-  $('#icgold').innerHTML = ic('gold'); $('#icglory').innerHTML = ic('glory'); setTab('play');
+  $('#icgold').innerHTML = ic('gold'); $('#icglory').innerHTML = ic('glory'); setTab('play'); drawMutes();
   comeBack(); if (!away) draw(true); showTitle(true);
   requestAnimationFrame(loop);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');

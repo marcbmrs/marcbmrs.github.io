@@ -2,20 +2,23 @@
 // Le os eventos do motor e nunca altera a partida.
 (function () {
   const KEY = 'random-legion-audio', AC = window.AudioContext || window.webkitAudioContext;
-  const cfg = Object.assign({ fx: 0.7, music: 0.5 }, read());
+  const cfg = Object.assign({ fx: 0.7, music: 0.5, fxOff: false, musicOff: false }, read());
+  const vol = k => cfg[k + 'Off'] ? 0 : cfg[k]; // o mudo guarda o volume escolhido
   let ac = null, out = null, hiss = null;
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-  function set(k, v) { cfg[k] = Math.max(0, Math.min(1, v)); try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) { /* so vale agora */ } if (out) out.gain.value = cfg.fx; level(); }
+  function keepCfg() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) { /* so vale agora */ } if (out) out.gain.value = vol('fx'); level(); }
+  function set(k, v) { cfg[k] = Math.max(0, Math.min(1, v)); cfg[k + 'Off'] = cfg[k] === 0; keepCfg(); }
+  function mute(k) { cfg[k + 'Off'] = !cfg[k + 'Off']; if (!cfg[k + 'Off'] && !cfg[k]) cfg[k] = 0.5; keepCfg(); }
 
   // O navegador so libera som depois do primeiro toque.
   function unlock() {
     if (AC && !ac) { ac = new AC(); wire(ac); }
     if (ac && ac.state === 'suspended') ac.resume();
-    if (now && now.paused && !document.hidden && !quiet) now.play().catch(() => {});
+    prime(); start();
   }
   function wire(ctx) {
     const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -16; lim.ratio.value = 10; lim.attack.value = 0.002; lim.release.value = 0.14;
-    out = ctx.createGain(); out.gain.value = cfg.fx; out.connect(lim); lim.connect(ctx.destination);
+    out = ctx.createGain(); out.gain.value = vol('fx'); out.connect(lim); lim.connect(ctx.destination);
     hiss = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
   // Duas pecas basicas: chiado filtrado (ar, impacto) e tom que desliza (corpo, metal, magia).
@@ -76,7 +79,7 @@
   let recent = [];
   function play(name, opt) {
     const o = opt || {};
-    if (!ac || ac.state !== 'running' || !cfg.fx || document.hidden) return false;
+    if (!ac || ac.state !== 'running' || !vol('fx') || document.hidden) return false;
     const t = ac.currentTime + (o.delay || 0), group = o.hit ? 'golpe' : name, gap = o.hit ? 0.055 : GAP[name] || 0.03;
     if (t - (lastAt[group] || -9) < gap && t >= (lastAt[group] || 0) - 0.5) return false;
     recent = recent.filter(x => x > ac.currentTime - 0.25); if (o.battle && recent.length >= 9) return false;
@@ -104,20 +107,33 @@
   }
 
   // ---------- musica ----------
-  let now = null, name = '', quiet = false, fade = 0;
-  const level = () => { if (now) now.volume = cfg.music; };
-  function scene(next, hush) {
-    const src = window.RLMusic && RLMusic[next];
-    if (hush !== quiet) { quiet = hush; if (now) { if (quiet) now.pause(); else if (cfg.music) now.play().catch(() => {}); } }
-    if (next === name) return; name = next;
-    if (now && src && now.src.endsWith(src)) return;
-    const old = now; now = null;
-    if (src) { now = new Audio(src); now.loop = true; now.volume = 0; if (!quiet) now.play().catch(() => {}); }
-    clearInterval(fade); let k = 0; const mine = now, from = old ? old.volume : 0;
-    fade = setInterval(() => { k = Math.min(1, k + 0.05); if (old) old.volume = from * (1 - k); if (mine) mine.volume = cfg.music * k; if (k === 1) { clearInterval(fade); if (old) { old.pause(); old.src = ''; } } }, 50);
+  // Dois tocadores fixos se revezam. O iPhone so deixa tocar sozinho o que ja tocou com um toque do dedo,
+  // por isso eles nascem uma vez e so trocam de faixa. O fim de cada faixa se mistura com o comeco dela.
+  const MIX = 1.2, SILENT = 'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
+  const decks = [0, 1].map(() => ({ el: new Audio(), k: 0, want: 0, track: null }));
+  let cur = 0, name = '', quiet = false, primed = false;
+  const now = () => decks[cur];
+  const start = () => { const d = now(); if (d.track && !quiet && !document.hidden && vol('music') && d.el.paused) d.el.play().catch(() => {}); };
+  const level = () => { for (const d of decks) { d.el.volume = Math.min(1, vol('music') * d.k * (d.track ? d.track.vol : 1)); if (!vol('music')) d.el.pause(); } start(); };
+  // No primeiro toque, acorda tambem o tocador que esta parado.
+  function prime() { if (primed) return; for (const d of decks) if (!d.track && d.el.paused) { if (!d.el.src) d.el.src = SILENT; d.el.play().then(() => { primed = true; }, () => {}); } }
+  function swap(track, resume) {
+    now().want = 0; cur ^= 1; const d = now(); d.want = 1;
+    if (!(resume && d.track === track && d.k > 0)) { d.k = 0; if (d.track !== track) { d.track = track; if (track) d.el.src = track.src; else d.el.pause(); } else if (track) d.el.currentTime = 0; }
+    level();
   }
-  document.addEventListener('visibilitychange', () => { if (now) { if (document.hidden) now.pause(); else if (!quiet) now.play().catch(() => {}); } });
-  for (const g of ['pointerdown', 'keydown']) addEventListener(g, unlock, { capture: true });
+  function scene(next, hush) {
+    if (!!hush !== quiet) { quiet = !!hush; if (quiet) for (const d of decks) d.el.pause(); else start(); }
+    if (next === name) return; name = next;
+    const track = (window.RLMusic && RLMusic[next]) || null; if (track !== now().track) swap(track, true);
+  }
+  setInterval(() => {
+    if (quiet || document.hidden || !vol('music')) return;
+    const d = now(); if (d.track && !d.el.paused && d.k === 1 && (d.el.ended || d.el.currentTime > d.track.end - MIX)) swap(d.track);
+    for (const x of decks) if (x.k !== x.want) { x.k = Math.max(0, Math.min(1, x.k + (x.want ? 1 : -1) * 0.05 / MIX)); if (!x.k) x.el.pause(); x.el.volume = Math.min(1, vol('music') * x.k * (x.track ? x.track.vol : 1)); }
+  }, 50);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) for (const d of decks) d.el.pause(); else start(); });
+  for (const g of ['pointerdown', 'click', 'keydown']) addEventListener(g, unlock, { capture: true });
 
   // Gera um efeito fora do ar, para conferir volume e duracao nos testes de tela.
   async function render(n) {
@@ -125,5 +141,5 @@
     const d = (await p).getChannelData(0); let peak = 0, end = 0, sum = 0; for (let i = 0; i < d.length; i++) { const v = Math.abs(d[i]); peak = Math.max(peak, v); sum += v * v; if (v > 0.003) end = i; }
     return { peak: +peak.toFixed(3), ms: Math.round(end / 44.1), energia: +Math.sqrt(sum / Math.max(1, end)).toFixed(3) };
   }
-  window.RLSound = { play, events, scene, set, cfg, render, names: Object.keys(S), hasMusic: () => Object.keys(window.RLMusic || {}).length > 0 };
+  window.RLSound = { play, events, scene, set, mute, on: k => vol(k) > 0, cfg, render, names: Object.keys(S), hasMusic: () => Object.keys(window.RLMusic || {}).length > 0 };
 })();
