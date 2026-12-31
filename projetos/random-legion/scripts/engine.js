@@ -161,6 +161,17 @@
   const quality = run => Math.round((0.8 + rnd(run) * 0.5) * 100) / 100;
 
   // ---------- partida ----------
+  // Comeco adiantado: ate 40% do recorde, sempre logo depois de um chefe (6, 11, 16...).
+  const STEP = 5;
+  const startsOf = meta => { const l = [1]; for (let w = 1 + STEP; (w - 1) * 2.5 <= meta.best; w += STEP) l.push(w); return l; };
+  const skipGold = to => { let g = 0; for (let w = 1; w < to; w++) g += (9 + w * 2.2) * (isBoss(w) ? 2 : 1); return Math.round(g * (SKIP.gold + (to - 1) * SKIP.extra)); };
+  const skipPicks = to => Math.min(SKIP.picks, to - 1);
+  const SKIP = { gold: 1, extra: 0.05, picks: 14, luck: 0.06 }; // no maximo 14 premios; quanto mais longe, mais ouro e mais raros
+  // Troca a origem pela marcha: o ouro das batalhas puladas e alguns premios para montar o exercito antes da primeira luta.
+  function march(run, to) {
+    run.from = run.wave = to; run.gold += skipGold(to); run.prep = run.prepAll = skipPicks(to); prepare(run);
+  }
+  const prepare = run => makeRewards(run, pick(run, Object.keys(ENEMIES)), (run.wave - 1) * SKIP.luck, run.wave > 11 || run.prep % 5 === 0 ? 2 : 0);
   function newRun(meta, seed) {
     const run = {
       seed: seed >>> 0, rng: seed | 0, phase: 'origin', wave: 1, gold: 15 + level(meta, 'ouro') * 12, train: 0, army: [], bench: [],
@@ -390,8 +401,9 @@
       }
     }
   }
+  // So contam as batalhas lutadas: comecar adiantado nao da gloria de graca.
   // Partida comecada e terminada sem o jogador vale 15%, para nao liberar tudo dormindo.
-  const gloryOf = run => Math.round(((run.wave - 1) + run.bosses * 4) * (run.alone ? 0.15 : 1));
+  const gloryOf = run => Math.round((run.wave - (run.from || 1) + run.bosses * 4) * (run.alone ? 0.15 : 1));
 
   // ---------- acoes do jogador ----------
   // Escolhas manuais ensinam o estilo; as automaticas nunca mudam o que foi aprendido.
@@ -401,13 +413,14 @@
   }
   function choose(game, i, auto, outs) {
     const { run, meta } = game;
-    if (run.phase === 'origin') { makeMap(run); return true; }
+    if (run.phase === 'origin') { const to = startsOf(meta).includes(i) ? i : 1; if (to > 1) march(run, to); else makeMap(run); return true; }
     const o = run.options[i];
     if (!o) return false;
     if (run.phase === 'reward') {
       if (!auto) learn(meta, optionTags(o));
       applyReward(run, o, outs);
       if (auto) run.log.push({ wave: run.wave, o });
+      if (run.prep) { if (--run.prep) prepare(run); else makeMap(run); return true; }
       run.wave++; makeMap(run); return true;
     }
     if (run.phase === 'map') {
@@ -470,7 +483,7 @@
   }
   function autoAct(game) {
     const { run, meta } = game;
-    if (run.phase === 'origin') return choose(game, 0, true);
+    if (run.phase === 'origin') return choose(game, run.alone ? 1 : meta.from || 1, true);
     if (run.phase === 'reward') {
       let bi = 0, bs = -1;
       run.options.forEach((o, i) => { const s = scoreOption(game, o); if (s > bs) { bs = s; bi = i; } });
@@ -526,7 +539,7 @@
     return true;
   }
 
-  const api = { BOND, STAR, LIMIT, unlocked, lineup, leaves, crowd, BENCH, benchOf, everyone, isFull, twins, field, store, dismiss, arrange, canMove, DT, FIELD_W, FIELD_H, TIERS, DANGER, MAX_STAR, FURY_AT, AUTO_WAIT, BLESS, REL, ORI, newMeta, newRun, mods, sources, capOf, factionStrength, tierOf, addUnit, choose, buy, train, trainCost, reroll, rerollCost,
+  const api = { SKIP, startsOf, skipGold, skipPicks, BOND, STAR, LIMIT, unlocked, lineup, leaves, crowd, BENCH, benchOf, everyone, isFull, twins, field, store, dismiss, arrange, canMove, DT, FIELD_W, FIELD_H, TIERS, DANGER, MAX_STAR, FURY_AT, AUTO_WAIT, BLESS, REL, ORI, newMeta, newRun, mods, sources, capOf, factionStrength, tierOf, addUnit, choose, buy, train, trainCost, reroll, rerollCost,
     restart, bank, gloryOf, buyUpgrade, upgradeCost, unlockFaction, openFactions, autoAct, tick, startAway, stepAway, armyPower, foePower, level, makeMap, rnd, scoreOption, optionTags, applyReward };
   root.RL = api;
   if (typeof module !== 'undefined') module.exports = api;

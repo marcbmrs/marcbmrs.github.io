@@ -116,6 +116,14 @@
   const benchBtn = () => `<button class="bbtn" data-act="bench" aria-label="Banco de reserva: ${RL.benchOf(game.run).length} de ${RL.BENCH} vagas">${pic('banco')}<b>Banco</b><span class="bslots">${benchSlots()}</span></button>`;
   const groupsOf = run => { const g = {}; for (const u of run.army) { const k = u.id + '|' + u.star; g[k] = (g[k] || 0) + 1; } return Object.keys(g).map(k => { const [id, star] = k.split('|'); return { id, star: +star, n: g[k] }; }).sort((a, b) => b.star - a.star || b.n - a.n); };
 
+  // Comeco adiantado: o recorde libera batalhas de partida mais altas.
+  const fromOf = () => RL.startsOf(game.meta).includes(game.meta.from) ? game.meta.from : 1;
+  function startHtml() {
+    const l = RL.startsOf(game.meta), at = fromOf(), next = l[l.length - 1] + 5, need = Math.ceil((next - 1) * 2.5);
+    const goal = `Chegue à batalha ${need} para poder começar na ${next}.`;
+    if (l.length < 2) return `<p class="note">${goal}</p>`;
+    return `<h3 id="sth">Começar em qual batalha?</h3><div class="starts" role="group" aria-labelledby="sth">${l.slice(-5).map(w => btn('from', w, '', false, w).replace('<button', `<button aria-pressed="${w === at}"`)).join('')}</div><p class="sinfo">${at > 1 ? `Monte o exército com <b>${RL.skipPicks(at)} prêmios</b> e <b>${RL.skipGold(at)} de ouro</b>. A glória conta a partir da ${at}.` : goal}</p>`;
+  }
   // O papel de cada tipo de tropa na formacao.
   const JOBS = [['tank', 'Segura a luta', 'Linha de frente'], ['melee', 'Bate de perto', ''], ['special', 'Magia em grupo', 'Fundo'], ['ranged', 'Mira o mais forte', '']];
   function panelHtml() {
@@ -125,7 +133,7 @@
       if (o.gold) extra.push(fxLi('gold', 't-luk', '+' + o.gold, 'de ouro no começo'));
       if (o.relics) extra.push(fxLi('luck', 't-luk', '+' + o.relics, o.relics > 1 ? 'relíquias no começo' : 'relíquia no começo'));
       return `<section class="hero"><div class="band r${o.r}">${medal('origin', o)}<span><small>Sua origem nesta partida: ${D.RARITIES[o.r].name.toLowerCase()}</small><h2>${o.name}</h2><em>${o.text}</em></span></div>
-        <div class="inner">${fx(o.mods, 1, extra)}<h3>Suas primeiras tropas</h3><div class="line">${groupsOf(run).map(u => `<span>${face(u.id, u.star)}<b>${u.n > 1 ? u.n + '× ' : ''}${D.UNITS[u.id].name}</b></span>`).join('')}</div>${btn('choose', 'Marchar', 'main', false, 0)}</div></section>${autoNote()}`;
+        <div class="inner">${fx(o.mods, 1, extra)}<h3>Suas primeiras tropas</h3><div class="line">${groupsOf(run).map(u => `<span>${face(u.id, u.star)}<b>${u.n > 1 ? u.n + '× ' : ''}${D.UNITS[u.id].name}</b></span>`).join('')}</div>${startHtml()}${btn('choose', `Marchar${fromOf() > 1 ? ` para a batalha ${fromOf()}` : ''}`, 'main', false, 0)}</div></section>${autoNote()}`;
     }
     if (run.phase === 'map') {
       const mine = RL.armyPower(run), full = run.army.length >= RL.capOf(run);
@@ -145,6 +153,7 @@
         : `<h2>${boss ? 'Chefe à frente. Qual você encara?' : 'Seus batedores acharam três. Quem você ataca?'}</h2>${autoNote()}${foes}${camp}`;
     }
     if (run.phase === 'reward') {
+      if (run.prep) return `<div class="rhead">${pic('subir')}<div class="won"><b>Monte seu exército</b><h2>Prêmio ${run.prepAll - run.prep + 1} de ${run.prepAll}, antes da batalha ${run.wave}</h2></div></div>${autoNote()}<div class="cards trio">${run.options.map(rewardCard).join('')}</div><div class="row deals">${rollBtn('Trocar prêmios', 'Mostra outros três')}</div>`;
       const l = run.last;
       return `<div class="rhead">${pic('vitoria')}<div class="won"><b>Vitória!</b><h2>Escolha 1 prêmio</h2></div><div class="got"><span>${pic('ouro')}+${l.gold}<span class="sr"> de ouro</span></span>${l.drops.map(id => `<span>${medal('relic', RL.REL[id])}${RL.REL[id].name}</span>`).join('')}${l.recruits.map(id => `<span>${face(id)}${D.UNITS[id].name} entrou</span>`).join('')}</div></div>${autoNote()}<div class="cards trio">${run.options.map(rewardCard).join('')}</div><div class="row deals">${rollBtn('Trocar prêmios', 'Mostra outros três')}</div>`;
     }
@@ -152,8 +161,24 @@
       const o = run.battle.opt, E = D.ENEMIES[o.kind];
       return `<div class="versus"><div class="mine"><span>${ic('sword')}Sua legião</span><b id="n0"></b><div class="bar"><i id="b0"></i></div></div><div class="theirs"><span>${ic('e_' + o.kind)}${o.place}</span><b id="n1"></b><div class="bar foe"><i id="b1"></i></div></div></div><div class="ranks">${JOBS.map(([k, job, spot], i) => `${i % 2 ? '' : `<small>${spot}</small>`}<div class="rank" data-r="${k}"><b class="m"></b>${ic('r_' + k)}<span><b>${D.ROLES[k].name}</b><small>${job}</small></span><b class="t"></b></div>`).join('')}</div><p class="note" id="fury">${E.name}: ${E.trait.toLowerCase()}.</p>`;
     }
-    const found = run.newFound || 0;
-    return `<section class="hero"><div class="band r4"><span class="medal origin r4"><span>${ic('glory')}</span></span><span><small>Sua legião caiu na batalha ${run.wave}</small><h2>+${run.glory} de glória</h2></span></div><div class="inner"><ul class="fx">${fxLi('dmg', 't-atk', run.kills, 'inimigos derrotados')}${fxLi('boss', 't-luk', run.bosses, run.bosses === 1 ? 'chefe vencido' : 'chefes vencidos')}${fxLi('slow', 't-foe', Math.max(1, Math.round(run.time / 60)) + ' min', 'de marcha')}${fxLi('glory', 't-luk', game.meta.best, 'é a sua batalha recorde')}${found ? fxLi('luck', 't-spec', found, found === 1 ? 'descoberta nova no álbum' : 'descobertas novas no álbum') : ''}</ul><div class="row">${btn('restart', 'Nova partida', 'main')}${btn('glory', 'Gastar glória')}</div></div></section>`;
+    return ''; // fim de partida: a tela inteira vira endHtml()
+  }
+  // O que a gloria ja paga, e quanto falta para a compra mais barata.
+  function shopping() {
+    const m = game.meta, costs = Object.keys(D.FACTIONS).filter(f => D.FACTIONS[f].lock && !m.factions.includes(f)).map(f => D.FACTIONS[f].lock).concat(Object.keys(D.UPGRADES).filter(id => RL.level(m, id) < D.UPGRADES[id].max).map(id => RL.upgradeCost(m, id)));
+    return { n: costs.filter(c => m.glory >= c).length, lack: costs.length ? Math.max(0, Math.min(...costs) - m.glory) : 0, all: !costs.length };
+  }
+  // Fim de partida: toma a tela e deixa duas escolhas.
+  function endHtml() {
+    const run = game.run, found = run.newFound || 0, S = shopping(), li = (k, n, t) => `<li>${ic(k)}<b>${n}</b><small>${t}</small></li>`;
+    return `<div class="fin"><img class="fimg" src="assets/ui/fim.webp" width="900" height="532" alt=""><h2 id="endt"><span class="sr">Fim da partida. </span>Sua legião caiu na batalha <b>${run.wave}</b></h2>
+      <p class="frec ${run.record ? 'new' : ''}">${run.record ? 'Novo recorde!' : `Seu recorde: batalha ${game.meta.best}`}</p>
+      <div class="fgain">${ic('glory')}<span><b>+${run.glory}</b> de glória</span><small>Você tem ${fmt(game.meta.glory)}</small></div>
+      <ul class="fst">${li('dmg', run.kills, 'inimigos')}${li('boss', run.bosses, run.bosses === 1 ? 'chefe' : 'chefes')}${li('slow', Math.max(1, Math.round(run.time / 60)) + ' min', 'de marcha')}${found ? li('luck', found, found === 1 ? 'descoberta' : 'descobertas') : ''}</ul>
+      <h3>E agora?</h3><div class="fopts">
+        <button class="fo again2" data-act="restart">${pic('rolagem')}<b>Começar de novo</b><small>${RL.startsOf(game.meta).length > 1 ? 'Um novo exército. Você escolhe a batalha de partida' : 'Um novo exército sorteado, desde a batalha 1'}</small></button>
+        <button class="fo spend" data-act="glory">${S.n ? `<i class="new">${S.n} para comprar</i>` : ''}${pic('trofeu')}<b>Gastar glória</b><small>${S.all ? 'Você já liberou tudo' : S.n ? 'Fique mais forte antes de tentar outra vez' : `Falta${S.lack > 1 ? 'm' : ''} ${S.lack} de glória para a próxima compra`}</small></button></div>
+      <button class="fmenu" data-act="menu">Voltar ao menu</button></div>`;
   }
 
   // Cada faccao e um estandarte: brasao, nivel, bonus ativo, proximo bonus e as tropas dela.
@@ -198,8 +223,8 @@
     return `<button data-act="tab" data-i="army" aria-label="Ver exército e bônus de facção">${l.slice(0, 3).map(chip).join('')}${l.length > 3 ? `<span class="more">+${l.length - 3}</span>` : ''}</button>`;
   }
   function draw(force) {
-    const r = game.run, key = [r.seed, r.phase, r.wave, r.gold, r.rolls, r.freeRolls, r.train, r.army.length, RL.benchOf(r).length, r.blessings.length, r.relics.length, game.auto, r.shop.map(s => s.sold)].join();
-    if (r.phase === 'over' && !r.banked) { r.newFound = r.seenNew.filter(k => !game.meta.seen[k]).length; RL.bank(game); save(); }
+    const r = game.run, key = [r.seed, r.phase, r.wave, r.gold, r.rolls, r.freeRolls, r.train, r.army.length, RL.benchOf(r).length, r.blessings.length, r.relics.length, r.prep, game.meta.from, game.auto, r.shop.map(s => s.sold)].join();
+    if (r.phase === 'over' && !r.banked) { r.record = r.wave > game.meta.best; r.newFound = r.seenNew.filter(k => !game.meta.seen[k]).length; RL.bank(game); save(); }
     $('#gold').textContent = fmt(r.gold); $('#glory').textContent = fmt(game.meta.glory);
     $('#auto').setAttribute('aria-pressed', game.auto); $('#speed').textContent = game.speed + '×';
     $('#pause').textContent = game.paused ? 'Continuar' : 'Pausar'; $('#pause').setAttribute('aria-pressed', game.paused); $('#veil').hidden = !game.paused; $('#warn').hidden = !broken;
@@ -209,6 +234,7 @@
       const p = (r.wave - 1) % 5; $('#wave').innerHTML = p === 4 ? `<small>Chefe</small> ${r.wave}` : `<small>Batalha</small> ${r.wave}`; $('.track').classList.toggle('boss', p === 4);
       $('#steps').innerHTML = [0, 1, 2, 3].map(i => `<span class="${i === p ? 'now' : ''}">${pic(i < p ? 'vencida' : i === p ? 'atual' : 'futura')}</span>`).join('') + `<span class="chief ${p === 4 ? 'now' : ''}" title="Chefe">${pic('caveira')}</span>`;
       $('#narmy').textContent = `${r.army.length}/${RL.capOf(r)}`; $('#nbonus').textContent = 1 + r.blessings.length + r.relics.length;
+      const end = $('#end'), over = r.phase === 'over'; if (over) end.innerHTML = endHtml(); if (end.hidden === over) { end.hidden = !over; end.scrollTop = 0; document.body.classList.toggle('ended', over); }
       panel.innerHTML = panelHtml(); $('#strip').innerHTML = stripHtml(); $('#army').innerHTML = armyHtml(); $('#bonus').innerHTML = bonusHtml(); save();
       if (at && panel.querySelector(at)) panel.querySelector(at).focus({ preventScroll: true });
     }
@@ -316,41 +342,62 @@
   function volStep(k, d) { snd.set(k, (volOf(k) + d) / 100); drawMutes(); drawVol(); if (k === 'fx') snd.play('aco'); }
   dlg.addEventListener('input', e => { if (e.target.dataset.vol) { snd.set(e.target.dataset.vol, e.target.value / 100); drawMutes(); drawVol(); } });
   dlg.addEventListener('change', e => { if (e.target.dataset.vol === 'fx') snd.play('aco'); if (!title.hidden) $('#menu').innerHTML = menuHtml(); });
-  dlg.addEventListener('close', () => { if (!title.hidden && !away) $('#menu').innerHTML = menuHtml(); });
+  dlg.addEventListener('close', () => { if (!title.hidden && !away) $('#menu').innerHTML = menuHtml(); if (game.run.phase === 'over') draw(true); });
   let onYes = null;
   // ---------- banco e troca ----------
-  let swap = null; // { act, i, u: tropa que entra, n, outs }; act 'field' poe em luta quem estava no banco
+  let swap = null; // { act, i, u: tropa que chega, n, outs }: exercito e banco cheios, alguem vai embora
+  let hand = null; // banco aberto: tropa tocada, { bench: i } ou { army: 'id|estrela' }
   function swapWin(act, i, u, n) { if (!RL.crowd(game.run, u.id, u.star, n)) return false; swap = { act, i, u, n, outs: [] }; swapDraw(); return true; }
   const without = (army, outs) => { const l = army.slice(); for (const o of outs) { const at = l.findIndex(u => u.id === o.id && u.star === o.star); if (at >= 0) l.splice(at, 1); } return l; };
+  const same = (a, b) => a.id === b.id && a.star === b.star;
   function swapPick(k) {
     if (!swap || !dlg.open) return;
     const [id, star, bench] = k.split('|'), run = game.run; swap.outs.push({ id, star: +star, bench: !!bench });
-    if (swap.act === 'field') { const s = swap; swap = null; RL.field(run, s.i, s.outs[0]); return benchWin(); }
     if (swap.outs.length < RL.crowd(run, swap.u.id, swap.u.star, swap.n)) return swapDraw();
     const s = swap; swap = null; dlg.close(); RL[s.act](game, s.i, false, s.outs);
   }
-  // O que muda nas sinergias se o exercito passar a ser este.
+  // Faccoes que sobem ou caem de nivel se o exercito passar a ser este.
   function changes(army) {
     const now = RL.factionStrength(game.run), fs = RL.factionStrength({ army });
-    return [...new Set(Object.keys(now).concat(Object.keys(fs)))].map(f => { const a = RL.tierOf(now[f] || 0), b = RL.tierOf(fs[f] || 0); if (a === b) return '';
-      const T = D.FACTIONS[f].trait, txt = Object.keys(T).map(k => `${val(k, T[k] * (b - a))} ${k === 'armor' ? 'de defesa' : SHORT[k] || ''}`).join(', '); return `<small class="${b > a ? 'pos' : 'neg'}">${ic('f_' + f)}<span>${b ? D.FACTIONS[f].name + ': ' + RANK[b] : D.FACTIONS[f].name + ' sem bônus'}<br>${txt}</span></small>`; }).join('');
+    return [...new Set(Object.keys(now).concat(Object.keys(fs)))].map(f => { const a = RL.tierOf(now[f] || 0), b = RL.tierOf(fs[f] || 0);
+      return a === b ? '' : `<span class="chg ${b > a ? 'pos' : 'neg'}">${ic('f_' + f)}${b ? RANK[b] : 'sem bônus'}</span>`; }).join('');
   }
-  const copies = u => { const n = twins(u.id, u.star); return n > 1 && u.star < RL.MAX_STAR ? `<span class="nw">${n} de 3 ${stars(u.star + 1)}</span>` : ''; };
+  const pairs = u => { const n = twins(u.id, u.star); return u.star < RL.MAX_STAR ? `<span class="duo" role="img" aria-label="${n} de 3 para subir de estrela">${[0, 1, 2].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>` : ''; };
+  // Uma tropa em cartao: desenho, copias e, quando ha troca em jogo, o que ela muda.
+  const tile = (g, act, arg, o) => `<button class="tile f-${facKey(g.id)} ${o.best ? 'best' : ''} ${o.sel ? 'sel' : ''}" data-act="${act}" data-i="${arg}" ${o.off ? 'disabled' : ''}>${o.best ? '<em class="top">Melhor</em>' : ''}<span class="fig"><img src="${icon(g.id)}" alt="">${g.n > 1 ? `<i class="qt">${g.n}×</i>` : ''}<i class="seal f-${facKey(g.id)}">${ic('f_' + facKey(g.id))}</i></span>${g.star > 1 ? stars(g.star) : ''}<b>${D.UNITS[g.id].name}</b>${pairs(g)}${o.dp == null ? '' : `<span class="dp ${o.dp < 0 ? 'neg' : o.dp ? 'pos' : ''}">${o.dp > 0 ? '+' : ''}${o.dp ? fmt(o.dp) + ' força' : 'não muda'}</span>`}${o.chg || ''}</button>`;
+  // Cartoes de quem esta na luta, com o ganho de por u (uma ou mais copias) no lugar de cada um.
+  function armyTiles(army, u, act, keepPairs) {
+    const power = RL.armyPower(Object.assign({}, game.run, { army })), l = groupsOf({ army }).filter(g => !u || !same(g, u)).map(g => {
+      if (!u) return { g, dp: null }; const next = without(army, [g]).concat({ id: u.id, star: u.star }); return { g, dp: withArmy(next) - power, chg: changes(next), pair: twins(g.id, g.star) > 1 && g.star < RL.MAX_STAR }; });
+    if (u) l.sort((a, b) => b.dp - a.dp); const best = l.find(x => x.dp > 0 && !(keepPairs && x.pair));
+    return l.map(x => tile(x.g, act, x.g.id + '|' + x.g.star, { dp: x.dp, chg: x.chg, best: x === best, sel: hand && hand.army === x.g.id + '|' + x.g.star, off: act === 'man' && !RL.canMove(game.run) })).join('');
+  }
   function swapDraw() {
-    const run = game.run, { u, n, outs } = swap, toField = swap.act === 'field', F = facKey(u.id), T = D.FACTIONS[F].trait;
-    const army = without(run.army, outs.filter(o => !o.bench)), power = RL.armyPower(run), more = toField ? 1 : RL.crowd(run, u.id, u.star, n) - outs.length;
-    const same = g => g.id === u.id && g.star === u.star, row = (g, bench) => {
-      const next = bench ? army : without(army, [g]).concat({ id: u.id, star: u.star }), dp = withArmy(next) - power, c = copies(g);
-      return { dp, ok: dp > 0 && (toField || !c), html: best => `<button class="outc f-${facKey(g.id)} ${best ? 'best' : ''}" data-act="out" data-i="${g.id}|${g.star}${bench ? '|b' : ''}">${face(g.id, g.star)}<span class="grow"><b>${D.UNITS[g.id].name}</b><span class="meta">${ic('f_' + facKey(g.id))}${facOf(g.id)}${g.n > 1 ? `, sai 1 de ${g.n}` : ''}</span>${c ? `<span class="meta">${c}</span>` : ''}${best ? '<span class="tag">Melhor troca</span>' : ''}${bench ? '' : changes(next)}</span><span class="dp ${dp < 0 ? 'neg' : 'pos'}">${bench ? '<small>Força<br>não muda</small>' : `<small>Força</small>${dp < 0 ? '' : '+'}${fmt(dp)}`}</span></button>` }; };
-    const rows = groupsOf({ army }).filter(g => !same(g)).map(g => row(g)).sort((a, b) => b.dp - a.dp);
-    const rest = toField ? [] : groupsOf({ army: without(RL.benchOf(run), outs.filter(o => o.bench)) }).filter(g => !same(g)).map(g => row(g, true));
-    open(toField ? 'Quem vai para o banco?' : 'Quem vai embora?', `<div class="swin f-${F}">${face(u.id, u.star)}<span class="grow"><small>${toField ? 'Entra na luta' : `Chega${n > 1 ? `m ${n}` : ''}`}</small><b>${D.UNITS[u.id].name}</b><span class="meta">${ic('f_' + F)}${facOf(u.id)}: ${Object.keys(T).map(k => SHORT[k] || '').join(' e ')}</span></span></div><p>${toField ? 'Toque em quem dá o lugar. A tropa fica guardada no banco.' : `Exército e banco cheios. ${more > 1 ? `Escolha ${more} tropas` : 'Escolha uma tropa'} para ir embora. Você recebe 6 de ouro por ela.`}</p>${rest.length ? `<h3>No banco</h3><div class="outs">${rest.map(x => x.html(false)).join('')}</div><h3>Na luta</h3>` : ''}<div class="outs">${rows.map(x => x.html(x === rows.find(y => y.ok))).join('')}</div>`);
+    const run = game.run, { u, n, outs } = swap, F = facKey(u.id), more = RL.crowd(run, u.id, u.star, n) - outs.length; hand = null;
+    const army = without(run.army, outs.filter(o => !o.bench)), rest = groupsOf({ army: without(RL.benchOf(run), outs.filter(o => o.bench)) }).filter(g => !same(g, u));
+    open('Quem vai embora?', `<div class="swin f-${F}">${face(u.id, u.star)}<span class="grow"><small>Chega${n > 1 ? `m ${n}` : ''}</small><b>${D.UNITS[u.id].name}</b><span class="meta">${ic('f_' + F)}${facOf(u.id)}</span></span></div><p>Exército e banco cheios. ${more > 1 ? `Escolha ${more} tropas` : 'Toque em uma tropa'} para ir embora e receba 6 de ouro${more > 1 ? ' por cada uma' : ''}.</p>${rest.length ? `<h3>No banco</h3><div class="tiles">${rest.map(g => tile(g, 'out', `${g.id}|${g.star}|b`, { dp: 0 })).join('')}</div>` : ''}<h3>Na luta</h3><div class="tiles">${armyTiles(army, u, 'out', true)}</div>`);
   }
-  function benchWin() {
-    const run = game.run, b = RL.benchOf(run), can = RL.canMove(run), full = RL.isFull(run), room = b.length < RL.BENCH && run.army.length > 1;
-    const who = u => `${face(u.id, u.star)}<span class="grow"><b>${u.n > 1 ? u.n + '× ' : ''}${D.UNITS[u.id].name}</b><span class="meta">${ic('f_' + facKey(u.id))}${facOf(u.id)}</span>${copies(u) ? `<span class="meta">${copies(u)}</span>` : ''}</span>`;
-    const res = b.map((u, i) => { const up = bestField(u); return `<div class="outc f-${facKey(u.id)}">${who(u)}<span class="bacts">${btn('field', `${pic('subir')}${full ? 'Trocar' : 'Lutar'}${up > 0 ? `<em>+${fmt(up)}</em>` : ''}`, up > 0 ? 'good' : '', !can, i)}${btn('dismiss', `${pic('dispensar')}Vender +6`, '', !can, i).replace('<button', '<button aria-label="Vender por 6 de ouro"')}</span></div>`; }).join('') + Array.from({ length: RL.BENCH - b.length }, () => '<div class="outc free">Vaga livre</div>').join('');
-    open('Banco de reserva', `<p>Quem está no banco não luta nem conta na sinergia, mas conta para juntar três iguais.</p>${can ? '' : '<p class="note">Durante a batalha não dá para trocar.</p>'}<div class="outs">${res}</div><h3>Na luta <i>${run.army.length} de ${RL.capOf(run)}</i></h3><div class="outs">${groupsOf(run).map(u => `<div class="outc f-${facKey(u.id)}">${who(u)}<span class="bacts">${btn('store', `${pic('guardar')}Guardar`, '', !can || !room, `${u.id}|${u.star}`)}</span></div>`).join('')}</div>`);
+  // Banco: toque em uma tropa e depois no lugar para onde ela vai.
+  function benchWin(keep) {
+    if (keep !== true) hand = null;
+    const run = game.run, b = RL.benchOf(run), can = RL.canMove(run), full = RL.isFull(run), u = hand && hand.bench != null ? b[hand.bench] : null, man = hand && hand.army;
+    const seats = Array.from({ length: RL.BENCH }, (_, i) => { const x = b[i], up = x && can ? bestField(x) : 0;
+      return `<button class="seat ${x ? 'has' : ''} ${u && hand.bench === i ? 'sel' : ''} ${man && (!x || full) ? 'aim' : ''}" data-act="seat" data-i="${i}" ${can && (x || man) ? '' : 'disabled'}>${x ? `${up > 0 && !hand ? `<em class="gup">+${fmt(up)}</em>` : ''}<img src="${icon(x.id)}" alt="">` : `<span class="void">${man ? 'Guardar aqui' : 'Vaga'}</span>`}</button>`; }).join('');
+    const names = Array.from({ length: RL.BENCH }, (_, i) => b[i] ? `<span>${b[i].star > 1 ? stars(b[i].star) : ''}<b>${D.UNITS[b[i].id].name}</b>${pairs(b[i])}</span>` : '<span></span>').join('');
+    const say = !can ? 'Durante a batalha não dá para trocar.' : u ? (full ? `<b>${D.UNITS[u.id].name}</b> entra no lugar de quem?` : `<b>${D.UNITS[u.id].name}</b> pode entrar: há vaga na luta.`) : man ? (b.length < RL.BENCH && run.army.length > 1 ? 'Toque na vaga do banco para guardar, ou em quem troca com ela.' : 'Toque em quem está no banco para trocar.') : b.length ? 'Toque em uma tropa para trocar de lugar.' : 'Com o exército cheio, a próxima tropa espera aqui.';
+    open('Banco de reserva', `<div class="plank"><div class="seats">${seats}</div><img class="wood" src="assets/ui/tabua.webp" alt=""></div><div class="names">${names}</div><div class="say" role="status"><p>${say}</p>${u ? `<span>${full ? '' : btn('enter', `${pic('subir')}Lutar`, 'main')}${btn('dismiss', `${pic('dispensar')}Vender +6`, '', false, hand.bench)}</span>` : ''}</div>
+      <h3>Na luta <i>${run.army.length} de ${RL.capOf(run)}</i></h3><div class="tiles">${armyTiles(run.army, u && full ? u : null, 'man')}</div><p class="note">Quem está no banco não luta nem conta na sinergia, mas conta para juntar três iguais.</p>`);
+  }
+  function seat(i) {
+    const run = game.run, x = RL.benchOf(run)[i], man = hand && hand.army && hand.army.split('|');
+    if (man) { const o = { id: man[0], star: +man[1] }; if (!x) { RL.store(run, o); hand = null; } else if (RL.isFull(run)) { RL.field(run, i, o); hand = null; } else hand = { bench: i }; }
+    else hand = !x || hand && hand.bench === i ? null : { bench: i };
+    benchWin(true);
+  }
+  function manPick(k) {
+    const run = game.run, [id, star] = k.split('|');
+    if (hand && hand.bench != null && RL.isFull(run)) { RL.field(run, hand.bench, { id, star: +star }); hand = null; } else hand = hand && hand.army === k ? null : { army: k };
+    benchWin(true);
   }
   function ask(title, text, yes, fn) { onYes = fn; open(title, `<p>${text}</p><div class="row">${btn('yes', yes, 'main')}${btn('close', 'Cancelar')}</div>`); }
   function awaySummary(j) {
@@ -361,10 +408,10 @@
 
   // ---------- acoes ----------
   const acts = {
-    choose: i => { const o = game.run.phase === 'reward' && game.run.options[+i]; if (!o || o.type !== 'unit' || !swapWin('choose', +i, o, o.n)) RL.choose(game, +i); },
-    buy: i => { if (!swapWin('buy', +i, game.run.shop[+i], 1)) RL.buy(game, +i); }, out: k => swapPick(k), bench: benchWin,
-    field: i => { const u = RL.benchOf(game.run)[+i]; if (!u) return; if (RL.isFull(game.run)) { swap = { act: 'field', i: +i, u, n: 1, outs: [] }; swapDraw(); } else { RL.field(game.run, +i); benchWin(); } },
-    store: k => { const [id, star] = k.split('|'); RL.store(game.run, { id, star: +star }); benchWin(); },
+    from: w => { game.meta.from = +w; draw(true); },
+    choose: i => { if (game.run.phase === 'origin') i = fromOf(); const o = game.run.phase === 'reward' && game.run.options[+i]; if (!o || o.type !== 'unit' || !swapWin('choose', +i, o, o.n)) RL.choose(game, +i); },
+    buy: i => { if (!swapWin('buy', +i, game.run.shop[+i], 1)) RL.buy(game, +i); }, out: k => swapPick(k), bench: () => benchWin(),
+    seat: i => seat(+i), man: k => manPick(k), enter: () => { if (hand && hand.bench != null) RL.field(game.run, hand.bench); benchWin(); },
     dismiss: i => { const u = RL.benchOf(game.run)[+i], go = () => { RL.dismiss(game.run, +i); draw(true); benchWin(); }; if (!u) return; if (u.star > 1) ask(`Vender ${D.UNITS[u.id].name}?`, 'A tropa vai embora e você recebe 6 de ouro.', 'Vender', go); else go(); },
     train: () => RL.train(game.run), reroll: () => RL.reroll(game.run),
     menu: () => { save(); showTitle(true); },

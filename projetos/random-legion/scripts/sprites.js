@@ -53,6 +53,10 @@ window.RLScenes = {
   TROOP('fera_melee', 3, [0.1, 0.08, 0.1, 0.09, 0.11, 0.1, 0.08]); // salto e duas garradas
   TROOP('fera_ranged', 4, [0.11, 0.12, 0.1, 0.13, 0.1, 0.12, 0.08]);
   TROOP('fera_special', 4, [0.13, 0.12, 0.13, 0.12, 0.13, 0.1, 0.08]);
+  TANK('pirata_tank', 3, [0.12, 0.1, 0.12, 0.11, 0.14, 0.12, 0.08]); // soco e escudo
+  TROOP('pirata_melee', 3, [0.1, 0.08, 0.1, 0.09, 0.11, 0.1, 0.08]); // dois cortes de sabre
+  TROOP('pirata_ranged', 3, [0.11, 0.13, 0.1, 0.12, 0.13, 0.13, 0.08]); // tiro e recarga
+  TROOP('pirata_special', 4, [0.12, 0.13, 0.12, 0.12, 0.12, 0.12, 0.08]);
   RLSprites.reino_tank = SHEET('reino_tank', {
     corte: { f: [2, 3, 4, 5, 6, 7], d: [0.05, 0.1, 0.12, 0.1, 0.09, 0.08], push: 3 },
     flecha: { f: [1, 2, 1, 7], d: [0.05, 0.1, 0.08, 0.06], push: 1 },

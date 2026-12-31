@@ -100,7 +100,7 @@
     if (t - (lastAt[group] || -9) < gap && t >= (lastAt[group] || 0) - 0.5) return false;
     recent = recent.filter(x => x > ac.currentTime - 0.25); if (o.battle && recent.length >= 9) return false;
     recent.push(ac.currentTime); lastAt[group] = t;
-    const p = name === 'vitoria' ? 1 : 0.93 + Math.random() * 0.14; if (clips[name]) playClip(name, t, p, o.pan || 0); else make(name, t, p, o.pan || 0); return true;
+    const p = /^(vitoria|derrota|premio)/.test(name) ? 1 : 0.93 + Math.random() * 0.14; if (clips[name]) playClip(name, t, p, o.pan || 0); else make(name, t, p, o.pan || 0); return true;
   }
 
   const MATERIAL = { futurista: 'laser', arcano: 'magia', cultista: 'magia', morto: 'osso', fera: 'garra', monstro: 'garra', demonio: 'garra', slime: 'gosma' };
