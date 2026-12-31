@@ -2,7 +2,7 @@
 // As musicas vem de assets/music.js.
 // Le os eventos do motor e nunca altera a partida.
 (function () {
-  const KEY = 'random-legion-audio', AC = window.AudioContext || window.webkitAudioContext;
+  const KEY = 'random-legion-audio' /* nome antigo: guarda o volume escolhido */, AC = window.AudioContext || window.webkitAudioContext;
   const cfg = Object.assign({ fx: 0.7, music: 0.5, fxOff: false, musicOff: false }, read());
   const vol = k => cfg[k + 'Off'] ? 0 : cfg[k]; // o mudo guarda o volume escolhido
   let ac = null, out = null, hiss = null;

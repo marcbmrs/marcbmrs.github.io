@@ -1,4 +1,4 @@
-# Random Legion
+# Roll of Legions
 
 Jogo idle roguelite 2D de exércitos, feito em JavaScript puro, sem dependências.
 

@@ -1,6 +1,6 @@
 // Tela, salvamento e tempo. As regras ficam em engine.js.
 (function () {
-  const D = RLData, ic = RLIcon, snd = RLSound, { fmt, icon, foeIcon, Renderer } = RLRender, KEY = 'random-legion-v1', AWAY_MIN = 30;
+  const D = RLData, ic = RLIcon, snd = RLSound, { fmt, icon, foeIcon, Renderer } = RLRender, KEY = 'random-legion-v1' /* nome antigo do jogo: nao mudar, guarda o progresso de quem ja joga */, AWAY_MIN = 30;
   const $ = s => document.querySelector(s), panel = $('#panel'), dlg = $('#dialog');
   const seed = () => crypto.getRandomValues(new Uint32Array(1))[0];
   let game = load() || fresh(), acc = 0, last = 0, lastKey = '', saveT = 0, away = null, broken = false;
@@ -89,7 +89,11 @@
   const pic = n => `<img class="pic" src="assets/ui/${n}.webp" alt="">`;
   const lacks = c => { const n = c - game.run.gold; return `falta${n > 1 ? 'm' : ''} ${n}`; };
   const pay = c => game.run.gold < c ? `<span class="lack">${ic('gold')}${c}<span class="sr">, ${lacks(c)}</span></span>` : coin(c);
-  const rollBtn = (what, sub) => { const c = RL.rerollCost(game.run), f = game.run.freeRolls; return btn('reroll', `${pic('trocar')}<span><b>${what}</b><small>${sub}</small></span>${c ? pay(c) : `<span class="price">Grátis</span>`}`, 'deal', game.run.gold < c); };
+  const rollBtn = (what, sub) => { const c = RL.rerollCost(game.run), f = game.run.freeRolls; return dealBtn('reroll', 'trocar', what, c || f < 2 ? sub : `${sub} (${f} grátis)`, c); };
+  // Setinha dourada que sobe: so aparece em melhoria que ja da para comprar.
+  const SETA = '<span class="seta" aria-hidden="true"><svg viewBox="0 0 24 26"><path d="M12 2 22 13H16V24H8V13H2Z"/></svg></span>';
+  // Botao do acampamento: quadro com o desenho, o que faz e o preco numa faixa dourada, como nas cartas de tropa.
+  const dealBtn = (act, img, name, sub, c) => btn(act, `<span class="dpic">${pic(img)}${act === 'train' && game.run.gold >= c ? SETA : ''}</span><span class="dtx"><b>${name}</b><small>${sub}</small></span><span class="dbuy">${c ? pay(c) : 'Grátis'}</span>`, `deal d-${act} ${game.run.gold < c ? 'poor' : ''}`, game.run.gold < c);
   // Diz o que a tropa faz pelo exercito: entra mais uma, ou junta com duas iguais e melhora.
   const stars = n => `<span class="stars" role="img" aria-label="${n} estrela${n > 1 ? 's' : ''}">${ic.line('glory').repeat(n)}</span>`;
   const joins = (id, star, n) => star < RL.MAX_STAR && twins(id, star) + n >= 3;
@@ -104,7 +108,7 @@
   }
   function hireCard(s, i) {
     const run = game.run, up = !s.sold && joins(s.id, s.star, 1), poor = !s.sold && run.gold < s.price, bye = !s.sold && RL.crowd(run, s.id, s.star, 1), keep = !s.sold && !up && !bye && RL.isFull(run);
-    return btn('buy', `<span class="what">${s.sold ? '' : pic(up ? 'melhoria' : bye ? 'trocar' : keep ? 'guardar' : 'tropa')}${s.sold ? 'Contratada' : up ? 'Melhora' : bye ? 'Trocar' : keep ? 'Guardar' : '+1 tropa'}</span><span class="pic-f">${face(s.id, s.star)}<span class="seal f-${facKey(s.id)}" title="${facOf(s.id)}">${ic('f_' + facKey(s.id))}</span></span><b class="nm">${D.UNITS[s.id].name}</b>${role(s.id)}${s.sold ? '<span class="out"><small>Já é sua</small></span>' : outcome(s.id, s.star, 1)}<span class="buy">${s.sold ? ic('check') : `${ic('gold')}${s.price}${poor ? `<span class="sr">, ${lacks(s.price)}</span>` : ''}`}</span>`, `hire ${s.sold ? 'sold' : up ? 'up' : bye ? 'swap' : keep ? 'keep' : ''} ${poor ? 'poor' : ''}`, s.sold || poor, i);
+    return btn('buy', `<span class="what">${s.sold ? '' : pic(up ? 'melhoria' : bye ? 'trocar' : keep ? 'guardar' : 'tropa')}${s.sold ? 'Contratada' : up ? 'Melhora' : bye ? 'Trocar' : keep ? 'Guardar' : '+1 tropa'}</span><span class="pic-f">${face(s.id, s.star)}<span class="seal f-${facKey(s.id)}" title="${facOf(s.id)}">${ic('f_' + facKey(s.id))}</span>${up && !s.sold && !poor ? SETA : ''}</span><b class="nm">${D.UNITS[s.id].name}</b>${role(s.id)}${s.sold ? '<span class="out"><small>Já é sua</small></span>' : outcome(s.id, s.star, 1)}<span class="buy">${s.sold ? ic('check') : `${ic('gold')}${s.price}${poor ? `<span class="sr">, ${lacks(s.price)}</span>` : ''}`}</span>`, `hire ${s.sold ? 'sold' : up ? 'up' : bye ? 'swap' : keep ? 'keep' : ''} ${poor ? 'poor' : ''}`, s.sold || poor, i);
   }
   // Banco de reserva. A seta verde avisa que a tropa guardada deixaria o exercito mais forte.
   const withArmy = army => RL.armyPower(Object.assign({}, game.run, { army }));
@@ -148,7 +152,7 @@
       }).join('')}</div>`;
       const camp = `<section class="camp"><div class="chead"><h2>Acampamento</h2>${benchBtn()}</div>
         <div class="hires">${run.shop.map(hireCard).join('')}</div>
-        <div class="row deals">${btn('train', `${pic('treino')}<span><b>Treinar todos</b><small>+6% dano e vida</small></span>${pay(RL.trainCost(run))}`, 'deal', run.gold < RL.trainCost(run))}${rollBtn('Trocar tropas', 'Mostra outras três')}</div></section>`;
+        <div class="row deals">${dealBtn('train', 'treino', 'Treinar todos', run.train ? `<span class="tfull">Dano e vida: +${run.train * 6}% <i>vira +${run.train * 6 + 6}%</i></span><span class="tslim">+6% dano e vida</span>` : '+6% de dano e vida', RL.trainCost(run))}${rollBtn('Trocar tropas', 'Mostra outras três')}</div></section>`;
       return one ? `${autoNote()}${camp}<div class="go">${btn('choose', `${pic(boss ? 'chefe' : 'lutar')}<span><b>${boss ? 'Enfrentar o chefe' : 'Lutar'}</b><small>Batalha ${run.wave}</small></span>`, `main fight ${boss ? 'boss' : ''}`, false, 0)}</div>`
         : `<h2>${boss ? 'Chefe à frente. Qual você encara?' : 'Seus batedores acharam três. Quem você ataca?'}</h2>${autoNote()}${foes}${camp}`;
     }
@@ -177,7 +181,7 @@
       <ul class="fst">${li('dmg', run.kills, 'inimigos')}${li('boss', run.bosses, run.bosses === 1 ? 'chefe' : 'chefes')}${li('slow', Math.max(1, Math.round(run.time / 60)) + ' min', 'de marcha')}${found ? li('luck', found, found === 1 ? 'descoberta' : 'descobertas') : ''}</ul>
       <h3>E agora?</h3><div class="fopts">
         <button class="fo again2" data-act="restart">${pic('rolagem')}<b>Começar de novo</b><small>${RL.startsOf(game.meta).length > 1 ? 'Um novo exército. Você escolhe a batalha de partida' : 'Um novo exército sorteado, desde a batalha 1'}</small></button>
-        <button class="fo spend" data-act="glory">${S.n ? `<i class="new">${S.n} para comprar</i>` : ''}${pic('trofeu')}<b>Gastar glória</b><small>${S.all ? 'Você já liberou tudo' : S.n ? 'Fique mais forte antes de tentar outra vez' : `Falta${S.lack > 1 ? 'm' : ''} ${S.lack} de glória para a próxima compra`}</small></button></div>
+        <button class="fo spend" data-act="glory">${S.n ? `<i class="new">${S.n} para comprar</i>` : ''}${pic('trofeu')}${S.n ? SETA : ''}<b>Gastar glória</b><small>${S.all ? 'Você já liberou tudo' : S.n ? 'Fique mais forte antes de tentar outra vez' : `Falta${S.lack > 1 ? 'm' : ''} ${S.lack} de glória para a próxima compra`}</small></button></div>
       <button class="fmenu" data-act="menu">Voltar ao menu</button></div>`;
   }
 
@@ -271,7 +275,7 @@
       <h3>Seu exército <i>${r.army.length} ${r.army.length === 1 ? 'tropa' : 'tropas'}</i></h3>${faces}
       <div class="who">${medal('origin', RL.ORI[r.origin])}<span><small>Como seu exército começou</small><b>${RL.ORI[r.origin].name}</b><small class="why">${RL.ORI[r.origin].text}</small></span></div>${btn('continue', 'Continuar', 'main')}` : `<p>Nenhum exército começa igual.</p>${faces}${btn('newgame', 'Jogar', 'main')}`}</section>
       ${on || !installed() ? `<div class="pair">${on ? btn('newgame', 'Nova partida', 'again') : ''}${installed() ? '' : btn('install', '<img src="assets/icon-192.png" alt="">Instalar o jogo', 'again inst')}</div>` : ''}
-      <nav class="dock">${btn('glory', `<b>${ic('glory')}${fmt(m.glory)}</b><span>Glória</span>${news ? '<i class="new">Novo</i>' : ''}`, 'gl')}${btn('album', `${pic('album')}<span>Álbum</span>`)}${btn('help', `${pic('ajuda')}<span>Ajuda</span>`)}${btn('sound', `${ic(loud ? 'sound' : 'mute')}<span>Som</span>`)}</nav>${m.runs ? `<p class="record">Seu recorde: batalha ${m.best}</p>` : ''}`;
+      <nav class="dock">${btn('glory', `<b>${ic('glory')}${fmt(m.glory)}</b><span>Glória</span>${news ? `${SETA}<span class="sr">, dá para comprar</span>` : ''}`, 'gl')}${btn('album', `${pic('album')}<span>Álbum</span>`)}${btn('help', `${pic('ajuda')}<span>Ajuda</span>`)}${btn('sound', `${ic(loud ? 'sound' : 'mute')}<span>Som</span>`)}</nav>${m.runs ? `<p class="record">Seu recorde: batalha ${m.best}</p>` : ''}`;
   }
   // Encaixa a luta de fundo no espaco livre: entre a logo e o menu no celular, ao lado do menu em telas largas.
   function placeDemo() {
@@ -302,7 +306,7 @@
     const cards = gloryTab === 'army' ? facs.map(f => { const F = D.FACTIONS[f], has = m.factions.includes(f);
       return btn('unlock', `<span class="gsquad">${['ranged', 'tank', 'melee'].map(k => `<img src="${icon(f + '_' + k)}" alt="">`).join('')}</span><b class="gn">${ic('f_' + f)}${F.name}</b>${fx(F.trait)}${has ? '<span class="gbuy ok">Liberado</span>' : cost(F.lock)}`, `gcard f-${f}${has ? ' has' : ''}`, has || m.glory < F.lock, f); }).join('')
       : ups.map(id => { const U = D.UPGRADES[id], l = RL.level(m, id), mx = l >= U.max;
-        return btn('upgrade', `${pic(GLORY_ART[id])}<b class="gn">${U.name}</b><small>${U.text}</small><span class="fuse" role="img" aria-label="Nível ${l} de ${U.max}">${Array.from({ length: U.max }, (_, i) => `<i class="${i < l ? 'on' : ''}"></i>`).join('')}</span>${mx ? '<span class="gbuy ok">Completo</span>' : cost(RL.upgradeCost(m, id))}`, `gcard g-${id}${mx ? ' has' : ''}`, mx || m.glory < RL.upgradeCost(m, id), id); }).join('');
+        return btn('upgrade', `${pic(GLORY_ART[id])}${!mx && m.glory >= RL.upgradeCost(m, id) ? SETA : ''}<b class="gn">${U.name}</b><small>${U.text}</small><span class="fuse" role="img" aria-label="Nível ${l} de ${U.max}">${Array.from({ length: U.max }, (_, i) => `<i class="${i < l ? 'on' : ''}"></i>`).join('')}</span>${mx ? '<span class="gbuy ok">Completo</span>' : cost(RL.upgradeCost(m, id))}`, `gcard g-${id}${mx ? ' has' : ''}`, mx || m.glory < RL.upgradeCost(m, id), id); }).join('');
     open('Glória', `<div class="glory"><div class="gtop">${pic('trofeu')}<span><small>Sua glória</small><b>${ic('glory')}${fmt(m.glory)}</b></span></div><nav class="gtabs">${tabs}</nav><p>${gloryTab === 'army' ? 'Exércitos novos que passam a aparecer nas partidas. O bônus sobe a cada nível de sinergia.' : 'Ficam com você para sempre e valem a partir da próxima partida.'}</p><div class="gcards">${cards}</div></div>`);
   }
 
