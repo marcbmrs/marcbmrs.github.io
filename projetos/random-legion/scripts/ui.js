@@ -53,7 +53,7 @@
   const role = id => `<span class="role">${ic('r_' + D.UNITS[id].role)}${roleOf(id)}</span>`;
   // Forma diz o que e: origem = escudo, bencao = circulo, reliquia = losango. Cor diz a raridade.
   const mainIcon = x => x.convert ? 'f_' + x.convert : Object.keys(x.mods || {})[0] || (x.gold ? 'gold' : 'solo');
-  const medal = (type, x) => `<span class="medal ${type} r${x.r}"><span>${ic(mainIcon(x))}</span></span>`;
+  const medal = (type, x) => type === 'origin' ? `<span class="medal origin"><img src="assets/origins/${x.id}.webp" alt=""></span>` : `<span class="medal ${type} r${x.r}"><span>${ic(mainIcon(x))}</span></span>`;
   const dictOf = t => t === 'relic' ? RL.REL : t === 'origin' ? RL.ORI : RL.BLESS;
   const convertFx = x => x.convert ? [fxLi('f_' + x.convert, 't-spec', 'Metade', `das outras tropas vira ${D.FACTIONS[x.convert].name}`)] : [];
 

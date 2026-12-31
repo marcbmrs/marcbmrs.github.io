@@ -25,12 +25,22 @@ window.RLScenes = {
   const MORE = (id, file, row, d, push) => ({ src: `assets/units/${id}_${file}.webp`, f: [0, 1, 2, 3].map(n => row * 4 + n), d, push });
   const HIT = [0.05, 0.12, 0.12, 0.1], FLY = [0.06, 0.18, 0.24, 0.16], HOP = [0.05, 0.13, 0.14, 0.1], HOLD = [0.06, 0.16, 0.13, 0.1];
   const REACT = id => ({ dano: MORE(id, 'reacao', 0, HIT, 3), dano_explosao: MORE(id, 'reacao', 1, FLY, 8), desvio: MORE(id, 'reacao', 2, HOP, 6) });
-  RLSprites.medieval_melee = SHEET('medieval_melee', Object.assign(REACT('medieval_melee'), { attack: { f: [1, 2, 3, 4, 5, 6, 7], d: [0.09, 0.12, 0.05, 0.1, 0.1, 0.09, 0.08], hit: 3 } }));
-  RLSprites.medieval_ranged = SHEET('medieval_ranged', Object.assign(REACT('medieval_ranged'), { attack: { f: [1, 2, 3, 4, 5, 6, 7], d: [0.11, 0.1, 0.1, 0.16, 0.1, 0.1, 0.08], hit: 4 } }));
-  RLSprites.medieval_special = SHEET('medieval_special', Object.assign(REACT('medieval_special'), { attack: { f: [1, 2, 3, 4, 5, 6, 7], d: [0.12, 0.18, 0.06, 0.1, 0.12, 0.12, 0.14], hit: 3 } }));
-  const T = 'medieval_tank', three = (out, file, d, push) => Object.fromEntries(['corte', 'flecha', 'explosao'].map((h, r) => [out + '_' + h, MORE(T, file, r, d[r], push[r])]));
-  RLSprites[T] = SHEET(T, Object.assign({ attack: { f: [1, 2, 3, 4, 5, 6, 7], d: [0.08, 0.13, 0.06, 0.1, 0.08, 0.13, 0.08], hit: 3 } },
-    three('dano', 'dano', [HIT, HIT, FLY], [3, 1, 8]), three('bloqueio', 'bloqueio', [HOLD, HOLD, [0.06, 0.2, 0.2, 0.12]], [0, 0, 2]), three('desvio', 'desvio', [HOP, HOP, [0.05, 0.16, 0.18, 0.14]], [6, 0, 12])));
+  // hit = quadro (na ordem de f) em que o golpe acerta. TROOP: golpe + reacoes. TANK: golpe + 9 defesas (dano, bloqueio e desvio para corte, flecha e explosao).
+  const SEVEN = [1, 2, 3, 4, 5, 6, 7];
+  const TROOP = (id, hit, d) => { RLSprites[id] = SHEET(id, Object.assign(REACT(id), { attack: { f: SEVEN, d, hit } })); };
+  const TANK = (id, hit, d) => {
+    const three = (out, d, push) => Object.fromEntries(['corte', 'flecha', 'explosao'].map((h, r) => [out + '_' + h, MORE(id, out, r, d[r], push[r])]));
+    RLSprites[id] = SHEET(id, Object.assign({ attack: { f: SEVEN, d, hit } },
+      three('dano', [HIT, HIT, FLY], [3, 1, 8]), three('bloqueio', [HOLD, HOLD, [0.06, 0.2, 0.2, 0.12]], [0, 0, 2]), three('desvio', [HOP, HOP, [0.05, 0.16, 0.18, 0.14]], [6, 0, 12])));
+  };
+  TANK('medieval_tank', 3, [0.08, 0.13, 0.06, 0.1, 0.08, 0.13, 0.08]);
+  TROOP('medieval_melee', 3, [0.09, 0.12, 0.05, 0.1, 0.1, 0.09, 0.08]);
+  TROOP('medieval_ranged', 4, [0.11, 0.1, 0.1, 0.16, 0.1, 0.1, 0.08]);
+  TROOP('medieval_special', 3, [0.12, 0.18, 0.06, 0.1, 0.12, 0.12, 0.14]);
+  TANK('futurista_tank', 3, [0.12, 0.12, 0.06, 0.1, 0.1, 0.12, 0.08]); // gancho do punho e escudada
+  TROOP('futurista_melee', 2, [0.1, 0.06, 0.09, 0.07, 0.1, 0.1, 0.08]); // dois cortes seguidos
+  TROOP('futurista_ranged', 3, [0.1, 0.12, 0.12, 0.06, 0.1, 0.12, 0.08]);
+  TROOP('futurista_special', 3, [0.12, 0.16, 0.14, 0.07, 0.12, 0.12, 0.08]);
   RLSprites.reino_tank = SHEET('reino_tank', {
     corte: { f: [2, 3, 4, 5, 6, 7], d: [0.05, 0.1, 0.12, 0.1, 0.09, 0.08], push: 3 },
     flecha: { f: [1, 2, 1, 7], d: [0.05, 0.1, 0.08, 0.06], push: 1 },
@@ -38,7 +48,7 @@ window.RLScenes = {
   });
   // Projeteis: folha de 4 por 3 (saida, voo x3, acerto x4, bloqueio x2, erro no chao x2). size = tamanho na tela, arc = altura do arco, spin = giros, area = tamanho da explosao, on = altura de saida.
   const S = (name, size, arc, spin, on, area) => ({ src: `assets/fx/${name}.webp`, size, arc, spin, on, area });
-  const flecha = S('flecha', 22, 7, 0, 13, 22), pedra = S('pedra', 24, 34, 0, 26, 46), raio = S('raio', 22, 0, 0, 13, 24), estrela = S('estrela', 18, 3, 3, 13, 20);
+  const flecha = S('flecha', 22, 7, 0, 13, 22), pedra = S('pedra', 24, 34, 0, 26, 46), raio = S('raio', 22, 0, 0, 16, 24), estrela = S('estrela', 18, 3, 3, 13, 20);
   const bomba = S('bomba', 22, 28, 0, 14, 54), magia = S('magia', 22, 5, 1, 18, 44), fogo = S('fogo', 24, 4, 0, 14, 42), acido = S('acido', 36, 12, 0, 13, 56);
   estrela.fly = [2, 3];
   flecha.quiet = true; // a flecha nao solta fumaca ao sair
