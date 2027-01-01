@@ -346,12 +346,14 @@
     if (!a || !e) { b.won = a; b.end = 1.4; }
   }
 
+  // Ouro a mais nas dez primeiras batalhas: compensa a vitoria nao dar mais tropa.
+  const earlyGold = wave => Math.max(0, 25 * (1 - (wave - 1) / 10));
   function finishBattle(run) {
     const b = run.battle, opt = b.opt, E = ENEMIES[opt.kind], m = b.m, dg = DANGER[opt.danger];
     run.last = { won: b.won, place: opt.place, gold: 0, drops: [], recruits: [] };
     run.battle = null;
     if (!b.won) { run.phase = 'over'; run.wait = 0; run.glory = gloryOf(run); return; }
-    const gold = Math.round((9 + run.wave * 2.2) * E.gold * dg.gold * (opt.boss ? 2 : 1) * Math.max(0.1, 1 + (m.gold || 0)));
+    const gold = Math.round((9 + run.wave * 2.2 + earlyGold(run.wave)) * E.gold * dg.gold * (opt.boss ? 2 : 1) * Math.max(0.1, 1 + (m.gold || 0)));
     run.gold += gold; run.last.gold = gold;
     if (opt.boss) run.bosses++;
     const luck = (m.luck || 0) + dg.luck + (opt.boss ? 1.2 : 0);
@@ -367,7 +369,7 @@
   }
   function makeRewards(run, kind, luck, min) {
     run.rewardCtx = { kind, luck, min };
-    const E = ENEMIES[kind], types = Object.keys(E.pick), out = [];
+    const E = ENEMIES[kind], types = Object.keys(E.pick).filter(t => t !== 'unit' || run.prep), out = []; // vitoria so paga bencao ou reliquia; tropa, so na marcha de quem comeca adiantado
     for (let guard = 0; out.length < 3 && guard < 60; guard++) {
       const type = weighted(run, types, t => E.pick[t]);
       let o;

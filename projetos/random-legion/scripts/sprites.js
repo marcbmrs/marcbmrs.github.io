@@ -87,11 +87,50 @@ window.RLScenes = {
   TROOP('renegado_ranged', 3, [0.12, 0.17, 0.13, 0.13, 0.14, 0.11, 0.08]); // ajoelha, atira e recarrega
   TROOP('renegado_special', 4, [0.13, 0.12, 0.14, 0.13, 0.12, 0.13, 0.08]); // o feitico empurra ele para tras
   for (const [role, t] of [['tank', 0.09], ['melee', 0.07], ['ranged', 0.08], ['special', 0.08]]) RLSprites['renegado_' + role].anims.walk = { src: `assets/units/renegado_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
-  RLSprites.reino_tank = SHEET('reino_tank', {
-    corte: { f: [2, 3, 4, 5, 6, 7], d: [0.05, 0.1, 0.12, 0.1, 0.09, 0.08], push: 3 },
-    flecha: { f: [1, 2, 1, 7], d: [0.05, 0.1, 0.08, 0.06], push: 1 },
-    explosao: { f: [2, 3, 3, 4, 4, 5, 6, 7], d: [0.04, 0.08, 0.08, 0.1, 0.1, 0.1, 0.09, 0.08], push: 7 },
-  });
+  TROOP('reino_melee', 3, [0.12, 0.09, 0.11, 0.1, 0.12, 0.12, 0.08]); // corte largo e estocada
+  TROOP('reino_boss', 4, [0.16, 0.18, 0.1, 0.16, 0.18, 0.15, 0.1]); // martelada no chao
+  RLSprites.reino_melee.anims.walk = { src: 'assets/units/reino_melee_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(0.075) };
+  RLSprites.reino_boss.anims.walk = { src: 'assets/units/reino_boss_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(0.12) };
+  TROOP('reino_special', 4, [0.13, 0.13, 0.11, 0.14, 0.13, 0.13, 0.08]); // bate o cajado no chao e aponta
+  RLSprites.reino_special.anims.walk = { src: 'assets/units/reino_special_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(0.085) };
+  TANK('reino_tank', 3, [0.12, 0.1, 0.12, 0.12, 0.13, 0.12, 0.08]); // soco de escudo e pancada com a borda
+  RLSprites.reino_tank.anims.walk = { src: 'assets/units/reino_tank_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(0.085) };
+  TROOP('reino_ranged', 3, [0.11, 0.13, 0.12, 0.13, 0.16, 0.13, 0.08]); // mira, atira e recarrega com o pe
+  RLSprites.reino_ranged.anims.walk = { src: 'assets/units/reino_ranged_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(0.075) };
+  TROOP('monstro_melee', 3, [0.11, 0.1, 0.11, 0.1, 0.12, 0.11, 0.08]); // salto com as garras e corte para cima
+  TROOP('monstro_ranged', 2, [0.12, 0.15, 0.13, 0.12, 0.13, 0.13, 0.08]); // arremessa o espinho e arranca outro das costas
+  TROOP('monstro_special', 3, [0.12, 0.17, 0.13, 0.14, 0.12, 0.13, 0.08]); // fecha o olho e abre de repente
+  RLSprites.monstro_melee.anims.walk = { src: 'assets/units/monstro_melee_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(0.065) };
+  RLSprites.monstro_ranged.anims.walk = { src: 'assets/units/monstro_ranged_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(0.085) };
+  RLSprites.monstro_special.anims.walk = { src: 'assets/units/monstro_special_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(0.085) };
+  TANK('monstro_tank', 3, [0.13, 0.11, 0.13, 0.13, 0.15, 0.12, 0.08]); // costas do escudo de osso e murro no chao
+  RLSprites.monstro_tank.anims.walk = { src: 'assets/units/monstro_tank_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(0.095) };
+  TROOP('monstro_boss', 4, [0.15, 0.2, 0.09, 0.16, 0.2, 0.15, 0.1]); // as duas maos no chao
+  RLSprites.monstro_boss.anims.walk = { src: 'assets/units/monstro_boss_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(0.13) };
+  TANK('bandido_tank', 3, [0.12, 0.11, 0.12, 0.12, 0.15, 0.12, 0.08]);
+  TROOP('bandido_melee', 3, [0.11, 0.08, 0.11, 0.1, 0.12, 0.1, 0.08]);
+  TROOP('bandido_ranged', 3, [0.12, 0.17, 0.12, 0.13, 0.13, 0.13, 0.08]);
+  TROOP('bandido_special', 4, [0.13, 0.13, 0.1, 0.13, 0.15, 0.13, 0.08]);
+  TROOP('bandido_boss', 4, [0.15, 0.18, 0.1, 0.16, 0.2, 0.15, 0.1]);
+  for (const [role, t] of [['tank', 0.09], ['melee', 0.06], ['ranged', 0.075], ['special', 0.08], ['boss', 0.12]]) RLSprites['bandido_' + role].anims.walk = { src: `assets/units/bandido_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+  TANK('mercenario_tank', 3, [0.12, 0.1, 0.12, 0.12, 0.13, 0.13, 0.08]);
+  TROOP('mercenario_melee', 3, [0.11, 0.07, 0.11, 0.1, 0.13, 0.11, 0.08]);
+  TROOP('mercenario_ranged', 3, [0.13, 0.2, 0.13, 0.13, 0.14, 0.13, 0.08]);
+  TROOP('mercenario_special', 4, [0.13, 0.13, 0.14, 0.13, 0.15, 0.13, 0.08]);
+  TROOP('mercenario_boss', 4, [0.15, 0.18, 0.09, 0.16, 0.2, 0.15, 0.1]);
+  for (const [role, t] of [['tank', 0.09], ['melee', 0.065], ['ranged', 0.08], ['special', 0.095], ['boss', 0.12]]) RLSprites['mercenario_' + role].anims.walk = { src: `assets/units/mercenario_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+  TANK('cultista_tank', 3, [0.12, 0.1, 0.12, 0.13, 0.15, 0.13, 0.08]);
+  TROOP('cultista_melee', 3, [0.12, 0.1, 0.12, 0.12, 0.14, 0.13, 0.08]);
+  TROOP('cultista_ranged', 3, [0.13, 0.15, 0.13, 0.13, 0.15, 0.13, 0.08]);
+  TROOP('cultista_special', 4, [0.13, 0.13, 0.17, 0.14, 0.15, 0.13, 0.08]);
+  TROOP('cultista_boss', 4, [0.15, 0.18, 0.1, 0.16, 0.2, 0.15, 0.1]);
+  for (const [role, t] of [['tank', 0.09], ['melee', 0.075], ['ranged', 0.08], ['special', 0.085], ['boss', 0.13]]) RLSprites['cultista_' + role].anims.walk = { src: `assets/units/cultista_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+  for (const [role, t] of [['tank', 0.085], ['melee', 0.08], ['ranged', 0.075], ['special', 0.095]]) RLSprites['medieval_' + role].anims.walk = { src: `assets/units/medieval_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+  for (const [role, t] of [['tank', 0.1], ['melee', 0.075], ['ranged', 0.08], ['special', 0.09]]) RLSprites['arcano_' + role].anims.walk = { src: `assets/units/arcano_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+  for (const [role, t] of [['tank', 0.09], ['melee', 0.06], ['ranged', 0.08], ['special', 0.07]]) RLSprites['futurista_' + role].anims.walk = { src: `assets/units/futurista_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+  for (const [role, t] of [['tank', 0.1], ['melee', 0.08], ['ranged', 0.08], ['special', 0.095]]) RLSprites['morto_' + role].anims.walk = { src: `assets/units/morto_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+  for (const [role, t] of [['tank', 0.09], ['melee', 0.06], ['ranged', 0.075], ['special', 0.085]]) RLSprites['fera_' + role].anims.walk = { src: `assets/units/fera_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+  for (const [role, t] of [['tank', 0.09], ['melee', 0.07], ['ranged', 0.08], ['special', 0.095]]) RLSprites['pirata_' + role].anims.walk = { src: `assets/units/pirata_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
   // Projeteis: folha de 4 por 3 (saida, voo x3, acerto x4, bloqueio x2, erro no chao x2). size = tamanho na tela, arc = altura do arco, spin = giros, area = tamanho da explosao, on = altura de saida.
   const S = (name, size, arc, spin, on, area) => ({ src: `assets/fx/${name}.webp`, size, arc, spin, on, area });
   const flecha = S('flecha', 22, 7, 0, 13, 22), pedra = S('pedra', 24, 34, 0, 26, 46), raio = S('raio', 22, 0, 0, 16, 24), estrela = S('estrela', 18, 3, 3, 13, 20);

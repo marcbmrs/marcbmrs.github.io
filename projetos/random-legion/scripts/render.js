@@ -280,6 +280,12 @@
         c.closePath(); c.lineJoin = 'round'; c.lineWidth = 2; c.strokeStyle = '#0a1516'; c.stroke(); c.fillStyle = D.STAR_COLORS[u.star - 1]; c.fill();
       }
     }
+    // No acampamento, ja carrega os desenhos do proximo inimigo, para ele nao entrar na luta como bonequinho. Nada aparece na tela.
+    let ready = '';
+    function prepare(opts) {
+      const key = (opts || []).map(o => o.kind + (o.boss ? '!' : '')).join(); if (key === ready) return; ready = key;
+      for (const o of opts || []) for (const r of ['tank', 'melee', 'ranged', 'special'].concat(o.boss ? 'boss' : [])) { const sp = RLSprites[o.kind + '_' + r]; if (sp) { sheet(sp); for (const A of Object.values(sp.anims)) if (A.src) sheet(A); } }
+    }
     function frame(run, dt, frozen) {
       if (canvas.clientWidth !== W || canvas.clientHeight !== H || dpr !== sharp()) resize();
       if (!W || !H) { fx.length = 0; return; } // campo escondido em tela baixa: sem tamanho, as posicoes virariam lixo
@@ -288,7 +294,7 @@
       clock += dt; shake = Math.max(0, shake - dt);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       const b = run.battle;
-      if (b) sheet(WIN);
+      if (b) sheet(WIN); else prepare(run.options);
       field = !!b; scenery(b ? b.opt.kind : 'camp');
       if (shake) c.translate(Math.sin(clock * 70) * shake * 9, 0);
       const list = b ? b.units : run.army.map((u, i) => ({ uid: 'c' + i + u.id, id: u.id, star: u.star, role: D.UNITS[u.id].role, side: 0, hp: 1, max: 1, size: 1 + (u.star - 1) * 0.13 }));

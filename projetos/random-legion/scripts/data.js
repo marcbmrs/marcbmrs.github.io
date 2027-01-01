@@ -138,15 +138,15 @@
     O('erro', 'Erro na Realidade', 5, 'Isto não deveria estar aqui.', { clones: 3, chaos: 0.2, luck: 1 }, { units: ['*:2', '*:2', '*:2'], star: 2, relics: 1 }),
   ];
 
-  // hp/dmg/n multiplicam a forca; pick define os tipos de recompensa oferecidos.
+  // hp/dmg/n multiplicam a forca; pick define os tipos de recompensa oferecidos (unit so vale na marcha de quem comeca adiantado).
   const ENEMIES = {
-    reino: { name: 'Reino', hp: 1, dmg: 1, n: 1, mods: { armor: 0.12 }, gold: 1, pick: { unit: 6, blessing: 2, relic: 1 }, reward: 'Mais tropas', trait: 'Armadura pesada',
+    reino: { name: 'Reino', hp: 1, dmg: 1, n: 1, mods: { armor: 0.12 }, gold: 1, pick: { unit: 6, blessing: 2, relic: 1 }, reward: 'Mais bênçãos', trait: 'Armadura pesada',
       places: ['Reino de Valdória', 'Forte do Rei Sem Sono', 'Ducado de Pedra Alta', 'Castelo dos Três Portões'], units: ['Guarda Real', 'Cavaleiro Real', 'Besteiro', 'Mago da Corte'], boss: 'Rei Teimoso' },
     monstro: { name: 'Monstros', hp: 2, dmg: 1.45, n: 0.55, mods: {}, gold: 0.8, pick: { unit: 2, blessing: 3, relic: 5 }, reward: 'Mais relíquias', trait: 'Poucos e enormes',
       places: ['Toca do Rosnado', 'Pântano Mastigador', 'Ninho das Alturas', 'Caverna sem Eco'], units: ['Trogue', 'Garrão', 'Espinhoso', 'Olho Errante'], boss: 'Mãe dos Monstros' },
     bandido: { name: 'Bandidos', hp: 0.75, dmg: 0.8, n: 1.45, mods: { dodge: 0.08 }, gold: 1.8, pick: { unit: 3, blessing: 4, relic: 2 }, reward: 'Muito ouro', trait: 'Muitos e ariscos',
       places: ['Estrada do Pedágio Falso', 'Bando da Faca Cega', 'Acampamento Escondido', 'Beco dos Cochichos'], units: ['Capanga', 'Gatuno', 'Estilingueiro', 'Bombista'], boss: 'Barão do Assalto' },
-    mercenario: { name: 'Mercenários', hp: 0.95, dmg: 1.15, n: 0.95, mods: { crit: 0.15 }, gold: 1.3, pick: { unit: 5, blessing: 1, relic: 3 }, reward: 'Tropas de elite', trait: 'Golpes críticos',
+    mercenario: { name: 'Mercenários', hp: 0.95, dmg: 1.15, n: 0.95, mods: { crit: 0.15 }, gold: 1.3, pick: { unit: 5, blessing: 1, relic: 3 }, reward: 'Relíquias e ouro', trait: 'Golpes críticos',
       places: ['Companhia do Corvo', 'Lanças de Aluguel', 'Legião do Troco', 'Os Sem-Bandeira'], units: ['Brutamontes', 'Duelista', 'Franco-atirador', 'Artilheiro'], boss: 'Capitã Dez Contratos' },
     cultista: { name: 'Cultistas', hp: 0.85, dmg: 1, n: 1.1, mods: { regen: 0.012, splash: 0.1 }, gold: 0.9, pick: { unit: 1, blessing: 7, relic: 1 }, reward: 'Bênçãos mais raras', trait: 'Curam e explodem',
       places: ['Templo Virado', 'Círculo da Lua Torta', 'Ordem do Sussurro', 'Altar das Mil Velas'], units: ['Devoto', 'Flagelante', 'Lançador de Velas', 'Oráculo'], boss: 'Voz do Abismo' },
