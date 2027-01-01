@@ -66,6 +66,27 @@ window.RLScenes = {
   TROOP('ninja_special', 4, [0.13, 0.13, 0.12, 0.1, 0.12, 0.12, 0.08]);
   NINJA('ninja_tank', { src: 'assets/units/ninja_tank_corrida.webp', f: [2, 3, 4, 5, 6, 7], d: [0.07, 0.06, 0.06, 0.07, 0.06, 0.06] });
   for (const role of ['melee', 'ranged', 'special']) NINJA('ninja_' + role, MORE('ninja_' + role, 'reacao', 2, RUN));
+  // Demonios: o Bruto corre como um touro, o Cuspidor pisa forte, o Diabrete e a Sucubo voam baixo.
+  TANK('demonio_tank', 3, [0.13, 0.11, 0.12, 0.13, 0.14, 0.12, 0.08]); // chifrada e pancada com a laje
+  TROOP('demonio_melee', 3, [0.09, 0.12, 0.1, 0.09, 0.1, 0.1, 0.08]); // mergulho com o tridente e varrida
+  TROOP('demonio_ranged', 3, [0.13, 0.17, 0.12, 0.1, 0.11, 0.12, 0.08]); // enche o peito e cospe
+  TROOP('demonio_special', 3, [0.11, 0.16, 0.12, 0.1, 0.12, 0.13, 0.08]); // sobe e lanca a chama
+  for (const [role, t] of [['tank', 0.08], ['melee', 0.06], ['ranged', 0.08], ['special', 0.085]]) RLSprites['demonio_' + role].anims.walk = { src: `assets/units/demonio_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+  TANK('celestial_tank', 3, [0.12, 0.1, 0.12, 0.12, 0.13, 0.12, 0.08]); // borda do escudo e soco com impulso das asas
+  TROOP('celestial_melee', 3, [0.1, 0.13, 0.11, 0.09, 0.11, 0.1, 0.08]); // sobe e mergulha com a lanca
+  TROOP('celestial_ranged', 3, [0.1, 0.16, 0.14, 0.11, 0.1, 0.12, 0.08]); // paira e dispara
+  TROOP('celestial_special', 4, [0.13, 0.13, 0.15, 0.13, 0.12, 0.13, 0.08]); // seis asas abertas e cajado a frente
+  for (const [role, t] of [['tank', 0.085], ['melee', 0.075], ['ranged', 0.075], ['special', 0.095]]) RLSprites['celestial_' + role].anims.walk = { src: `assets/units/celestial_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+  TANK('slime_tank', 3, [0.12, 0.11, 0.12, 0.13, 0.12, 0.13, 0.08]); // soco de borracha e pancada com os dois punhos
+  TROOP('slime_melee', 3, [0.12, 0.1, 0.12, 0.1, 0.11, 0.1, 0.08]); // bote com as garras e mordida
+  TROOP('slime_ranged', 3, [0.13, 0.15, 0.13, 0.12, 0.11, 0.11, 0.08]); // incha e cospe
+  TROOP('slime_special', 4, [0.12, 0.12, 0.14, 0.13, 0.12, 0.12, 0.08]); // abre a crista e lanca
+  for (const [role, t] of [['tank', 0.1], ['melee', 0.09], ['ranged', 0.085], ['special', 0.095]]) RLSprites['slime_' + role].anims.walk = { src: `assets/units/slime_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) }; // pulos; o dentuco se puxa com as garras
+  TANK('renegado_tank', 3, [0.12, 0.11, 0.12, 0.14, 0.12, 0.12, 0.08]); // empurrao de escudo e gancho
+  TROOP('renegado_melee', 3, [0.11, 0.1, 0.12, 0.1, 0.11, 0.11, 0.08]); // abre o manto, estocada e giro
+  TROOP('renegado_ranged', 3, [0.12, 0.17, 0.13, 0.13, 0.14, 0.11, 0.08]); // ajoelha, atira e recarrega
+  TROOP('renegado_special', 4, [0.13, 0.12, 0.14, 0.13, 0.12, 0.13, 0.08]); // o feitico empurra ele para tras
+  for (const [role, t] of [['tank', 0.09], ['melee', 0.07], ['ranged', 0.08], ['special', 0.08]]) RLSprites['renegado_' + role].anims.walk = { src: `assets/units/renegado_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
   RLSprites.reino_tank = SHEET('reino_tank', {
     corte: { f: [2, 3, 4, 5, 6, 7], d: [0.05, 0.1, 0.12, 0.1, 0.09, 0.08], push: 3 },
     flecha: { f: [1, 2, 1, 7], d: [0.05, 0.1, 0.08, 0.06], push: 1 },
@@ -75,12 +96,13 @@ window.RLScenes = {
   const S = (name, size, arc, spin, on, area) => ({ src: `assets/fx/${name}.webp`, size, arc, spin, on, area });
   const flecha = S('flecha', 22, 7, 0, 13, 22), pedra = S('pedra', 24, 34, 0, 26, 46), raio = S('raio', 22, 0, 0, 16, 24), estrela = S('estrela', 18, 3, 3, 13, 20);
   const bomba = S('bomba', 22, 28, 0, 14, 54), magia = S('magia', 22, 5, 1, 18, 44), fogo = S('fogo', 24, 4, 0, 14, 42), acido = S('acido', 36, 12, 0, 13, 56);
+  const chumbo = S('pedra', 9, 0, 0, 16, 18); // bala da espingarda: a mesma pedra, pequena e reta
   estrela.fly = [2, 3];
   flecha.quiet = true; // a flecha nao solta fumaca ao sair
   window.RLShots = {
     medieval_ranged: flecha, medieval_special: pedra, futurista_ranged: raio, futurista_special: raio, arcano_ranged: magia, arcano_special: magia, morto_ranged: flecha, morto_special: magia,
     fera_ranged: flecha, fera_special: magia, pirata_ranged: raio, pirata_special: bomba, ninja_ranged: estrela, ninja_special: bomba, demonio_ranged: fogo, demonio_special: fogo,
-    celestial_ranged: flecha, celestial_special: magia, slime_ranged: acido, slime_special: acido, renegado_ranged: flecha, renegado_special: magia,
+    celestial_ranged: flecha, celestial_special: magia, slime_ranged: acido, slime_special: acido, renegado_ranged: chumbo, renegado_special: magia,
     reino_ranged: flecha, reino_special: magia, monstro_ranged: flecha, monstro_special: raio, bandido_ranged: pedra, bandido_special: bomba, mercenario_ranged: raio, mercenario_special: bomba, cultista_ranged: fogo, cultista_special: magia,
   };
 })();

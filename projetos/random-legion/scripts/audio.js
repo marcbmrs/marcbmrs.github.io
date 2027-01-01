@@ -104,7 +104,7 @@
   }
 
   const MATERIAL = { futurista: 'laser', arcano: 'magia', cultista: 'magia', morto: 'osso', fera: 'garra', monstro: 'garra', demonio: 'garra', slime: 'gosma' };
-  const SHOT = { futurista: 'raio', arcano: 'feitico', cultista: 'feitico', celestial: 'feitico', slime: 'gosma', pirata: 'tiro', mercenario: 'tiro', demonio: 'fogo', fera_ranged: 'dardo', bandido: 'dardo', medieval_special: 'dardo', ninja_ranged: 'estrela', ninja_special: 'dardo' };
+  const SHOT = { futurista: 'raio', arcano: 'feitico', cultista: 'feitico', celestial: 'feitico', slime: 'gosma', pirata: 'tiro', mercenario: 'tiro', demonio: 'fogo', fera_ranged: 'dardo', bandido: 'dardo', medieval_special: 'dardo', ninja_ranged: 'estrela', ninja_special: 'dardo', renegado_ranged: 'tiro' };
   // Como o golpe chega: pancada de perto, projetil ou magia. Bloqueado soa no escudo de quem defende.
   function landed(a, blk) {
     if (blk) return a.role === 'special' ? 'escudo' : a.role === 'ranged' ? 'ricochete' : 'bloqueio';

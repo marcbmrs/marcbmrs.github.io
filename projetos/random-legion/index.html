@@ -13,14 +13,14 @@
 </head>
 <body data-tab="play">
 <section id="title" aria-label="Tela inicial">
-  <canvas id="demo" aria-hidden="true"></canvas>
-  <div class="cover"><h1><img src="assets/images/logo.webp" width="1100" height="636" alt="Roll of Legions" fetchpriority="high"></h1><div id="menu"></div></div>
+  <div class="cover"><h1><img src="assets/images/logo.webp" width="1100" height="636" alt="Roll of Legions" fetchpriority="high"></h1><div class="clash" aria-hidden="true"><img class="foes" src="assets/ui/t_inimigos.webp" alt=""><img class="heroes" src="assets/ui/t_herois.webp" alt=""><img class="die" src="assets/ui/t_dado.webp" alt=""></div><div id="menu"></div></div>
 </section>
 <header class="hud">
-  <button data-act="menu" class="home"><img class="pic" src="assets/ui/torre.webp" alt=""><span>Menu</span></button>
+  <button data-act="menu" class="home"><img class="pic" src="assets/ui/torre.webp" alt=""><span>Menu</span><span id="menuup"></span></button>
   <div class="track"><b id="wave"></b><span id="steps"></span></div>
   <span class="coin" title="Ouro"><span id="icgold"></span><b id="gold"></b><span class="sr">de ouro</span></span>
   <button data-act="glory" class="glorybtn" title="Glória"><span id="icglory"></span><b id="glory"></b><span class="sr">de glória</span></button>
+  <button data-act="sound" class="hsound" aria-label="Som" title="Som"></button>
 </header>
 <main>
   <div class="play">
@@ -28,6 +28,7 @@
       <canvas id="field" role="img" aria-label="Campo de batalha"></canvas>
       <div id="mutes"></div>
       <div id="veil" hidden>Pausado</div>
+      <div id="intro" aria-hidden="true"></div>
       <div class="controls"><button id="auto" data-act="auto" aria-pressed="false"><img class="pic" src="assets/ui/auto.webp" alt="">Automático</button><button id="speed" data-act="speed" aria-label="Velocidade da batalha">1×</button><button id="pause" data-act="pause">Pausar</button></div>
     </div>
     <p id="warn" hidden>O navegador não deixou salvar. Se fechar agora, o progresso se perde.</p>
@@ -35,11 +36,12 @@
     <div id="panel"></div>
   </div>
   <aside id="side">
-    <nav id="tabs" aria-label="Painéis"><button data-act="tab" data-i="army"><img class="pic" src="assets/ui/exercito.webp" alt=""><span>Exército <i id="narmy"></i></span></button><button data-act="tab" data-i="play"><img class="pic" src="assets/ui/lutar.webp" alt="">Jogar</button><button data-act="tab" data-i="bonus"><img class="pic" src="assets/ui/bonus.webp" alt=""><span>Bônus <i id="nbonus"></i></span></button></nav>
+    <nav id="tabs" aria-label="Painéis"><button id="ctl0" class="ctl"></button><button data-act="tab" data-i="army"><img class="pic" src="assets/ui/exercito.webp" alt=""><span>Exército <i id="narmy"></i></span></button><button id="go" data-act="main" data-i="play"></button><button data-act="tab" data-i="bonus"><img class="pic" src="assets/ui/bonus.webp" alt=""><span>Bônus <i id="nbonus"></i></span></button><button id="ctl1" class="ctl"></button></nav>
     <div id="army"></div>
     <div id="bonus"></div>
   </aside>
 </main>
+<div id="tip" role="status" hidden></div>
 <section id="end" role="dialog" aria-modal="true" aria-labelledby="endt" hidden></section>
 <dialog id="dialog"></dialog>
 <div id="sim" hidden><p>Sua legião está contando o que aconteceu…</p><div class="bar"><i id="simbar"></i></div></div>

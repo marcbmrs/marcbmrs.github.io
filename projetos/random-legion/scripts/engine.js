@@ -411,6 +411,11 @@
     for (const k in meta.style) meta.style[k] *= 0.97;
     for (const t of tags) meta.style[t] = (meta.style[t] || 0) + 1;
   }
+  function onward(run) {
+    if (run.prep) { if (--run.prep) prepare(run); else makeMap(run); return true; }
+    run.wave++; makeMap(run); return true;
+  }
+  const pass = game => game.run.phase === 'reward' && onward(game.run); // segue sem levar premio
   function choose(game, i, auto, outs) {
     const { run, meta } = game;
     if (run.phase === 'origin') { const to = startsOf(meta).includes(i) ? i : 1; if (to > 1) march(run, to); else makeMap(run); return true; }
@@ -420,8 +425,7 @@
       if (!auto) learn(meta, optionTags(o));
       applyReward(run, o, outs);
       if (auto) run.log.push({ wave: run.wave, o });
-      if (run.prep) { if (--run.prep) prepare(run); else makeMap(run); return true; }
-      run.wave++; makeMap(run); return true;
+      return onward(run);
     }
     if (run.phase === 'map') {
       if (!auto && !o.boss && run.options.length > 1) { // inimigo sorteado nao ensina estilo
@@ -539,7 +543,7 @@
     return true;
   }
 
-  const api = { SKIP, startsOf, skipGold, skipPicks, BOND, STAR, LIMIT, unlocked, lineup, leaves, crowd, BENCH, benchOf, everyone, isFull, twins, field, store, dismiss, arrange, canMove, DT, FIELD_W, FIELD_H, TIERS, DANGER, MAX_STAR, FURY_AT, AUTO_WAIT, BLESS, REL, ORI, newMeta, newRun, mods, sources, capOf, factionStrength, tierOf, addUnit, choose, buy, train, trainCost, reroll, rerollCost,
+  const api = { SKIP, startsOf, skipGold, skipPicks, BOND, STAR, LIMIT, unlocked, lineup, leaves, crowd, BENCH, benchOf, everyone, isFull, twins, field, store, dismiss, arrange, canMove, DT, FIELD_W, FIELD_H, TIERS, DANGER, MAX_STAR, FURY_AT, AUTO_WAIT, BLESS, REL, ORI, newMeta, newRun, mods, sources, capOf, factionStrength, tierOf, addUnit, choose, pass, buy, train, trainCost, reroll, rerollCost,
     restart, bank, gloryOf, buyUpgrade, upgradeCost, unlockFaction, openFactions, autoAct, tick, startAway, stepAway, armyPower, foePower, level, makeMap, rnd, scoreOption, optionTags, applyReward };
   root.RL = api;
   if (typeof module !== 'undefined') module.exports = api;

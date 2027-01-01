@@ -161,6 +161,8 @@
     proibidas: { name: 'Bênçãos Proibidas', text: 'Libera 5 bênçãos fortes que cobram um preço', cost: 45, max: 1 },
   };
 
-  root.RLData = { RARITIES, ROLES, FACTIONS, UNITS, MODS, BLESSINGS, RELICS, ORIGINS, ENEMIES, UPGRADES, ROLE_IDS };
+  // Cor das estrelas pela forca da tropa, de 1 a 6: bronze, prata, ouro, ametista, diamante e rubi.
+  const STAR_COLORS = ['#dd8a4e', '#dbe6ec', '#ffd34d', '#c07bff', '#4fe3ff', '#ff4d5e'];
+  root.RLData = { STAR_COLORS, RARITIES, ROLES, FACTIONS, UNITS, MODS, BLESSINGS, RELICS, ORIGINS, ENEMIES, UPGRADES, ROLE_IDS };
   if (typeof module !== 'undefined') module.exports = root.RLData;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -86,17 +86,22 @@
   const spriteOf = u => u.kind ? u.kind + '_' + (u.boss ? 'boss' : u.role) : u.id;
   // box: onde a luta fica dentro do quadro (fracoes); a tela inicial muda para caber entre a logo e o menu.
   function Renderer(canvas, box) {
-    box = Object.assign({ left: 0, top: 0.5, bottom: 0.96, hz: 0.42 }, box);
+    box = Object.assign({ left: 0, right: 1, top: 0.5, bottom: 0.96, hz: 0.42 }, box);
     const c = canvas.getContext('2d'), vis = new Map(), fx = [];
-    let W = 0, H = 0, dpr = 1, clock = 0, shake = 0, plain = false, field = false; // plain: sem barras nem numeros
+    const api = { frame, events, box, intro: 0, late: false, area: null }; // intro: 1 a 0 enquanto os exercitos entram; late: a faixa espera a camera lenta
+    let W = 0, H = 0, dpr = 1, clock = 0, shake = 0, field = false;
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    function resize() { dpr = Math.min(2, devicePixelRatio || 1); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
+    const sharp = () => Math.min(2, devicePixelRatio || 1, Math.max(1, Math.sqrt(4e6 / (canvas.clientWidth * canvas.clientHeight || 1)))); // cena de janela inteira nao passa de 4 milhoes de pontos
+    function resize() { dpr = sharp(); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     for (const k in window.RLScenes) sheet(RLScenes[k]); // carrega antes, para o fundo nao piscar
     resize(); // depois, cada quadro confere o tamanho antes de desenhar; um observador limparia o campo ja desenhado
-    const X = x => W * (box.left + x / RL.FIELD_W * (1 - box.left)), Y = y => H * (box.top + y / RL.FIELD_H * (box.bottom - box.top));
+    const X = x => W * (box.left + x / RL.FIELD_W * (box.right - box.left)), Y = y => H * (box.top + y / RL.FIELD_H * (box.bottom - box.top));
     // Quanto mais cheio o lado maior, menores ficam todos (ate 68%), para golpes e desvios continuarem visiveis. Vale para a luta inteira.
     const fit = units => Math.max(0.68, Math.min(1, Math.sqrt(14 / Math.max(1, ...[0, 1].map(k => units.reduce((n, u) => n + (u.side === k && !u.boss ? u.size * u.size : 0), 0))))));
-    const size = () => Math.min(W * (1 - box.left) / 400, H / 210) * (W < 600 ? 1.5 : 1.25);
+    const tall = () => W < 600 && H > W * 0.95; // celular em pe: campo alto, tropas maiores
+    // area: pedaco livre da cena (em pixels) quando ela ocupa a janela inteira, atras das telas do computador; war: e a luta, sem painel ao lado.
+    const room = a => { if (a.war) { const feet = Math.max(a.floor - 14, a.top + 120), band = Math.min((feet - a.top) * 0.56, 430); return { s: Math.min(W / 400, (feet - a.top) / 165, 4.2), hz: (feet - band - 30) / H, top: (feet - band) / H, bottom: feet / H, right: 1 }; } const free = Math.max(90, a.floor - a.top), band = Math.min(free * 0.46, 270), feet = a.floor - 14; return { s: Math.min(free * 0.34, 118) / TALL, hz: (feet - band - 26) / H, top: (feet - band) / H, bottom: feet / H, right: a.right / W }; };
+    const size = () => api.area ? room(api.area).s : Math.min(W * (1 - box.left) / 400, H / 210) * (W < 600 ? tall() ? 2 : 1.5 : 1.25);
 
     // Ceu e chao se encaixam no horizonte. Em telas largas o ceu achata um pouco, para nao cortar castelos e tendas.
     function photo(im, line) {
@@ -122,7 +127,7 @@
 
     // Espalha so o desenho: quem esta colado se afasta na tela, e as contas da luta continuam iguais.
     function spread(vs, s, gain) {
-      const ex = W * (1 - box.left) / RL.FIELD_W, ey = Y(1) - Y(0), edge = 12 * s / ex;
+      const ex = W * (box.right - box.left) / RL.FIELD_W, ey = Y(1) - Y(0), edge = 12 * s / ex;
       for (let i = 0; i < vs.length; i++) for (let j = i + 1; j < vs.length; j++) {
         const a = vs[i], b = vs[j], ka = a.u.size, kb = b.u.size, r = (ka + kb) / 2 * s, duel = a.u.side !== b.u.side, rx = (duel ? 38 : 25) * r, ry = (duel ? 11 : 16) * r; // entre inimigos, espaco para a arma
         let dx = (b.u.x + b.ox - a.u.x - a.ox) * ex / rx, dy = (b.u.y + b.oy - a.u.y - a.oy) * ey / ry, d = Math.hypot(dx, dy);
@@ -187,6 +192,7 @@
         else if (fx.reduce((n, f) => n + (f.k === 'num'), 0) < (e.crit ? 9 : 6) && (e.crit || Math.random() < 0.45)) say(fmt(e.v), { x: (v ? v.x : e.x) + Math.random() * 26 - 13, d: 0.7, crit: e.crit, side: e.side });
       }
     }
+    const WIN = { src: 'assets/ui/vitoria.webp' };
     function cell(q, i, x, y, w, dir, turn, alpha) {
       const im = sheet(q); if (!im) return;
       c.save(); c.globalAlpha = Math.max(0, alpha); c.translate(x, y); c.scale(dir, 1); c.rotate(turn); c.imageSmoothingQuality = 'high'; c.drawImage(im, i % 4 * 128, Math.floor(i / 4) * 128, 128, 128, -w / 2, -w / 2, w, w); c.restore();
@@ -241,7 +247,7 @@
       const dead = v.anim === 'die', p = dead ? Math.min(1, v.at / 0.5) : 0;
       c.save(); c.translate(X(vx), Y(vy)); c.globalAlpha = dead ? 1 - Math.max(0, v.at - 0.5) / 0.5 : 1;
       c.fillStyle = '#0003'; c.beginPath(); c.ellipse(0, 0, 8 * k, 2.6 * k, 0, 0, TAU); c.fill();
-      if (field && !plain && !dead) { // marca de cada lado no chao: verde e seu, vermelho e do inimigo
+      if (field && !dead) { // marca de cada lado no chao: verde e seu, vermelho e do inimigo
         c.beginPath(); c.ellipse(0, 0, 9 * k, 3.1 * k, 0, 0, TAU); c.fillStyle = u.side ? '#e2402a66' : '#3fe06a55'; c.fill(); c.strokeStyle = u.side ? '#ff5a40' : '#a6ff8f'; c.lineWidth = Math.max(1, 1.1 * s); c.stroke();
       }
       if (u.clone) { // clone: corpo solido, com um circulo magico no chao
@@ -262,28 +268,31 @@
         figure(c, look, u.role, v.anim, v.at + (v.anim === 'idle' ? u.uid : 0), u.boss);
       }
       c.restore();
-      if (dead || plain) return;
-      const top = Y(vy) - (im ? TALL + 1 : LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 23 : 30) * k, bw = (u.boss ? 34 : 15) * s, x = X(vx) - bw / 2;
+      if (dead) return;
+      const g = api.area ? Math.max(1, s * 0.6) : 1, top = Y(vy) - (im ? TALL + 1 : LOOK[look][2] === 'slime' || LOOK[look][2] === 'monster' ? 23 : 30) * k, bw = (u.boss ? 34 : 15) * s, x = X(vx) - bw / 2;
       if (u.hp < u.max || u.boss || u.shield) {
-        c.fillStyle = '#16211fcc'; c.fillRect(x - 1, top - 1, bw + 2, 5); c.fillStyle = u.side ? '#e2604a' : '#7fd069'; c.fillRect(x, top, bw * u.hp / u.max, 3);
-        if (u.shield) { c.fillStyle = '#bfe6ff'; c.fillRect(x, top, bw * Math.min(1, u.shield / u.max), 1.5); }
+        c.fillStyle = '#16211fcc'; c.fillRect(x - 1, top - 1, bw + 2, 3 * g + 2); c.fillStyle = u.side ? '#e2604a' : '#7fd069'; c.fillRect(x, top, bw * u.hp / u.max, 3 * g);
+        if (u.shield) { c.fillStyle = '#bfe6ff'; c.fillRect(x, top, bw * Math.min(1, u.shield / u.max), 1.5 * g); }
       }
-      if (u.star > 1) for (let i = 0; i < u.star; i++) { // nivel da tropa: a quantidade exata de estrelas (nivel 1 fica sem)
-        const x = X(vx) + (i - (u.star - 1) / 2) * 6.4, y = top - 5; c.beginPath();
-        for (let q = 0; q < 10; q++) { const a = q * Math.PI / 5 - Math.PI / 2, r = q % 2 ? 1.7 : 3.7; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
-        c.closePath(); c.lineJoin = 'round'; c.lineWidth = 2; c.strokeStyle = '#3a2300'; c.stroke(); c.fillStyle = '#ffd34d'; c.fill();
+      if (u.star) for (let i = 0; i < u.star; i++) { // nivel da tropa: quantidade exata de estrelas, na cor do nivel
+        const x = X(vx) + (i - (u.star - 1) / 2) * 6.4 * g, y = top - 5 * g; c.beginPath();
+        for (let q = 0; q < 10; q++) { const a = q * Math.PI / 5 - Math.PI / 2, r = (q % 2 ? 1.7 : 3.7) * g; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+        c.closePath(); c.lineJoin = 'round'; c.lineWidth = 2; c.strokeStyle = '#0a1516'; c.stroke(); c.fillStyle = D.STAR_COLORS[u.star - 1]; c.fill();
       }
     }
     function frame(run, dt, frozen) {
-      if (canvas.clientWidth !== W || canvas.clientHeight !== H || dpr !== Math.min(2, devicePixelRatio || 1)) resize();
-      if (!W || !H) return; // campo escondido em tela baixa: sem tamanho, as posicoes virariam lixo
+      if (canvas.clientWidth !== W || canvas.clientHeight !== H || dpr !== sharp()) resize();
+      if (!W || !H) { fx.length = 0; return; } // campo escondido em tela baixa: sem tamanho, as posicoes virariam lixo
       if (frozen) dt = 0;
+      Object.assign(box, { right: 1 }, api.area ? room(api.area) : tall() ? { hz: 0.36, top: 0.46, bottom: 0.93 } : { hz: 0.42, top: 0.5, bottom: 0.96 });
       clock += dt; shake = Math.max(0, shake - dt);
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const b = run.battle, s = size() * (b ? b.fit || (b.fit = fit(b.units)) : 1);
-      field = !!b; plain = !!(b && b.demo); scenery(b ? b.opt.kind : 'camp');
+      const b = run.battle;
+      if (b) sheet(WIN);
+      field = !!b; scenery(b ? b.opt.kind : 'camp');
       if (shake) c.translate(Math.sin(clock * 70) * shake * 9, 0);
       const list = b ? b.units : run.army.map((u, i) => ({ uid: 'c' + i + u.id, id: u.id, star: u.star, role: D.UNITS[u.id].role, side: 0, hp: 1, max: 1, size: 1 + (u.star - 1) * 0.13 }));
+      const s = size() * (b ? b.fit || (b.fit = fit(b.units)) : api.area ? fit(list) : 1);
       if (!b) RL.lineup(list, 300, 58, 250); // no acampamento, a mesma formacao da luta
       const live = new Set(), vs = []; let fresh = false;
       for (const u of list) {
@@ -305,10 +314,11 @@
         if (u.hp <= 0) { if (v.anim !== 'die') { v.anim = 'die'; v.at = 0; } continue; }
         if (v.anim === 'die') { v.anim = 'idle'; v.at = 0; }
         const M = v.anim !== 'idle' && v.anim !== 'walk' && drawn(u)[v.anim], busy = M ? v.at < span(M) : (v.anim === 'attack' || v.anim === 'special') && v.at < 0.32 || v.anim === 'hurt' && v.at < 0.14;
-        if (!busy) { const a = Math.hypot(dx, dy) > 0.8 ? 'walk' : 'idle'; if (a !== v.anim) { v.anim = a; v.at = 0; } }
+        if (!busy) { const a = Math.hypot(dx, dy) > 0.8 || api.intro > 0.05 ? 'walk' : 'idle'; if (a !== v.anim) { v.anim = a; v.at = 0; } }
       }
       for (const id of vis.keys()) if (!live.has(id)) vis.delete(id);
-      [...vis.values()].filter(v => v.anim !== 'die' || v.at < 1).sort((a, z) => a.y - z.y).forEach(v => drawUnit(v, s));
+      const off = b ? api.intro * 190 : 0; // entrada: cada lado vem de fora da tela
+      [...vis.values()].filter(v => v.anim !== 'die' || v.at < 1).sort((a, z) => a.y - z.y).forEach(v => { const x = v.x; v.x += v.u.side ? off : -off; drawUnit(v, s); v.x = x; });
       for (let i = fx.length - 1; i >= 0; i--) {
         const f = fx[i]; f.t += dt; const p = f.t / f.d;
         if (f.early && b && f.d - f.t < 0.13) { f.early(); f.early = null; }
@@ -320,18 +330,23 @@
           cell(q, q.fly ? q.fly[Math.floor(f.t * 18) % q.fly.length] : 1 + Math.floor(f.t * 18) % 3, x0 + (x1 - x0) * p, y0 + (y1 - y0) * p - Math.sin(p * Math.PI) * q.arc * s, q.size * s, dir, q.spin ? p * q.spin * TAU : slope, 1);
         } else if (f.k === 'shot') { const x = f.x + (f.tx - f.x) * p, y = f.y + (f.ty - f.y) * p; dot(c, X(x), Y(y) - 11 * s - Math.sin(p * Math.PI) * (f.big ? 22 : 6), (f.big ? 4 : 2) * s, f.big ? '#ffb14a' : f.side ? '#ffd9d0' : '#fff'); }
         if (f.k === 'boom') { c.globalAlpha = 1 - p; c.strokeStyle = '#ffcf5a'; c.lineWidth = 3; c.beginPath(); c.ellipse(X(f.x), Y(f.y) - 5 * s, (X(f.r) - X(0)) * p, (X(f.r) - X(0)) * p * 0.5, 0, 0, TAU); c.stroke(); c.globalAlpha = 1; }
-        if (f.k === 'num' && !b.demo) {
+        if (f.k === 'num') {
           c.globalAlpha = Math.min(1, (1 - p) * 2); c.font = `700 ${Math.round((f.crit ? 17 : 12) * Math.max(0.85, s * 0.8))}px "Bahnschrift","Roboto Condensed","Avenir Next Condensed","Arial Narrow",sans-serif`; c.textAlign = 'center';
           c.lineWidth = 3; c.strokeStyle = '#16211f'; c.fillStyle = f.heal ? '#a8f08f' : f.miss ? '#d5ddd8' : f.crit ? '#ffd34d' : f.side ? '#fff' : '#ff9d8a';
           const x = X(f.x), y = Y(f.y) - 27 * s * (f.up || 1) - p * 20; c.strokeText(f.s, x, y); c.fillText(f.s, x, y); c.globalAlpha = 1;
         }
       }
-      if (b && b.end && !b.demo) {
+      if (b && b.end && !(api.late && b.end > 1.05)) {
+        const flag = b.won && sheet(WIN);
+        if (flag) { // o banner cai, passa um pouco do tamanho e assenta
+          const t = calm.matches ? 1 : Math.min(1, ((api.late ? 1.05 : 1.4) - b.end) / 0.38), q = t - 1, k = 1 + 2.7 * q * q * q + 1.7 * q * q, w = Math.min(W * 0.86, 520, H * 0.62 * flag.naturalWidth / flag.naturalHeight), h = w * flag.naturalHeight / flag.naturalWidth;
+          c.save(); c.globalAlpha = Math.min(1, t * 3); c.translate(W / 2, (api.area && api.area.war ? Math.max(H * 0.36, api.area.top - 26 + h / 2) : H * 0.36) - (1 - t) * H * 0.3); c.scale(k, k); c.imageSmoothingQuality = 'high'; c.drawImage(flag, -w / 2, -h / 2, w, h); c.restore(); return;
+        }
         c.font = `700 ${Math.round(Math.min(44, W * 0.09))}px "Bahnschrift","Roboto Condensed","Avenir Next Condensed","Arial Narrow",sans-serif`; c.textAlign = 'center'; c.lineWidth = 7; c.strokeStyle = '#16211f'; c.fillStyle = b.won ? '#ffd34d' : '#ff8a73';
         const m = b.won ? 'Vitória!' : 'A legião caiu'; c.strokeText(m, W / 2, H * 0.32); c.fillText(m, W / 2, H * 0.32);
       }
     }
-    return { frame, events, box };
+    return api;
   }
   function fmt(n) { n = Math.round(n); return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' mi' : n >= 1e4 ? (n / 1e3).toFixed(1).replace('.', ',') + ' mil' : String(n); }
   window.RLRender = { Renderer, icon, foeIcon, fmt };
