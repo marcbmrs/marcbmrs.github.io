@@ -205,7 +205,7 @@
     O('erro', 'Erro na Realidade', 5, 'Isto não deveria estar aqui.', { clones: 3, chaos: 0.2, luck: 1 }, { relics: 1 }),
   ];
 
-  // hp/dmg/n multiplicam a forca; pick define os tipos de recompensa oferecidos (unit so vale na marcha de quem comeca adiantado).
+  // hp/dmg/n multiplicam a forca; pick define os tipos de recompensa oferecidos (unit nao e mais sorteado: tropa so na loja).
   const ENEMIES = {
     reino: { name: 'Reino', hp: 1, dmg: 1, n: 1, mods: { armor: 0.12 }, gold: 1, pick: { unit: 6, blessing: 2, relic: 1 }, reward: 'Mais bênçãos', trait: 'Armadura pesada',
       places: ['Reino de Valdória', 'Forte do Rei Sem Sono', 'Ducado de Pedra Alta', 'Castelo dos Três Portões'], units: ['Guarda Real', 'Cavaleiro Real', 'Besteiro', 'Mago da Corte'], boss: 'Rei Teimoso' },

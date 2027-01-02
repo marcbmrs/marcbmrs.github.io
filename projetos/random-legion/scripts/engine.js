@@ -232,7 +232,7 @@
   const startsOf = meta => { const l = [1]; for (let w = 1 + STEP; (w - 1) * 2.5 <= meta.best; w += STEP) l.push(w); return l; };
   const skipGold = to => { let g = 0; for (let w = 1; w < to; w++) g += (9 + w * 2.2) * (isBoss(w) ? 2 : 1); return Math.round(g * (SKIP.gold + (to - 1) * SKIP.extra)); };
   const skipPicks = to => Math.min(SKIP.picks, to - 1);
-  const SKIP = { gold: 1.5, extra: 0.05, picks: 14, luck: 0.06 }; // no maximo 14 premios; quanto mais longe, mais ouro e mais raros
+  const SKIP = { gold: 3, extra: 0.1, picks: 14, luck: 0.06 }; // no maximo 14 premios; quanto mais longe, mais ouro e mais raros
   // Troca a origem pela marcha: o ouro das batalhas puladas e alguns premios para montar o exercito antes da primeira luta.
   function march(run, to) {
     run.from = run.wave = to; run.gold += skipGold(to); gainXp(run, 5 * (to - 1)); run.freeRolls += 2 * (to - 1);
@@ -485,16 +485,11 @@
   }
   function makeRewards(run, kind, luck, min) {
     run.rewardCtx = { kind, luck, min };
-    const E = ENEMIES[kind], types = Object.keys(E.pick).filter(t => t !== 'unit' || run.prep), out = []; // vitoria so paga bencao ou reliquia; tropa, so na marcha de quem comeca adiantado
+    const E = ENEMIES[kind], types = Object.keys(E.pick).filter(t => t !== 'unit'), out = []; // todo premio e bencao ou reliquia; tropa so na loja
     for (let guard = 0; out.length < 3 && guard < 60; guard++) {
       const type = weighted(run, types, t => E.pick[t]);
       let o;
-      if (type === 'unit') {
-        const r = rollRarity(run, luck, Math.min(min, 2)), mine = Object.keys(factionStrength(run)).filter(f => run.factions.includes(f));
-        const f = mine.length && rnd(run) < 0.45 ? pick(run, mine) : pick(run, run.factions);
-        const base = (run.wave >= 22 ? 3 : run.wave >= 9 ? 2 : 1) + (r >= 3 ? 1 : 0) + (kind === 'mercenario' && rnd(run) < 0.3 ? 1 : 0);
-        o = { type, r, id: anyUnit(run, f), star: Math.min(MAX_STAR, base), n: r >= 4 ? 3 : r === 2 ? 2 : 1 };
-      } else if (type === 'blessing') {
+      if (type === 'blessing') {
         const pool = BLESSINGS.filter(x => owns(run, x) && (!x.faction || run.factions.includes(x.faction)) && fits(run, x) && (x.r < 3 && !x.once || !run.blessings.some(y => y.id === x.id)));
         const x = pickByRarity(run, pool, luck + (kind === 'cultista' ? 0.6 : 0), min); o = { type, r: x.r, id: x.id, q: x.once ? 1 : quality(run) };
       } else {
