@@ -521,14 +521,79 @@
       : ['Abra esta página no <b>Chrome</b> ou no <b>Edge</b>.', 'Clique no ícone de <b>instalar</b>, no fim da barra de endereço.', 'Confirme em <b>Instalar</b>.'];
     open('Instalar o jogo', `<div class="inst"><img src="assets/icons/icon-192.png" alt=""><p>O jogo fica na tela inicial e abre em tela cheia, como um aplicativo.</p></div><ol class="steps3">${steps.map(t => `<li><span>${t}</span></li>`).join('')}</ol>${ios ? '<p class="note">No iPhone, o jogo instalado começa do zero: o progresso do Safari não passa para ele.</p>' : ''}`);
   }
-  function albumWin() {
-    const s = game.meta.seen, count = (p, a) => `${a.filter(x => s[p + x.id]).length} de ${a.length}`;
-    const sec = (t, p, type, arr) => `<h3>${t} <i>${count(p, arr)}</i></h3><ul class="album">${arr.map(x => s[p + x.id] ? `<li>${medal(type, x)}<b>${x.name}</b>${fx(x.mods) || `<small>${x.text || ''}</small>`}</li>` : `<li class="hid"><span class="medal ${type} r${x.r}"><span>${ic('unknown')}</span></span><b>Não encontrada</b><small>${D.RARITIES[x.r].name}</small></li>`).join('')}</ul>`;
-    const units = Object.values(D.UNITS);
-    open('Álbum', `<p>Tudo que já passou pela sua mão em partidas encerradas.</p>${sec('Origens', 'o:', 'origin', D.ORIGINS)}${sec('Bênçãos', 'b:', 'blessing', D.BLESSINGS)}${sec('Relíquias', 'r:', 'relic', D.RELICS)}<h3>Tropas <i>${count('u:', units)}</i></h3><ul class="album">${units.map(x => s['u:' + x.id] ? `<li>${face(x.id)}<b>${x.name}</b><span class="meta">${ic('f_' + x.faction)}${facOf(x.id)}</span>${role(x.id)}</li>` : `<li class="hid"><span class="medal relic r0"><span>${ic('unknown')}</span></span><b>Não encontrada</b><small>${D.FACTIONS[x.faction].name}</small></li>`).join('')}</ul>`);
+  // ---------- album e ajuda: cabecalho e abas fixos, so o miolo rola ----------
+  const bar = n => `<i class="cbar" aria-hidden="true"><i style="width:${n * 100}%"></i></i>`;
+  const catTop = (name, art) => { const h = dlg.querySelector('header'); h.querySelector('h2').innerHTML = pic(art) + name; const b = h.querySelector('button'); b.setAttribute('aria-label', 'Fechar'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>'; };
+  const KIND = { u: ['Tropas', 'exercito'], b: ['Bênçãos', 'blessing'], r: ['Relíquias', 'relic'], o: ['Origens', 'origin'] };
+  const LIST = { u: Object.values(D.UNITS), b: D.BLESSINGS, r: D.RELICS, o: D.ORIGINS };
+  let albTab = 'u', albPick = {}, albTop = {};
+  const found = (k, x) => !!(game.meta.seen[k + ':' + x.id] || game.started !== false && game.run.seenNew.includes(k + ':' + x.id));
+  const packOf = x => x.pack === 1 ? 'proibidas' : Object.keys(D.UPGRADES).find(id => D.UPGRADES[id].pack === x.pack);
+  const shut = (k, x) => k === 'u' ? !!D.FACTIONS[x.faction].lock && !game.meta.factions.includes(x.faction) : !!x.pack && !RL.level(game.meta, packOf(x));
+  const LOCK = '<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="10.5" width="16" height="11" rx="2.5" fill="currentColor"/></svg>';
+  const blank = (k, x) => `<span class="medal ${KIND[k][1]} r${x.r}"><span>${ic('unknown')}</span></span>`;
+  const art = (k, x) => k === 'u' ? `<img src="${icon(x.id)}" alt="" loading="lazy" decoding="async">` : found(k, x) ? medal(KIND[k][1], x).replace('<img ', '<img loading="lazy" decoding="async" ') : blank(k, x);
+  function albCard(k, x) {
+    const has = found(k, x), lk = !has && shut(k, x), name = has ? x.name : 'Ainda não encontrada';
+    return `<button class="ct ${k === 'u' ? 'cu f-' + x.faction : 'cm'} r${k === 'u' ? x.cost - 1 : x.r}${has ? '' : ' no'}" data-act="aitem" data-i="${x.id}" aria-pressed="${albPick[albTab] === x.id}" aria-label="${name}${lk ? ', libere na Glória' : ''}" title="${name}">${art(k, x)}${lk ? LOCK : ''}<b>${has ? x.name : '???'}</b></button>`;
   }
-  function helpWin() {
-    open('Como jogar', `<ul class="help"><li><b>A luta é automática.</b> O inimigo é sorteado e só aparece na hora da luta; você prepara o exército e escolhe a recompensa.</li><li><b>Formação:</b> toque numa tropa do seu exército e depois no lugar onde ela deve ficar. Quem está na frente segura o inimigo. Se preferir, deixe o jogo arrumar sozinho.</li><li><b>Começo:</b> cada partida sorteia três personagens e um benefício. Monte o time a partir deles e mude de ideia quando vier uma bênção melhor.</li><li><b>Ouro:</b> compre tropas ou experiência. A experiência sobe o nível do exército, e cada nível abre uma vaga: de três até nove tropas.</li><li><b>Custo da tropa:</b> vai de 1 a 5, e a cor da carta mostra qual é. As mais caras são mais fortes e aparecem mais conforme o nível do exército sobe.</li><li><b>Funções:</b> o Guardião protege os vizinhos, o Duelista acelera no mesmo alvo, o Assassino pula para o fundo, o Atirador mira no mais forte, o Devastador acerta grupos e o Curandeiro cura. Com 3, 5 ou 7 da mesma função, todas ficam mais fortes.</li><li><b>Quer ver e escolher o inimigo antes?</b> Procure a bênção Batedores da Legião.</li><li><b>Círculo azul no chão</b> marca um clone: uma cópia extra que luta só naquela batalha.</li><li><b>Três tropas iguais se fundem</b> em uma mais forte, com uma estrela a mais. O máximo são três estrelas, e dá trabalho chegar lá.</li><li><b>Mais de nove tropas?</b> Só com bênçãos e relíquias raras.</li><li><b>Banco de reserva:</b> com o exército cheio, a tropa nova espera em uma das três vagas do banco. Ela não luta nem conta na sinergia, mas conta para juntar três iguais. Toque no banco para trocar quem luta.</li><li><b>Sinergias</b> contam quantas tropas da mesma facção lutam juntas: Bronze com 2, Prata com 4, Ouro com 6 e Prisma com 8. Com Ouro e Prisma, essas tropas também ganham muito dano e vida. Fundir três tropas em uma diminui a conta.</li><li><b>Efeitos fortes têm teto,</b> como esquiva, defesa e chance de reviver. Só uma bênção ou relíquia lendária que dê o mesmo efeito tira o teto.</li><li><b>Cada inimigo paga diferente:</b> reinos dão mais bênçãos, monstros dão mais relíquias, bandidos dão ouro, mercenários dão relíquias e ouro, e cultistas dão bênçãos raras. Tropa nova você compra no acampamento.</li><li><b>A cada 5 batalhas</b> vem um chefe, com prêmio raro ou melhor.</li><li><b>Se a legião cair,</b> a partida acaba e vira glória, usada para liberar exércitos e melhorias.</li><li><b>As formas ajudam:</b> escudo é origem, círculo é bênção, losango é relíquia. A cor mostra a raridade.</li><li><b>Fora do jogo</b> a legião segue lutando por até 8 horas e escolhe pelo seu estilo. Partidas inteiras sem você rendem só 15% da glória. Pausado, nada acontece.</li></ul><h3>Dados</h3><div class="row">${btn('wipe', 'Apagar todo o progresso')}</div>`);
+  function groups(k) {
+    const l = LIST[k];
+    if (k === 'u') return Object.keys(D.FACTIONS).map(f => [ic('f_' + f) + D.FACTIONS[f].name, l.filter(x => x.faction === f)]);
+    if (k === 'b') return D.RARITIES.map((r, n) => [`<i class="dot r${n}"></i>${r.name}`, l.filter(x => x.r === n)]);
+    if (k === 'r') return [...Object.keys(D.ENEMIES), 'chefe'].map(s => [(s === 'chefe' ? pic('chefe') : ic('e_' + s)) + (s === 'chefe' ? 'Chefes' : D.ENEMIES[s].name), l.filter(x => x.src === s)]);
+    return [['Como a partida começa', l]];
+  }
+  function detail(k, x) {
+    const has = found(k, x), lk = shut(k, x), r = D.RARITIES[k === 'u' ? x.cost - 1 : x.r];
+    const how = lk ? 'Libere na Glória.' : k === 'u' ? (x.faction === 'renegado' ? 'Surge quando um inimigo muda de lado.' : 'Compre no acampamento.') : k === 'b' ? 'Pode vir como prêmio de batalha.' : k === 'r' ? `Costuma vir de: ${x.src === 'chefe' ? 'chefes' : D.ENEMIES[x.src].name}.` : 'Sorteada no começo da partida.';
+    const extra = []; if (x.gold) extra.push(fxLi('gold', 't-luk', '+' + x.gold, 'de ouro no começo')); if (x.relics) extra.push(fxLi('luck', 't-luk', '+' + x.relics, x.relics > 1 ? 'relíquias no começo' : 'relíquia no começo')); if (x.stars) extra.push(fxLi('glory', 't-luk', x.stars.filter(s => s > 1).length + ' de 3', 'personagens já com 2 estrelas'));
+    const info = !has ? `<p>${how}</p>` : k === 'u' ? `<p class="cmeta"><span>${ic('f_' + x.faction)}${facOf(x.id)}</span><span>${ic('j_' + x.job)}${roleOf(x.id)}</span><span>${ic('gold')}Custo ${x.cost}</span></p><p>${jobText(x.job, 0).replace(/<span class="nb">.*?(?=[A-ZÀ-Ú][^<]*<\/span>$)/, '<span>')}.</p>` : `${x.text ? `<p>${x.text}</p>` : ''}${fx(x.mods || {}, 1, k === 'o' ? extra : [])}`;
+    return `<div class="cdart ${k === 'u' ? 'f-' + x.faction : ''}${has ? '' : ' no'}">${art(k, x).replace(' loading="lazy"', '')}</div><div class="cdtx r${k === 'u' ? x.cost - 1 : x.r}"><h3>${has ? x.name : 'Ainda não encontrada'}</h3>${k === 'u' ? '' : `<small>${r.name}</small>`}${info}</div>`;
+  }
+  function albumWin() {
+    open('Álbum', ''); catTop('Álbum', 'album'); dlg.querySelector('.body').className = 'body cat alb';
+    dlg.querySelector('.cat').innerHTML = `<nav class="ctabs"></nav><div class="cscroll"></div><section class="cdet" aria-live="polite"></section>`; albTop = {}; album(albTab);
+  }
+  function album(k) {
+    const box = dlg.querySelector('.cscroll'); if (box.innerHTML) albTop[albTab] = box.scrollTop; albTab = k;
+    dlg.querySelector('.ctabs').innerHTML = Object.keys(KIND).map(q => { const n = LIST[q].filter(x => found(q, x)).length, all = LIST[q].length; return `<button data-act="atab" data-i="${q}" aria-pressed="${q === k}"><b>${KIND[q][0]}</b><small>${n}/${all}</small>${bar(n / all)}</button>`; }).join('');
+    if (!albPick[k]) albPick[k] = (LIST[k].find(x => found(k, x)) || LIST[k][0]).id;
+    box.innerHTML = groups(k).map(([t, l]) => `<section class="cgroup"><h3>${t}<small>${l.filter(x => found(k, x)).length}/${l.length}</small></h3><div class="cgrid">${l.map(x => albCard(k, x)).join('')}</div></section>`).join('');
+    box.scrollTop = albTop[k] || 0; dlg.querySelector('.cdet').innerHTML = detail(k, LIST[k].find(x => x.id === albPick[k])); dlg.querySelector('.ctabs [aria-pressed=true]').focus({ preventScroll: true });
+  }
+  function albItem(id) {
+    albPick[albTab] = id; for (const b of dlg.querySelectorAll('.ct')) b.setAttribute('aria-pressed', b.dataset.i === id);
+    const d = dlg.querySelector('.cdet'); d.innerHTML = detail(albTab, LIST[albTab].find(x => x.id === id)); d.scrollTop = 0;
+  }
+  // Ajuda: um assunto por cartao, sempre com figura. Numeros saem das regras, nao sao escritos a mao.
+  let helpTab = 'a';
+  const or = l => l.slice(0, -1).join(', ') + ' ou ' + l[l.length - 1];
+  const hface = (id, star) => `<span class="face f-${facKey(id)}"><img src="${icon(id)}" alt="">${star ? pips(star) : ''}</span>`;
+  const topic = (fig, t, x, cls) => `<article class="${cls || ''}"><div class="hfig">${fig}</div><div><h3>${t}</h3><p>${x}</p></div></article>`;
+  const HELP = {
+    a: () => [
+      topic(pic('lutar'), 'A luta é automática', 'Prepare o exército, assista e escolha um prêmio a cada vitória.'),
+      topic(pic('ouro'), 'Gaste o ouro', 'Compre tropas ou experiência. Cada nível abre uma vaga, até nove.'),
+      topic(`<span class="hrow">${hface('medieval_ranged')}${hface('medieval_tank')}</span>`, 'Arrume a formação', 'Toque na tropa e depois no lugar. Quem fica na frente segura o inimigo.'),
+      topic(`<span class="hrow h3">${hface('fera_melee', 1).repeat(3)}</span><span class="harrow" aria-hidden="true">▼</span>${hface('fera_melee', 2)}`, 'Junte três iguais', 'Elas viram uma só, mais forte e com mais uma estrela. O máximo é três.', 'tall'),
+      topic(`<span class="hico">${['medieval', 'arcano', 'fera', 'morto'].map(f => ic('f_' + f)).join('')}</span>`, 'Repita a facção', `Com ${or(RL.TIERS)} tropas da mesma facção, o bônus cresce.`),
+      topic(pic('chefe'), 'Chefe a cada 5 batalhas', 'É mais forte, mas o prêmio é raro ou melhor.'),
+      topic(pic('trofeu'), 'Perdeu? Ganhe glória', 'A partida acaba, e a glória libera exércitos e melhorias.')].join(''),
+    b: () => [
+      `<article class="wide"><div><h3>Funções</h3><p>Com ${or(RL.JOB_TIERS)} tropas da mesma função, o efeito dela aumenta.</p><ul class="hlist">${Object.keys(D.JOBS).map(j => `<li>${ic('j_' + j)}<span><b>${D.JOBS[j].name}</b> ${({ guard: 'protege os vizinhos', duel: 'acelera no mesmo alvo', assa: 'pula para o fundo', shot: 'mira no mais forte', blast: 'acerta grupos', heal: 'cura os feridos' })[j]}</span></li>`).join('')}</ul></div></article>`,
+      `<article class="wide"><div><h3>Cada inimigo paga diferente</h3><ul class="hlist">${Object.keys(D.ENEMIES).map(e => `<li>${ic('e_' + e)}<span><b>${D.ENEMIES[e].name}</b> ${D.ENEMIES[e].reward.toLowerCase()}</span></li>`).join('')}</ul></div></article>`,
+      `<article class="wide"><div><h3>Formas e cores</h3><p>A forma diz o que é. A cor mostra a raridade.</p><div class="hshape"><span>${medal('origin', D.ORIGINS[0])}Origem</span><span>${medal('blessing', D.BLESSINGS[0])}Bênção</span><span>${medal('relic', D.RELICS[0])}Relíquia</span></div><p class="hrar">${D.RARITIES.map((r, n) => `<span><i class="dot r${n}"></i>${r.name}</span>`).join('')}</p></div></article>`,
+      topic(pic('banco'), 'Banco de reserva', 'Guarda três tropas. Elas não lutam nem contam na facção, mas contam para juntar três.'),
+      topic(ic('clones'), 'Círculo azul no chão', 'É um clone: luta só naquela batalha.'),
+      topic(pic('auto'), 'Jogar sozinho', 'Com o Automático ligado, a legião luta e escolhe por você.'),
+      topic(pic('fim'), 'Fora do jogo', 'A legião luta por até 8 horas. Partidas inteiras sem você rendem 15% da glória. Pausada, ela espera.'),
+      `<div class="hwipe">${btn('wipe', 'Apagar todo o progresso')}</div>`].join('')
+  };
+  function helpWin() { open('Como jogar', ''); catTop('Como jogar', 'ajuda'); dlg.querySelector('.body').className = 'body cat hlp'; dlg.querySelector('.cat').innerHTML = '<nav class="ctabs"></nav><div class="cscroll"></div>'; help('a'); }
+  function help(k) {
+    helpTab = k; dlg.querySelector('.ctabs').innerHTML = [['a', 'O básico'], ['b', 'Detalhes']].map(([q, n]) => `<button data-act="htab" data-i="${q}" aria-pressed="${q === k}"><b>${n}</b></button>`).join('');
+    const box = dlg.querySelector('.cscroll'); box.innerHTML = `<div class="hgrid">${HELP[k]()}</div>`; box.scrollTop = 0; dlg.querySelector('.ctabs [aria-pressed=true]').focus({ preventScroll: true });
   }
   function soundWin() {
     const row = (k, name) => `<section class="vol" data-k="${k}"><button data-act="mute" data-i="${k}" class="vm"></button><b>${name}</b><output></output><button data-act="vol" data-i="${k}:-10" class="step" aria-label="Diminuir ${name}">−</button><input type="range" min="0" max="100" step="5" data-vol="${k}" aria-label="Volume: ${name}"><button data-act="vol" data-i="${k}:10" class="step" aria-label="Aumentar ${name}">+</button></section>`;
@@ -629,11 +694,11 @@
       const r = game.run, go = () => { if (game.started !== false) RL.restart(game, seed()); game.started = true; game.paused = false; setTab('play'); save(); showTitle(false); };
       if (game.started !== false && r.phase !== 'over' && r.phase !== 'origin') ask('Encerrar esta partida?', `Sua legião para na batalha ${r.wave}${RL.gloryOf(r) ? ` e você recebe ${RL.gloryOf(r)} de glória` : ''}. Não dá para voltar.`, 'Encerrar e começar outra', go); else go();
     },
-    restart: () => RL.restart(game, seed()), tab: t => { setTab(t); if (inplace()) hand = undo = null; else if (t !== 'play') scrollTo({ top: $('.stage').offsetHeight }); }, stat: statWin, glory: () => gloryWin(), gtab: k => gloryWin(k), install, sound: soundWin, vol: v => { const [k, d] = v.split(':'); volStep(k, +d); }, mute: k => { snd.mute(k); drawMutes(); if (dlg.open) { drawVol(); return; } const b = $(`#mutes [data-i=${k}]`); if (b) b.focus({ preventScroll: true }); }, album: albumWin, help: helpWin, close: () => dlg.close(),
+    restart: () => RL.restart(game, seed()), tab: t => { setTab(t); if (inplace()) hand = undo = null; else if (t !== 'play') scrollTo({ top: $('.stage').offsetHeight }); }, stat: statWin, glory: () => gloryWin(), gtab: k => gloryWin(k), atab: album, aitem: albItem, htab: help, install, sound: soundWin, vol: v => { const [k, d] = v.split(':'); volStep(k, +d); }, mute: k => { snd.mute(k); drawMutes(); if (dlg.open) { drawVol(); return; } const b = $(`#mutes [data-i=${k}]`); if (b) b.focus({ preventScroll: true }); }, album: albumWin, help: helpWin, close: () => dlg.close(),
     unlock: f => { RL.unlockFaction(game.meta, f); gloryWin(); save(); }, upgrade: id => { RL.buyUpgrade(game.meta, id); gloryWin(); save(); },
     auto: () => { game.auto = !game.auto; game.run.wait = 0; }, pause: () => { game.paused = !game.paused; save(); },
     speed: () => { game.speed = game.speed % 3 + 1; save(); },
-    wipe: () => ask('Apagar tudo?', 'Você perde a partida, a glória e o álbum. Não dá para desfazer.', 'Apagar tudo', () => { game = fresh(); showTitle(true); }),
+    wipe: () => ask('Apagar tudo?', 'Você perde a partida, a glória, as melhorias, o recorde e o álbum. Não dá para desfazer.', 'Apagar tudo', () => { game = fresh(); showTitle(true); }),
     yes: () => { dlg.close(); const f = onYes; onYes = null; if (f) f(); },
   };
   const mutesHtml = () => [['music', 'Música', 'alaude', 'alaudeoff'], ['fx', 'Efeitos sonoros', 'trompa', 'trompaoff']].map(([k, n, a, b]) => `<button data-act="mute" data-i="${k}" class="${snd.on(k) ? '' : 'off'}" aria-pressed="${snd.on(k)}" aria-label="${n}" title="${n}: ${snd.on(k) ? 'ligado' : 'mudo'}">${pic(snd.on(k) ? a : b)}</button>`).join('') + `<button data-act="sound" aria-label="Ajustar o volume" title="Ajustar o volume">${ic('sound')}</button>`;
