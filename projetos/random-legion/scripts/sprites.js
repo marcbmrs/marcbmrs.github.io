@@ -21,6 +21,8 @@ window.RLScenes = {
   window.RLSprites = {};
   for (const faction of ['medieval', 'futurista', 'arcano', 'morto', 'fera', 'pirata', 'ninja', 'demonio', 'celestial', 'slime', 'renegado']) for (const role of ['tank', 'melee', 'ranged', 'special']) RLSprites[faction + '_' + role] = STILL(faction + '_' + role);
   for (const army of ['reino', 'monstro', 'bandido', 'mercenario', 'cultista']) for (const role of ['tank', 'melee', 'ranged', 'special', 'boss']) RLSprites[army + '_' + role] = STILL(army + '_' + role);
+  const NEW = 'medieval_cleriga medieval_alabardeiro futurista_fantasma futurista_franco arcano_alquimista arcano_dancarina morto_fantasma morto_vampira fera_pantera fera_leao pirata_mergulhador pirata_cacadora ninja_samurai ninja_kunoichi demonio_carrasco demonio_bruxa celestial_sacerdotisa celestial_arcanjo slime_rocha slime_bomba'; // personagens alem dos quatro primeiros de cada faccao
+  for (const id of NEW.split(' ')) RLSprites[id] = STILL(id);
   // Reacoes em folhas de 3 linhas por 4 quadros. MORE('reacao', linha) usa a folha <id>_reacao.webp.
   const MORE = (id, file, row, d, push) => ({ src: `assets/units/${id}_${file}.webp`, f: [0, 1, 2, 3].map(n => row * 4 + n), d, push });
   const HIT = [0.05, 0.12, 0.12, 0.1], FLY = [0.06, 0.18, 0.24, 0.16], HOP = [0.05, 0.13, 0.14, 0.1], HOLD = [0.06, 0.16, 0.13, 0.1];
@@ -131,6 +133,32 @@ window.RLScenes = {
   for (const [role, t] of [['tank', 0.1], ['melee', 0.08], ['ranged', 0.08], ['special', 0.095]]) RLSprites['morto_' + role].anims.walk = { src: `assets/units/morto_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
   for (const [role, t] of [['tank', 0.09], ['melee', 0.06], ['ranged', 0.075], ['special', 0.085]]) RLSprites['fera_' + role].anims.walk = { src: `assets/units/fera_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
   for (const [role, t] of [['tank', 0.09], ['melee', 0.07], ['ranged', 0.08], ['special', 0.095]]) RLSprites['pirata_' + role].anims.walk = { src: `assets/units/pirata_${role}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+  // NOVOS: golpe, reacoes e corrida dos personagens alem dos quatro primeiros.
+  TROOP('medieval_cleriga', 4, [0.13, 0.13, 0.1, 0.18, 0.13, 0.12, 0.08]);
+  TANK('medieval_alabardeiro', 3, [0.12, 0.11, 0.12, 0.13, 0.14, 0.12, 0.08]);
+  TROOP('futurista_fantasma', 3, [0.1, 0.07, 0.1, 0.08, 0.11, 0.1, 0.08]);
+  TROOP('futurista_franco', 3, [0.12, 0.2, 0.12, 0.12, 0.14, 0.13, 0.08]);
+  TROOP('arcano_alquimista', 4, [0.12, 0.12, 0.12, 0.16, 0.13, 0.12, 0.08]);
+  TROOP('arcano_dancarina', 3, [0.1, 0.1, 0.1, 0.09, 0.11, 0.11, 0.08]);
+  TROOP('morto_fantasma', 3, [0.1, 0.11, 0.11, 0.09, 0.11, 0.11, 0.08]);
+  TROOP('morto_vampira', 3, [0.12, 0.1, 0.1, 0.09, 0.11, 0.11, 0.08]);
+  TROOP('fera_pantera', 3, [0.1, 0.09, 0.1, 0.09, 0.11, 0.1, 0.08]);
+  TROOP('fera_leao', 3, [0.13, 0.09, 0.12, 0.1, 0.13, 0.12, 0.08]);
+  TROOP('pirata_mergulhador', 3, [0.12, 0.08, 0.12, 0.1, 0.12, 0.13, 0.08]);
+  TROOP('pirata_cacadora', 3, [0.1, 0.13, 0.12, 0.12, 0.13, 0.13, 0.08]);
+  TROOP('ninja_samurai', 3, [0.14, 0.08, 0.12, 0.11, 0.13, 0.13, 0.08]);
+  TROOP('ninja_kunoichi', 3, [0.09, 0.09, 0.1, 0.08, 0.1, 0.11, 0.08]);
+  TROOP('demonio_carrasco', 3, [0.15, 0.1, 0.13, 0.12, 0.14, 0.13, 0.08]);
+  TROOP('demonio_bruxa', 4, [0.13, 0.13, 0.12, 0.14, 0.12, 0.13, 0.08]);
+  TROOP('celestial_sacerdotisa', 4, [0.13, 0.13, 0.12, 0.18, 0.13, 0.12, 0.08]);
+  TANK('celestial_arcanjo', 3, [0.12, 0.11, 0.12, 0.13, 0.14, 0.12, 0.08]);
+  TANK('slime_rocha', 3, [0.13, 0.12, 0.13, 0.13, 0.13, 0.13, 0.08]);
+  TROOP('slime_bomba', 4, [0.12, 0.12, 0.12, 0.13, 0.12, 0.12, 0.08]);
+  for (const [id, t] of [['medieval_cleriga', 0.08], ['medieval_alabardeiro', 0.09], ['futurista_fantasma', 0.055], ['futurista_franco', 0.075], ['arcano_alquimista', 0.08], ['arcano_dancarina', 0.065], ['morto_fantasma', 0.085], ['morto_vampira', 0.07], ['fera_pantera', 0.055], ['fera_leao', 0.07], ['pirata_mergulhador', 0.085], ['pirata_cacadora', 0.07], ['ninja_samurai', 0.065], ['ninja_kunoichi', 0.055], ['demonio_carrasco', 0.085], ['demonio_bruxa', 0.08], ['celestial_sacerdotisa', 0.085], ['celestial_arcanjo', 0.09], ['slime_rocha', 0.1], ['slime_bomba', 0.085]]) {
+    const run = { src: `assets/units/${id}_corrida.webp`, f: [2, 3, 4, 5, 6, 7], d: Array(6).fill(t) };
+    if (id.startsWith('ninja')) NINJA(id, run); else RLSprites[id].anims.walk = run;
+  }
+  // FIM DOS NOVOS
   // Projeteis: folha de 4 por 3 (saida, voo x3, acerto x4, bloqueio x2, erro no chao x2). size = tamanho na tela, arc = altura do arco, spin = giros, area = tamanho da explosao, on = altura de saida.
   const S = (name, size, arc, spin, on, area) => ({ src: `assets/fx/${name}.webp`, size, arc, spin, on, area });
   const flecha = S('flecha', 22, 7, 0, 13, 22), pedra = S('pedra', 24, 34, 0, 26, 46), raio = S('raio', 22, 0, 0, 16, 24), estrela = S('estrela', 18, 3, 3, 13, 20);
@@ -142,6 +170,7 @@ window.RLScenes = {
     medieval_ranged: flecha, medieval_special: pedra, futurista_ranged: raio, futurista_special: raio, arcano_ranged: magia, arcano_special: magia, morto_ranged: flecha, morto_special: magia,
     fera_ranged: flecha, fera_special: magia, pirata_ranged: raio, pirata_special: bomba, ninja_ranged: estrela, ninja_special: bomba, demonio_ranged: fogo, demonio_special: fogo,
     celestial_ranged: flecha, celestial_special: magia, slime_ranged: acido, slime_special: acido, renegado_ranged: chumbo, renegado_special: magia,
+    medieval_cleriga: magia, futurista_franco: raio, arcano_alquimista: acido, pirata_cacadora: chumbo, demonio_bruxa: fogo, celestial_sacerdotisa: magia, slime_bomba: bomba,
     reino_ranged: flecha, reino_special: magia, monstro_ranged: flecha, monstro_special: raio, bandido_ranged: pedra, bandido_special: bomba, mercenario_ranged: raio, mercenario_special: bomba, cultista_ranged: fogo, cultista_special: magia,
   };
 })();

@@ -41,9 +41,11 @@
     glory: F(star(5, 11, 5)), sword: F(SWORD), check: S('M4.500 12.500l5 5L19.500 7', 3.400), unknown: S('M7.500 8.500a4.500 4.500 0 1 1 6.500 4c-1.500.8-2 1.500-2 3', 3) + F(O(12, 20, 1.800)),
   };
   // Bonus, funcoes, inimigos e faccoes tem desenho proprio (assets/icons/s_*.webp); o resto e simbolo de uma cor.
-  const ART = {}; for (const n of ('dmg aspd crit critd splash execute boss chaos greed solo slow weak hp armor dodge shield regen leech revive thorns gold luck recruit clones cap scout glory r_tank r_melee r_ranged r_special ' +
+  const ART = {}; for (const n of ('dmg aspd crit critd splash execute boss chaos greed solo slow weak hp armor dodge shield regen leech revive thorns gold luck recruit clones cap scout glory r_tank r_melee r_ranged r_special j_guard j_duel j_assa j_shot j_blast j_heal ' +
     'e_reino e_monstro e_bandido e_mercenario e_cultista f_medieval f_futurista f_arcano f_morto f_fera f_pirata f_ninja f_demonio f_celestial f_slime f_renegado').split(' ')) ART[n] = `assets/icons/s_${n}.webp`;
-  ART.train = 'assets/ui/treino.webp'; ART.sword = ART.dmg;
+  for (const k in ART) { const [a, b] = k.split('_'); if (a === 'f') ART['e_' + b] = ART[k]; if (a === 'j') ART['n_' + b] = ART['p_' + b] = ART[k]; } // emblemas e efeitos usam a insignia
+  for (const n of ['mix', 'rank']) ART[n] = `assets/icons/s_${n}.webp`;
+  ART.sword = ART.dmg;
   const line = name => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[name] || I.unknown}</svg>`;
   window.RLIcon = name => ART[name] ? `<img class="ic art" src="${ART[name]}" alt="">` : line(name);
   RLIcon.line = line; RLIcon.art = ART;

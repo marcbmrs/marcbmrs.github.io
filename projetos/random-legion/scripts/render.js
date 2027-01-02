@@ -227,6 +227,9 @@
           }
           else land(now, v, by);
         }
+        if (e.t === 'heal') { const h = vis.get(e.from); if (h) { const A = drawn(h.u).attack; h.anim = A ? 'attack' : 'special'; h.at = A ? span(A, A.hit) : 0; h.rate = 1; h.last = clock; } if (v) v.glow = 0.5; if (fx.length < 14) fx.push({ k: 'num', x: e.x, y: e.y, s: '+' + fmt(e.v), t: 0, d: 0.7, heal: true, up: v ? v.u.size : 1 }); }
+        if (e.t === 'leap' && v) { if (trickOf(v.u)) { puff(v, v.x + v.lx, v.y + v.ly, [0, 1, 2, 3, 8, 9, 10, 11], 0.45, 38); v.gone = 0.16; puff(v, e.tx, e.ty, [1, 2, 8, 9, 11], 0.4, 34); v.jump = null; v.x = e.tx; v.y = e.ty; v.lx = v.ly = 0; } else v.jump = { t: 0, x: v.x, y: v.y }; }
+        if (e.t === 'turn') { if (v) { v.anim = 'idle'; v.at = 0; v.glow = 0.5; v.jump = { t: 0, x: v.x, y: v.y }; } fx.push({ k: 'num', x: e.x, y: e.y, s: 'mudou de lado!', t: 0, d: 1.2, heal: true, up: v ? v.u.size : 1 }); }
         if (e.t === 'revive') fx.push({ k: 'num', x: e.x, y: e.y, s: 'reviveu!', t: 0, d: 1, heal: true });
         if (e.t === 'die' && v && v.u.boss && !calm.matches) shake = 0.4;
       }
@@ -253,6 +256,8 @@
       if (u.clone) { // clone: corpo solido, com um circulo magico no chao
         for (const [w, col] of [[3.4, '#022025'], [1.7, '#5ff0ff']]) { c.strokeStyle = col; c.lineWidth = w * s; c.beginPath(); c.ellipse(0, 0, 10.5 * k, 3.6 * k, 0, 0, TAU); c.stroke(); }
       }
+      if (v.glow > 0 && !dead) { c.strokeStyle = '#a8f08f'; c.globalAlpha = Math.min(1, v.glow * 3); c.lineWidth = 2 * s; c.beginPath(); c.ellipse(0, 0, (16 - v.glow * 10) * k, (5.5 - v.glow * 3.4) * k, 0, 0, TAU); c.stroke(); c.globalAlpha = 1; }
+      if (v.air) c.translate(0, -v.air * s);
       if (u.side) c.scale(-1, 1);
       const sp = RLSprites[key], act = sp && v.anim !== 'idle' && sp.anims[v.anim], im = sp && (act && act.src && sheet(act) || sheet(sp));
       if (im) {
@@ -299,7 +304,7 @@
       if (shake) c.translate(Math.sin(clock * 70) * shake * 9, 0);
       const list = b ? b.units : run.army.map((u, i) => ({ uid: 'c' + i + u.id, id: u.id, star: u.star, role: D.UNITS[u.id].role, side: 0, hp: 1, max: 1, size: 1 + (u.star - 1) * 0.13 }));
       const s = size() * (b ? b.fit || (b.fit = fit(b.units)) : api.area ? fit(list) : 1);
-      if (!b) RL.lineup(list, 300, 58, 250); // no acampamento, a mesma formacao da luta
+      if (!b) { if (RL.placed(run.army)) { const at = RL.layout(run.army); list.forEach((u, i) => { const col = Math.min(RL.COLS, Math.floor(at[i] / RL.LANES)); u.x = 300 - col * 50; u.y = (at[i] % RL.LANES + 0.5) / RL.LANES * 92 + (col % 2 ? 8 : 0); }); } else RL.lineup(list, 300, 58, 250); } // no acampamento, a mesma formacao da luta
       const live = new Set(), vs = []; let fresh = false;
       for (const u of list) {
         let v = vis.get(u.uid);
@@ -316,7 +321,7 @@
           const G = drawn(u).attack, r = Math.max(1, span(G) / ((v.gap || 2) * 0.95)), left = u.cool / Math.max(0.3, 1 + ((u.side ? b.em : b.m).aspd || 0));
           if (left > 0 && left <= span(G, G.hit) / r) { v.anim = 'attack'; v.at = span(G, G.hit) - left * r; v.rate = r; }
         }
-        const k = Math.min(1, dt * 12), dx = u.x + v.ox - v.x, dy = u.y + v.oy - v.y; v.x += dx * k; v.y += dy * k; dash(v, dx * k, dy * k, dt);
+        const k = Math.min(1, dt * 12), dx = u.x + v.ox - v.x, dy = u.y + v.oy - v.y; if (v.jump) { const q = v.jump; q.t += dt; const p = Math.min(1, q.t / 0.38); v.x = q.x + (u.x + v.ox - q.x) * p; v.y = q.y + (u.y + v.oy - q.y) * p; v.air = Math.sin(p * Math.PI) * 34; if (p >= 1) { v.jump = null; v.air = 0; } } else { v.x += dx * k; v.y += dy * k; dash(v, dx * k, dy * k, dt); } v.glow = Math.max(0, (v.glow || 0) - dt);
         if (u.hp <= 0) { if (v.anim !== 'die') { v.anim = 'die'; v.at = 0; } continue; }
         if (v.anim === 'die') { v.anim = 'idle'; v.at = 0; }
         const M = v.anim !== 'idle' && v.anim !== 'walk' && drawn(u)[v.anim], busy = M ? v.at < span(M) : (v.anim === 'attack' || v.anim === 'special') && v.at < 0.32 || v.anim === 'hurt' && v.at < 0.14;

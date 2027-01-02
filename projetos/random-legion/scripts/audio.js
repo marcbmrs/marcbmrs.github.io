@@ -104,7 +104,7 @@
   }
 
   const MATERIAL = { futurista: 'laser', arcano: 'magia', cultista: 'magia', morto: 'osso', fera: 'garra', monstro: 'garra', demonio: 'garra', slime: 'gosma' };
-  const SHOT = { futurista: 'raio', arcano: 'feitico', cultista: 'feitico', celestial: 'feitico', slime: 'gosma', pirata: 'tiro', mercenario: 'tiro', demonio: 'fogo', fera_ranged: 'dardo', bandido: 'dardo', medieval_special: 'dardo', ninja_ranged: 'estrela', ninja_special: 'dardo', renegado_ranged: 'tiro' };
+  const SHOT = { futurista: 'raio', arcano: 'feitico', cultista: 'feitico', celestial: 'feitico', slime: 'gosma', pirata: 'tiro', mercenario: 'tiro', demonio: 'fogo', fera_ranged: 'dardo', bandido: 'dardo', medieval_special: 'dardo', medieval_cleriga: 'feitico', arcano_alquimista: 'gosma', ninja_ranged: 'estrela', ninja_special: 'dardo', renegado_ranged: 'tiro' };
   // Como o golpe chega: pancada de perto, projetil ou magia. Bloqueado soa no escudo de quem defende.
   function landed(a, blk) {
     if (blk) return a.role === 'special' ? 'escudo' : a.role === 'ranged' ? 'ricochete' : 'bloqueio';
@@ -116,15 +116,15 @@
   let who = {}, battle = null, ended = false;
   function events(list, run) {
     const b = run.battle;
-    if (b && b !== battle) { battle = b; ended = !!b.end; who = {}; for (const u of b.units) who[u.uid] = { look: u.kind || RLData.UNITS[u.id].faction, role: u.role, boss: u.boss }; }
+    if (b && b !== battle) { battle = b; ended = !!b.end; who = {}; for (const u of b.units) who[u.uid] = { id: u.id, look: u.kind || RLData.UNITS[u.id].faction, role: u.role, boss: u.boss }; }
     if (!b) battle = null;
     for (const e of list) {
       const pan = Math.max(-0.7, Math.min(0.7, ((e.x || 200) / 200 - 1) * 0.7)), a = who[e.t === 'hit' ? e.from : e.uid] || {}, far = a.role === 'ranged' || a.role === 'special';
-      if (e.t === 'atk' && far) play(SHOT[a.look + '_' + a.role] || SHOT[a.look] || (a.role === 'special' ? 'feitico' : 'arco'), { battle: 1, pan });
+      if (e.t === 'atk' && far) play(SHOT[a.id] || SHOT[a.look + '_' + a.role] || SHOT[a.look] || (a.role === 'special' ? 'feitico' : 'arco'), { battle: 1, pan });
       if (e.t === 'hit') { const delay = far ? 0.2 : 0.06; if (e.crit) play('critico', { battle: 1, pan, delay }); else play(landed(a, e.blk), { battle: 1, hit: 1, pan, delay }); }
       if (e.t === 'boom') play('explosao', { battle: 1, pan, delay: 0.2 });
       if (e.t === 'miss') play('esquiva', { battle: 1, pan });
-      if (e.t === 'revive') play('reviver', { pan });
+      if (e.t === 'revive' || e.t === 'turn') play('reviver', { pan });
       if (e.t === 'die') play(a.boss ? 'quedaChefe' : 'queda', a.boss ? {} : { battle: 1, pan });
     }
     if (b && b.end && !ended) { ended = true; play(b.won ? 'vitoria' : 'derrota', { delay: 0.15 }); }
