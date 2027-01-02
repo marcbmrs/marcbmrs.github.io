@@ -141,6 +141,12 @@
         v.oy = Math.max(0, Math.min(RL.FIELD_H, v.u.y + v.oy * (1 - gain * 0.04))) - v.u.y;
       }
     }
+    // Para que lado o desenho olha: 1 = direita. Comeca virado para o inimigo e acompanha o alvo, que tambem e para onde a tropa anda.
+    const ahead = u => u.side ? -1 : 1;
+    function faceTo(v, x, now) {
+      const d = x - v.x;
+      if (Math.abs(d) > 5 && Math.sign(d) !== v.dir && (now || !v.turn)) { v.dir = Math.sign(d); v.turn = 0.25; } // a folga evita ficar virando sem parar
+    }
     let aim = null, shot = null;
     // O que acontece quando o golpe chega: leva o dano, bloqueia ou desvia, conforme o tipo (corte, flecha ou explosao).
     function react(v, out, by) {
@@ -153,10 +159,10 @@
     }
     // Ninja: some na fumaca, deixa um tronco levar o golpe e reaparece um pouco atras.
     const trickOf = u => { const q = RLSprites[spriteOf(u)] && RLSprites[spriteOf(u)].trick; return q && sheet(q) ? q : null; };
-    const puff = (v, x, y, f, d, size, o) => fx.push(Object.assign({ k: 'burst', kind: trickOf(v.u), f, x, y, up: 13 * v.u.size, dir: v.u.side ? -1 : 1, size: size * v.u.size, t: 0, d }, o));
+    const puff = (v, x, y, f, d, size, o) => fx.push(Object.assign({ k: 'burst', kind: trickOf(v.u), f, x, y, up: 13 * v.u.size, dir: v.dir, size: size * v.u.size, t: 0, d }, o));
     function vanish(v) {
       if (v.trick || v.anim === 'attack' && v.at < 0.25) return;
-      const back = v.u.side ? 17 : -17, x = v.x + v.lx, y = v.y + v.ly;
+      const back = -17 * v.dir, x = v.x + v.lx, y = v.y + v.ly;
       puff(v, x, y, [0, 1, 2, 3, 8, 9, 10, 11], 0.5, 40); // a primeira da lista fica por cima do tronco
       puff(v, x, y, [4, 4, 4, 5, 5, 6, 7, 7], 0.62, 25, { up: 10 * v.u.size });
       v.trick = { t: 0, back, x: x + back, y }; v.anim = 'idle'; v.at = 0;
@@ -174,7 +180,7 @@
     const hidden = v => v.u.hp > 0 && (v.gone > 0 || v.trick && !v.trick.seen);
     // Fim do voo: estoura no alvo, ricocheteia no escudo ou passa reto e fica no chao.
     function arrive(f) {
-      const x = f.to ? f.to.x : f.tx, y = f.to ? f.to.y : f.ty, dir = f.side ? -1 : 1, q = f.kind;
+      const x = f.to ? f.to.x : f.tx, y = f.to ? f.to.y : f.ty, dir = f.dir, q = f.kind;
       for (const g of f.then) g();
       if (!q) return;
       const put = o => fx.push(Object.assign({ k: 'burst', kind: q, x, y, dir, t: 0 }, o));
@@ -207,6 +213,7 @@
         if (v) e = Object.assign({}, e, { x: v.x, y: v.y }, e.t === 'atk' && aim ? { tx: aim.x, ty: aim.y } : 0);
         else if (e.t === 'boom' && aim) e = Object.assign({}, e, { x: aim.x, y: aim.y });
         if (e.t === 'atk') {
+          if (v && aim) faceTo(v, aim.x, true);
           if (v) { // quem tem golpe desenhado ja comecou antes; aqui so acerta o relogio no quadro do impacto
             const A = drawn(v.u).attack; v.gap = Math.min(2, clock - (v.last || -9)); v.last = clock;
             if (A) { v.anim = 'attack'; v.at = span(A, A.hit); v.rate = Math.max(1, span(A) / (v.gap * 0.95)); }
@@ -215,8 +222,8 @@
           shot = null; // golpe a distancia: tudo que ele causa espera o projetil chegar
           if (e.role === 'ranged' || e.role === 'special') {
             const kind = v && window.RLShots && RLShots[spriteOf(v.u)], far = Math.hypot(e.tx - e.x, e.ty - e.y);
-            shot = { k: 'shot', x: e.x, y: e.y, tx: e.tx, ty: e.ty, to: aim, from: e.uid, t: 0, d: 0.16 + Math.min(0.26, far / 1000 + (kind ? kind.arc / 250 : 0)), big: e.role === 'special', side: e.side, kind, out: 'erro', then: [], ka: v ? v.u.size : 1, kb: aim ? aim.u.size : 1 }; fx.push(shot);
-            if (kind && !kind.quiet) fx.push({ k: 'burst', kind, f: [0], x: e.x, y: e.y, up: kind.on * shot.ka, ahead: 9 * shot.ka, dir: e.side ? -1 : 1, size: kind.size, t: 0, d: 0.1 });
+            shot = { k: 'shot', x: e.x, y: e.y, tx: e.tx, ty: e.ty, to: aim, from: e.uid, t: 0, d: 0.16 + Math.min(0.26, far / 1000 + (kind ? kind.arc / 250 : 0)), big: e.role === 'special', dir: v ? v.dir : e.side ? -1 : 1, side: e.side, kind, out: 'erro', then: [], ka: v ? v.u.size : 1, kb: aim ? aim.u.size : 1 }; fx.push(shot);
+            if (kind && !kind.quiet) fx.push({ k: 'burst', kind, f: [0], x: e.x, y: e.y, up: kind.on * shot.ka, ahead: 9 * shot.ka, dir: shot.dir, size: kind.size, t: 0, d: 0.1 });
           }
         }
         if (e.t === 'hit' || e.t === 'miss' || e.t === 'boom') {
@@ -258,7 +265,7 @@
       }
       if (v.glow > 0 && !dead) { c.strokeStyle = '#a8f08f'; c.globalAlpha = Math.min(1, v.glow * 3); c.lineWidth = 2 * s; c.beginPath(); c.ellipse(0, 0, (16 - v.glow * 10) * k, (5.5 - v.glow * 3.4) * k, 0, 0, TAU); c.stroke(); c.globalAlpha = 1; }
       if (v.air) c.translate(0, -v.air * s);
-      if (u.side) c.scale(-1, 1);
+      if (v.dir < 0) c.scale(-1, 1);
       const sp = RLSprites[key], act = sp && v.anim !== 'idle' && sp.anims[v.anim], im = sp && (act && act.src && sheet(act) || sheet(sp));
       if (im) {
         const own = act && (!act.src || sheet(act)) ? act : null, A = own || sp.anims.idle, px = TALL * k * 250 / 256 / sp.tall, w = sp.fw * px, h = sp.fh * px, cols = im.naturalWidth / sp.fw;
@@ -308,7 +315,7 @@
       const live = new Set(), vs = []; let fresh = false;
       for (const u of list) {
         let v = vis.get(u.uid);
-        if (!v) { if (u.hp <= 0) continue; v = { x: u.x, y: u.y, ox: 0, oy: 0, lx: 0, ly: 0, anim: 'idle', at: 0, flash: 0, fresh: true }; vis.set(u.uid, v); fresh = true; for (const A of Object.values(drawn(u))) if (A.src) sheet(A); const q = window.RLShots && RLShots[spriteOf(u)]; if (q) sheet(q); trickOf(u); }
+        if (!v) { if (u.hp <= 0) continue; v = { x: u.x, y: u.y, dir: ahead(u), ox: 0, oy: 0, lx: 0, ly: 0, anim: 'idle', at: 0, flash: 0, fresh: true }; vis.set(u.uid, v); fresh = true; for (const A of Object.values(drawn(u))) if (A.src) sheet(A); const q = window.RLShots && RLShots[spriteOf(u)]; if (q) sheet(q); trickOf(u); }
         live.add(u.uid); v.u = u; if (u.hp > 0) vs.push(v);
       }
       if (fresh) for (let i = 0; i < 60; i++) spread(vs, s, 0.5); else if (dt) spread(vs, s, Math.min(0.5, dt * 5));
@@ -324,6 +331,9 @@
         const k = Math.min(1, dt * 12), dx = u.x + v.ox - v.x, dy = u.y + v.oy - v.y; if (v.jump) { const q = v.jump; q.t += dt; const p = Math.min(1, q.t / 0.38); v.x = q.x + (u.x + v.ox - q.x) * p; v.y = q.y + (u.y + v.oy - q.y) * p; v.air = Math.sin(p * Math.PI) * 34; if (p >= 1) { v.jump = null; v.air = 0; } } else { v.x += dx * k; v.y += dy * k; dash(v, dx * k, dy * k, dt); } v.glow = Math.max(0, (v.glow || 0) - dt);
         if (u.hp <= 0) { if (v.anim !== 'die') { v.anim = 'die'; v.at = 0; } continue; }
         if (v.anim === 'die') { v.anim = 'idle'; v.at = 0; }
+        v.turn = Math.max(0, (v.turn || 0) - dt);
+        const foe = b && !(api.intro > 0.05) && u.tgt && vis.get(u.tgt);
+        if (!b) v.dir = ahead(u); else if (foe && foe.u.hp > 0 && v.anim !== 'attack') faceTo(v, foe.x);
         const M = v.anim !== 'idle' && v.anim !== 'walk' && drawn(u)[v.anim], busy = M ? v.at < span(M) : (v.anim === 'attack' || v.anim === 'special') && v.at < 0.32 || v.anim === 'hurt' && v.at < 0.14;
         if (!busy) { const a = Math.hypot(dx, dy) > 0.8 || api.intro > 0.05 ? 'walk' : 'idle'; if (a !== v.anim) { v.anim = a; v.at = 0; } }
       }
@@ -336,7 +346,7 @@
         if (p >= 1 || !b) { fx.splice(i, 1); if (f.k === 'shot' && b) arrive(f); continue; }
         if (f.k === 'burst') { cell(f.kind, f.f[Math.min(f.f.length - 1, Math.floor(p * f.f.length))], X(f.x) + (f.ahead || 0) * f.dir * s, Y(f.y) - f.up * s, f.size * s, f.dir, 0, p > 0.75 ? (1 - p) * 4 : 1); continue; }
         if (f.k === 'shot' && f.kind && sheet(f.kind)) {
-          const q = f.kind, miss = f.out === 'erro', dir = f.side ? -1 : 1, tx = (f.to ? f.to.x : f.tx) + (miss ? dir * 26 : 0), ty = f.to ? f.to.y : f.ty, x0 = X(f.x) + 9 * f.ka * dir * s, x1 = X(tx), y0 = Y(f.y) - q.on * f.ka * s, y1 = Y(ty) - (miss ? 4 : 12 * f.kb) * s;
+          const q = f.kind, miss = f.out === 'erro', dir = f.dir, tx = (f.to ? f.to.x : f.tx) + (miss ? dir * 26 : 0), ty = f.to ? f.to.y : f.ty, x0 = X(f.x) + 9 * f.ka * dir * s, x1 = X(tx), y0 = Y(f.y) - q.on * f.ka * s, y1 = Y(ty) - (miss ? 4 : 12 * f.kb) * s;
           const slope = Math.atan2(y1 - y0 - Math.cos(p * Math.PI) * Math.PI * q.arc * s, Math.abs(x1 - x0) || 1);
           cell(q, q.fly ? q.fly[Math.floor(f.t * 18) % q.fly.length] : 1 + Math.floor(f.t * 18) % 3, x0 + (x1 - x0) * p, y0 + (y1 - y0) * p - Math.sin(p * Math.PI) * q.arc * s, q.size * s, dir, q.spin ? p * q.spin * TAU : slope, 1);
         } else if (f.k === 'shot') { const x = f.x + (f.tx - f.x) * p, y = f.y + (f.ty - f.y) * p; dot(c, X(x), Y(y) - 11 * s - Math.sin(p * Math.PI) * (f.big ? 22 : 6), (f.big ? 4 : 2) * s, f.big ? '#ffb14a' : f.side ? '#ffd9d0' : '#fff'); }
