@@ -458,20 +458,32 @@
   }
 
   // ---------- tela inicial ----------
-  // Uma luta de mentira ao fundo; nao toca na partida nem no progresso.
+  // Uma cena so, o letreiro, um botao dourado e o resto discreto. A cena e o desenho t_capa_*.webp.
   function menuHtml() {
-    const m = game.meta, r = game.run, on = game.started !== false && r.phase !== 'over', p = (r.wave - 1) % 5;
+    const m = game.meta, r = game.run, on = game.started !== false && r.phase !== 'over', p = (r.wave - 1) % 5, pick = r.phase === 'origin';
     const news = Object.keys(D.FACTIONS).some(f => D.FACTIONS[f].lock && !m.factions.includes(f) && m.glory >= D.FACTIONS[f].lock) || Object.keys(D.UPGRADES).some(id => RL.level(m, id) < D.UPGRADES[id].max && m.glory >= RL.upgradeCost(m, id));
     const loud = snd.on('fx') || (snd.on('music') && snd.hasMusic());
-    const plate = (act, html) => btn(act, html, 'plate');
-    return `${on ? btn('continue', `<b>Continuar</b><small>Batalha ${r.wave}${p === 4 ? ': chefe' : ''}</small>`, 'plaque') : btn('newgame', '<b>Jogar</b>', 'plaque')}
-      ${m.runs ? `<p class="record">Recorde: batalha ${m.best}</p>` : ''}
-      ${on || !installed() ? `<div class="pair">${on ? plate('newgame', 'Nova partida') : ''}${installed() ? '' : plate('install', '<img src="assets/icons/icon-64.png" alt="">Instalar o jogo')}</div>` : ''}
-      <nav class="dock">${btn('glory', `${ic('glory')}<b>${fmt(m.glory)}</b><span>Glória</span>${news ? `${SETA}<span class="sr">, dá para comprar</span>` : ''}`, 'gl')}${btn('album', `${pic('album')}<span>Álbum</span>`)}${btn('help', `${pic('ajuda')}<span>Ajuda</span>`)}${btn('sound', `${ic(loud ? 'sound' : 'mute')}<span>Som</span>`)}</nav>`;
+    const army = on && !pick ? r.army.slice(0, 9) : [];
+    const say = !on ? (m.runs ? 'Monte outra legião' : 'Monte sua legião') : pick ? 'Escolha seu começo' : `Batalha ${r.wave} · ${p === 4 ? 'chefe agora' : `chefe em ${4 - p}`}`;
+    return `${army.length ? `<div class="squad" role="img" aria-label="Seu exército: ${army.length} tropas">${army.map(u => `<span class="f-${facKey(u.id)}"><img src="${icon(u.id)}" alt=""></span>`).join('')}</div>` : ''}
+      ${btn(on ? 'continue' : 'newgame', `<b>${on ? 'Continuar' : 'Jogar'}</b><small>${say}</small>`, 'go')}
+      ${m.runs || on && !pick ? `<div class="under">${m.runs ? `<span>${pic('trofeu')}Recorde: batalha ${m.best}</span>` : ''}${on && !pick ? btn('newgame', 'Nova partida', 'again') : ''}</div>` : ''}
+      <nav class="dock">${btn('glory', `${ic('glory')}<span>Glória <b>${fmt(m.glory)}</b></span>${news ? `${SETA}<span class="sr">, dá para comprar</span>` : ''}`)}${btn('album', `${pic('album')}<span>Álbum</span>`)}${btn('help', `${pic('ajuda')}<span>Ajuda</span>`)}</nav>
+      <div class="corner">${installed() ? '<i></i>' : '<button class="inst1" data-act="install" aria-label="Instalar o jogo" title="Instalar o jogo"><img src="assets/icons/icon-64.png" alt=""><span>Instalar o jogo</span></button>'}<button data-act="sound" aria-label="Som: ${loud ? 'ligado' : 'mudo'}" title="Som">${pic(loud ? 'trompa' : 'trompaoff')}</button></div>`;
   }
+  // Redesenha o menu sem perder o botao que estava em foco no teclado.
+  function redoMenu() {
+    if (title.hidden) return;
+    const act = $('#menu').contains(document.activeElement) && document.activeElement.dataset.act;
+    $('#menu').innerHTML = menuHtml(); if (act) { const b = $(`#menu [data-act=${act}]`); if (b) b.focus(); }
+  }
+  let leaving = 0;
   function showTitle(on) {
-    title.hidden = !on; $('.hud').inert = $('main').inert = on; document.body.classList.toggle('titled', on);
-    if (on) { $('#menu').innerHTML = menuHtml(); } else scrollTo({ top: 0 });
+    clearTimeout(leaving); title.classList.remove('bye');
+    const was = !title.hidden; $('.hud').inert = $('main').inert = on; document.body.classList.toggle('titled', on);
+    if (on) { title.hidden = false; $('#menu').innerHTML = menuHtml(); if (!was) { title.classList.remove('enter'); void title.offsetWidth; } title.classList.add('enter'); setTimeout(() => title.classList.remove('enter'), 1000); return; }
+    scrollTo({ top: 0 });
+    if (calm.matches || !was) title.hidden = true; else { title.classList.add('bye'); leaving = setTimeout(() => { title.hidden = true; title.classList.remove('bye'); }, 220); }
   }
 
   // ---------- janelas ----------
@@ -498,7 +510,6 @@
   // ---------- instalar ----------
   let installer = null; // pedido de instalacao que o navegador entrega (Chrome, Edge)
   const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  const redoMenu = () => { if (!title.hidden) { $('#menu').innerHTML = menuHtml(); } };
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; });
   addEventListener('appinstalled', () => { installer = null; dlg.close(); redoMenu(); });
   matchMedia('(display-mode: standalone)').addEventListener('change', redoMenu);
@@ -533,8 +544,8 @@
   }
   function volStep(k, d) { snd.set(k, (volOf(k) + d) / 100); drawMutes(); drawVol(); if (k === 'fx') snd.play('aco'); }
   dlg.addEventListener('input', e => { if (e.target.dataset.vol) { snd.set(e.target.dataset.vol, e.target.value / 100); drawMutes(); drawVol(); } });
-  dlg.addEventListener('change', e => { if (e.target.dataset.vol === 'fx') snd.play('aco'); if (!title.hidden) $('#menu').innerHTML = menuHtml(); });
-  dlg.addEventListener('close', () => { if (!title.hidden && !away) $('#menu').innerHTML = menuHtml(); if (game.run.phase === 'over') draw(true); });
+  dlg.addEventListener('change', e => { if (e.target.dataset.vol === 'fx') snd.play('aco'); redoMenu(); });
+  dlg.addEventListener('close', () => { if (!away) redoMenu(); if (game.run.phase === 'over') draw(true); });
   let onYes = null;
   // ---------- banco e troca ----------
   let swap = null; // { act, i, u: tropa que chega, n, outs }: exercito e banco cheios, alguem vai embora
@@ -616,7 +627,7 @@
     continue: () => showTitle(false),
     newgame: () => {
       const r = game.run, go = () => { if (game.started !== false) RL.restart(game, seed()); game.started = true; game.paused = false; setTab('play'); save(); showTitle(false); };
-      if (game.started !== false && r.phase !== 'over' && r.wave > 1) ask('Começar outra partida?', `A partida atual termina na batalha ${r.wave} e você recebe ${RL.gloryOf(r)} de glória.`, 'Começar outra', go); else go();
+      if (game.started !== false && r.phase !== 'over' && r.phase !== 'origin') ask('Encerrar esta partida?', `Sua legião para na batalha ${r.wave}${RL.gloryOf(r) ? ` e você recebe ${RL.gloryOf(r)} de glória` : ''}. Não dá para voltar.`, 'Encerrar e começar outra', go); else go();
     },
     restart: () => RL.restart(game, seed()), tab: t => { setTab(t); if (inplace()) hand = undo = null; else if (t !== 'play') scrollTo({ top: $('.stage').offsetHeight }); }, stat: statWin, glory: () => gloryWin(), gtab: k => gloryWin(k), install, sound: soundWin, vol: v => { const [k, d] = v.split(':'); volStep(k, +d); }, mute: k => { snd.mute(k); drawMutes(); if (dlg.open) { drawVol(); return; } const b = $(`#mutes [data-i=${k}]`); if (b) b.focus({ preventScroll: true }); }, album: albumWin, help: helpWin, close: () => dlg.close(),
     unlock: f => { RL.unlockFaction(game.meta, f); gloryWin(); save(); }, upgrade: id => { RL.buyUpgrade(game.meta, id); gloryWin(); save(); },
@@ -642,7 +653,7 @@
       else snd.play('toque');
     } else snd.play('dado');
     if (b.dataset.act !== 'tab' && b.dataset.act !== 'stat') draw(true);
-    if (!title.hidden) $('#menu').innerHTML = menuHtml();
+    redoMenu();
     if (before !== game.run.phase && matchMedia('(max-width: 759px)').matches) scrollTo({ top: 0 });
   });
   addEventListener('keydown', e => {
